@@ -1,0 +1,1012 @@
+[
+ {
+  "path": "/",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/",
+  "robots": "index, follow",
+  "h1": [
+   "서울케이플란트치과의원  계양구 작전동 — 작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료"
+  ],
+  "h2": [
+   "치료가 끝나는 순간에도, 결코 느슨해지지 않습니다.",
+   "임플란트 클리닉",
+   "치아교정 클리닉",
+   "자연치아 살리기 클리닉",
+   "심미보철 클리닉",
+   "전문의 협진, 정밀한 진단과 계획으로 결과의 차이를 만듭니다.",
+   "치과 치료의 새로운 기준, 서울케이플란트 5대 진료 시스템",
+   "서울케이플란트치과 디지털 장비",
+   "서울케이플란트치과 둘러보기",
+   "서울케이플란트치과 진료 안내",
+   "서울케이플란트치과 오시는 길"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']"
+  ],
+  "text_chars": 7765,
+  "imgs": 83,
+  "img_no_alt": 49
+ },
+ {
+  "path": "/index.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/index.php",
+  "robots": "index, follow",
+  "h1": [
+   "서울케이플란트치과의원  계양구 작전동 — 작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료"
+  ],
+  "h2": [
+   "치료가 끝나는 순간에도, 결코 느슨해지지 않습니다.",
+   "임플란트 클리닉",
+   "치아교정 클리닉",
+   "자연치아 살리기 클리닉",
+   "심미보철 클리닉",
+   "전문의 협진, 정밀한 진단과 계획으로 결과의 차이를 만듭니다.",
+   "치과 치료의 새로운 기준, 서울케이플란트 5대 진료 시스템",
+   "서울케이플란트치과 디지털 장비",
+   "서울케이플란트치과 둘러보기",
+   "서울케이플란트치과 진료 안내",
+   "서울케이플란트치과 오시는 길"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']"
+  ],
+  "text_chars": 7765,
+  "imgs": 83,
+  "img_no_alt": 49
+ },
+ {
+  "path": "/m/",
+  "status": 404,
+  "location": null
+ },
+ {
+  "path": "/sub/case_list.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/case_list.php",
+  "robots": "index, follow",
+  "h1": [
+   "치과진료에 대한 다양한궁금증과 치료 연구를 위한 증례 이야기"
+  ],
+  "h2": [],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "CollectionPage",
+   "BreadcrumbList"
+  ],
+  "text_chars": 4565,
+  "imgs": 19,
+  "img_no_alt": 17
+ },
+ {
+  "path": "/sub/children/children_01.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/children/children_01.php",
+  "robots": "index, follow",
+  "h1": [
+   "평생을 좌우하는 우리 아이 첫 치과"
+  ],
+  "h2": [
+   "영유아 구강검진",
+   "소아 구강관리와 예방치료",
+   "웃음가스 치료",
+   "영유아 치아우식증",
+   "소아 치아 외상",
+   "이런 점이 궁금해요! 웃음가스 FAQ",
+   "서울케이플란트치과, 소아진료 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "TherapeuticProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 6254,
+  "imgs": 41,
+  "img_no_alt": 39
+ },
+ {
+  "path": "/sub/children/children_02.php",
+  "status": 404,
+  "location": null
+ },
+ {
+  "path": "/sub/column.php?id=1",
+  "status": 200,
+  "location": null,
+  "title": "인천 계양구 턱관절·이갈이 장치와 턱관절 스플린트 알아보기 | 서울케이플란트치과",
+  "description": "아침에 나타나는 불편 증상 아침의 턱 뻐근함은 잠에서 깬 직후 씹는 근육이나 턱관절 부위가 피로하게 느껴지는 상태입니다. 관자놀이, 볼, 귀 앞쪽이 묵직하거나 입을 벌릴 때 뻣뻣함을 느끼는 경우도 있습니다. 일상에서 확인할 수 있는 변화 이갈이는 수면 중 치아가 서로 마찰하면서 소리가 ",
+  "canonical": "https://seoulkplant.kr/sub/column.php?id=1",
+  "robots": "index, follow",
+  "h1": [
+   "인천 계양구 턱관절·이갈이 장치와 턱관절 스플린트 알아보기 | 서울케이플란트치과"
+  ],
+  "h2": [
+   "아침에 나타나는 불편 증상",
+   "이갈이·이악물기와 턱관절 불편의 관계",
+   "상담 시 확인하는 사항",
+   "턱관절 스플린트와 이갈이 장치의 목적 및 구분",
+   "생활 속 관리",
+   "진료를 미루지 않아야 하는 신호",
+   "자주 묻는 질문 (FAQ)",
+   "기억해야 할 핵심 내용",
+   "서울케이플란트치과의원"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "BreadcrumbList",
+   "Article",
+   "FAQPage"
+  ],
+  "text_chars": 8131,
+  "imgs": 24,
+  "img_no_alt": 17
+ },
+ {
+  "path": "/sub/column_list.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/column_list.php",
+  "robots": "index, follow",
+  "h1": [
+   "닥터칼럼"
+  ],
+  "h2": [
+   "인천 계양구 턱관절·이갈이 장치와 턱관절 스플린트 알아보기 | 서울케이플란트치과",
+   "인천 계양구 턱관절·이갈이 장치와 턱관절 스플린트 알아보기 | 서울케이플란트치과",
+   "인천 계양구 턱관절·이갈이 장치와 턱관절 스플린트 알아보기 | 서울케이플란트치과",
+   "인천 계양구 턱관절·이갈이 장치와 턱관절 스플린트 알아보기 | 서울케이플란트치과",
+   "인천 계양구 턱관절·이갈이 장치와 턱관절 스플린트 알아보기 | 서울케이플란트치과",
+   "인천 계양구 턱관절·이갈이 장치와 턱관절 스플린트 알아보기 | 서울케이플란트치과",
+   "턱관절(TMJ) 1"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "BreadcrumbList",
+   "Blog"
+  ],
+  "text_chars": 4907,
+  "imgs": 26,
+  "img_no_alt": 17
+ },
+ {
+  "path": "/sub/column_list.php?cat=17",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/column_list.php",
+  "robots": "index, follow",
+  "h1": [
+   "턱관절(TMJ)"
+  ],
+  "h2": [
+   "인천 계양구 턱관절·이갈이 장치와 턱관절 스플린트 알아보기 | 서울케이플란트치과"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "BreadcrumbList",
+   "Blog"
+  ],
+  "text_chars": 4542,
+  "imgs": 20,
+  "img_no_alt": 17
+ },
+ {
+  "path": "/sub/device.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/device.php",
+  "robots": "index, follow",
+  "h1": [
+   "성공적인 치료는정확한 진단에서 부터 시작"
+  ],
+  "h2": [
+   "저선량 3D CT",
+   "구강스캐너",
+   "UV 임플란트 액티베이터",
+   "3D PRINTER",
+   "무통마취기",
+   "핸드피스 전용 소독기",
+   "novacare 소독수",
+   "고온고압&플라즈마 멸균기",
+   "",
+   "저선량 3D CT",
+   "",
+   "구강스캐너",
+   "",
+   "UV 임플란트 액티베이터",
+   "",
+   "3D PRINTER",
+   "",
+   "무통마취기",
+   "",
+   "핸드피스 전용 소독기",
+   "",
+   "novacare 소독수",
+   "",
+   "고온고압&플라즈마 멸균기"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "AboutPage",
+   "BreadcrumbList"
+  ],
+  "text_chars": 5477,
+  "imgs": 35,
+  "img_no_alt": 17
+ },
+ {
+  "path": "/sub/doctors.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/doctors.php",
+  "robots": "index, follow",
+  "h1": [
+   "전문의 협진, 정밀한 진단과 \n                        계획으로 결과의 차이를 만듭니다."
+  ],
+  "h2": [
+   "강 인 식 대표원장",
+   "김 한 영대표원장",
+   "손 지 현 원장",
+   "김 혜 린원장",
+   "지속적인 연구와교육 활동으로 완성되는 진료의 깊이"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "AboutPage",
+   "BreadcrumbList"
+  ],
+  "text_chars": 5379,
+  "imgs": 52,
+  "img_no_alt": 50
+ },
+ {
+  "path": "/sub/general/general_01.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/general/general_01.php",
+  "robots": "index, follow",
+  "h1": [
+   "사랑니 발치"
+  ],
+  "h2": [
+   "서울케이플란트치과 사랑니 발치 PROCESS",
+   "이런 경우, 추천합니다.",
+   "이런 점이 궁금해요! 사랑니 발치 FAQ",
+   "서울케이플란트치과, 일반진료 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "SurgicalProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 5503,
+  "imgs": 29,
+  "img_no_alt": 27
+ },
+ {
+  "path": "/sub/general/general_02.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/general/general_02.php",
+  "robots": "index, follow",
+  "h1": [
+   "스케일링"
+  ],
+  "h2": [
+   "서울케이플란트치과 스케일링 특징",
+   "이런 경우, 추천합니다.",
+   "이런 점이 궁금해요! 스케일링 FAQ",
+   "서울케이플란트치과, 일반진료 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "TherapeuticProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 5497,
+  "imgs": 26,
+  "img_no_alt": 24
+ },
+ {
+  "path": "/sub/general/general_03.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/general/general_03.php",
+  "robots": "index, follow",
+  "h1": [
+   "턱관절 치료"
+  ],
+  "h2": [
+   "서울케이플란트치과 턱관절 치료 특징",
+   "이런 경우, 추천합니다.",
+   "서울케이플란트치과, 일반진료 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "TherapeuticProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 5103,
+  "imgs": 26,
+  "img_no_alt": 24
+ },
+ {
+  "path": "/sub/implant/extraction_implant.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/implant/extraction_implant.php",
+  "robots": "index, follow",
+  "h1": [
+   "발치즉시 임플란트"
+  ],
+  "h2": [
+   "서울케이플란트치과, 발치즉시 임플란트 특징",
+   "서울케이플란트치과 발치즉시 임플란트 PROCESS",
+   "이런 경우, 추천합니다.",
+   "이런 점이 궁금해요! 발치즉시 임플란트 FAQ",
+   "서울케이플란트치과, 임플란트 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "SurgicalProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 5573,
+  "imgs": 29,
+  "img_no_alt": 27
+ },
+ {
+  "path": "/sub/implant/hl_01.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/implant/hl_01.php",
+  "robots": "index, follow",
+  "h1": [
+   "상악동거상술"
+  ],
+  "h2": [
+   "고난이도 임플란트",
+   "\"왜 서울케이플란트치과 고난이도 임플란트 일까?\"",
+   "서울케이플란트치과, 고난이도 임플란트 특징",
+   "서울케이플란트치과 상악동 거상술 PROCESS",
+   "이런 경우, 추천합니다.",
+   "이런 점이 궁금해요! 상악동 거상술 FAQ",
+   "서울케이플란트치과, 임플란트 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "SurgicalProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 7261,
+  "imgs": 40,
+  "img_no_alt": 38
+ },
+ {
+  "path": "/sub/implant/hl_02.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/implant/hl_02.php",
+  "robots": "index, follow",
+  "h1": [
+   "뼈이식 임플란트"
+  ],
+  "h2": [
+   "고난이도 임플란트",
+   "\"왜 서울케이플란트치과 고난이도 임플란트 일까?\"",
+   "서울케이플란트치과, 고난이도 임플란트 특징",
+   "서울케이플란트치과 뼈이식 임플란트 PROCESS",
+   "이런 경우, 추천합니다.",
+   "이런 점이 궁금해요! 뼈이식 임플란트 FAQ",
+   "서울케이플란트치과, 임플란트 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "SurgicalProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 7252,
+  "imgs": 40,
+  "img_no_alt": 38
+ },
+ {
+  "path": "/sub/implant/hl_03.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/implant/hl_03.php",
+  "robots": "index, follow",
+  "h1": [
+   "임플란트 틀니"
+  ],
+  "h2": [
+   "고난이도 임플란트",
+   "\"왜 서울케이플란트치과 고난이도 임플란트 일까?\"",
+   "서울케이플란트치과, 고난이도 임플란트 특징",
+   "서울케이플란트치과 임플란트 틀니 PROCESS",
+   "이런 경우, 추천합니다.",
+   "이런 점이 궁금해요! 임플란트 틀니 FAQ",
+   "진심스마트치과, 임플란트 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "SurgicalProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 7604,
+  "imgs": 41,
+  "img_no_alt": 39
+ },
+ {
+  "path": "/sub/implant/hl_04.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/implant/hl_04.php",
+  "robots": "index, follow",
+  "h1": [
+   "임플란트 재수술"
+  ],
+  "h2": [
+   "고난이도 임플란트",
+   "\"왜 서울케이플란트치과 고난이도 임플란트 일까?\"",
+   "서울케이플란트치과, 고난이도 임플란트 특징",
+   "서울케이플란트치과 임플란트 재수술 PROCESS",
+   "이런 경우, 추천합니다.",
+   "서울케이플란트치과, 임플란트 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "SurgicalProcedure",
+   "BreadcrumbList"
+  ],
+  "text_chars": 7252,
+  "imgs": 40,
+  "img_no_alt": 38
+ },
+ {
+  "path": "/sub/implant/navigation_implant.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/implant/navigation_implant.php",
+  "robots": "index, follow",
+  "h1": [
+   "네비게이션 임플란트"
+  ],
+  "h2": [
+   "서울케이플란트치과,네비게이션 디지털 임플란트 특장점",
+   "네비게이션 임플란트, 내원 횟수 일반 임플란트와 다른가요?",
+   "정확도를 높인 네비게이션 임플란트",
+   "서울케이플란트치과, 네비게이션 임플란트 특징",
+   "서울케이플란트치과 네비게이션 임플란트 PROCESS",
+   "이런 경우, 추천합니다.",
+   "이런 점이 궁금해요! 네비게이션 임플란트 FAQ",
+   "서울케이플란트치과, 임플란트 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "SurgicalProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 5995,
+  "imgs": 34,
+  "img_no_alt": 32
+ },
+ {
+  "path": "/sub/info.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/info.php",
+  "robots": "index, follow",
+  "h1": [
+   "오시는 길"
+  ],
+  "h2": [
+   "진료안내"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "ContactPage",
+   "BreadcrumbList"
+  ],
+  "text_chars": 4687,
+  "imgs": 25,
+  "img_no_alt": 23
+ },
+ {
+  "path": "/sub/interior.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/interior.php",
+  "robots": "index, follow",
+  "h1": [
+   "서울케이플란트치과 둘러보기"
+  ],
+  "h2": [],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "AboutPage",
+   "BreadcrumbList"
+  ],
+  "text_chars": 4319,
+  "imgs": 36,
+  "img_no_alt": 17
+ },
+ {
+  "path": "/sub/introduce.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/introduce.php",
+  "robots": "index, follow",
+  "h1": [
+   "내 가족의 치료를 \n                    믿고 맡길 수 있는 치과가  되겠습니다."
+  ],
+  "h2": [],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "AboutPage",
+   "BreadcrumbList"
+  ],
+  "text_chars": 4648,
+  "imgs": 28,
+  "img_no_alt": 18
+ },
+ {
+  "path": "/sub/natural/natural_01.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/natural/natural_01.php",
+  "robots": "index, follow",
+  "h1": [
+   "충치치료"
+  ],
+  "h2": [
+   "충치치료의 종류",
+   "이런 경우, 추천합니다.",
+   "서울케이플란트치과, 자연치아 살리기 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "TherapeuticProcedure",
+   "BreadcrumbList"
+  ],
+  "text_chars": 5127,
+  "imgs": 29,
+  "img_no_alt": 27
+ },
+ {
+  "path": "/sub/natural/natural_02.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/natural/natural_02.php",
+  "robots": "index, follow",
+  "h1": [
+   "잇몸치료"
+  ],
+  "h2": [
+   "잇몸치료의 종류",
+   "이런 경우, 추천합니다.",
+   "서울케이플란트치과, 자연치아 살리기 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "TherapeuticProcedure",
+   "BreadcrumbList"
+  ],
+  "text_chars": 5056,
+  "imgs": 30,
+  "img_no_alt": 28
+ },
+ {
+  "path": "/sub/natural/natural_03.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/natural/natural_03.php",
+  "robots": "index, follow",
+  "h1": [
+   "신경치료"
+  ],
+  "h2": [
+   "서울케이플란트치과 신경치료 PROCESS",
+   "이런 경우, 추천합니다.",
+   "이런 점이 궁금해요! 신경치료 FAQ",
+   "서울케이플란트치과, 자연치아 살리기 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "TherapeuticProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 5345,
+  "imgs": 29,
+  "img_no_alt": 24
+ },
+ {
+  "path": "/sub/nonpay.php",
+  "status": 404,
+  "location": null
+ },
+ {
+  "path": "/sub/notice_list.php",
+  "status": 404,
+  "location": null
+ },
+ {
+  "path": "/sub/orthodontics/orthodontics_01.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/orthodontics/orthodontics_01.php",
+  "robots": "index, follow",
+  "h1": [
+   "장치별 치아교정"
+  ],
+  "h2": [
+   "장치별 치아교정",
+   "투명교정",
+   "인비절라인, 일반 투명교정과는 다릅니다.",
+   "장치별 치아교정 종류",
+   "잠깐!",
+   "이런 점이 궁금해요! 장치별 교정치료 FAQ",
+   "서울케이플란트치과, 치아교정 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "TherapeuticProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 6375,
+  "imgs": 39,
+  "img_no_alt": 31
+ },
+ {
+  "path": "/sub/orthodontics/orthodontics_02.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/orthodontics/orthodontics_02.php",
+  "robots": "index, follow",
+  "h1": [
+   "증상별 치아교정"
+  ],
+  "h2": [
+   "증상별 치아교정",
+   "주걱턱 교정",
+   "무턱 교정",
+   "매복치 교정",
+   "벌어진 치아",
+   "돌출입 교정",
+   "덧니 교정",
+   "이런 점이 궁금해요! 증상별 교정치료 FAQ",
+   "서울케이플란트치과, 치아교정 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "TherapeuticProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 6411,
+  "imgs": 54,
+  "img_no_alt": 52
+ },
+ {
+  "path": "/sub/orthodontics/orthodontics_03.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/orthodontics/orthodontics_03.php",
+  "robots": "index, follow",
+  "h1": [
+   "시기별 치아교정"
+  ],
+  "h2": [
+   "시기별 치아교정",
+   "치료 시기가 중요한 성장기 교정",
+   "이런 경우, 추천합니다.",
+   "성장기 교정, 최적의 시기는 언제?",
+   "성장기 치아교정, 교정장치 종류",
+   "성인 교정",
+   "중장년 교정",
+   "이런 점이 궁금해요! 시기별 교정치료 FAQ",
+   "서울케이플란트치과, 치아교정 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "TherapeuticProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 6688,
+  "imgs": 42,
+  "img_no_alt": 36
+ },
+ {
+  "path": "/sub/privacy.php",
+  "status": 404,
+  "location": null
+ },
+ {
+  "path": "/sub/simmi/simmi_01.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/simmi/simmi_01.php",
+  "robots": "index, follow",
+  "h1": [
+   "치아미백"
+  ],
+  "h2": [
+   "서울케이플란트치과, 치아미백 장점",
+   "이런 경우, 추천합니다.",
+   "서울케이플란트치과, 심미치료 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "TherapeuticProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 5157,
+  "imgs": 26,
+  "img_no_alt": 24
+ },
+ {
+  "path": "/sub/simmi/simmi_02.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/simmi/simmi_02.php",
+  "robots": "index, follow",
+  "h1": [
+   "최소삭제 라미네이트"
+  ],
+  "h2": [
+   "최소삭제 라미네이트, 일반 라미네이트와 다른가요?",
+   "왜 최소삭제 라미네이트 일까요?",
+   "이런 경우, 추천합니다.",
+   "서울케이플란트치과, 심미치료 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "TherapeuticProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 5312,
+  "imgs": 28,
+  "img_no_alt": 26
+ },
+ {
+  "path": "/sub/simmi/simmi_03.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/simmi/simmi_03.php",
+  "robots": "index, follow",
+  "h1": [
+   "레진치료"
+  ],
+  "h2": [
+   "서울케이플란트치과 레진치료 장점",
+   "이런 경우, 추천합니다.",
+   "이런 점이 궁금해요! 레진치료 FAQ",
+   "서울케이플란트치과, 심미치료 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "TherapeuticProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 5522,
+  "imgs": 26,
+  "img_no_alt": 24
+ },
+ {
+  "path": "/sub/simmi/simmi_04.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/simmi/simmi_04.php",
+  "robots": "index, follow",
+  "h1": [
+   "잇몸성형"
+  ],
+  "h2": [
+   "서울케이플란트치과 잇몸성형 장점",
+   "이런 경우, 추천합니다.",
+   "서울케이플란트치과, 심미치료 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "SurgicalProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 5218,
+  "imgs": 26,
+  "img_no_alt": 24
+ },
+ {
+  "path": "/sub/simmi/simmi_05.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/simmi/simmi_05.php",
+  "robots": "index, follow",
+  "h1": [
+   "틀니치료"
+  ],
+  "h2": [
+   "서울케이플란트치과 틀니치료 장점",
+   "이런 경우, 추천합니다.",
+   "서울케이플란트치과, 심미치료 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "TherapeuticProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 5076,
+  "imgs": 26,
+  "img_no_alt": 24
+ },
+ {
+  "path": "/sub/terms.php",
+  "status": 404,
+  "location": null
+ },
+ {
+  "path": "/sub/implant/hl_05.php",
+  "status": 200,
+  "location": null,
+  "title": "서울케이플란트치과의원 | 임플란트 전문병원 | 라미네이트 | 치아교정",
+  "description": "작전동치과, 작전역치과, 계양구치과, 인천치과, 부천치과, 임플란트 전문 병원, 4인 전문의, 계양구 250평 대형치과, \r\n임플란트, 치아교정, 심미보철, 턱관절치료, 사랑니발치, 사랑니발치, 소아진료",
+  "canonical": "https://seoulkplant.kr/sub/implant/hl_05.php",
+  "robots": "index, follow",
+  "h1": [
+   "전체 임플란트"
+  ],
+  "h2": [
+   "고난이도 임플란트",
+   "\"왜 서울케이플란트치과 고난이도 임플란트 일까?\"",
+   "서울케이플란트치과, 고난이도 임플란트 특징",
+   "서울케이플란트치과 전체 임플란트 PROCESS",
+   "이런 경우, 추천합니다.",
+   "이런 점이 궁금해요! 전체 임플란트 FAQ",
+   "진심스마트치과, 임플란트 POINT"
+  ],
+  "jsonld": [
+   "WebSite",
+   "['Dentist', 'MedicalClinic']",
+   "MedicalWebPage",
+   "SurgicalProcedure",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "text_chars": 7681,
+  "imgs": 41,
+  "img_no_alt": 39
+ }
+]

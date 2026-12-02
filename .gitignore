@@ -1,3 +1,9 @@
 materials/raw/
+materials/extracted/
 node_modules/
-.env
+dist/
+.env*
+!.env.example
+dev/vendor/
+test-results/
+playwright-report/
