@@ -173,26 +173,10 @@ add_action(
 				'callback'            => static function ( WP_REST_Request $req ): WP_REST_Response {
 					global $wpdb;
 					$kind = sanitize_key( (string) $req->get_param( 'kind' ) );
-					$row  = $wpdb->get_row( "SELECT * FROM {$wpdb->prefix}kboard_board_setting LIMIT 1", ARRAY_A ); // phpcs:ignore WordPress.DB
-					if ( ! $row ) {
-						$row = array( 'use_comment' => '', 'use_editor' => '', 'admin_user' => '', 'use_category' => '', 'category1_list' => '', 'category2_list' => '', 'category3_list' => '', 'category4_list' => '', 'category5_list' => '', 'page_rpp' => 10, 'created' => gmdate( 'YmdHis' ) );
-					}
-					unset( $row['uid'] );
-					$wpdb->insert( $wpdb->prefix . 'kboard_board_setting', array( 'board_name' => 'kplant-fx ' . $kind, 'skin' => 'default', 'permission_read' => 'all', 'permission_write' => 'all' ) + $row ); // phpcs:ignore WordPress.DB
-					$board = (int) $wpdb->insert_id;
-					$uid   = (int) ( new KBContent() )->insertContent(
-						array(
-							'board_id'       => $board,
-							'member_uid'     => (int) get_user_by( 'login', 'staff1' )->ID,
-							'member_display' => 'FX 직원',
-							'title'          => 'FX_KBOARD_APPROVED',
-							'content'        => 'FX 본문',
-							'search'         => 0,
-							'secret'         => '',
-							'status'         => '',
-						)
-					);
-					$code     = '[kboard_latest id="' . $board . '" url="' . home_url( '/kplant-fx-board/' ) . '" rpp="5"]';
+					// 이 사이트는 게시판 플러그인을 쓰지 않는다 — 게시판 번호·글 번호는 0, 각주 안 코드는 없는 짧은 코드(그대로 글자로 남는다).
+					$board = 0;
+					$uid   = 0;
+					$code  = '[kplant_fx_none]';
 					$footnote = in_array( $kind, array( 'request-empty', 'login-empty' ), true );
 					$director = get_user_by( 'login', 'director1' );
 					$before   = get_current_user_id();
@@ -220,19 +204,6 @@ add_action(
 					update_post_meta( (int) $page, '_kplant_fx_board', $board );
 					if ( in_array( $kind, array( 'query-link', 'srcset-img', 'area-href', 'kses-html' ), true ) ) {
 						update_post_meta( (int) $page, '_kplant_fx_link', wp_slash( (string) $req->get_param( 'href' ) ) );
-					}
-					if ( 'kboard-env' === $kind ) {
-						// 글 7개(첫 글 = 위에서 만든 것) — 최신순은 뒤 글부터(작성 시각 1분 간격), 조회순은 앞 글부터. 데스크톱 5·모바일 2.
-						$wpdb->update( $wpdb->prefix . 'kboard_board_setting', array( 'page_rpp' => 5 ), array( 'uid' => $board ) ); // phpcs:ignore WordPress.DB
-						$wpdb->insert( $wpdb->prefix . 'kboard_board_meta', array( 'board_id' => $board, 'key' => 'mobile_page_rpp', 'value' => '2' ) ); // phpcs:ignore WordPress.DB
-						$uids = array( $uid );
-						for ( $i = 2; $i <= 7; $i++ ) {
-							$uids[] = (int) ( new KBContent() )->insertContent( array( 'board_id' => $board, 'member_uid' => (int) get_user_by( 'login', 'staff1' )->ID, 'member_display' => 'FX 직원', 'title' => "FX_KBOARD_ENV_$i", 'content' => 'FX 본문', 'search' => 0, 'secret' => '', 'status' => '' ) );
-						}
-						foreach ( $uids as $n => $one ) {
-							$i = $n + 1;
-							$wpdb->update( $wpdb->prefix . 'kboard_board_content', array( 'title' => "FX_KBOARD_ENV_$i", 'view' => ( 8 - $i ) * 10, 'date' => gmdate( 'YmdHis', (int) current_time( 'timestamp' ) - ( 7 - $i ) * 60 ) ), array( 'uid' => $one ) ); // phpcs:ignore WordPress.DB, WordPress.DateTime.CurrentTimeTimestamp.Requested
-						}
 					}
 					return new WP_REST_Response( array( 'page' => (int) $page, 'board' => $board, 'uid' => $uid ), 200 );
 				},

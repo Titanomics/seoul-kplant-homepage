@@ -34,7 +34,7 @@ test('홈 — 사이트 이름·Dentist 구조화 데이터·원장 3명·오늘
   const html = await res.text();
   expect(html).toMatch(/<title>[^<]*서울케이플란트치과/);
   expect(html).not.toContain('My WordPress Website');
-  const ld = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
+  const ld = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.stringify(JSON.parse(m[1]))).join('\n');
   expect(ld).toContain('"@type":"Dentist"');
   expect(ld).toContain('032-542-2879');
   expect(ld).toContain('계양대로 32');

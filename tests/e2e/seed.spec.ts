@@ -39,7 +39,7 @@ test('seedbot 초안 — 두 번 실행해도 1페이지 · 상태 draft(게시 
     expect(page.body.meta.kplant_data_asof).toBe('2026-11-16');
     expect(page.body.meta.kplant_sources).toEqual(src.sources);
     expect([page.body.meta.kplant_reviewed_by, page.body.meta.kplant_reviewed_at], '검토자·검토일 = 원장 승인 때만').toEqual([0, '']);
-    const parent = await restGet(admin, '/kplant/v1/pages/by-path?path=growth');
+    const parent = await restGet(admin, '/kplant/v1/pages/by-path?path=implant');
     expect(page.body.parent).toBe(parent.body.id);
 
     // 두 번째 실행 — 만들지 않고 차이만(차이 0).

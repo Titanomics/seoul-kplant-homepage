@@ -256,15 +256,12 @@ test('메타 있는 페이지 — application/ld+json 1개, @graph 에 Dentist·
     name: '서울케이플란트치과',
     telephone: '032-542-2879',
 
-    medicalSpecialty: 'Dentistry',
+    medicalSpecialty: 'https://schema.org/Dentistry',
     address: { '@type': 'PostalAddress', streetAddress: '계양대로 32, 2~3층', addressLocality: '계양구', addressRegion: '인천광역시', addressCountry: 'KR' },
   });
-  // kplant_now 2026-11-17: 11-29(마지막주 일요일) 휴진 = opens·closes 00:00, 주간 명세에 월요일 없음.
-  const nov29 = (clinic.specialOpeningHoursSpecification as Node[]).filter((s) => s.validFrom === '2026-11-29');
-  expect(nov29).toEqual([
-    { '@type': 'OpeningHoursSpecification', validFrom: '2026-11-29', validThrough: '2026-11-29', opens: '00:00', closes: '00:00', description: '정기 휴진(마지막주 일요일)' },
-  ]);
-  expect((clinic.openingHoursSpecification as Node[]).flatMap((s) => s.dayOfWeek)).not.toContain('Monday');
+  // 일요일·공휴일 휴진: 주간 명세에 일요일 없음, 공휴일은 특별 명세에 opens·closes 00:00.
+  expect((clinic.openingHoursSpecification as Node[]).flatMap((s) => s.dayOfWeek)).not.toContain('Sunday');
+  for (const sp of (clinic.specialOpeningHoursSpecification ?? []) as Node[]) expect([sp.opens, sp.closes], String(sp.validFrom)).toEqual(['00:00', '00:00']);
 
   expect(page.reviewedBy).toEqual({ '@type': 'Person', name: directorUser.name });
   expect(page.lastReviewed).toBe('2026-11-17');
@@ -1199,7 +1196,7 @@ test('수정 5 F2 ③ — 같은 종류 조사: staff1·seedbot 은 원장 승�
 const stable = (html: string) => html.replace(/kplant_nc=[^"'&\s]*/g, '').replace(/"media_group":"[^"]*"/g, '"media_group":""');
 
 /** 작성자 프로필(Person)이 아닌 노드만 남았는가 — Person 은 의료진(Physician)뿐. */
-const authorPersons = (graph: Node[]) => byType(graph, 'Person').filter((n) => !types(n).includes('Physician'));
+const authorPersons = (graph: Node[]) => byType(graph, 'Person').filter((n) => !types(n).includes('Physician') && !String(n['@id'] ?? '').endsWith('#physician'));
 
 /**
  * 프로필 화면(profile.php) 저장 — 화면의 폼이 보내는 것과 같은 POST(본인 세션 nonce update-user_{id}). 워드프레스 edit_user()와

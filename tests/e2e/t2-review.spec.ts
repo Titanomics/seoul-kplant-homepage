@@ -48,7 +48,7 @@ function badge(html: string): string | null {
 
 /** 로컬 시드 T2 시험 페이지 본문(원문 블록 마크업)과 그 부모(성장 허브) ID. 본문은 FAQ 까지 — 관련·예약·전화·출처 블록은 본문에 없다. */
 async function t2Markup(): Promise<{ raw: string; parent: number }> {
-  const r = await restGet(admin, '/wp/v2/pages?slug=precocious-puberty-test&context=edit&status=publish');
+  const r = await restGet(admin, '/wp/v2/pages?slug=wisdom-tooth&context=edit&status=publish');
   expect(r.status, 'T2 시험 페이지 조회').toBe(200);
   expect(r.body.length, 'T2 시험 페이지(dev 시드 general/wisdom-tooth)').toBe(1);
   const raw = r.body[0].content.raw as string;

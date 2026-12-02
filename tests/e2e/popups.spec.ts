@@ -452,7 +452,7 @@ test('금지 표현("이벤트")이 있으면 직원이 게시를 눌러도 임�
   }
 });
 
-test('보이는 곳 = 한국어 홈만 — 외국어 언어 홈·다른 쪽에는 없다, 칼럼 봇은 [팝업] 메뉴 없음', async ({ browser, baseURL }) => {
+test('보이는 곳 = 홈만 — 다른 쪽에는 없다, 칼럼 봇은 [팝업] 메뉴 없음', async ({ browser, baseURL }) => {
   await clearPopups();
   await makePopup({ title: '안내(예시)', text: '한국어 홈 안내 글', end: kst(3) });
   const ctx: BrowserContext = await browser.newContext({ baseURL, storageState: { cookies: [], origins: [] } });
@@ -463,15 +463,6 @@ test('보이는 곳 = 한국어 홈만 — 외국어 언어 홈·다른 쪽에�
       expect(res.status(), path).toBe(200);
       expect(await res.text(), path).not.toContain('data-kplant-popups');
     }
-    let foreign = 0;
-    for (const path of ['/en/', '/vi/', '/zh/']) {
-      const res = await ctx.request.get(path);
-      if (res.status() === 404) continue; // 아직 게시되지 않은 언어 홈
-      expect(res.status(), path).toBe(200);
-      expect(await res.text(), path).not.toContain('data-kplant-popups');
-      foreign++;
-    }
-    expect(foreign, '게시된 외국어 언어 홈 1개 이상 확인').toBeGreaterThan(0);
   } finally {
     await ctx.close();
   }

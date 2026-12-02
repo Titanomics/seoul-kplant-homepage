@@ -137,14 +137,14 @@ test('T3 h2 2개 — 목차 없음(같은 구조에서 하위 질문을 뺀 페�
 
 // ── T4 ────────────────────────────────────────────────────────────
 
-test('T4(시드 검사 안내) — H1 → 기준일 → 표 → 주석·문의 / 390: 페이지 가로 넘침 없음, 표 영역만 가로 스크롤', async ({ browser, baseURL }) => {
-  const t4 = await seed('guide/tests');
+test('T4(시드 비급여 진료비) — H1 → 기준일 → 표 / 390: 페이지 가로 넘침 없음, 표 영역만 가로 스크롤', async ({ browser, baseURL }) => {
+  const t4 = await seed('guide/fees');
   for (const width of [390, 1440]) {
     const page = await open(browser, baseURL!, width);
     try {
       await go(page, t4.link);
       await expect(page.locator('h1')).toHaveCount(1);
-      expectOrder(await positions(page, ['h1', 'p.kplant-asof', '.kplant-t4 figure.wp-block-table', '.kplant-sec-notes h2']), `T4 순서 ${width}`);
+      expectOrder(await positions(page, ['h1', 'p.kplant-asof', '.kplant-t4 figure.wp-block-table']), `T4 순서 ${width}`);
       await expect(page.locator('p.kplant-asof')).toContainText(/기준일 \d{4}\.\d{2}\.\d{2}/);
       const m = await page.evaluate(() => {
         const doc = document.documentElement;
@@ -183,7 +183,7 @@ test('T5 병원(시드 병원소개 허브) — H1 → 사실 표(상호·대표
     await expect(page.locator('h1')).toHaveCount(1);
     expectOrder(await positions(page, ['h1', '.kplant-sec-facts table', 'nav.kplant-child-list']), 'T5 병원 순서');
     const labels = await page.locator('.kplant-sec-facts tbody tr > :first-child').allTextContents();
-    expect(labels.map((l) => l.trim()), '사실 표 항목').toEqual(['상호', '대표원장', '진료과목', '전화', '주소', '주차']);
+    expect(labels.map((l) => l.trim()), '사실 표 항목').toEqual(['상호', '대표원장', '진료과목', '전화', '주소', '층별 안내', '주차']);
     const facts = await page.locator('.kplant-sec-facts tbody tr > :last-child').allTextContents();
     expect(facts.join('|'), '사실 표 = 병원 정보').toContain('032-542-2879');
     const cards = await page.locator('nav.kplant-child-list a').evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
@@ -214,12 +214,12 @@ test('T5 원장 — 시드(강인식 대표원장): H1 → 이력 표 → 진료
   try {
     await go(page, doc.link);
     await expect(page.locator('h1')).toHaveCount(1);
-    expectOrder(await positions(page, ['h1', '.kplant-sec-career table', '.kplant-sec-philosophy h2']), 'T5 원장(시드) 순서');
+    expectOrder(await positions(page, ['h1', '.kplant-sec-career table']), 'T5 원장(시드) 순서');
     await expect(page.locator('section.kplant-profiles'), '시드 — 확인된 외부 프로필 없음').toHaveCount(0);
     expect(await articleText(page), '금지 문구 0').not.toMatch(AD_BANNED);
 
     await go(page, p.body.link);
-    expectOrder(await positions(page, ['h1', '.kplant-sec-career table', '.kplant-sec-philosophy h2', 'section.kplant-profiles']), 'T5 원장 순서(외부 프로필 = 본문 뒤 템플릿)');
+    expectOrder(await positions(page, ['h1', '.kplant-sec-career table', 'section.kplant-profiles']), 'T5 원장 순서(외부 프로필 = 본문 뒤 템플릿)');
     const shown = await page.locator('section.kplant-profiles a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
     expect(shown, '화면 외부 프로필 = 메타 sameAs').toEqual(profiles);
     const v = await publicView(baseURL!, p.body.link);
@@ -281,7 +281,7 @@ test('T6 칼럼 상세 — 원문 번호·정리일: 제목 아래 "원문 게�
     await expect(page.locator('h1')).toHaveText(`T8 원문 칼럼 ${RUN}`);
     expectOrder(await positions(page, ['h1', '.kplant-post-meta__dates', '.kplant-post-meta__author', '.wp-block-post-content', 'nav.kplant-prevnext']), '칼럼 순서(제목 → 날짜 → 작성자 → 본문 → 이전/다음)');
     await expect(page.locator('.kplant-post-meta__dates')).toHaveText(/원문 게시 2025\.03\.04\s*·\s*홈페이지 정리 2026\.11\.14/);
-    await expect(page.locator('.kplant-post-meta__author')).toContainText('강인식 대표원장');
+    await expect(page.locator('.kplant-post-meta__author')).toContainText('서울케이플란트치과');
     const src = page.locator('.kplant-post-meta a', { hasText: '네이버 블로그 원문' });
     await expect(src).toHaveCount(1);
     expect(await src.getAttribute('href'), '원문 주소').toBe(`${NAVER}${logNo}`);
@@ -340,10 +340,10 @@ test('T6 공지 상세(시드 공지 #37) — 제목 → 작성일 → 작성자
     expect(await pathOf('prev'), '이전 = 같은 카테고리').toBe(new URL(n1.link).pathname);
     expect(await pathOf('next'), '다음 = 같은 카테고리').toBe(new URL(n3.link).pathname);
 
-    const seeded = (await restGet(admin, '/wp/v2/posts?slug=hours-change-2026-01-19')).body as { link: string }[];
+    const seeded = (await restGet(admin, '/wp/v2/posts?slug=hours-night')).body as { link: string }[];
     expect(seeded.length, '시드 공지 #37').toBe(1);
     await go(page, seeded[0].link);
-    await expect(page.locator('.kplant-post-meta__dates')).toHaveText(/작성일 2025\.12\.12/);
+    await expect(page.locator('.kplant-post-meta__dates')).toHaveText(/작성일 2026\.12\.02/);
     await expect(page.locator('.kplant-post-meta__author')).toContainText('서울케이플란트치과');
   } finally {
     await page.context().close();
@@ -484,7 +484,7 @@ test('블록 잠금 — 직원: canLockBlocks false · T2 바깥 그룹 template
 
 const T8_SEEDS = [
   { label: 'T3', path: 'kids/dental-trauma' },
-  { label: 'T4', path: 'guide/tests' },
+  { label: 'T4', path: 'guide/fees' },
   { label: 'T5 병원', path: 'about' },
   { label: 'T5 원장', path: 'about/doctors/kang-insik' },
 ] as const;
@@ -640,7 +640,7 @@ test('수정 1 F3 — T5 병원·원장 본문(행 머리글 표)을 편집기�
           dispatch('core/block-editor').removeBlock(groups[0].clientId);
           return { headings, canLock, after: Boolean(be.getBlock(groups[0].clientId)), mode: be.getBlockEditingMode(groups[0].clientId) };
         });
-        expect(history.headings, `${path} 네 칸 머리`).toEqual(['주요경력', '학술활동', '대외활동', '출간 저서']);
+        expect(history.headings, `${path} 네 칸 머리`).toEqual(['학회', '자문', '경력']);
         expect([history.canLock, history.after], `${path} 직원 · 잠금 해제 불가·묶음 삭제 막힘`).toEqual([false, true]);
         expect(await validity(page), `${path} 삭제 시도 뒤 편집기 검증`).toEqual({ invalid: [], warnings: 0, missing: 0 });
       }

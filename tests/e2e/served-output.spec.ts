@@ -192,28 +192,6 @@ test('수정 12 C8-1 · 수정 13 — Codex native-sitemap3: 공급 Rank Math HT
   }
 });
 
-test('수정 12 C8-1 파생 · 수정 13 — Codex §3 통제 확장: 요청 종류(1264 — REST 승인 렌더에서만 빈 값)·로그인(1058 — 로그인이면 빈 값)·루프(1054 — 루프 안에서만 짧은 코드)·직접 호출(1064 — 감시 훅 안 거침, 직원 KBoard 글 제목 변경) → 익명 공개 응답 000 그대로 / 저장 기록: 1058·1054 는 원장 게시 때부터 0(승인 계산 = 고정 익명 문맥이 실행을 본다), 1264·1064 는 공개 응답이 지우지 않는다(알림)', async ({ baseURL }) => {
-  test.setTimeout(300_000);
-  for (const kind of ['request-empty', 'login-empty', 'loop-code', 'direct-callback']) {
-    const fx = await restPost(admin, '/kplant-fx/v1/page', { kind });
-    expect(fx.status, `${kind} · 통제 확장 페이지(원장 초안)`).toBe(200);
-    const link = await publish(fx.body.page);
-    const unsealable = kind === 'login-empty' || kind === 'loop-code';
-    const s0 = await stored(fx.body.page);
-    expect(s0.by > 0, `${kind} · 원장 게시 — ${unsealable ? '처음부터 검토 불가(기록 0)' : '승인 기록'}`).toBe(!unsealable);
-    if (kind === 'login-empty') hidden(await view(link, baseURL!, director), `${kind} · 로그인(원장) 응답`);
-    if (kind === 'direct-callback') {
-      expect((await restPost(admin, '/kplant-fx/v1/kboard-title', { uid: fx.body.uid, title: `FX_KBOARD_STAFF_CHANGED_${RUN}` })).body.rows, `${kind} · 직원 KBoard 글 제목(테이블 직접)`).toBe(1);
-    }
-    const anon = await view(link, baseURL!);
-    expect(anon.html, `${kind} · 재현 조건 — 익명 응답에 직원 KBoard 글`).toMatch(kind === 'direct-callback' ? new RegExp(`FX_KBOARD_STAFF_CHANGED_${RUN}`) : /FX_KBOARD_APPROVED/);
-    hidden(anon, `${kind} · 익명 공개 응답`);
-    const s1 = await stored(fx.body.page);
-    expect([s1.by, s1.at], `${kind} · 공개 응답 뒤 저장 기록 그대로`).toEqual([s0.by, s0.at]);
-    if (!unsealable) expect(notes(s1).length, `${kind} · 공개 차이 알림`).toBe(1);
-  }
-});
-
 test('수정 13 C9-1 A — Codex 쪽 나눔: 원장 승인 페이지(<!--nextpage-->)의 /{slug}/2/ 를 익명 동시 10요청 → 모두 000(승인 계산은 1쪽만 — 닫힌 쪽) · 저장 기록 3·날짜 그대로·해제 기록 없음 · 공개 차이 알림 1행·쓰기 1회(n=1, 주소 /2/) → 깨끗한 1쪽 익명·로그인 111 → 점검 화면 "공개 응답이 승인과 다름(주소 …/2/)" · 점검 뒤도 기록 그대로', async ({ baseURL }) => {
   test.setTimeout(300_000);
   const id = await directorDraft('paged', `${paragraph(`T13 1쪽 ${RUN}`)}\n<!--nextpage-->\n${paragraph(`T13 2쪽 ${RUN}`)}`);
@@ -238,44 +216,6 @@ test('수정 13 C9-1 A — Codex 쪽 나눔: 원장 승인 페이지(<!--nextpag
   expect(await auditRow(id), '점검 화면 — 공개 차이 알림').toContain(`공개 응답이 승인과 다름(주소 ${new URL(two).pathname})`);
   const s2 = await stored(id);
   expect([s2.by, s2.at, s2.lapse], '점검 뒤도 기록 그대로(승인 계산은 같다)').toEqual([s0.by, '2026-11-17', null]);
-});
-
-test('수정 13 C9-1 B · Ruling 2 고정 문맥 — Codex KBoard 임의 쿼리: 승인 페이지 본문에 KBoard 최신 글(통제 확장 direct-callback — 공급 KBUrl 이 $_GET 을 게시판 링크에 넣는다) → 깨끗한 주소 익명 111 → ?utm_source=qa13 익명 1회 000 · 저장 기록 그대로 → 깨끗한 주소 111 / 세대를 올린 뒤(지문 캐시 빗나감) 익명 REST GET ?utm_source=x · 원장 편집 패널 REST ?context=edit&_locale=user → 응답 검토 값 = 원장 · 저장 기록 그대로', async ({ baseURL }) => {
-  test.setTimeout(300_000);
-  const fx = await restPost(admin, '/kplant-fx/v1/page', { kind: 'direct-callback' });
-  expect(fx.status, '통제 확장 페이지(원장 초안)').toBe(200);
-  const id = fx.body.page as number;
-  const link = await publish(id);
-  const s0 = await stored(id);
-  expect([s0.by > 0, s0.at], '재현 조건 — 감시 훅 밖이라 승인 기록이 남는다').toEqual([true, '2026-11-17']);
-  const clean = await exact(link, baseURL!);
-  expect(clean.html, '재현 조건 — 공개 화면에 KBoard 글').toContain('FX_KBOARD_APPROVED');
-  shown(clean, '깨끗한 주소 익명');
-  const q = await exact(`${link}${link.includes('?') ? '&' : '?'}utm_source=qa13`, baseURL!);
-  expect(q.html, '재현 조건 — 게시판 링크에 추적 인자').toContain('utm_source=qa13');
-  hidden(q, '?utm_source=qa13 익명');
-  const s1 = await stored(id);
-  expect([s1.by, s1.at, s1.lapse], '그 뒤 — 저장 기록 그대로·해제 기록 없음').toEqual([s0.by, s0.at, null]);
-  expect(notes(s1).map((x) => x.url)[0] ?? '', '알림 주소 — 쿼리 앞부분').toMatch(/\?utm_source=qa13$/);
-  shown(await exact(link, baseURL!), '그 뒤 깨끗한 주소 익명');
-
-  await bumpGeneration('anon-rest');
-  const anonRest = await playwrightRequest.newContext({ baseURL, storageState: { cookies: [], origins: [] } });
-  try {
-    const r = await anonRest.get(`/wp-json/wp/v2/pages/${id}?utm_source=x`);
-    expect(r.status(), '익명 REST ?utm_source=x').toBe(200);
-    expect((await r.json()).meta?.kplant_reviewed_by, '익명 REST ?utm_source=x — 응답 검토 값 = 원장(승인 계산 = 고정 문맥)').toBe(s0.by);
-  } finally {
-    await anonRest.dispose();
-  }
-  expect([(await stored(id)).by, (await stored(id)).lapse], '익명 REST 뒤 — 저장 기록 그대로').toEqual([s0.by, null]);
-  await bumpGeneration('editor');
-  const e = await restGet(director, `/wp/v2/pages/${id}?context=edit&_locale=user`);
-  expect(e.status, '원장 편집 패널 REST').toBe(200);
-  expect(e.body.kplant_review?.by, '원장 편집 패널 ?context=edit&_locale=user — 검토 값 = 원장').toBe(s0.by);
-  const s2 = await stored(id);
-  expect([s2.by, s2.at, s2.lapse], '편집 패널 뒤 — 저장 기록 그대로').toEqual([s0.by, s0.at, null]);
-  shown(await exact(link, baseURL!), '끝 — 깨끗한 주소 익명');
 });
 
 test('수정 12 Ruling 2 — 다른 문맥: 원장 승인 페이지의 REST content.rendered(익명·로그인)·미리보기·임베드에는 검토 표시가 없다 / 같은 때 공개 응답은 111(다른 문맥이 기록을 내리지 않는다)', async ({ baseURL }) => {
@@ -306,7 +246,7 @@ test('수정 12 Ruling 2 — 다른 문맥: 원장 승인 페이지의 REST cont
 
 test('수정 12 과잉 차단 없음 — 로컬 시드 T2 시험 페이지 본문 + 출처를 원장이 성장 허브 아래 게시: 익명·로그인(직원·원장·관리자) 공개 응답 모두 배지·reviewedBy·lastReviewed, 기록 그대로', async ({ baseURL }) => {
   test.setTimeout(300_000);
-  const r = await restGet(admin, '/wp/v2/pages?slug=precocious-puberty-test&context=edit&status=publish');
+  const r = await restGet(admin, '/wp/v2/pages?slug=wisdom-tooth&context=edit&status=publish');
   expect(r.body.length, 'T2 시험 페이지(dev 시드)').toBe(1);
   const created = await restPost(director, '/wp/v2/pages', {
     title: `T12 T2 ${RUN}`,
@@ -365,110 +305,6 @@ test('수정 14 C10-1 — Codex link-collision(HTTP): 승인 페이지 본문 �
   hidden(after, '목적지가 다른 링크(a=2 → a=1) — 바로 다음 공개');
   const s1 = await stored(id);
   expect([s1.by, s1.at, s1.lapse], '공개 응답은 저장 기록을 바꾸지 않는다(수정 13)').toEqual([s0.by, s0.at, null]);
-});
-
-test('수정 14 C10-2 B — Codex env10·collection10·session10(HTTP): 본문에 KBoard 게시판 목록(통제 확장 kboard-env — 공급 kboard_builder, 데스크톱 5·모바일 2·조회순 ≠ 최신순)이 붙는 원장 승인 페이지: 세대를 올릴 때마다(지문 캐시 빗나감) 익명 휴대폰(UA·Sec-CH-UA-Mobile ?1)으로 REST 단건·_embed·?rest_route=·목록·목록 _embed / 익명 정렬 세션(조회순)으로 REST 단건 → 응답 검토 값 = 원장(승인 계산 고정 문맥 = UA 빈 값·세션 빈 배열)·저장 기록 3·검토일 그대로·해제 기록 없음 / 원장 휴대폰 편집 패널(?context=edit) → 원장·기록 그대로 / 끝에 데스크톱 깨끗한 주소 111', async ({ baseURL }) => {
-  test.setTimeout(420_000);
-  const fx = await restPost(admin, '/kplant-fx/v1/page', { kind: 'kboard-env' });
-  expect(fx.status, '통제 확장 페이지(원장 초안)').toBe(200);
-  const id = fx.body.page as number;
-  const link = await publish(id);
-  const s0 = await stored(id);
-  expect([s0.by > 0, s0.at], '원장 승인(감시 훅 밖 직접 호출 — Codex 페이지 73)').toEqual([true, '2026-11-17']);
-  const clean = await exact(link, baseURL!);
-  expect([clean.html.includes('FX_KBOARD_ENV_7'), clean.html.includes('FX_KBOARD_ENV_3'), clean.html.includes('FX_KBOARD_ENV_2')], '재현 조건 — 데스크톱 최신순 5개').toEqual([true, true, false]);
-  shown(clean, '데스크톱 깨끗한 주소 익명');
-  const same = async (label: string) => {
-    const s = await stored(id);
-    expect([s.by, s.at, s.lapse], `${label} · 저장 기록 3·검토일 그대로·해제 기록 없음`).toEqual([s0.by, s0.at, null]);
-  };
-  const mobile = await anonymous(baseURL!, MOBILE);
-  try {
-    const m = await mobile.get(link, { headers: { 'Cache-Control': 'no-cache, no-store', Pragma: 'no-cache' } });
-    const mh = await m.text();
-    expect([mh.includes('FX_KBOARD_ENV_7'), mh.includes('FX_KBOARD_ENV_5')], '재현 조건 — 휴대폰 목록 2개(데스크톱과 다르다)').toEqual([true, false]);
-    hidden(seen(mh), '휴대폰 공개 응답(승인 화면과 다름 — 그 응답만 닫힘)');
-    await same('휴대폰 공개 응답 뒤');
-    const doors: [string, string, (b: any) => unknown][] = [
-      ['REST 단건', `/wp-json/wp/v2/pages/${id}`, (b) => b.meta?.kplant_reviewed_by],
-      ['REST 단건 _embed', `/wp-json/wp/v2/pages/${id}?_embed`, (b) => b.meta?.kplant_reviewed_by],
-      ['?rest_route=', `/?rest_route=/wp/v2/pages/${id}`, (b) => b.meta?.kplant_reviewed_by],
-      ['REST 목록', `/wp-json/wp/v2/pages?include=${id}`, (b) => b[0]?.meta?.kplant_reviewed_by],
-      ['REST 목록 _embed', `/wp-json/wp/v2/pages?include=${id}&_embed`, (b) => b[0]?.meta?.kplant_reviewed_by],
-    ];
-    for (const [label, path, pick] of doors) {
-      await bumpGeneration(`mobile ${label}`);
-      const r = await mobile.get(path);
-      expect(r.status(), `익명 휴대폰 ${label}`).toBe(200);
-      expect(pick(await r.json()), `익명 휴대폰 ${label} · 응답 검토 값 = 원장`).toBe(s0.by);
-      await same(`익명 휴대폰 ${label}`);
-    }
-  } finally {
-    await mobile.dispose();
-  }
-  const jar = await anonymous(baseURL!);
-  try {
-    const sorted = await jar.get(`${link}${link.includes('?') ? '&' : '?'}kboard_list_sort=viewed`, { headers: { 'Cache-Control': 'no-cache, no-store' } });
-    const sh = await sorted.text();
-    expect([sh.includes('FX_KBOARD_ENV_1'), sh.includes('FX_KBOARD_ENV_7')], '재현 조건 — 조회순 목록(세션에 남는다)').toEqual([true, false]);
-    await bumpGeneration('session');
-    const r = await jar.get(`/wp-json/wp/v2/pages/${id}`);
-    expect(r.status(), '익명 정렬 세션 REST 단건').toBe(200);
-    expect((await r.json()).meta?.kplant_reviewed_by, '익명 정렬 세션 REST 단건 · 응답 검토 값 = 원장').toBe(s0.by);
-    await same('익명 정렬 세션 REST 단건');
-  } finally {
-    await jar.dispose();
-  }
-  await bumpGeneration('director-mobile');
-  const e = await director.ctx.get(`/wp-json/wp/v2/pages/${id}?context=edit`, { headers: { ...director.headers, ...MOBILE } });
-  expect(e.status(), '원장 휴대폰 편집 패널').toBe(200);
-  expect((await e.json()).kplant_review?.by, '원장 휴대폰 편집 패널 · 검토 값 = 원장').toBe(s0.by);
-  await same('원장 휴대폰 편집 패널');
-  shown(await exact(link, baseURL!), '끝 — 데스크톱 깨끗한 주소 익명');
-});
-
-test('수정 14 A+ — KBoard 요청 첫 호출 static(HTTP — kboard_mod 가 요청당 첫 호출에만 $_GET[mod]·$_POST[mod] 를 쓰고 kboard_pagination 은 그 키가 있으면 쪽 링크에 mod=list): 통제 확장 kboard-env(목록 7개·2쪽) b 원장 REST 게시 → 저장 기록 3·해제 없음 / c 세대를 올린 뒤(지문 캐시 빗나감) 원장 편집 패널 GET ?context=edit(본문 먼저 — 첫 호출이 바깥 흐름) → 검토 값 = 원장·기록 3 / d 세대를 올린 뒤 익명 REST 본문 먼저(단건)·검토 먼저(?_fields=meta — 본문 없음) → 응답 검토 값 = 원장·기록 3 / 원장 편집 패널로 캐시를 데운 뒤 익명 깨끗한 주소 111 / e 방문자가 준 키(?mod=document&uid=첫 글 — 끈끈한 키 아님) → 그 응답만 닫힘 000·기록 3', async ({ baseURL }) => {
-  test.setTimeout(300_000);
-  const fx = await restPost(admin, '/kplant-fx/v1/page', { kind: 'kboard-env' });
-  expect(fx.status, '통제 확장 페이지(원장 초안)').toBe(200);
-  const id = fx.body.page as number;
-  const link = await publish(id);
-  const s0 = await stored(id);
-  expect([s0.by > 0, s0.at, s0.lapse], 'b 원장 REST 게시 → 저장 기록 3·해제 기록 없음').toEqual([true, '2026-11-17', null]);
-  const same = async (label: string) => {
-    const s = await stored(id);
-    expect([s.by, s.at, s.lapse], `${label} · 저장 기록 3·검토일 그대로·해제 기록 없음`).toEqual([s0.by, s0.at, null]);
-  };
-  await bumpGeneration('A+ c');
-  const e = await restGet(director, `/wp/v2/pages/${id}?context=edit`);
-  expect(e.status, 'c 원장 편집 패널').toBe(200);
-  expect(String(e.body.content?.rendered ?? '').includes('mod=list'), 'c 재현 조건 — 본문(content.rendered)이 먼저 그려졌고 쪽 링크에 mod=list').toBe(true);
-  expect([e.body.kplant_review?.by, e.body.kplant_review?.at], 'c 원장 편집 패널(본문 먼저) · 검토 값 = 원장').toEqual([s0.by, '2026-11-17']);
-  await same('c 원장 편집 패널');
-  const anon = await anonymous(baseURL!);
-  try {
-    await bumpGeneration('A+ d1');
-    const d1 = await anon.get(`/wp-json/wp/v2/pages/${id}`);
-    expect(d1.status(), 'd 익명 REST 단건').toBe(200);
-    expect((await d1.json()).meta?.kplant_reviewed_by, 'd 익명 REST 단건(본문 먼저) · 응답 검토 값 = 원장').toBe(s0.by);
-    await same('d 익명 REST 단건(본문 먼저)');
-    await bumpGeneration('A+ d2');
-    const d2 = await anon.get(`/wp-json/wp/v2/pages/${id}?_fields=meta`);
-    expect(d2.status(), 'd 익명 REST ?_fields=meta').toBe(200);
-    const b2 = await d2.json();
-    expect([b2.content, b2.meta?.kplant_reviewed_by], 'd 익명 REST 검토 먼저(?_fields=meta — 본문 없음) · 응답 검토 값 = 원장').toEqual([undefined, s0.by]);
-    await same('d 익명 REST 검토 먼저');
-  } finally {
-    await anon.dispose();
-  }
-  const warm = await restGet(director, `/wp/v2/pages/${id}?context=edit`);
-  expect(warm.body.kplant_review?.by, '원장 편집 패널(지문 캐시 데움)').toBe(s0.by);
-  const clean = await exact(link, baseURL!);
-  expect(clean.html.includes('mod=list'), '재현 조건 — 깨끗한 공개 화면 쪽 링크 mod=list(첫 호출 = 바깥 본문)').toBe(true);
-  shown(clean, '깨끗한 주소 익명');
-  const doc = await exact(`${link}${link.includes('?') ? '&' : '?'}mod=document&uid=${fx.body.uid}`, baseURL!);
-  hidden(doc, 'e 방문자가 준 키(?mod=document&uid=) — 그 응답만 닫힘');
-  await same('e 방문자가 준 키 공개 응답 뒤');
 });
 
 test('수정 14 C10-2 (b) — 고정 문맥 밖 상태(통제 확장 init-mobile — init 때 wp_is_mobile() 을 기억하는 플러그인 정적 상태)로 승인 계산이 다를 때(HTTP): 세대를 올린 뒤 익명 휴대폰 REST 단건 → 그 응답 검토 값 0·"" · 저장 기록 3·검토일 그대로·해제 기록 없음 · 공개 차이 알림 한 줄(주소 = 그 REST 요청) → 그 뒤(세대 그대로) 원장 데스크톱 편집 패널 → 검토 값 = 원장·기록 그대로(권한 없는 계산이 지문 캐시를 쓰지 않아 해제로 이어지지 않음 — 캐시 오염 없음) → 데스크톱 공개 111', async ({ baseURL }) => {

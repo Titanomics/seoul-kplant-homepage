@@ -51,7 +51,7 @@ test('없는 주소 GET /no-such-page-404-check → 404', async ({ request }) =>
   expect(res.status()).toBe(404);
 });
 
-test('blueprint가 끝까지 실행됨 — 플러그인 5개 활성·테마 kplant(부모 twentytwentyfive)', async ({ request }) => {
+test('blueprint가 끝까지 실행됨 — 플러그인 3개 활성·테마 kplant(부모 twentytwentyfive)', async ({ request }) => {
   await request.get('/wp-login.php'); // 시험 쿠키
   const login = await request.post('/wp-login.php', {
     form: { log: 'admin', pwd: 'password', testcookie: '1' },
@@ -69,8 +69,6 @@ test('blueprint가 끝까지 실행됨 — 플러그인 5개 활성·테마 kpla
   expect(active).toEqual(
     [
       'kplant-core/kplant-core',
-      'kboard-comments/index',
-      'kboard/index',
       'revisionary/revisionary',
       'seo-by-rank-math/rank-math',
     ].sort(),
