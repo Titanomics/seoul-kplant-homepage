@@ -23,9 +23,11 @@
 - 1차 허브 9개: `/about/` `/guide/` `/implant/` `/ortho/` `/esthetic/` `/preserve/` `/general/` `/kids/` `/health/`. 게시판형: `/notices/`·`/columns/`. 상담 안내 `/consult/`. 의료진 `/about/doctors/{slug}/`. 전체 목록은 설계서 §4.
 - **다른 병원 이름 금지 문자열(공개 화면·소스 파일·배포 zip 모두 0건)**: `삼성아이웰` `아이웰` `iwell` `Iwell` `IWELL` `samsungiwell` `고시환` `정헌종` `소아청소년과` `용인` `처인` `포곡` `031-322` `gfph` `진심스마트` `HS신경외과` `박희승` `hs-spine` `hsns` `centralbone`. 예외: `docs/`·`analysis/` 의 출처 표기(본보기 저장소 이름)와 이 금지 목록을 담은 파일 자신.
 - **의료광고 금지 표현(설계서 §6A)**: 원고(`content/pages/*.md`)·공개 화면·메타·JSON-LD·llms.txt·테마 패턴의 기본 문구에서 0건. 화면 표시 금지: `<br />` 문자 그대로, `000-0000`.
+- **이 병원 확정 외부 값(이 목록 밖의 외부 링크·ID 가 공개 화면·JSON-LD 에 나오면 실패)**: 네이버 예약 `1627519` · 카카오 채널 `_qNyMX` · 네이버 플레이스 `1150569460` · 카카오맵 `932277660` · 블로그 `seoulkdent` · 인스타그램 `seoulkplantdental` · 전화 `032-542-2879`. 정본 `tools/ad-rules/identity.json`.
+- **의료광고 규칙 정본**: `wp-content/plugins/kplant-core/config/ad-rules.json`(언어 중립 — 금지 낱말·앞뒤 예외·부정 꼬리 목록만, 정규식 고급 기능 없음). TypeScript(`tools/ad-rules/rules.ts`)와 PHP(`Kplant\Core\AdRules`)가 **이 파일을 읽어** 같은 순서로 판정한다. 플러그인 zip 에 들어간다.
 - 메타 길이: title 50~60자, description 150~160자 — 범위 밖은 경고.
 - 팀 규칙: 키·토큰 평문 금지(`.env` 는 git 밖) · API 키는 매번 대표 승인 · 운영 쓰기는 관문 통과 후 · 완료는 명령 결과로만 보고하고 Codex 교차 검증을 거친다.
-- 사진: `materials/web/` 사본만 쓴다. 검수 미통과(사진 §4 ①~⑥) 파일은 테마 `assets/img/` 에 넣지 않는다 — Task 6 에서 쓸 수 있는 것은 `interior-02.webp`·`interior-03.webp`·`kim-hyerin-01.jpg`·`kim-hyerin-02.jpg`·`son-jihyun-01.jpg` 뿐이다(나머지는 병원 확인 뒤).
+- 사진: `materials/web/` 사본만 쓴다. 검수 미통과(사진 §4 ①~⑥) 파일은 테마 `assets/img/` 에 넣지 않는다 — 지금 쓸 수 있는 것은 `interior-02.webp`·`interior-03.webp`·`kim-hyerin-01.jpg`·`kim-hyerin-02.jpg` **4장뿐**이다(나머지 19장은 병원 확인 뒤). 허용 목록의 정본은 `materials/web/approved.json`(`[{ file, sha256, approved_on, basis }]`) — Task 1 에서 만든다.
 
 ## Review Focus
 
@@ -36,6 +38,9 @@
 5. **부작용 구역 강제** — T2 원고에 `## 부작용과 주의사항` 이 비면 시드가 거부 → Task 9.
 6. **쿼리 붙은 옛 주소** — `/sub/column.php?id=1`·`/sub/column_list.php?cat=17`·`?tag=…` 도 301 → Task 8.
 7. **승인 우회** — 직원이 게시된 의학 페이지를 고쳐도 원장 승인 전 공개 화면·메타는 그대로(가져온 시험이 그대로 통과) → Task 1·5.
+8. **금지 표현이 든 글의 게시** — 원장이 승인해도 서버가 거부하고 공개본은 그대로 → Task 9A.
+9. **칼럼 사진** — 게시 스위치를 켜도 가져온 글은 검토 대기, 원장 게시 전 비공개 → Task 10.
+10. **다른 병원 외부 ID** — 같은 호스트의 다른 병원 경로(예약 번호·채널 ID)가 남지 않는다 → Task 1·11.
 
 ---
 
@@ -82,33 +87,34 @@ seoul-kplant-homepage/
 
 ### Task 1: 뼈대 가져오기·이름 바꾸기·관문·로컬 기동
 
-**Files:** Copy(본보기 `d9a53ad` 에서): `package.json` `pnpm-lock.yaml` `pnpm-workspace.yaml` `vitest.config.ts` `playwright.config.ts` `.env.example` `.gitattributes` `dev/` `wp-content/` `tools/` `tests/` `content/legal/privacy.md` `docs/runbook-cafe24.md` · **가져오지 않음**: `analysis/` `logs/` `content/pages/*`(`_sample.md` 만) `content/i18n/` `content/sitemap.json` `docs/design/` `docs/i18n-research-*` `.github/` `tools/column-sync/`(예전 외부 도구 — 칼럼은 플러그인 안 `Columns\Sync`) `tools/i18n-pages.ts` `src/I18n*` `src/Hours/Translate.php` `src/Consult/{Policy,Lockout,Retention,CommentLock}.php` `src/DaumVerify.php` 와 그 시험들 `templates/page-lang.html` · Create `.claude/gates.json`, `tools/ad-rules/leak.ts`, `tests/unit/leak.test.ts`
+**Files:** Copy(본보기 `d9a53ad` 에서): `package.json` `pnpm-lock.yaml` `pnpm-workspace.yaml` `vitest.config.ts` `playwright.config.ts` `tsconfig.json`(있으면) `.env.example` `.gitattributes` `dev/` `wp-content/` `tools/` `tests/` `content/legal/privacy.md` `docs/runbook-cafe24.md` · **가져오지 않음**: `analysis/` `logs/` `content/pages/*`(`_sample.md` 만) `content/i18n/` `content/sitemap.json` `docs/design/` `docs/i18n-research-*` `.github/` `tools/column-sync/`(예전 외부 도구 — 칼럼은 플러그인 안 `Columns\Sync`) `tools/i18n-pages.ts` `src/I18n*` `src/Hours/Translate.php` `src/Consult/{Policy,Lockout,Retention,CommentLock}.php` `src/DaumVerify.php` 와 그 시험들 `templates/page-lang.html` `themes/iwell/assets/img/` 의 **이미지 전부** · **가져옴(지우지 않음)**: `src/Comments.php`(댓글·핑백 닫기)와 `tests/comments.test.php`·`tests/e2e/comments.spec.ts` · Modify `.gitignore`(본보기의 `dist/`·`.env*`·`dev/vendor/`·`test-results/`·`playwright-report/` 줄 — 이미 있음, `reports/` 추가) · Create `.claude/gates.json`, `tools/ad-rules/leak.ts`, `tools/ad-rules/identity.json`, `materials/web/approved.json`, `tests/unit/leak.test.ts`, `tests/unit/identity.test.ts`, `tests/unit/approved-images.test.ts`, `tests/fixtures/leak/`(일부러 금지 문자열을 넣은 시험 자료 — 이 폴더만 유출 검사 예외)
 
 **Interfaces:**
 - Produces: `pnpm dev` → `http://127.0.0.1:9412` · `pnpm test` · `pnpm test:php` · `pnpm e2e` · `pnpm check:all`(가져온 단계 그대로 — `fetch-vendor`(KBoard) 단계는 뺀다) · `LEAK_BANNED: RegExp`(Global Constraints 금지 문자열) · `scanLeaks(root: string, opts: { exclude: string[] }): { file: string; line: number; match: string }[]`
 
-- [ ] **Step 1: 실패하는 시험** `tests/unit/leak.test.ts`: `scanLeaks('.', { exclude: ['docs/', 'analysis/', 'node_modules/', 'tools/ad-rules/leak.ts', 'tests/unit/leak.test.ts', 'materials/'] })` 결과가 빈 배열 / fixture 문자열 `"삼성아이웰 소아청소년과"`·`"iwell_hours"`·`"진심스마트치과"` 는 각각 1건 이상 걸린다 / `"well"`·`"아이"` 는 안 걸린다.
-- [ ] **Step 2:** 파일을 복사한다(본보기 저장소를 임시 폴더에 `gh repo clone … -- --depth 1` 로 받아 `git checkout d9a53ad`, 위 목록만 복사). `pnpm install` → `pnpm test tests/unit/leak.test.ts` **FAIL**(수백 건).
+- [ ] **Step 1: 실패하는 시험** `tests/unit/leak.test.ts`: `scanLeaks('.', { exclude: ['docs/', 'analysis/', 'node_modules/', 'tools/ad-rules/leak.ts', 'tests/fixtures/leak/', 'materials/', 'dist/', 'reports/'] })` 결과가 빈 배열(금지 문자열을 일부러 쓰는 시험은 모두 `tests/fixtures/leak/` 의 파일을 읽는다 — 시험 코드 안에 직접 쓰지 않는다) / fixture 문자열 `"삼성아이웰 소아청소년과"`·`"iwell_hours"`·`"진심스마트치과"` 는 각각 1건 이상 걸린다 / `"well"`·`"아이"` 는 안 걸린다. `identity.test.ts`: 소스 전체에서 찾은 `booking.naver.com/…`·`pf.kakao.com/…`·`place.naver.com/…`·`blog.naver.com/…`·`rss.blog.naver.com/…`·`youtube.com/…`·`instagram.com/…` 주소와 `tel:` 값이 모두 `identity.json` 목록 안(본보기의 유튜브 채널·예약 주소가 남으면 실패). `approved-images.test.ts`: `themes/kplant/assets/img/` 의 사진 파일(jpg·png·webp)이 모두 `approved.json` 에 있고 sha256 이 같다(선 아이콘 svg 는 대상 아님).
+- [ ] **Step 2:** 파일을 복사한다(본보기 저장소를 임시 폴더에 `gh repo clone Titanomics/samsung-iwell-homepage <임시폴더>`(얕은 복제 아님) → `git -C <임시폴더> checkout d9a53adaff6e74098f2f4cea92cb673f565b04fc` → `git -C <임시폴더> rev-parse HEAD` 가 그 값인지 확인, 위 목록만 복사. Windows 긴 경로 오류가 나면 `git -c core.longpaths=true`). `pnpm install` → `pnpm test tests/unit/leak.test.ts` **FAIL**(수백 건).
 - [ ] **Step 3:** 이름 바꾸기(파일·폴더 이름 포함): `iwell-core`→`kplant-core`, 테마 폴더 `iwell`→`kplant`, `Iwell\`→`Kplant\`, `iwell_`→`kplant_`, `iwell/`(블록)→`kplant/`, `iwell-`→`kplant-`, `IWELL_`→`KPLANT_`, 포트 9411→9412. 가져오지 않은 클래스를 부르는 줄(`kplant-core.php` 의 등록, `Jobs` 의 상담 삭제 작업 `RETENTION`, `check-all.ts` 의 `fetch-vendor` 단계, 테마의 언어 전환 단추)을 지운다. 병원 값이 든 파일(`config/clinic.php`·`hours.php`·`column-sync.json`·`redirects.csv`·패턴 기본 문구·`privacy.md`)은 이 단계에서 **빈 값·한 줄짜리 자리표시 없이** Global Constraints 값으로 바꾼다(진료시간 규칙 로직은 Task 3).
 - [ ] **Step 4:** `pnpm test tests/unit/leak.test.ts` PASS(0건). 남은 것은 문구를 하나씩 읽고 고친다(일괄 치환으로 지우지 않는다 — 소아과 문장이 치과 사이트에 남으면 안 된다).
-- [ ] **Step 5:** `pnpm dev` → `curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:9412/` 가 `200`. `pnpm test:php`·`pnpm e2e smoke` PASS. 병원 고유라 깨지는 가져온 시험(소아 메뉴·마지막주 일요일·다국어·상담 게시판)은 **지우지 말고** 이 Task 에서는 `test.fixme`/건너뜀 목록(`docs/ported-tests.md` 에 파일·이유·되살릴 Task 번호)으로 옮긴다.
+- [ ] **Step 5:** `pnpm dev` → `curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:9412/` 가 `200`. `pnpm test:php`·`pnpm e2e smoke`·`pnpm e2e comments` PASS(새 글·가져온 글 모두 `comment_status`·`ping_status` = `closed`, 비로그인 `POST /wp-json/wp/v2/comments` 거부, `wp-comments-post.php` 직접 제출 거부). 병원 고유라 깨지는 가져온 시험(소아 메뉴·마지막주 일요일·다국어·상담 게시판)은 **지우지 말고** 이 Task 에서는 `test.fixme`/건너뜀 목록(`docs/ported-tests.md` 에 파일·이유·되살릴 Task 번호)으로 옮긴다.
 - [ ] **Step 6:** `team-rules:project-gates` 스킬로 `.claude/gates.json`(본보기의 3개 관문을 `kplant-(theme|core)` zip·`setup-site|seed-pages|probe-cafe24`·포트 9412 로) + `tools/gate-target.mjs` + `tests/unit/gates.test.ts` PASS.
 - [ ] **Step 7:** Commit `chore: 삼성아이웰 뼈대 가져오기·이름 바꾸기·관문·로컬 기동(다른 병원 이름 0건)`
 
 ### Task 2: 의료광고 규칙 한 벌
 
-**Files:** Create `tools/ad-rules/rules.ts`, `tests/unit/ad-rules.test.ts` · Modify `tests/e2e/ad-rules.ts`(가져온 파일 → `tools/ad-rules/rules.ts` 를 다시 내보내기만)
+**Files:** Create `wp-content/plugins/kplant-core/config/ad-rules.json`, `tools/ad-rules/rules.ts`, `wp-content/plugins/kplant-core/src/AdRules.php`, `tests/unit/ad-rules.test.ts`, `wp-content/plugins/kplant-core/tests/ad-rules.test.php`, `tests/fixtures/ad-rules/cases.json`(시험 문장과 기대 판정 — TS·PHP 시험이 같은 파일을 읽는다) · Modify `tests/e2e/ad-rules.ts`(가져온 파일 → `tools/ad-rules/rules.ts` 를 다시 내보내기만)
 
 **Interfaces:**
-- Produces: `AD_BANNED: RegExp`(설계서 §6A 자동 검사 목록) · `adHits(text: string): { match: string; index: number; rule: string }[]`(부정문·단어 안 예외 적용 뒤) · `ALLOWED_SPECIALIST: string[]` = `['통합치의학과 전문의', '치과보존과 전문의', '치과교정과 전문의']` · `checkT2Source(src: { sections: Record<string, string> }): string[]`(오류 문구 목록 — `부작용과 주의사항` 구역 없음/빈 값이면 `'부작용 구역 없음'`)
+- Produces: `ad-rules.json` `{ banned: [{ term: string, rule: string, gapOk?: boolean(낱말 사이 조사·공백 허용), innerExceptions?: string[], followOnly?: string[](뒤에 이 낱말이 올 때만 금지 — 예: 안전한 + 치료/시술/수술/식립/진료, 완전 + 멸균/제거/회복) }], negationTails: string[](예: "다고 할 수 없", "지는 않", "지 않"), allowedSpecialist: string[] }` · `adHits(text: string): { match: string; index: number; rule: string }[]`(TS) · `Kplant\Core\AdRules::hits(string $text): list<array{match:string, index:int, rule:string}>`(PHP — 같은 알고리즘: 낱말 찾기 → 낱말 안 예외 → 뒤따름 조건 → 부정 꼬리, 정규식 엔진 차이가 없도록 문자열 함수로) · `ALLOWED_SPECIALIST: string[]` = `['통합치의학과 전문의', '치과보존과 전문의', '치과교정과 전문의']` · `checkT2Source(src: { sections: Record<string, string> }): string[]`(오류 문구 목록 — `부작용과 주의사항` 구역 없음/빈 값이면 `'부작용 구역 없음'`)
 
 - [ ] **Step 1: 실패하는 시험** (각각 한 줄씩 `adHits` 결과 길이 확인):
-  - 걸려야 함: `임플란트 전문 병원` · `임플란트 전문` · `심미 전문가` · `임플란트 치료 보증제` · `평생 사후관리` · `무통마취기` · `치아 손상 없음` · `감염걱정 없는 안전한 치료` · `안전한 식립이 가능합니다` · `대학병원급 진료 시스템` · `타 치과에서 불가능하다고` · `숙련된 10년 임상 노하우` · `획기적으로` · `치료 후기` · `전후 사진` · `증례` · `이벤트` · `무료 상담` · `완벽하게 제거` · `최소 100% 만족`
-  - 안 걸려야 함: `통합치의학과 전문의` · `치과보존과 전문의 손지현 원장` · `전문의 협진` · `치료` · `의료진` · `재료` · `진료 시 주차 지원` · `환자 안전을 위한 멸균 절차` · `부작용이 없다고 할 수 없습니다` · `통증이 없지는 않습니다` · `증상에 따라 설명의 범위가 달라집니다` · `스케일링은 건강보험이 적용될 수 있습니다`
+  - (아래 문장은 모두 `tests/fixtures/ad-rules/cases.json` 에 `{ text, hit: boolean }` 로 넣고 TS·PHP 시험이 같이 읽는다)
+  - 걸려야 함: `임플란트 전문 병원` · `임플란트 전문` · `심미 전문가` · `임플란트 치료 보증제` · `평생 사후관리` · `무통마취기` · `치아 손상 없음` · `감염걱정 없는 안전한 치료` · `안전한 식립이 가능합니다` · `대학병원급 진료 시스템` · `타 치과에서 불가능하다고` · `숙련된 10년 임상 노하우` · `획기적으로` · `치료 후기` · `전후 사진` · `증례` · `이벤트` · `무료 상담` · `완벽하게 제거` · `최소 100% 만족` · `부작용이 없습니다` · `통증은 전혀 없습니다` · `통증 ZERO` · `완전 멸균` · `단 한 번에 해결` · `성공률 98%` · `소개해 주시면 사은품`
+  - 안 걸려야 함: `통합치의학과 전문의` · `치과보존과 전문의 손지현 원장` · `전문의 협진` · `치료` · `의료진` · `재료` · `진료 시 주차 지원` · `환자 안전을 위한 멸균 절차` · `부작용이 없다고 할 수 없습니다` · `통증이 없지는 않습니다` · `증상에 따라 설명의 범위가 달라집니다` · `스케일링은 건강보험이 적용될 수 있습니다` · `부기와 통증은 약 3일째 최고조에 이릅니다` · `완전히 굳기 전에는 딱딱한 음식을 피합니다` · `부작용이 없지는 않습니다`
   - `checkT2Source({ sections: { '부작용과 주의사항': '' } })` → `['부작용 구역 없음']`
 - [ ] **Step 2:** `pnpm test tests/unit/ad-rules.test.ts` FAIL
-- [ ] **Step 3:** 구현. 부정문 예외는 medlaw-lint `data/banned.json` 의 `negation_regex`·`inner_word_exceptions` 방식을 TypeScript 로 옮긴다(파일을 직접 읽지 않는다 — 스킬 폴더는 저장소 밖).
-- [ ] **Step 4:** PASS. 이어서 `adHits` 를 `analysis/kplant/content/hospital-manuscript.md` 에 돌려 걸린 줄 목록을 `docs/manuscript-ad-hits.md` 로 저장(원고를 그대로 못 쓰는 줄의 목록 — 2단계 원고 작업의 입력).
+- [ ] **Step 3:** 구현. 금지 낱말·예외의 출발점은 medlaw-lint `data/banned.json`(스킬 폴더는 저장소 밖이라 직접 읽지 않고, 내용을 `ad-rules.json` 으로 옮겨 적은 뒤 설계서 §6A 목록을 더한다). PHP `AdRules` 와 `ad-rules.test.php`(같은 `cases.json` 을 읽어 전 문장 같은 판정)도 이 Task 에서 만든다 — Task 9A·10 이 쓴다.
+- [ ] **Step 4:** `pnpm test tests/unit/ad-rules.test.ts`·`pnpm test:php` PASS. 이어서 `adHits` 를 `analysis/kplant/content/hospital-manuscript.md` 에 돌려 걸린 줄 목록을 `docs/manuscript-ad-hits.md` 로 저장(원고를 그대로 못 쓰는 줄의 목록 — 2단계 원고 작업의 입력).
 - [ ] **Step 5:** Commit `feat(ad-rules): 치과 의료광고 금지 규칙·부작용 구역 검사`
 
 ### Task 3: 병원 설정·진료시간 규칙
@@ -129,9 +135,9 @@ seoul-kplant-homepage/
 **Files:** Create `content/sitemap.json` · Modify `src/Nav.php`, `src/Routes.php`, `tools/setup-site.ts`, `tools/fixtures.ts`, `tests/nav.test.php`, `tests/routes.test.php`, `tests/e2e/layout.spec.ts`, `tests/e2e/seed.spec.ts`
 
 **Interfaces:**
-- Produces: `content/sitemap.json` `{ pages: [{ path, title, parent, kind: "hub"|"clinic"|"guide"|"info"|"entity", menu_order }] }` — 설계서 §4 의 허브 9 + 페이지 전부(의료진 개별은 §12-1 확인 전 `kang-insik`·`son-jihyun`·`kim-hyerin` 3개만) · `Nav::tree()`(게시된 페이지에서 1차 9개 + 고정 메뉴 3개: `/notices/`→about, `/consult/`→guide, `/columns/`→health) · `pnpm setup-site <baseUrl>`(허브 9 + `/consult/` + `/privacy/` 초안) · `pnpm fixtures`(로컬 전용: 허브마다 kind 별 공개 시험 페이지)
+- Produces: `content/sitemap.json` `{ pages: [{ path, title, parent, kind: "hub"|"clinic"|"guide"|"info"|"entity", menu_order, phase: 1|2, legacy?: string[](이 페이지로 오는 옛 주소 — 설계서 §4 의 `←`) }] }` — 설계서 §4 의 허브 9 + 페이지 전부(의료진 개별은 §12-1 확인 전 `kang-insik`·`son-jihyun`·`kim-hyerin` 3개만) · `Nav::tree()`(게시된 페이지에서 1차 9개 + 고정 메뉴 3개: `/notices/`→about, `/consult/`→guide, `/columns/`→health) · `pnpm setup-site <baseUrl>`(허브 9 + `/consult/` + `/privacy/` 초안) · `pnpm fixtures`(로컬 전용: 허브마다 kind 별 공개 시험 페이지)
 
-- [ ] **Step 1: 실패하는 시험:** `sitemap.json` 의 모든 `parent` 가 존재하는 `path` / 허브 9개의 `path` = Global Constraints 목록 / `kind:"clinic"` 25개(임플란트 7·교정 3·심미보철 5·자연치아 3·일반 3·소아 4)·`kind:"guide"` 5개(소아 외상 1 + 지역 4) / `Nav::tree()` 1차 순서 = 병원소개·진료안내·임플란트·치아교정·심미보철·자연치아·일반진료·소아진료·건강정보 / 초안 페이지는 메뉴에 없음 / E2E: 폭 390·768·1024·1440 에서 `scrollWidth <= clientWidth`, 1024 에서 1차 메뉴 9개가 겹치지 않음(각 항목 `getBoundingClientRect` 가 서로 안 겹침) / `setup-site` 두 번 → 허브 중복 0
+- [ ] **Step 1: 실패하는 시험:** `phase` 2 인 것은 지역 4·`health/faq`·`health/glossary` 6개뿐 / `legacy` 를 모두 모으면 crawl JSON 의 200 응답 `/sub/…`(쿼리 없음) 29개 중 `case_list.php`·`column_list.php` 를 뺀 27개와 **집합이 같다**(`children_01.php` 는 `kids` 허브의 `legacy`) / `sitemap.json` 의 모든 `parent` 가 존재하는 `path` / 허브 9개의 `path` = Global Constraints 목록 / `kind:"clinic"` 25개(임플란트 7·교정 3·심미보철 5·자연치아 3·일반 3·소아 4)·`kind:"guide"` 5개(소아 외상 1 + 지역 4) / `Nav::tree()` 1차 순서 = 병원소개·진료안내·임플란트·치아교정·심미보철·자연치아·일반진료·소아진료·건강정보 / 초안 페이지는 메뉴에 없음 / E2E: 폭 390·768·1024·1440 에서 `scrollWidth <= clientWidth`, 1024 에서 1차 메뉴 9개가 겹치지 않음(각 항목 `getBoundingClientRect` 가 서로 안 겹침) / `setup-site` 두 번 → 허브 중복 0
 - [ ] **Step 2:** FAIL
 - [ ] **Step 3:** 구현
 - [ ] **Step 4:** PASS
@@ -142,9 +148,9 @@ seoul-kplant-homepage/
 **Files:** Modify `src/Schema/Graph.php`, `src/PageMeta.php`, `tests/schema.test.php`, `tests/e2e/schema.spec.ts`
 
 **Interfaces:**
-- Produces: `Graph::clinicInfo(): array`(config/clinic.php 단일 창구) · `Graph::clinic(): array` — `@type: ["Dentist","MedicalClinic"]`·`name`·`address`(+`postalCode`)·`geo`·`telephone`·`medicalSpecialty: "https://schema.org/Dentistry"`·`openingHoursSpecification`(요일·세션별)·`specialOpeningHoursSpecification`(앞으로 60일의 공휴일·예외 — 휴진은 `opens`=`closes`=`00:00`)·`sameAs`(블로그·인스타그램·카카오 채널·네이버 플레이스·카카오맵 — 값 있는 것만) · `Graph::dentists(): array` — 게시된 의료진 페이지마다 `Person`(`name`·`jobTitle`·`worksFor`·`hasCredential[{name: 전문의 과목}]`·`alumniOf[]`) — 메타 키 `kplant_dentist` `{ name, jobTitle, specialty, alumniOf[], memberOf[] }` · `Graph::page(WP_Post)`(MedicalWebPage + `reviewedBy`→그 Person `@id`·`lastReviewed`) · **출력하지 않는 속성**: `priceRange`·`aggregateRating`·`review`·`award`·`founder`·`knowsAbout`
+- Produces: `Graph::clinicInfo(): array`(config/clinic.php 단일 창구) · `Graph::clinic(): array` — `@type: ["Dentist","MedicalClinic"]`·`name`·`address`(+`postalCode`)·`geo`·`telephone`·`medicalSpecialty: "https://schema.org/Dentistry"`·`openingHoursSpecification`(요일·세션별)·`specialOpeningHoursSpecification`(앞으로 60일의 공휴일·예외 — 휴진은 `opens`=`closes`=`00:00`)·`sameAs`(블로그·인스타그램·카카오 채널·네이버 플레이스·카카오맵 — 값 있는 것만) · `Graph::dentists(): array` — 게시된 의료진 페이지마다 `Person`(`name`·`jobTitle`·`worksFor`·`hasCredential[{name: 전문의 과목}]`·`alumniOf[]`) — 메타 키 `kplant_dentist` `{ slug, name, jobTitle, specialty, alumniOf[], memberOf[] }`(Task 9 원고 frontmatter 의 `dentist` 객체가 그대로 이 메타가 된다) · 검토자 연결: `kplant_reviewed_by`(승인한 원장의 사용자 ID — 승인 때 자동) → 그 사용자의 표시 이름과 `kplant_dentist.name` 이 같은 게시된 의료진 페이지의 Person `@id`(없으면 `Person{name}` 만) · `Graph::page(WP_Post)`(MedicalWebPage + `reviewedBy`→그 Person `@id`·`lastReviewed`) · **출력하지 않는 속성**: `priceRange`·`aggregateRating`·`review`·`award`·`founder`·`knowsAbout`
 
-- [ ] **Step 1: 실패하는 시험:** `Graph::clinic()['@type']` = `['Dentist','MedicalClinic']` / 주간 명세에 `Sunday` 없음·`Tuesday` 둘째 세션 `closes`=`20:30`·`Saturday` 한 세션 `14:00` / `kplant_now`=2026-12-08 → `specialOpeningHoursSpecification` 에 2026-12-25 `00:00`/`00:00` / JSON 전체 문자열에 `priceRange`·`aggregateRating`·`award` 없음 / JSON 전체에 `adHits` 0 / E2E: 의료진 시험 페이지 HTML 의 `@graph` 에 `Person` 1개·`hasCredential[0].name`=`치과보존과 전문의`, 진료 시험 페이지에 `MedicalWebPage`·`BreadcrumbList`, `application/ld+json` 스크립트는 페이지당 1개
+- [ ] **Step 1: 실패하는 시험:** `Graph::clinic()['@type']` = `['Dentist','MedicalClinic']` / 주간 명세에 `Sunday` 없음·`Tuesday` 둘째 세션 `closes`=`20:30`·`Saturday` 한 세션 `14:00` / `kplant_now`=2026-12-08 → `specialOpeningHoursSpecification` 에 2026-12-25 `00:00`/`00:00` / JSON 전체 문자열에 `priceRange`·`aggregateRating`·`award` 없음 / JSON 전체에 `adHits` 0 / E2E: 의료진 시험 페이지 HTML 의 `@graph` 에 `Person` 1개·`hasCredential[0].name`=`치과보존과 전문의`, 진료 시험 페이지에 `MedicalWebPage`·`BreadcrumbList`, **원장 3명(fixture) 중 `director2`(표시 이름 = 둘째 의료진)가 승인한 페이지의 `reviewedBy.@id` 가 둘째 의료진 Person 의 `@id` 와 같고 `lastReviewed` = 승인일**, `application/ld+json` 스크립트는 페이지당 1개
 - [ ] **Step 2:** FAIL
 - [ ] **Step 3:** 구현(본보기 `Physician`·`Pediatric`·`faxNumber` 줄을 바꾼다. 팩스는 값이 없으므로 키째 뺀다).
 - [ ] **Step 4:** PASS
@@ -152,13 +158,13 @@ seoul-kplant-homepage/
 
 ### Task 6: 테마 1 — 색·공통 틀·홈(T1)·시안 승인
 
-**Files:** Modify `themes/kplant/theme.json`·`style.css`·`assets/css/*`·`parts/*.html`·`patterns/home-*.php`·`templates/front-page.html`·`inc/icons.php`, `tests/home.test.php`, `tests/e2e/home-geo.spec.ts`·`layout.spec.ts`, `tools/mockup.ts` · Copy `materials/web/` 의 허용 사진 5장 → `themes/kplant/assets/img/`
+**Files:** Modify `themes/kplant/theme.json`·`style.css`·`assets/css/*`·`parts/*.html`·`patterns/home-*.php`·`templates/front-page.html`·`inc/icons.php`, `tests/home.test.php`, `tests/e2e/home-geo.spec.ts`·`layout.spec.ts`, `tools/mockup.ts` · Copy `materials/web/` 의 허용 사진 4장(`approved.json`) → `themes/kplant/assets/img/`
 
 **Interfaces:**
 - Consumes: Task 3 블록, Task 4 `Nav`, Task 5 `clinicInfo()`
 - Produces: `theme.json` 팔레트(로고 원본 받기 전 잠정: 남색 `#001F60`·바탕 흰색·웜 아이보리 — 기존 사이트 `/images/businfo.png` 아이콘 색 관찰값, 로고 받으면 교체) · 홈 구역 순서 = 설계서 §5 T1 · 패턴 `kplant/home-concerns`(고민 6칸 → `/implant/`·`/implant/revision/`·`/ortho/`·`/preserve/`·`/general/`·`/kids/` — 대상이 비공개면 그 허브 → 홈) · 하단 바(전화 `tel:0325422879` / 예약 = 상담 바로가기 첫 값 / `/guide/hours/` / `/guide/hours/#map`) · `pnpm mockup` → `reports/mockup-{home,t2}-{390,1440}.png`
 
-- [ ] **Step 1: 실패하는 시험:** 홈 JS 끈 HTML 에 구역 제목 순서(고민 6칸 → 진료시간 → 의료진 → 클리닉 → 둘러보기 → 공지·칼럼 → 오시는 길) / 홈 H1 = `서울케이플란트치과`(키워드 나열 아님, 40자 이하) / 홈 글자 전체 `adHits` 0·`LEAK_BANNED` 0 / 고민 6칸 링크가 모두 200 / 390: 하단 바 보임, 1440: 퀵바 보임 / 모든 `img` 에 `alt` / `assets/img/` 에 검수 미통과 파일명(`kang-insik-*`·`son-jihyun-02`·`interior-01`·`interior-04`·장비 8종) 없음
+- [ ] **Step 1: 실패하는 시험:** 홈 JS 끈 HTML 에 구역 제목 순서(고민 6칸 → 진료시간 → 의료진 → 클리닉 → 둘러보기 → 공지·칼럼 → 오시는 길) / 홈 H1 = `서울케이플란트치과`(키워드 나열 아님, 40자 이하) / 홈 글자 전체 `adHits` 0·`LEAK_BANNED` 0 / 고민 6칸 링크가 모두 200 / 390: 하단 바 보임, 1440: 퀵바 보임 / 모든 `img` 에 `alt` / `approved-images.test.ts`(Task 1) 통과 — `assets/img/` 사진은 허용 4장뿐
 - [ ] **Step 2:** FAIL
 - [ ] **Step 3:** 구현(소아과 문구·아이콘을 치과용으로 다시 쓴다. 특징 문구는 사실만: `화·목 야간진료 20:30까지`·`통합치의학과·치과보존과·치과교정과 전문의 진료`·`2층 임플란트센터·통합진료센터, 3층 치아교정센터`).
 - [ ] **Step 4:** PASS → `pnpm mockup` → **대표 시안 승인 관문**(홈 390·1440). 승인 전 Task 7 로 넘어가지 않는다.
@@ -182,9 +188,9 @@ seoul-kplant-homepage/
 **Files:** Modify `config/redirects.csv`, `config/robots.txt`, `src/Redirects.php`, `src/Crawl.php`, `tests/redirects.test.php`, `tests/unit/redirects-csv.test.ts`, `tests/e2e/redirects.spec.ts`·`crawl.spec.ts`
 
 **Interfaces:**
-- Produces: `redirects.csv`(`from_path,from_query,to_path`) — 원천 `analysis/kplant/site-crawl/crawl-2026-12-02.json` 의 200 응답 주소 전부(설계서 §4 의 `←` 대응) + `/sub/case_list.php`→`/` + `/sub/column.php`,`id=1`→이전한 칼럼 글(없으면 `/columns/`) + `/sub/column_list.php`,`*`→`/columns/` + `/sub/children/children_01.php`→`/kids/` · `/llms.txt`(병원 요약·`Store::config()` 진료시간(야간 포함)·게시 페이지 목록) · robots(11봇 `Allow: /`, `/wp-admin/` 차단, Sitemap 2줄)
+- Produces: `redirects.csv`(`from_path,from_query,to_path`) — `content/sitemap.json` 의 `legacy`(27행, Task 4)에서 만든 행 + `/sub/case_list.php`→`/` + `/sub/column_list.php`,`*`→`/columns/` + `/sub/column.php`,`id=1`→이전한 칼럼 글(없으면 `/columns/`)(`/index.php` 는 워드프레스 기본 동작이 `/` 로 모은다 — 표에 넣지 않고 e2e 로만 확인). 한 주소씩 대응표(정본은 설계서 §4): `introduce`→`/about/` · `doctors`→`/about/doctors/` · `device`→`/about/equipment/` · `interior`→`/about/tour/` · `info`→`/guide/hours/` · `implant/hl_01`→`/implant/sinus-lift/` · `hl_02`→`/implant/bone-graft/` · `hl_03`→`/implant/overdenture/` · `hl_04`→`/implant/revision/` · `hl_05`→`/implant/full-arch/` · `navigation_implant`→`/implant/guided/` · `extraction_implant`→`/implant/immediate/` · `orthodontics_01`→`/ortho/appliances/` · `_02`→`/ortho/by-condition/` · `_03`→`/ortho/by-age/` · `simmi_01`→`/esthetic/whitening/` · `simmi_02`→`/esthetic/laminate/` · `simmi_03`→`/esthetic/resin/` · `simmi_04`→`/esthetic/gum-contouring/` · `simmi_05`→`/esthetic/denture/` · `natural_01`→`/preserve/cavity/` · `natural_02`→`/preserve/gum/` · `natural_03`→`/preserve/root-canal/` · `general_01`→`/general/wisdom-tooth/` · `general_02`→`/general/scaling/` · `general_03`→`/general/tmj/` · `children_01`→`/kids/` · `/llms.txt`(병원 요약·`Store::config()` 진료시간(야간 포함)·게시 페이지 목록) · robots(11봇 `Allow: /`, `/wp-admin/` 차단, Sitemap 2줄)
 
-- [ ] **Step 1: 실패하는 시험:** CSV 가 크롤 JSON 의 200 응답 중 쿼리 없는 `/sub/…` 주소 28개를 모두 가짐(단위 시험이 JSON 을 읽어 대조) / `match('/sub/implant/hl_04.php', [])` → `/implant/revision/` / `match('/sub/column.php', ['id'=>'1'])` → 매핑값 / `match('/sub/column_list.php', ['tag'=>'#이갈이 장치'])` → `/columns/` / `match('/sub/info.php', [])` → `/guide/hours/` / `match('/implant/', [])` → null / 대상 비공개 → 허브 → 홈 / E2E(`pnpm fixtures`): CSV 모든 행 301 이고 `Location` 을 따라가면 200 / llms.txt 에 `20:30`·`화`·`목` 글자, `adHits` 0, 비공개 주소 없음 / robots 봇 11·Sitemap 2줄
+- [ ] **Step 1: 실패하는 시험:** CSV 의 `from_path`(쿼리 칸이 빈 `/sub/…` 행) 집합이 크롤 JSON 에서 뽑은 200 응답·쿼리 없는 `/sub/…` 주소 집합(29개)과 **정확히 같다**(숫자를 시험에 적지 않고 JSON 에서 계산) / **치료 이름 대조**: 각 행에 대해 크롤 JSON 의 옛 H1(예: `simmi_01` = `치아미백`, `general_03` = `턱관절 치료`)의 핵심 낱말이 `sitemap.json` 의 도착 페이지 `title` 에 들어 있다(대조표 `tests/fixtures/redirect-keywords.json`: 옛 주소 → 낱말, 27행) / `match('/sub/implant/hl_04.php', [])` → `/implant/revision/` / `match('/sub/column.php', ['id'=>'1'])` → 매핑값 / `match('/sub/column_list.php', ['tag'=>'#이갈이 장치'])` → `/columns/` / `match('/sub/info.php', [])` → `/guide/hours/` / `match('/implant/', [])` → null / 대상 비공개 → 허브 → 홈 / E2E(`pnpm fixtures`): CSV 모든 행 301 이고 `Location` 을 따라가면 200 이며 도착 화면 H1 에 그 낱말이 있음 / llms.txt 에 `20:30`·`화`·`목` 글자, `adHits` 0, 비공개 주소 없음 / robots 봇 11·Sitemap 2줄
 - [ ] **Step 2:** FAIL
 - [ ] **Step 3:** 구현
 - [ ] **Step 4:** PASS
@@ -196,24 +202,38 @@ seoul-kplant-homepage/
 
 **Interfaces:**
 - Consumes: Task 2 `adHits`·`checkT2Source`, Task 7 패턴
-- Produces: 원고 frontmatter `{ path, title, kind, question, answer, data_asof, sources[], faq[], seo_title, seo_description, reviewer_role?, local_only? }` + kind 별 본문 구역(clinic = Task 7 의 T2 구역 이름 그대로) · `parseSource()` 가 **`adHits` 1건 이상이면 오류**(문구·줄 번호), kind `clinic` 에서 `checkT2Source` 오류면 거부 · `createDraft()` = 없을 때만 초안 생성(가져온 동작)
+- Produces: 원고 frontmatter `{ path, title, kind, question, answer, data_asof, sources[], faq[], seo_title, seo_description, dentist?: { slug, name, jobTitle, specialty, alumniOf[], memberOf[] }(의료진 쪽만 — 메타 `kplant_dentist`), reviewer_slug?: string(검토를 맡을 원장의 `dentist.slug` — 메타 `kplant_reviewer_hint`, 편집 패널에 "검토 담당" 으로만 보이고 실제 `reviewedBy` 는 승인자), medlaw_review?: { date, ok, issues[] }, fees?: [{ group, item, amount: number, unit, vat: "포함"|"별도", note }](비급여 쪽만), local_only? }` + kind 별 본문 구역(clinic = Task 7 의 T2 구역 이름 그대로) · `parseSource()` 가 **`adHits` 1건 이상이면 오류**(문구·줄 번호), kind `clinic` 에서 `checkT2Source` 오류면 거부 · `createDraft()` = 없을 때만 초안 생성(가져온 동작)
 
-- [ ] **Step 1: 실패하는 시험:** 본문에 `무통마취기` 가 든 원고 → 오류 `의료광고 금지 표현: 무통 (줄 N)` / clinic 원고에 `## 부작용과 주의사항` 없음 → 오류 `부작용 구역 없음` / `sources` 비면 `출처 없음` / `content/pages/*.md` 전부 `parseSource` 통과(실제 원고 검사) / `guide__hours.md` 렌더 결과에 `kplant/hours-table` 블록(시간을 글자로 다시 쓰지 않음) / `about__doctors__*.md` 에 `수상`·`자문위원`·`인증의` 없음 / `guide__fees.md` 는 `local_only: true`(병원 확인 §12-3 전 운영 생성 금지)
+- [ ] **Step 1: 실패하는 시험:** 본문에 `무통마취기` 가 든 원고 → 오류 `의료광고 금지 표현: 무통 (줄 N)` / clinic 원고에 `## 부작용과 주의사항` 없음 → 오류 `부작용 구역 없음` / `sources` 비면 `출처 없음` / `content/pages/*.md` 전부 `parseSource` 통과(실제 원고 검사) / `guide__hours.md` 렌더 결과에 `kplant/hours-table` 블록(시간을 글자로 다시 쓰지 않음) / `about__doctors__*.md` 에 `수상`·`자문위원`·`인증의` 없음 / `guide__fees.md` 는 `local_only: true`(병원 확인 §12-3 전 운영 생성 금지), 렌더 결과 표의 머리글이 `분류·항목·금액(원)·단위·부가세·비고` 이고 표 위에 `기준일`, `fees` 행에 `vat` 가 없거나 `amount` 가 숫자가 아니면 오류 `비급여 행 형식`, 원고의 "+ VAT 10%" 4행(라미네이트 4전치 이상·미백 1 cycle·미백 3 cycle 등)은 `vat: "별도"` / `about__doctors__kim-hyerin.md` 를 시드한 초안의 메타 `kplant_dentist.specialty` = `치과교정과 전문의` / 강인식 원장 학력은 `박사과정 수료`(“박사”만 단독으로 쓰지 않음)
 - [ ] **Step 2:** FAIL
 - [ ] **Step 3:** 구현 + 사실 쪽 원고 작성. 값은 조사 §1·§3·§4 와 원고에서만 가져오고 출처 줄을 `sources` 에 적는다. 오시는 길(버스 노선·작전역 4번 출구 도보 5분·카리스호텔 주차장)은 `guide__hours.md` 에 글자로. 장비 8종은 이름·용도만(효능 문구 없음, `무통마취기`→`전동 마취 주입기`). 의료진은 전문의 과목·학력·경력·학회 정회원만.
 - [ ] **Step 4:** PASS
 - [ ] **Step 5:** Commit `feat(seed): 의료광고·부작용 검사를 거는 시드 도구·사실 쪽 초안 9개`
 
-### Task 10: 칼럼 예약 작업(미리보기 기본·의료광고 건너뛰기)
+### Task 9A: 게시·승인 서버 검사 (금지 표현·부작용 구역)
 
-**Files:** Modify `config/column-sync.json`, `src/Columns/{Source,Sync,Import,Meta}.php`, `src/Jobs.php`, `src/Settings.php`, `tests/columns-sync.test.php`·`columns-import.test.php`·`jobs.test.php`, `tests/e2e/columns.spec.ts`·`jobs.spec.ts` · Create `src/AdRules.php`, `tests/ad-rules.test.php`, `tests/unit/ad-rules-parity.test.ts`
+**Files:** Create `kplant-core/src/PublishGuard.php`, `tests/publish-guard.test.php`, `tests/e2e/publish-guard.spec.ts` · Modify `kplant-core.php`(등록), `src/EditorPanel.php`·`assets/editor-panel.js`("검토 담당"·LLM 검수 요약·거부 사유 표시), `src/PageMeta.php`(메타 `kplant_reviewer_hint`·`kplant_medlaw_review` 등록 — `show_in_rest`, 수정 이력 대상)
 
 **Interfaces:**
-- Produces: `column-sync.json` `{ blogId: "seoulkdent", rss: "https://rss.blog.naver.com/seoulkdent.xml", minChars: 300, runLimit: 10, runPauseMs: 1000, backfillLimit: 50, backfillPauseMs: 3000, retryAfterHours: 24, allowCategories: [], excludeLogNos: [] }`(허용 분류 빈 값 = 미리보기만) · `Kplant\Core\AdRules::hits(string): list<string>`(Task 2 `AD_BANNED` 와 같은 목록 — `tools/ad-rules/rules.ts` 가 내보내는 `ad-rules.json` 을 양쪽이 읽는다) · `Sync::run()` 결과 `{ seen, created, skipped, skipped_ad: list<{logNo, title, hits}>, failed, preview }` · 예약 작업 `kplant_column_sync`(매일 10:10·22:10 KST) 하나만 · 관리 화면 자동 작업 표에 "의료광고 검사로 건너뜀 N건" 줄
+- Consumes: Task 2 `AdRules::hits`, Task 7 T2 구역 이름, 가져온 `ApprovalGuard`·`ReviewAudit`
+- Produces: `Kplant\Core\PublishGuard::problems(array $postarr): list<string>` — 검사 대상: 제목·본문(블록을 렌더한 글자)·`rank_math_title`·`rank_math_description`. 규칙: ① `AdRules::hits` 1건 이상 → `의료광고 금지 표현: {match}` ② 패턴 `kplant/clinic-detail` 을 쓴 페이지에서 `부작용과 주의사항` H2 다음 구역의 글자(태그·공백 뺀)가 80자 미만이거나 `상담 시 안내` 뿐 → `부작용 구역이 비었습니다` ③ 그 구역에 `display:none`·`hidden`·`<details>`·글자 크기 축소 클래스가 있으면 → `부작용 구역을 숨길 수 없습니다` · 적용 지점: 글·페이지가 `publish` 로 바뀌는 모든 길(`wp_insert_post_data` 필터 — 편집기·REST·빠른 편집)과 PublishPress Revisions 수정안 승인(가져온 `ApprovalGuard` 가 쓰는 같은 훅). 문제가 있으면 상태를 이전 값으로 되돌리고(새 글은 `draft`), 사유를 글 메타 `kplant_publish_blocked`(list<string>, 시각)에 남기며 REST 는 `403 {code: "kplant_publish_blocked", message, problems}`. 대상 글 종류: 고정 페이지·글(공지·칼럼)·팝업.
 
-- [ ] **Step 1: 실패하는 시험:** `allowCategories=[]` → `created 0`·`preview` 에 제목 / 허용 분류 글 본문에 `임플란트 이벤트` → `skipped_ad` 1·글 생성 0 / 깨끗한 글 → 생성 1·작성일 = 원문 날짜 / 같은 글 두 번 → 글 1개 / `ad-rules-parity`: TypeScript `adHits` 와 PHP `AdRules::hits` 가 Task 2 시험 문장 32개에서 같은 판정 / `Jobs::JOBS` 에 작업 1개(`kplant_column_sync`) / "칼럼 자동 게시" 스위치 꺼짐이 기본
+- [ ] **Step 1: 실패하는 시험:** `problems()` — 본문 `임플란트 전문 병원` → 1건 / SEO 설명 `평생 보증` → 1건 / T2 부작용 구역 빈 문단 → `부작용 구역이 비었습니다` / 그 구역을 `<details>` 로 감쌈 → `숨길 수 없습니다` / 정상 T2(부작용 120자) → 빈 배열 · E2E: `director1` 이 금지 표현 든 초안을 게시 시도 → 상태 `draft` 유지·비로그인 주소 404·편집 패널에 사유 / **이미 게시된 페이지**에 `staff1` 이 금지 표현을 넣은 수정안 제출 → `director1` 승인 시도 → 거부, 비로그인 화면·JSON-LD 는 이전 글 그대로 / REST `POST /wp/v2/pages/{id}` `status=publish` + 금지 표현 → 403 `kplant_publish_blocked` / `staff1` 공지 글에 `이벤트` → 게시 거부 / 금지 표현을 지우고 다시 승인 → 공개
+- [ ] **Step 2:** `pnpm test:php`·`pnpm e2e publish-guard` FAIL
+- [ ] **Step 3:** 구현
+- [ ] **Step 4:** PASS
+- [ ] **Step 5:** Commit `feat(guard): 게시·승인 때 의료광고·부작용 구역 서버 검사`
+
+### Task 10: 칼럼 예약 작업(미리보기 기본·의료광고 건너뛰기·검토 대기)
+
+**Files:** Modify `config/column-sync.json`, `src/Columns/{Source,Sync,Import,Meta}.php`, `src/Jobs.php`, `src/Settings.php`, `tests/columns-sync.test.php`·`columns-import.test.php`·`jobs.test.php`, `tests/e2e/columns.spec.ts`·`jobs.spec.ts` 
+
+**Interfaces:**
+- Produces: `column-sync.json` `{ blogId: "seoulkdent", rss: "https://rss.blog.naver.com/seoulkdent.xml", minChars: 300, runLimit: 10, runPauseMs: 1000, backfillLimit: 50, backfillPauseMs: 3000, retryAfterHours: 24, allowCategories: [], excludeLogNos: [] }`(허용 분류 빈 값 = 미리보기만) · 금지어 판정은 Task 2 `AdRules::hits` · `Sync::run()` 결과 `{ seen, created, skipped, skipped_ad: list<{logNo, title, hits}>, failed, preview }` · **가져온 글의 상태 = `pending`(검토 대기)**, 사진은 미디어로 올리되 글에 붙은 채 비공개 — `kplant_director` 가 편집 화면에서 게시해야 공개(게시 때 Task 9A 검사). 본보기의 "바로 공개" 경로는 지운다 · 예약 작업 `kplant_column_sync`(매일 10:10·22:10 KST) 하나만 · 관리 화면 자동 작업 표에 "의료광고 검사로 건너뜀 N건" 줄
+
+- [ ] **Step 1: 실패하는 시험:** `allowCategories=[]` → `created 0`·`preview` 에 제목 / 허용 분류 글 본문에 `임플란트 이벤트` → `skipped_ad` 1·글 생성 0 / 깨끗한 글 + 스위치 켬 → 글 1개 생성·상태 `pending`·작성일 = 원문 날짜·**비로그인 `/columns/` 목록과 글 주소에 안 보임(404)·사이트맵·RSS·llms 에 없음** → `director1` 게시 → 보임 / `columnbot`·`staff1` 은 그 글을 게시 못 함 / 같은 글 두 번 → 글 1개 / `Jobs::JOBS` 에 작업 1개(`kplant_column_sync`) / 스위치 꺼짐이 기본
 - [ ] **Step 2:** FAIL
-- [ ] **Step 3:** 구현. AI 호출 없음. 사진은 서버가 내려받아 미디어로(가져온 동작).
+- [ ] **Step 3:** 구현. AI 호출 없음. 사진은 서버가 내려받아 미디어로(가져온 동작). 관리 화면 스위치 이름을 "칼럼 자동 게시"에서 **"칼럼 자동 가져오기(검토 대기로)"** 로 바꾼다.
 - [ ] **Step 4:** PASS
 - [ ] **Step 5:** Commit `feat(columns): 병원 블로그 칼럼 예약 작업 — 미리보기 기본·의료광고 글 건너뜀`
 
@@ -222,9 +242,9 @@ seoul-kplant-homepage/
 **Files:** Modify `tools/verify/src/checks.ts`·`tests/*`, `tools/build-zip.ts`, `tools/check-all.ts`, `tools/legal-page.ts`, `content/legal/privacy.md`, `docs/runbook-cafe24.md`, `README.md`, `docs/ported-tests.md`
 
 **Interfaces:**
-- Produces: `pnpm verify <baseUrl>` — 가져온 검사(링크 200·title 고유·canonical·h1 1개·JSON-LD·화면 FAQ = FAQPage·img alt·robots·llms·404·RSS) + **`adHits` 0(본문·title·description·JSON-LD·llms)** + **`LEAK_BANNED` 0** + **kind clinic 쪽에 `부작용과 주의사항` H2 있음** · `pnpm build-zip` → `dist/kplant-theme.zip`·`dist/kplant-core.zip`(zip 안 `LEAK_BANNED` 0·`dev/`·`tests/` 없음) · `pnpm check:all` 종료 코드 하나
+- Produces: `pnpm verify <baseUrl>` — 가져온 검사(링크 200·title 고유·canonical·h1 1개·JSON-LD·화면 FAQ = FAQPage·img alt·robots·llms·404·RSS) + **`adHits` 0(본문·title·description·JSON-LD·llms)** + **`LEAK_BANNED` 0** + **kind clinic 쪽의 `부작용과 주의사항` 구역: H2 가 있고, 그 아래 보이는 글자 80자 이상, `<details>`·`hidden`·`display:none` 안에 있지 않음** + **외부 링크·`sameAs`·`tel:` 이 `identity.json` 목록 안** + **댓글 폼·`comment-reply` 스크립트 없음** · `pnpm build-zip` → `dist/kplant-theme.zip`·`dist/kplant-core.zip`(zip 안 `LEAK_BANNED` 0·`dev/`·`tests/` 없음) · `pnpm check:all` 종료 코드 하나
 
-- [ ] **Step 1: 실패하는 시험:** fixture 본문에 `임플란트 전문 병원` → verify 실패 1 / fixture JSON-LD `description` 에 `보증` → 실패 / fixture 에 `아이웰` → 실패 / clinic fixture 에 부작용 H2 없음 → 실패 / 정상 fixture → 실패 0 / zip 목록에 `dev/`·`tests/` 없음·zip 안 파일 내용 `LEAK_BANNED` 0
+- [ ] **Step 1: 실패하는 시험:** fixture 본문에 `임플란트 전문 병원` → verify 실패 1 / fixture JSON-LD `description` 에 `보증` → 실패 / fixture 에 `아이웰` → 실패 / clinic fixture 에 부작용 H2 없음 → 실패 / H2 는 있고 내용 10자 → 실패 / 내용이 `<details>` 안 → 실패 / fixture 에 `pf.kakao.com/_다른채널` 링크 → 실패 / 정상 fixture → 실패 0 / zip 목록에 `dev/`·`tests/` 없음·zip 안 파일 내용 `LEAK_BANNED` 0
 - [ ] **Step 2:** FAIL
 - [ ] **Step 3:** 구현. `privacy.md` 를 "받는 개인정보 없음·접속 기록·쿠키·수탁사 카페24" 로 다시 쓴다(보호책임자 칸은 §12-10 전 자리 비움 → `/privacy/` 는 초안 유지). `docs/ported-tests.md` 의 건너뜀 목록을 0으로(되살리거나, 치과에 없는 기능 시험은 지우고 이유 기록).
 - [ ] **Step 4:** `pnpm check:all` → **종료 0** 과 단계별 표를 `reports/check-all-YYYYMMDD.md` 로 저장. 로컬 사이트에 fire-your-seo-agency Phase 0 진단을 돌려 점수표 저장(오픈 전 기준선).
@@ -236,6 +256,7 @@ seoul-kplant-homepage/
 
 ## 자체 점검 (작성자)
 
-- 설계서 대응: §2 실패 조건(Task 1 유출·Task 2 광고·Task 11 verify) · §4 사이트맵(Task 4·8) · §5 템플릿 T1(Task 6)·T2~T5(Task 7)·T6(가져온 그대로 — Task 1 시험) · §6 규칙 7~10(Task 9) · §6A(Task 2·9·10·11) · §7(Task 6) · §8 레인(Task 5·8·11) · §9 표 각 행(Task 1·3·5·7·8·10·11) · §10 0단계(Task 0·1)·1단계(Task 2~11). 범위 밖: 진료 원고 26쪽·오픈·측정.
+- Codex 교차 검증 1차(2026-12-02, 24건) 반영: 주소 29개 집합 대조·치료 이름 대조(Task 4·8) · 규칙 정본 `ad-rules.json` 과 PHP 판정을 Task 2 로 앞당김 · **Task 9A 신설(게시를 막는 서버 검사)** · 칼럼 검토 대기(Task 10) · 원장·검토자 메타 연결(Task 5·9) · 비급여표 열(Task 9) · 고정 커밋 받는 절차·유출 시험 자료 경로·외부 ID 대조·이미지 허용 목록·댓글 닫기(Task 1) · verify 부작용 실질 검사(Task 11).
+- 설계서 대응: §2 실패 조건(Task 1 유출·Task 2 광고·Task 11 verify) · §4 사이트맵(Task 4·8) · §5 템플릿 T1(Task 6)·T2~T5(Task 7)·T6(가져온 그대로 — Task 1 시험) · §6 규칙 7~10(Task 9) · §6A(Task 2·9·9A·10·11) · §7(Task 6) · §8 레인(Task 5·8·11) · §9 표 각 행(Task 1·3·5·7·8·10·11) · §10 0단계(Task 0·1)·1단계(Task 2~11). 범위 밖: 진료 원고 26쪽·오픈·측정.
 - 가져온 기능 중 손대지 않고 시험만 통과시키는 것: 권한·원장 승인(Roles·ApprovalGuard·ReviewAudit), 페이지 메타·편집 패널, 팝업, 블록 잠금, 게시판 템플릿, `build-zip`·`probe-cafe24`·`gate-target`.
 - 대표·병원 답을 기다리는 값은 코드에 지어 넣지 않는다: 대표자 이름, 김한영 원장 페이지, 비급여표 운영 게시, 로고 색, 칼럼 허용 분류.
