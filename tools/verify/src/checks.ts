@@ -9,6 +9,7 @@
  */
 
 import { LEAK_TERMS, PLACEHOLDER_TERMS } from '../../ad-rules/leak';
+import { adHits, SIDE_EFFECT_MIN } from '../../ad-rules/rules';
 export type Level = 'fail' | 'warn';
 
 export interface Issue {
@@ -277,6 +278,26 @@ export function analyzePage(url: string, html: string, origin: string): { info: 
   const br = BR_TEXT.exec(visible);
   if (br) hits.push(br[0]);
   if (hits.length) add('fail', 'forbidden', `금지 문자열: ${hits.map((h) => JSON.stringify(h)).join(', ')}`);
+
+  // 의료광고 금지 표현(설계서 §6A — 정본 config/ad-rules.json) — 본문(main)의 보이는 글자 + title + description.
+  const mainHtml = /<main\b[\s\S]*?<\/main\s*>/i.exec(doc)?.[0] ?? '';
+  const adText = [title ?? '', description ?? '', textOf(mainHtml)].join('\n');
+  const ad = [...new Set(adHits(adText).map((h) => h.match))];
+  if (ad.length) add('fail', 'ad-rules', `의료광고 금지 표현: ${ad.slice(0, 5).join(', ')}`);
+
+  // 진료 상세(T2): "부작용과 주의사항" 구역이 있고(펼쳐진 채) SIDE_EFFECT_MIN 자 이상(의료법 56조 ②7호 — 중요 정보 누락).
+  if (/class="[^"]*\bkplant-t2\b(?!_)/.test(mainHtml)) {
+    const at = mainHtml.search(/<h2\b[^>]*>(?:\s|<[^>]+>)*부작용과 주의사항(?:\s|<[^>]+>)*<\/h2>/);
+    if (at < 0) add('fail', 'side-effects', '진료 상세에 "부작용과 주의사항" 구역 없음');
+    else {
+      const rest = mainHtml.slice(at).replace(/^<h2\b[\s\S]*?<\/h2>/, '');
+      const next = rest.search(/<h2\b/);
+      const section = next < 0 ? rest : rest.slice(0, next);
+      const n = charCount(textOf(section).replace(/\s/g, ''));
+      if (n < SIDE_EFFECT_MIN) add('fail', 'side-effects', `부작용 구역 ${n}자(${SIDE_EFFECT_MIN}자 이상이어야 함)`);
+      if (/<details\b|\shidden[\s=>]|display\s*:\s*none/i.test(section)) add('fail', 'side-effects', '부작용 구역이 접히거나 숨겨져 있음');
+    }
+  }
 
   // img alt
   const noAlt = tags(doc, 'img').filter((t) => !('alt' in attrs(t)));
