@@ -1,7 +1,7 @@
 <?php
 /**
  * 의료광고 금지 표현 판정(설계서 §6A) — 정본 config/ad-rules.json. TypeScript(tools/ad-rules/rules.ts adHits)와 같은 순서:
- * ① term 찾기 ② 낱말 안 예외 ③ 바로 뒤 조건(next·notNext) ④ 사이 조건(gap — 뒤 8자 안, 문장부호 전까지) ⑤ 부정 꼬리(뒤 12자 안).
+ * ① term 찾기 ② 낱말 안 예외 ③ 바로 뒤 조건(next·notNext) ④ 사이 조건(gap — 뒤 8자 안, 문장부호 전까지) ⑤ skipIfNext(바로 뒤가 그 글자로 시작 — 증상 설명 문장) ⑥ 부정 꼬리(뒤 12자 안).
  * 정규식 엔진 차이를 피하려고 글자 배열 비교만 쓴다. 두 쪽 시험이 tests/fixtures/ad-rules/cases.json 을 같이 읽는다.
  *
  * 쓰는 곳: 게시·승인 검사(PublishGuard), 칼럼 자동 등록(금지어 글 건너뛰기), 팝업·비급여 저장.
@@ -116,6 +116,11 @@ final class AdRules {
 						continue;
 					}
 					$end = $found;
+				}
+				foreach ( (array) ( $r['skipIfNext'] ?? array() ) as $soft ) {
+					if ( self::at( $t, $end, (string) $soft ) ) {
+						continue 2;
+					}
 				}
 				$tail = implode( '', array_slice( $t, $end, self::TAIL_SPAN ) );
 				foreach ( $data['negationTails'] as $neg ) {

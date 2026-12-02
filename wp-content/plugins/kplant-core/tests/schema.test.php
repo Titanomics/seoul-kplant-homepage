@@ -126,6 +126,7 @@ test(
 				'addressLocality' => '계양구',
 				'addressRegion'   => '인천광역시',
 				'addressCountry'  => 'KR',
+				'postalCode'      => '21120',
 			),
 			$clinic['address']
 		);

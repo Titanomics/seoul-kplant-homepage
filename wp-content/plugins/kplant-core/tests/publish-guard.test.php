@@ -93,12 +93,14 @@ test(
 		assert_same( $before, get_post( $id )->post_content, '공개본 그대로' );
 		assert_same( true, is_array( get_post_meta( $id, PublishGuard::META, true ) ) );
 		wp_delete_post( $id, true );
+		wp_set_current_user( 0 ); // 뒤 시험이 로그인 없는 상태를 전제로 한다.
 	}
 );
 
 test(
 	'PublishGuard — SEO 제목·설명에 금지 표현이 든 값은 저장되지 않는다',
 	function () {
+		wp_set_current_user( get_user_by( 'login', 'admin' )->ID );
 		$id = wp_insert_post(
 			array(
 				'post_type'    => 'page',
@@ -111,5 +113,6 @@ test(
 		update_post_meta( $id, 'rank_math_description', '계양구 1위 임플란트 전문 병원' );
 		assert_same( '진료시간과 오시는 길 안내', get_post_meta( $id, 'rank_math_description', true ) );
 		wp_delete_post( $id, true );
+		wp_set_current_user( 0 );
 	}
 );

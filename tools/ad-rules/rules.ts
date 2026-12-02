@@ -13,6 +13,7 @@ export interface AdRule {
   next?: string[];
   notNext?: string[];
   gap?: string[];
+  skipIfNext?: string[];
 }
 export interface AdHit {
   match: string;
@@ -71,7 +72,9 @@ export function adHits(text: string): AdHit[] {
         if (found < 0) continue;
         end = found;
       }
-      // ⑤ 부정 꼬리
+      // ⑤ 바로 뒤가 skipIfNext 로 시작하면(증상 설명 문장) 넘어간다
+      if (r.skipIfNext && r.skipIfNext.some((n) => at(end, n))) continue;
+      // ⑥ 부정 꼬리
       const tail = t.slice(end, end + TAIL_SPAN).join('');
       if (NEGATION_TAILS.some((n) => tail.includes(n))) continue;
       hits.push({ match: t.slice(i, end).join(''), index: i, rule: r.rule });
