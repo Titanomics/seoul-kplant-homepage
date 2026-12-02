@@ -335,6 +335,11 @@ final class Import {
 				if ( is_wp_error( $id ) || 0 === (int) $id ) {
 					return new WP_Error( 'kplant_column_insert', '칼럼 글을 만들지 못했다.', array( 'status' => 500 ) );
 				}
+				if ( 'publish' !== get_post_status( (int) $id ) ) {
+					// 게시 검사(PublishGuard)에 걸려 초안이 됐다 — 남기지 않고 실패로 알린다.
+					wp_delete_post( (int) $id, true );
+					return new WP_Error( 'kplant_column_blocked', '게시 검사에 걸려 칼럼 글을 올리지 않았다.', array( 'status' => 422 ) );
+				}
 				foreach ( $media as $attachment ) {
 					if ( 0 === (int) get_post( $attachment )->post_parent ) {
 						wp_update_post(

@@ -62,6 +62,7 @@ export function seedMeta(src: PageSource): Record<string, unknown> {
     kplant_data_asof: src.data_asof,
     kplant_sources: src.sources.map((s) => ({ title: s.title, url: s.url, accessed: s.accessed })),
     ...(physician(src) ? { kplant_physician: physician(src) } : {}),
+    ...(src.kind === 'clinic' ? { kplant_kind: 'clinic' } : {}),
   };
 }
 

@@ -31,6 +31,7 @@ export const ALLOWED_SPECIALIST = ['통합치의학과 전문의', '치과보존
 /** term 뒤에서 gap 낱말을 찾는 범위(글자)와 부정 꼬리를 찾는 범위. PHP 와 같은 값. */
 const GAP_SPAN = 8;
 const TAIL_SPAN = 12;
+const SENTENCE_ENDS = ['.', '!', '?', '\n'];
 const STOPS = ['.', '!', '?', '\n', ',', '·', '|', '(', ')', '/'];
 
 const chars = (s: string): string[] => Array.from(s);
@@ -75,7 +76,9 @@ export function adHits(text: string): AdHit[] {
       // ⑤ 바로 뒤가 skipIfNext 로 시작하면(증상 설명 문장) 넘어간다
       if (r.skipIfNext && r.skipIfNext.some((n) => at(end, n))) continue;
       // ⑥ 부정 꼬리
-      const tail = t.slice(end, end + TAIL_SPAN).join('');
+      let stop = Math.min(t.length, end + TAIL_SPAN);
+      for (let j = end; j < stop; j++) if (SENTENCE_ENDS.includes(t[j])) stop = j;
+      const tail = t.slice(end, stop).join('');
       if (NEGATION_TAILS.some((n) => tail.includes(n))) continue;
       hits.push({ match: t.slice(i, end).join(''), index: i, rule: r.rule });
     }

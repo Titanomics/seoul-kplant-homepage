@@ -171,6 +171,22 @@ final class Fees {
 		foreach ( $parsed['rows'] as $r ) {
 			$rows[] = array_map( static fn( $v ) => is_string( $v ) ? sanitize_text_field( $v ) : $v, $r );
 		}
+		// 저장될 값(태그·인코딩을 정리한 뒤)으로 한 번 더 검사한다 — 정리 과정에서 낱말이 이어 붙는 경우.
+		$flat = array();
+		array_walk_recursive(
+			$rows,
+			static function ( $v ) use ( &$flat ): void {
+				if ( is_string( $v ) ) {
+					$flat[] = $v;
+				}
+			}
+		);
+		$bad = AdRules::matches( implode( "\n", $flat ) );
+		if ( array() !== $bad ) {
+			set_transient( 'kplant_fees_errors_' . get_current_user_id(), array( 'errors' => array( '의료광고 금지 표현: ' . implode( ', ', array_slice( $bad, 0, 5 ) ) ), 'text' => $text, 'asof' => $asof ), 300 );
+			wp_safe_redirect( admin_url( 'admin.php?page=' . self::PAGE . '&saved=0' ) );
+			exit;
+		}
 		update_option( self::OPTION, array( 'asof' => $asof, 'rows' => $rows ), false );
 		wp_safe_redirect( admin_url( 'admin.php?page=' . self::PAGE . '&saved=1' ) );
 		exit;

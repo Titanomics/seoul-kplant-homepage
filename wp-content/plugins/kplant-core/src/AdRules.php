@@ -1,7 +1,7 @@
 <?php
 /**
  * 의료광고 금지 표현 판정(설계서 §6A) — 정본 config/ad-rules.json. TypeScript(tools/ad-rules/rules.ts adHits)와 같은 순서:
- * ① term 찾기 ② 낱말 안 예외 ③ 바로 뒤 조건(next·notNext) ④ 사이 조건(gap — 뒤 8자 안, 문장부호 전까지) ⑤ skipIfNext(바로 뒤가 그 글자로 시작 — 증상 설명 문장) ⑥ 부정 꼬리(뒤 12자 안).
+ * ① term 찾기 ② 낱말 안 예외 ③ 바로 뒤 조건(next·notNext) ④ 사이 조건(gap — 뒤 8자 안, 문장부호 전까지) ⑤ skipIfNext(바로 뒤가 그 글자로 시작 — 증상 설명 문장) ⑥ 부정 꼬리(뒤 12자 안, 문장 끝 전까지). 규칙 파일을 못 읽으면 모든 글이 걸린다(닫힌 쪽으로 실패).
  * 정규식 엔진 차이를 피하려고 글자 배열 비교만 쓴다. 두 쪽 시험이 tests/fixtures/ad-rules/cases.json 을 같이 읽는다.
  *
  * 쓰는 곳: 게시·승인 검사(PublishGuard), 칼럼 자동 등록(금지어 글 건너뛰기), 팝업·비급여 저장.
@@ -14,16 +14,21 @@ defined( 'ABSPATH' ) || exit;
 final class AdRules {
 	private const GAP_SPAN  = 8;
 	private const TAIL_SPAN = 12;
+	private const SENTENCE_ENDS = array( '.', '!', '?', "\n" );
 	private const STOPS     = array( '.', '!', '?', "\n", ',', '·', '|', '(', ')', '/' );
 
 	/** @var array{negationTails: list<string>, banned: list<array<string, mixed>>}|null */
 	private static ?array $data = null;
+	/** 규칙 파일을 못 읽었는가 — 그러면 모든 글을 막는다(검사 없이 통과시키지 않는다). */
+	private static bool $broken = false;
 
 	/** @return array{negationTails: list<string>, banned: list<array<string, mixed>>} */
 	public static function data(): array {
 		if ( null === self::$data ) {
 			$raw        = (string) file_get_contents( dirname( __DIR__ ) . '/config/ad-rules.json' ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- 플러그인 안 설정 파일.
 			$json       = json_decode( $raw, true );
+			self::$broken = ! is_array( $json ) || ! is_array( $json['banned'] ?? null ) || array() === $json['banned'];
+			$json         = is_array( $json ) ? $json : array();
 			self::$data = array(
 				'negationTails' => array_values( (array) ( $json['negationTails'] ?? array() ) ),
 				'banned'        => array_values( (array) ( $json['banned'] ?? array() ) ),
@@ -56,6 +61,15 @@ final class AdRules {
 	 */
 	public static function hits( string $text ): array {
 		$data = self::data();
+		if ( self::$broken ) {
+			return '' === trim( $text ) ? array() : array(
+				array(
+					'match' => '(금지 표현 규칙 파일을 읽지 못했습니다)',
+					'index' => 0,
+					'rule'  => '규칙 파일 오류',
+				),
+			);
+		}
 		$t    = self::chars( $text );
 		$n    = count( $t );
 		$hits = array();
@@ -122,7 +136,13 @@ final class AdRules {
 						continue 2;
 					}
 				}
-				$tail = implode( '', array_slice( $t, $end, self::TAIL_SPAN ) );
+				$stop = min( $n, $end + self::TAIL_SPAN );
+				for ( $j = $end; $j < $stop; $j++ ) {
+					if ( in_array( $t[ $j ], self::SENTENCE_ENDS, true ) ) {
+						$stop = $j;
+					}
+				}
+				$tail = implode( '', array_slice( $t, $end, $stop - $end ) );
 				foreach ( $data['negationTails'] as $neg ) {
 					if ( str_contains( $tail, (string) $neg ) ) {
 						continue 2;

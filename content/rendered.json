@@ -132,7 +132,8 @@
      "url": "https://seoulkplant.kr/sub/simmi/simmi_05.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "esthetic/gum-contouring": {
@@ -149,7 +150,8 @@
      "url": "https://seoulkplant.kr/sub/simmi/simmi_04.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "esthetic/laminate": {
@@ -166,7 +168,8 @@
      "url": "https://seoulkplant.kr/sub/simmi/simmi_02.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "esthetic/resin": {
@@ -183,7 +186,8 @@
      "url": "https://seoulkplant.kr/sub/simmi/simmi_03.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "esthetic/whitening": {
@@ -200,7 +204,8 @@
      "url": "https://seoulkplant.kr/sub/simmi/simmi_01.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "general/scaling": {
@@ -217,7 +222,8 @@
      "url": "https://seoulkplant.kr/sub/general/general_02.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "general/tmj": {
@@ -234,7 +240,8 @@
      "url": "https://seoulkplant.kr/sub/general/general_03.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "general/wisdom-tooth": {
@@ -251,7 +258,8 @@
      "url": "https://seoulkplant.kr/sub/general/general_01.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "guide/fees": {
@@ -290,7 +298,8 @@
      "url": "https://seoulkplant.kr/sub/implant/hl_02.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "implant/full-arch": {
@@ -307,7 +316,8 @@
      "url": "https://seoulkplant.kr/sub/implant/hl_05.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "implant/guided": {
@@ -324,7 +334,8 @@
      "url": "https://seoulkplant.kr/sub/implant/navigation_implant.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "implant/immediate": {
@@ -341,7 +352,8 @@
      "url": "https://seoulkplant.kr/sub/implant/extraction_implant.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "implant/overdenture": {
@@ -358,7 +370,8 @@
      "url": "https://seoulkplant.kr/sub/implant/hl_03.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "implant/revision": {
@@ -375,13 +388,14 @@
      "url": "https://seoulkplant.kr/sub/implant/hl_04.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "implant/sinus-lift": {
   "title": "상악동거상술",
   "kind": "clinic",
-  "html": "<!-- wp:group {\"tagName\":\"div\",\"templateLock\":\"contentOnly\",\"lock\":{\"move\":true,\"remove\":true},\"className\":\"kplant-t2\",\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group kplant-t2\"><!-- wp:heading {\"level\":1,\"className\":\"kplant-t2__title\"} -->\n<h1 class=\"wp-block-heading kplant-t2__title\">상악동거상술은 어떤 수술이고 언제 필요한가요?</h1>\n<!-- /wp:heading -->\n\n<!-- wp:group {\"tagName\":\"div\",\"className\":\"kplant-answer\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group kplant-answer\"><!-- wp:paragraph {\"className\":\"kplant-answer__label\"} -->\n<p class=\"kplant-answer__label\">핵심 답변</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>위턱 어금니 쪽 잇몸뼈 높이가 모자라 임플란트를 심기 어려울 때, 상악동 막을 들어 올리고 그 자리에 인공뼈를 넣어 뼈 높이를 만드는 수술입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:kplant/review-badge /--></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-principle\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-principle\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">어떤 치료인가요</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>상악동 거상술은 잇몸뼈(치조골) 높이가 부족해 임플란트 시술이 어려운 경우에, 상악동 쪽에 인공뼈를 이식해 임플란트를 심을 수 있게 하는 수술입니다.</p>\n<!-- /wp:paragraph --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-process\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-process\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">치료 과정</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\"><!-- wp:list-item -->\n<li>3D CT로 상악동 구조와 잇몸뼈 상태 진단</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>상악동 거상 및 인공뼈 이식</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>임플란트 식립 후 보철물 결합</li>\n<!-- /wp:list-item --></ol>\n<!-- /wp:list --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-audience\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-audience\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">이런 분께 권합니다</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>잇몸뼈가 부족한 경우</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>치아를 잃은 지 오래된 경우</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>만성 치주질환으로 뼈 손실이 큰 경우</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>상악동이 아래로 내려온 경우</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-side-effects\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-side-effects\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">부작용과 주의사항</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>수술 중에는 국소마취를 하지만 두드리는 듯한 진동이나 기계 소리가 불편하게 느껴질 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>수술 뒤 며칠 동안 코에서 피가 섞인 콧물이 나오거나 미세한 뼈 가루가 넘어올 수 있습니다. 고여 있던 피가 나오는 것이므로 닦아 내시면 됩니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>수술 뒤에는 출혈, 부기, 통증, 멍이 생길 수 있고 드물게 감염이 생길 수 있습니다. 증상의 정도와 회복에 걸리는 기간은 사람마다 다릅니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>부기나 통증이 3일이 지나도 더 심해지거나 피가 멎지 않으면 병원에 연락해 주세요.</p>\n<!-- /wp:paragraph --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-aftercare\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-aftercare\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">치료 후 관리</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>처방받은 약은 안내받은 대로 드세요.</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>수술 부위는 며칠 동안 세게 헹구거나 건드리지 않습니다.</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>임플란트도 관리하지 않으면 주변에 염증이 생길 수 있어 정기 검진과 양치가 필요합니다.</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-info\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-info\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">진료 정보</h2>\n<!-- /wp:heading -->\n\n<!-- wp:table {\"hasFixedLayout\":false,\"className\":\"kplant-table\"} -->\n<figure class=\"wp-block-table kplant-table\"><table><tbody><tr><td>마취</td><td>국소마취</td></tr><tr><td>검사</td><td>3D CT · 구강스캔</td></tr><tr><td>건강보험</td><td>진찰 뒤 안내</td></tr><tr><td>비용</td><td>비급여 진료비 표 참고</td></tr></tbody></table></figure>\n<!-- /wp:table --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-faq\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-faq\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">자주 묻는 질문</h2>\n<!-- /wp:heading -->\n\n<!-- wp:rank-math/faq-block {\"questions\":[{\"id\":\"faq-1\",\"title\":\"상악동 거상술은 많이 아픈가요?\",\"content\":\"수술 중에는 국소마취를 합니다. 다만 두드리는 듯한 진동이나 기계 소리가 불편하게 느껴질 수 있습니다. 수술 뒤 통증의 정도는 사람마다 다릅니다.\",\"visible\":true},{\"id\":\"faq-2\",\"title\":\"수술 후 주의사항이 있나요?\",\"content\":\"수술 후 며칠간 코에서 피가 섞인 콧물이 나오거나 미세한 뼈 가루가 넘어올 수 있습니다. 고인 피가 배출되는 것이므로 닦아 내시면 됩니다.\",\"visible\":true}]} -->\n<div class=\"wp-block-rank-math-faq-block\"><div class=\"rank-math-faq-item\"><h3 class=\"rank-math-question\">상악동 거상술은 많이 아픈가요?</h3><div class=\"rank-math-answer\">수술 중에는 국소마취를 합니다. 다만 두드리는 듯한 진동이나 기계 소리가 불편하게 느껴질 수 있습니다. 수술 뒤 통증의 정도는 사람마다 다릅니다.</div></div><div class=\"rank-math-faq-item\"><h3 class=\"rank-math-question\">수술 후 주의사항이 있나요?</h3><div class=\"rank-math-answer\">수술 후 며칠간 코에서 피가 섞인 콧물이 나오거나 미세한 뼈 가루가 넘어올 수 있습니다. 고인 피가 배출되는 것이므로 닦아 내시면 됩니다.</div></div></div>\n<!-- /wp:rank-math/faq-block --></section>\n<!-- /wp:group --></div>\n<!-- /wp:group -->",
+  "html": "<!-- wp:group {\"tagName\":\"div\",\"templateLock\":\"contentOnly\",\"lock\":{\"move\":true,\"remove\":true},\"className\":\"kplant-t2\",\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group kplant-t2\"><!-- wp:heading {\"level\":1,\"className\":\"kplant-t2__title\"} -->\n<h1 class=\"wp-block-heading kplant-t2__title\">상악동거상술은 어떤 수술이고 언제 필요한가요?</h1>\n<!-- /wp:heading -->\n\n<!-- wp:group {\"tagName\":\"div\",\"className\":\"kplant-answer\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group kplant-answer\"><!-- wp:paragraph {\"className\":\"kplant-answer__label\"} -->\n<p class=\"kplant-answer__label\">핵심 답변</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>위턱 어금니 쪽 잇몸뼈 높이가 모자라 임플란트를 심기 어려울 때, 상악동 막을 들어 올리고 그 자리에 인공뼈를 넣어 뼈 높이를 만드는 수술입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:kplant/review-badge /--></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-principle\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-principle\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">어떤 치료인가요</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>상악동 거상술은 잇몸뼈(치조골) 높이가 부족해 임플란트 시술이 어려운 경우에, 상악동 쪽에 인공뼈를 이식해 임플란트를 심을 수 있게 하는 수술입니다.</p>\n<!-- /wp:paragraph --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-process\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-process\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">치료 과정</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\"><!-- wp:list-item -->\n<li>3D CT로 상악동 구조와 잇몸뼈 상태 진단</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>상악동 거상 및 인공뼈 이식</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>임플란트 식립 후 보철물 결합</li>\n<!-- /wp:list-item --></ol>\n<!-- /wp:list --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-audience\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-audience\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">이런 분께 권합니다</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>잇몸뼈가 부족한 경우</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>치아를 잃은 지 오래된 경우</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>만성 치주질환으로 뼈 손실이 큰 경우</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>상악동이 아래로 내려온 경우</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-side-effects\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-side-effects\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">부작용과 주의사항</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>수술 중에는 국소마취를 하지만 두드리는 듯한 진동이나 기계 소리가 불편하게 느껴질 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>수술 뒤 며칠 동안 코에서 피가 섞인 콧물이 나오거나 미세한 뼈 가루가 넘어올 수 있습니다. 양이 늘거나 며칠이 지나도 이어지면 병원에 알려 주세요.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>수술 뒤에는 출혈, 부기, 통증, 멍이 생길 수 있고 드물게 감염이 생길 수 있습니다. 증상의 정도와 회복에 걸리는 기간은 사람마다 다릅니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>부기나 통증이 3일이 지나도 더 심해지거나 피가 멎지 않으면 병원에 연락해 주세요.</p>\n<!-- /wp:paragraph --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-aftercare\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-aftercare\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">치료 후 관리</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>처방받은 약은 안내받은 대로 드세요.</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>수술 부위는 며칠 동안 세게 헹구거나 건드리지 않습니다.</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>임플란트도 관리하지 않으면 주변에 염증이 생길 수 있어 정기 검진과 양치가 필요합니다.</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-info\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-info\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">진료 정보</h2>\n<!-- /wp:heading -->\n\n<!-- wp:table {\"hasFixedLayout\":false,\"className\":\"kplant-table\"} -->\n<figure class=\"wp-block-table kplant-table\"><table><tbody><tr><td>마취</td><td>국소마취</td></tr><tr><td>검사</td><td>3D CT · 구강스캔</td></tr><tr><td>건강보험</td><td>진찰 뒤 안내</td></tr><tr><td>비용</td><td>비급여 진료비 표 참고</td></tr></tbody></table></figure>\n<!-- /wp:table --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-faq\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-faq\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">자주 묻는 질문</h2>\n<!-- /wp:heading -->\n\n<!-- wp:rank-math/faq-block {\"questions\":[{\"id\":\"faq-1\",\"title\":\"상악동 거상술은 많이 아픈가요?\",\"content\":\"수술 중에는 국소마취를 합니다. 다만 두드리는 듯한 진동이나 기계 소리가 불편하게 느껴질 수 있습니다. 수술 뒤 통증의 정도는 사람마다 다릅니다.\",\"visible\":true},{\"id\":\"faq-2\",\"title\":\"수술 후 주의사항이 있나요?\",\"content\":\"수술 후 며칠간 코에서 피가 섞인 콧물이 나오거나 미세한 뼈 가루가 넘어올 수 있습니다. 양이 늘거나 며칠이 지나도 이어지면 병원에 알려 주세요.\",\"visible\":true}]} -->\n<div class=\"wp-block-rank-math-faq-block\"><div class=\"rank-math-faq-item\"><h3 class=\"rank-math-question\">상악동 거상술은 많이 아픈가요?</h3><div class=\"rank-math-answer\">수술 중에는 국소마취를 합니다. 다만 두드리는 듯한 진동이나 기계 소리가 불편하게 느껴질 수 있습니다. 수술 뒤 통증의 정도는 사람마다 다릅니다.</div></div><div class=\"rank-math-faq-item\"><h3 class=\"rank-math-question\">수술 후 주의사항이 있나요?</h3><div class=\"rank-math-answer\">수술 후 며칠간 코에서 피가 섞인 콧물이 나오거나 미세한 뼈 가루가 넘어올 수 있습니다. 양이 늘거나 며칠이 지나도 이어지면 병원에 알려 주세요.</div></div></div>\n<!-- /wp:rank-math/faq-block --></section>\n<!-- /wp:group --></div>\n<!-- /wp:group -->",
   "meta": {
    "rank_math_title": "상악동거상술 — 상악동거상술은 어떤 수술이고 언제 필요한가요? | 인천 계양구 작전동 서울케이플란트치과",
    "rank_math_description": "위턱 어금니 쪽 잇몸뼈 높이가 모자라 임플란트를 심기 어려울 때, 상악동 막을 들어 올리고 그 자리에 인공뼈를 넣어 뼈 높이를 만드는 수술입니다. 상악동 거상술은 잇몸뼈(치조골) 높이가 부족해 임플란트 시술이 어려운 경우에, 상악동 쪽에 인공뼈를 이식해 임플란트를 심을 수 있게 하는 …",
@@ -392,7 +406,8 @@
      "url": "https://seoulkplant.kr/sub/implant/hl_01.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "kids/baby-tooth-cavity": {
@@ -409,7 +424,8 @@
      "url": "https://seoulkplant.kr/sub/children/children_01.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "kids/dental-trauma": {
@@ -460,7 +476,8 @@
      "url": "https://seoulkplant.kr/sub/children/children_01.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "kids/prevention": {
@@ -477,7 +494,8 @@
      "url": "https://seoulkplant.kr/sub/children/children_01.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "ortho/appliances": {
@@ -494,7 +512,8 @@
      "url": "https://seoulkplant.kr/sub/orthodontics/orthodontics_01.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "ortho/by-age": {
@@ -511,7 +530,8 @@
      "url": "https://seoulkplant.kr/sub/orthodontics/orthodontics_03.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "ortho/by-condition": {
@@ -528,7 +548,8 @@
      "url": "https://seoulkplant.kr/sub/orthodontics/orthodontics_02.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "preserve/cavity": {
@@ -545,7 +566,8 @@
      "url": "https://seoulkplant.kr/sub/natural/natural_01.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "preserve/gum": {
@@ -562,7 +584,8 @@
      "url": "https://seoulkplant.kr/sub/natural/natural_02.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  },
  "preserve/root-canal": {
@@ -579,7 +602,8 @@
      "url": "https://seoulkplant.kr/sub/natural/natural_03.php",
      "accessed": "2026-12-02"
     }
-   ]
+   ],
+   "kplant_kind": "clinic"
   }
  }
 }

@@ -479,26 +479,7 @@ function kplant_dev_seed_notice( array &$result ): void {
 function kplant_dev_seed_meta( string $path ): array {
 	$rendered = kplant_dev_seed_rendered();
 	if ( isset( $rendered[ $path ]['meta'] ) && is_array( $rendered[ $path ]['meta'] ) ) {
-		return $rendered[ $path ]['meta'];
-	}
-	// 원고(content/pages/*.md)를 그린 결과가 있으면 그것을 쓴다 — 운영 초안과 같은 원고·같은 렌더(content/rendered.json, `pnpm manuscripts`).
-	$rendered = kplant_dev_seed_rendered();
-	if ( isset( $rendered[ $path ] ) ) {
-		$html = str_replace( 'https://theme.invalid/kplant', untrailingslashit( get_stylesheet_directory_uri() ), (string) $rendered[ $path ]['html'] );
-		if ( 'about/tour' === $path ) {
-			foreach ( kplant_dev_seed_tour() as $t ) {
-				$html .= "\n\n" . $fig( 'interior/' . $t[0], $t[1] );
-			}
-		}
-		if ( 'about/equipment' === $path ) {
-			foreach ( kplant_dev_seed_equipment() as $e ) {
-				$html .= "\n\n" . $fig( 'equipment/' . $e[2], $e[0] );
-			}
-		}
-		if ( 'guide/hours' === $path ) {
-			$html = "<!-- wp:kplant/today-bar /-->\n\n" . $html . "\n\n<!-- wp:heading {\"anchor\":\"map\"} -->\n<h2 class=\"wp-block-heading\" id=\"map\">오시는 길</h2>\n<!-- /wp:heading -->\n\n<!-- wp:kplant/location /-->";
-		}
-		return $html;
+		return $rendered[ $path ]['meta'] + ( 'clinic' === ( $rendered[ $path ]['kind'] ?? '' ) ? array( 'kplant_kind' => 'clinic' ) : array() );
 	}
 	$doctors = kplant_dev_seed_doctors();
 	if ( str_starts_with( $path, 'about/doctors/' ) && isset( $doctors[ basename( $path ) ] ) ) {

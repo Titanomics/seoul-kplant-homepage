@@ -148,7 +148,7 @@ describe('초안(draft)만 — seedbot 은 게시할 수 없다', () => {
     expect(post.body.parent).toBe(implant.id);
     expect(post.body.title).toBe('원고 시드 형식 시험 페이지');
     expect(post.body.content).toBe(renderPage(sample()));
-    expect(Object.keys(post.body.meta).sort()).toEqual(['kplant_data_asof', 'kplant_sources', 'rank_math_description', 'rank_math_title']);
+    expect(Object.keys(post.body.meta).sort()).toEqual(['kplant_data_asof', 'kplant_kind', 'kplant_sources', 'rank_math_description', 'rank_math_title']);
     expect(post.body.meta.kplant_data_asof).toBe('2026-11-16');
     expect(post.body.meta.kplant_sources).toEqual(sample().sources);
     expect(JSON.stringify(post.body)).not.toMatch(/reviewed/);

@@ -4,7 +4,7 @@
  * 편집기·빠른 편집·REST·원장의 수정안 승인(PublishPress Revisions 가 게시본을 wp_update_post 로 바꿀 때)·칼럼 자동 등록.
  *
  * 규칙(problems):
- *  ① 제목·본문(보이는 글자)·SEO 제목·SEO 설명에 의료광고 금지 표현(AdRules) → "의료광고 금지 표현: …"
+ *  ① 제목·본문(보이는 글자와 블록 속성 글자)·요약·SEO 제목·SEO 설명에 의료광고 금지 표현(AdRules) → "의료광고 금지 표현: …"
  *  ② 진료 상세(T2 — 본문에 패턴 kplant/clinic-detail 의 바깥 그룹 kplant-t2 가 있는 페이지)에서 "부작용과 주의사항" 구역이 없거나
  *     보이는 글자가 MIN_SIDE_EFFECT 자 미만이거나 "상담 시 안내"뿐 → "부작용 구역이 비었습니다"(의료법 56조 ②7호 — 중요 정보 누락)
  *  ③ 그 구역이 접히거나 숨겨져 있으면(details·hidden·display:none) → "부작용 구역을 숨길 수 없습니다"(시행령 23조 — 눈에 잘 띄지 않게 표시)
@@ -15,6 +15,7 @@
  *    (공개 화면은 그대로). 사유는 글 메타 kplant_publish_blocked {at, problems} 에 남기고 편집 화면 알림으로 보여 준다.
  *  - SEO 메타(rank_math_title·rank_math_description): 금지 표현이 든 값은 저장하지 않는다(update/add_post_metadata 단락).
  *
+ * 예약(future)도 공개와 같이 검사한다. 진료 상세는 본문 클래스 또는 메타 kplant_kind=clinic 으로 알아본다.
  * 범위: 고정 페이지·글(공지·칼럼). 팝업은 Popups 가 같은 AdRules 로 따로 검사한다. 로컬 시험용 스위치는 없다 — 관리자도 같은 검사를 받는다.
  */
 
@@ -32,6 +33,12 @@ final class PublishGuard {
 	public const SEO_KEYS        = array( 'rank_math_title', 'rank_math_description' );
 	public const HEADING         = '부작용과 주의사항';
 	public const MIN_SIDE_EFFECT = 80;
+	/** 공개와 같이 다루는 상태 — 예약(future)은 시간이 되면 검사 없이 공개되므로 같은 검사를 받는다. */
+	public const LIVE_STATUSES   = array( 'publish', 'future' );
+	/** 진료 상세 표시 메타 — 원고를 넣을 때 붙인다. 본문에서 클래스를 지워도 부작용 구역 검사를 피하지 못한다. */
+	public const KIND_META       = 'kplant_kind';
+	/** 화면·구조화 데이터로 나가는 글 메타 — 금지 표현이 든 값은 저장하지 않는다. */
+	public const TEXT_META       = array( 'rank_math_title', 'rank_math_description', 'kplant_terms', 'kplant_physician' );
 
 	/** 이번 요청에서 막은 글(ID → problems) — save_post 뒤 메타로 남긴다. @var array<int, list<string>> */
 	private static array $blocked = array();
@@ -46,11 +53,23 @@ final class PublishGuard {
 		}
 		add_filter( 'update_post_metadata', array( self::class, 'guardSeoMeta' ), 10, 4 );
 		add_filter( 'add_post_metadata', array( self::class, 'guardSeoMeta' ), 10, 4 );
+		add_filter( 'update_post_metadata', array( self::class, 'guardKindMeta' ), 10, 4 );
+		add_filter( 'delete_post_metadata', array( self::class, 'guardKindMeta' ), 10, 4 );
 		add_action( 'admin_notices', array( self::class, 'notice' ) );
 		add_action( 'init', array( self::class, 'registerMeta' ) );
 	}
 
 	public static function registerMeta(): void {
+		register_post_meta(
+			'page',
+			self::KIND_META,
+			array(
+				'single'        => true,
+				'type'          => 'string',
+				'show_in_rest'  => true,
+				'auth_callback' => static fn( $allowed, $key, $post_id ): bool => current_user_can( 'edit_post', (int) $post_id ),
+			)
+		);
 		foreach ( self::TYPES as $type ) {
 			register_post_meta(
 				$type,
@@ -79,18 +98,18 @@ final class PublishGuard {
 	/**
 	 * 공개해도 되는지 — 문제 목록(없으면 빈 배열).
 	 *
-	 * @param array{title?: string, content?: string, seo?: list<string>} $in content = 저장되는 블록 마크업.
+	 * @param array{title?: string, content?: string, excerpt?: string, seo?: list<string>, clinic?: bool} $in content = 저장되는 블록 마크업.
 	 * @return list<string>
 	 */
 	public static function problems( array $in ): array {
 		$out     = array();
 		$content = (string) ( $in['content'] ?? '' );
-		$text    = trim( (string) ( $in['title'] ?? '' ) . "\n" . AdRules::plain( $content ) . "\n" . implode( "\n", array_map( 'strval', (array) ( $in['seo'] ?? array() ) ) ) );
+		$text    = trim( (string) ( $in['title'] ?? '' ) . "\n" . AdRules::plain( $content ) . "\n" . self::attrText( $content ) . "\n" . AdRules::plain( (string) ( $in['excerpt'] ?? '' ) ) . "\n" . implode( "\n", array_map( 'strval', (array) ( $in['seo'] ?? array() ) ) ) );
 		$bad     = AdRules::matches( $text );
 		if ( array() !== $bad ) {
 			$out[] = '의료광고 금지 표현: ' . implode( ', ', array_slice( $bad, 0, 5 ) );
 		}
-		if ( self::isClinic( $content ) ) {
+		if ( ! empty( $in['clinic'] ) || self::isClinic( $content ) ) {
 			$section = self::sideEffectSection( $content );
 			if ( null === $section ) {
 				$out[] = '부작용 구역이 비었습니다("' . self::HEADING . '" 구역이 없습니다)';
@@ -108,6 +127,35 @@ final class PublishGuard {
 		return $out;
 	}
 
+	/**
+	 * 블록 주석 속성(JSON)의 글자 — 서버가 그리는 블록(자주 묻는 질문 등)은 글자가 주석 안에만 있다.
+	 */
+	public static function attrText( string $content ): string {
+		if ( ! preg_match_all( '/<!--\s*wp:[a-z0-9\/-]+\s+(\{.*?\})\s*\/?-->/s', $content, $m ) ) {
+			return '';
+		}
+		$out = array();
+		foreach ( $m[1] as $raw ) {
+			$json = json_decode( $raw, true );
+			if ( is_array( $json ) ) {
+				array_walk_recursive(
+					$json,
+					static function ( $v ) use ( &$out ): void {
+						if ( is_string( $v ) && '' !== $v ) {
+							$out[] = AdRules::plain( $v );
+						}
+					}
+				);
+			}
+		}
+		return implode( "\n", $out );
+	}
+
+	/** 진료 상세로 표시된 글인가(메타). */
+	public static function isClinicPost( int $post_id ): bool {
+		return $post_id > 0 && 'clinic' === get_post_meta( $post_id, self::KIND_META, true );
+	}
+
 	/** 진료 상세(T2) 본문인가 — 패턴의 바깥 그룹 클래스. */
 	public static function isClinic( string $content ): bool {
 		return 1 === preg_match( '/class="[^"]*\bkplant-t2\b(?!_)[^"]*"/', $content );
@@ -115,7 +163,7 @@ final class PublishGuard {
 
 	/** "부작용과 주의사항" h2 다음부터 다음 h2 전까지의 마크업(없으면 null). */
 	public static function sideEffectSection( string $content ): ?string {
-		if ( 1 !== preg_match( '/<h2\b[^>]*>\s*' . preg_quote( self::HEADING, '/' ) . '\s*<\/h2>/u', $content, $m, PREG_OFFSET_CAPTURE ) ) {
+		if ( 1 !== preg_match( '/<h2\b[^>]*>(?:\s|<[^>]+>)*' . preg_quote( self::HEADING, '/' ) . '(?:\s|<[^>]+>)*<\/h2>/u', $content, $m, PREG_OFFSET_CAPTURE ) ) {
 			return null;
 		}
 		$from = $m[0][1] + strlen( $m[0][0] );
@@ -144,7 +192,7 @@ final class PublishGuard {
 	 * @return array<string, mixed>
 	 */
 	public static function filterData( $data, $postarr ) {
-		if ( ! is_array( $data ) || ! in_array( $data['post_type'] ?? '', self::TYPES, true ) || 'publish' !== ( $data['post_status'] ?? '' ) ) {
+		if ( ! is_array( $data ) || ! in_array( $data['post_type'] ?? '', self::TYPES, true ) || ! in_array( $data['post_status'] ?? '', self::LIVE_STATUSES, true ) ) {
 			return $data;
 		}
 		$id       = (int) ( $postarr['ID'] ?? 0 );
@@ -152,6 +200,8 @@ final class PublishGuard {
 			array(
 				'title'   => wp_unslash( (string) ( $data['post_title'] ?? '' ) ),
 				'content' => wp_unslash( (string) ( $data['post_content'] ?? '' ) ),
+				'excerpt' => wp_unslash( (string) ( $data['post_excerpt'] ?? '' ) ),
+				'clinic'  => self::isClinicPost( $id ) || 'clinic' === ( $postarr['meta_input'][ self::KIND_META ] ?? '' ),
 				'seo'     => self::seoValues( $id ),
 			)
 		);
@@ -169,7 +219,7 @@ final class PublishGuard {
 			$data['post_excerpt'] = wp_slash( $before->post_excerpt );
 			// 지금 공개본 자체가 규칙에 걸리면(규칙이 바뀐 뒤 등) 내리지는 않는다 — 원장 검토 점검에서 다룬다.
 		} else {
-			$data['post_status'] = $before instanceof WP_Post && 'publish' !== $before->post_status && 'auto-draft' !== $before->post_status ? $before->post_status : 'draft';
+			$data['post_status'] = $before instanceof WP_Post && ! in_array( $before->post_status, self::LIVE_STATUSES, true ) && 'auto-draft' !== $before->post_status ? $before->post_status : 'draft';
 		}
 		if ( $id > 0 ) {
 			self::$blocked[ $id ] = $problems;
@@ -216,7 +266,7 @@ final class PublishGuard {
 		$id     = (int) ( $prepared->ID ?? 0 );
 		$before = $id > 0 ? get_post( $id ) : null;
 		$status = (string) ( $prepared->post_status ?? ( $before instanceof WP_Post ? $before->post_status : 'draft' ) );
-		if ( 'publish' !== $status ) {
+		if ( ! in_array( $status, self::LIVE_STATUSES, true ) ) {
 			return $prepared;
 		}
 		$meta     = (array) ( $request->get_param( 'meta' ) ?? array() );
@@ -224,6 +274,8 @@ final class PublishGuard {
 			array(
 				'title'   => (string) ( $prepared->post_title ?? ( $before instanceof WP_Post ? $before->post_title : '' ) ),
 				'content' => (string) ( $prepared->post_content ?? ( $before instanceof WP_Post ? $before->post_content : '' ) ),
+				'excerpt' => (string) ( $prepared->post_excerpt ?? ( $before instanceof WP_Post ? $before->post_excerpt : '' ) ),
+				'clinic'  => self::isClinicPost( $id ) || 'clinic' === ( $meta[ self::KIND_META ] ?? '' ),
 				'seo'     => self::seoValues( $id, $meta ),
 			)
 		);
@@ -240,15 +292,39 @@ final class PublishGuard {
 		);
 	}
 
-	/** SEO 제목·설명에 금지 표현이 든 값은 저장하지 않는다(null 이 아닌 값을 돌려주면 워드프레스가 저장을 건너뛴다). */
+	/** 화면으로 나가는 메타(SEO 제목·설명, 용어 풀이, 의료진 정보)에 금지 표현이 든 값은 저장하지 않는다(null 이 아닌 값을 돌려주면 워드프레스가 저장을 건너뛴다). */
 	public static function guardSeoMeta( $check, $object_id, $meta_key, $meta_value ) {
-		if ( ! in_array( $meta_key, self::SEO_KEYS, true ) || ! is_string( $meta_value ) || '' === $meta_value ) {
+		if ( ! in_array( $meta_key, self::TEXT_META, true ) ) {
 			return $check;
 		}
 		if ( ! in_array( get_post_type( (int) $object_id ), self::TYPES, true ) ) {
 			return $check;
 		}
-		return array() === AdRules::hits( $meta_value ) ? $check : false;
+		$parts = array();
+		$value = is_string( $meta_value ) ? array( $meta_value ) : (array) maybe_unserialize( $meta_value );
+		array_walk_recursive(
+			$value,
+			static function ( $v ) use ( &$parts ): void {
+				if ( is_string( $v ) && '' !== $v ) {
+					$parts[] = $v;
+				}
+			}
+		);
+		if ( array() === $parts ) {
+			return $check;
+		}
+		return array() === AdRules::hits( implode( "\n", $parts ) ) ? $check : false;
+	}
+
+	/** 진료 상세 표시(kplant_kind = clinic)는 관리자만 바꾸거나 지운다 — 표시를 지워 부작용 구역 검사를 피하지 못하게. */
+	public static function guardKindMeta( $check, $object_id, $meta_key, $meta_value = null ) {
+		if ( self::KIND_META !== $meta_key || ! self::isClinicPost( (int) $object_id ) ) {
+			return $check;
+		}
+		if ( 'clinic' === $meta_value || current_user_can( 'manage_options' ) || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+			return $check;
+		}
+		return false;
 	}
 
 	/** 편집 화면 알림 — 마지막으로 막힌 사유. */

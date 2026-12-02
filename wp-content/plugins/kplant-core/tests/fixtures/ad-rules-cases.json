@@ -262,5 +262,57 @@
   {
     "text": "통증이 전혀 없어요",
     "hit": true
+  },
+  {
+    "text": "통증이 없습니다. 무리하지 않으셔도 됩니다",
+    "hit": true
+  },
+  {
+    "text": "부작용 없음! 걱정하지 않아도",
+    "hit": true
+  },
+  {
+    "text": "미백 전문의",
+    "hit": true
+  },
+  {
+    "text": "임플란트전문의 진료",
+    "hit": true
+  },
+  {
+    "text": "확실한 효과",
+    "hit": true
+  },
+  {
+    "text": "오차 없이 식립",
+    "hit": true
+  },
+  {
+    "text": "정품 인증 임플란트",
+    "hit": true
+  },
+  {
+    "text": "원장 3명의 진료 과목",
+    "hit": false
+  },
+  {
+    "text": "임신 후기에는 치료 시기를 상의합니다",
+    "hit": false
+  },
+  {
+    "text": "문헌 리뷰",
+    "hit": false
+  },
+  {
+    "text": "효과가 확실하지 않습니다",
+    "hit": false
+  },
+  {
+    "text": "동네 명의",
+    "hit": true
+  },
+  {
+    "text": "솔직 후기",
+    "hit": true
   }
 ]
