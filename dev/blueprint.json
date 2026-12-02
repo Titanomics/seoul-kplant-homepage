@@ -1,0 +1,83 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "steps": [
+    {
+      "step": "defineWpConfigConsts",
+      "consts": {
+        "WP_ENVIRONMENT_TYPE": "local"
+      }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "timezone_string": "Asia/Seoul",
+        "revisionary_activation_done": "1",
+        "rank_math_registration_skip": "1",
+        "rvy_revision_edit_disable_rank_math": "0"
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "wordpress.org/themes",
+        "slug": "twentytwentyfive"
+      },
+      "ifAlreadyInstalled": "skip",
+      "options": {
+        "activate": false
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "seo-by-rank-math.1.0.283.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "revisionary.4.3.6.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "activateTheme",
+      "themeFolderName": "kplant"
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "kplant-core/kplant-core.php"
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/kplant-rank-math-settings.json",
+      "data": {
+        "resource": "bundled",
+        "path": "./rank-math-settings.json"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\n// Rank Math 설정 병합(Task 9 — dev/rank-math-settings.json: 사이트맵·브레드크럼 켬, Local SEO·llms.txt 모듈 끔, 작성자 사이트맵 끔). 함수는 dev/mu-plugins/kplant-dev-seed.php(로컬 전용).\nrequire_once '/wordpress/wp-load.php';\nif ( ! function_exists( 'kplant_dev_rank_math_settings' ) ) {\n\tthrow new RuntimeException( 'kplant_dev_rank_math_settings 없음' );\n}\n$r = kplant_dev_rank_math_settings( '/wordpress/wp-content/kplant-rank-math-settings.json' );\necho 'rank math settings: ' . implode( ',', $r['changed'] ) . PHP_EOL;\n"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\n// 시험 계정(로컬 전용, Task 3) — 역할은 kplant-core 활성화(Roles::install)가 만든다. 비밀번호는 admin 과 같은 'password'.\nrequire_once '/wordpress/wp-load.php';\n$accounts = array( 'staff1' => 'kplant_staff', 'director1' => 'kplant_director', 'columnbot' => 'kplant_columnbot', 'seedbot' => 'kplant_staff' );\nforeach ( $accounts as $login => $role ) {\n\tif ( ! get_role( $role ) ) {\n\t\tthrow new RuntimeException( \"role missing: $role\" );\n\t}\n\t$id = wp_insert_user( array( 'user_login' => $login, 'user_pass' => 'password', 'user_email' => \"$login@example.test\", 'display_name' => $login, 'role' => $role ) );\n\tif ( is_wp_error( $id ) ) {\n\t\tthrow new RuntimeException( $login . ': ' . $id->get_error_message() );\n\t}\n}\n"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\n// 로컬 홈 예시 시드(Task 7) — content/sitemap.json 의 허브·하위(보류 4쪽은 초안)·T2 시험 페이지·/consult/·공지 1건. 함수는 dev/mu-plugins/kplant-dev-seed.php(로컬 전용).\nrequire_once '/wordpress/wp-load.php';\nif ( ! function_exists( 'kplant_dev_seed' ) ) {\n\tthrow new RuntimeException( 'kplant_dev_seed 없음' );\n}\n$r = kplant_dev_seed( '/wordpress/wp-content/kplant-content/sitemap.json' );\necho 'kplant dev seed: created ' . count( $r['created'] ) . ', skipped ' . count( $r['skipped'] ) . PHP_EOL;\n"
+    }
+  ]
+}

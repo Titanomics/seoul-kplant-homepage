@@ -1,0 +1,2931 @@
+/*
+ * 삼성아이웰 자식 테마 화면 — Task 7 공통 틀·홈(T1)·진료 상세(T2).
+ * 색 = 로고 원본 추출값(theme.json 팔레트, docs/design/colors.md). 스카이 #009FE3 는 흰 바탕 2.97:1 → 글자에 쓰지 않고 장식(띠·밑줄·점)에만.
+ * 폭: 고정 width·min-width 없음(max-width 만), 390~1440 에서 가로 넘침 없음(tests/e2e/layout.spec.ts).
+ * 움직임: 스크롤에 따라 글이 흐려지는 효과 없음. 메뉴 전환만 짧게, prefers-reduced-motion 이면 끈다.
+ * 구간: 모바일 하단 4분할 바 < 1280px ≤ PC 우측 퀵바 · 모바일 드로어 < 1200px ≤ PC 메가메뉴.
+ */
+
+:root {
+	--kplant-navy: var(--wp--preset--color--navy, #153b7a);
+	--kplant-navy-deep: #0f2d5e;
+	--kplant-sky: var(--wp--preset--color--sky, #009fe3);
+	--kplant-sky-ink: var(--wp--preset--color--sky-ink, #0074a6);
+	--kplant-tint: var(--wp--preset--color--sky-tint, #f0f9fd);
+	--kplant-ink: var(--wp--preset--color--ink, #1c1c1b);
+	--kplant-muted: var(--wp--preset--color--muted, #6d6d6d);
+	--kplant-ivory: var(--wp--preset--color--ivory, #faf7f2);
+	--kplant-line: var(--wp--preset--color--line, #e5e0d6);
+	--kplant-line-strong: var(--wp--preset--color--line-strong, #8a8378);
+	--kplant-on-navy: #d5e2f5;
+	--kplant-on-navy-soft: #afc4e6;
+	--kplant-gutter: 16px;
+	--kplant-max: 1120px;
+	--kplant-header-max: 1320px;
+	--kplant-topbar-h: 36px;
+	--kplant-header-h: 60px;
+	--kplant-logo-w: 178px;
+	--kplant-bottom-h: 62px;
+	--kplant-radius: 16px;
+	--kplant-shadow: 0 10px 28px rgba(21, 59, 122, 0.1);
+	/* 글 단락 기준(수정 1차 — 대표 "문단 여백이나 글 단락 세부 수정", 2026-11-19): 본문 줄 간격·문단 사이 여백을 이 토큰 하나로 맞춘다. */
+	--kplant-lh-body: 1.75;
+	--kplant-lh-tight: 1.45;
+	--kplant-flow: 0.85em;
+	--kplant-flow-sm: 0.5em;
+}
+
+@media (min-width: 768px) {
+	:root {
+		--kplant-gutter: 24px;
+	}
+}
+
+@media (min-width: 1200px) {
+	:root {
+		--kplant-header-h: 76px;
+		--kplant-logo-w: 208px;
+	}
+}
+
+/* ── 바탕 ─────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: #fff;
+	color: var(--kplant-ink);
+	/* 한글은 낱말 가운데서 끊지 않는다(keep-all). 긴 영문·숫자·주소는 줄을 넘칠 때만 끊는다(break-word — anywhere 는 최소 폭 계산까지 바꿔
+	   좁은 칸에서 한글 낱말이 글자 단위로 갈라졌다: 수정 전 메가 메뉴 "치료·급여 / 기준", "오시는 길 / ·주차"). */
+	word-break: keep-all;
+	overflow-wrap: break-word;
+	-webkit-text-size-adjust: 100%;
+	/* 하단 바 높이 + 위 테두리 1px — 바가 바닥글 끝을 가리지 않게. */
+	padding-bottom: calc(var(--kplant-bottom-h) + 1px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1280px) {
+	body {
+		padding-bottom: 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* 제목·짧은 문구는 줄 길이를 고르게(balance), 본문은 마지막 줄이 한 낱말만 남지 않게(pretty).
+   부모 테마(Twenty Twenty-Five)가 h1~h6·p 에 pretty 를 같은 세기로 뒤에 걸어(실측) 제목은 body 를 붙여 이긴다. */
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6,
+.kplant-concern__label,
+.kplant-clinic-card__title,
+.kplant-btn {
+	text-wrap: balance;
+}
+
+p,
+li,
+dd,
+td,
+th,
+figcaption,
+summary {
+	text-wrap: pretty;
+}
+
+/* 메뉴 이름 짧은 마디(서버 menuLabel — 끊을 자리는 <wbr>)는 한 줄로. */
+.kplant-nw {
+	white-space: nowrap;
+}
+
+.kplant-gnb__sub a,
+.kplant-drawer__chips a,
+.kplant-footer-nav__sub a,
+.kplant-tabs a {
+	text-wrap: balance;
+}
+
+/* 본문 글 단락 — 줄 간격·문단 사이 = 토큰(손으로 넣은 줄바꿈 없이 문단으로). */
+.kplant-article .wp-block-post-content > p,
+.kplant-article .wp-block-post-content > ul,
+.kplant-article .wp-block-post-content > ol {
+	line-height: var(--kplant-lh-body);
+}
+
+.kplant-article .wp-block-post-content > p + p {
+	margin-block-start: var(--kplant-flow);
+}
+
+[id] {
+	scroll-margin-top: calc(var(--kplant-header-h) + 16px);
+}
+
+.screen-reader-text {
+	border: 0;
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+a:focus-visible,
+summary:focus-visible {
+	outline: 3px solid var(--kplant-sky);
+	outline-offset: 2px;
+	border-radius: 6px;
+}
+
+/* 워드프레스 흐름 배치의 기본 위 여백을 이 테마 틀에서는 쓰지 않는다(구역마다 직접 정함). */
+.wp-site-blocks > *,
+body .kplant-main > *,
+body .kplant-site-header > *,
+body .kplant-site-footer > *,
+body .kplant-footer > *,
+body .kplant-footer__inner > *,
+body .kplant-topbar > *,
+body .kplant-topbar__inner > *,
+body .kplant-section > *,
+body .kplant-hero > *,
+body .kplant-tour > * {
+	margin-block-start: 0;
+	margin-block-end: 0;
+}
+
+.kplant-icon {
+	flex: none;
+	display: block;
+}
+
+.kplant-eyebrow {
+	margin: 0;
+	font-size: 0.875rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	color: var(--kplant-sky-ink);
+}
+
+/* ── 버튼 ─────────────────────────────────────────── */
+
+.kplant-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	padding: 10px 20px;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+	text-align: center;
+	transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.kplant-btn .kplant-icon {
+	width: 20px;
+	height: 20px;
+}
+
+.kplant-btn--primary {
+	background: var(--kplant-navy);
+	color: #fff;
+}
+
+.kplant-btn--primary:hover {
+	background: var(--kplant-navy-deep);
+	color: #fff;
+}
+
+.kplant-btn--line {
+	background: #fff;
+	color: var(--kplant-navy);
+	border-color: var(--kplant-navy);
+}
+
+.kplant-btn--line:hover {
+	background: var(--kplant-tint);
+	color: var(--kplant-navy);
+}
+
+.kplant-more {
+	margin: 16px 0 0;
+}
+
+.kplant-more a {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	font-weight: 700;
+	color: var(--kplant-sky-ink);
+	text-decoration: none;
+}
+
+.kplant-more a:hover {
+	text-decoration: underline;
+}
+
+/* ── 슬림 바(오늘 진료) ───────────────────────────── */
+
+.kplant-topbar {
+	height: var(--kplant-topbar-h);
+	background: var(--kplant-navy);
+	color: #fff;
+	font-size: 0.8125rem;
+}
+
+.kplant-topbar__inner {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 20px;
+	height: 100%;
+	max-width: var(--kplant-header-max);
+	margin: 0 auto;
+	padding: 0 var(--kplant-gutter);
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+.kplant-topbar .kplant-today-bar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.kplant-topbar .kplant-today-bar::before {
+	content: "";
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--kplant-sky);
+}
+
+.kplant-topbar .kplant-today-bar.is-closed::before {
+	background: #fff;
+}
+
+.kplant-topbar .kplant-today-bar p {
+	margin: 0;
+	font-weight: 700;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.kplant-topbar__note {
+	margin: 0;
+	color: var(--kplant-on-navy);
+}
+
+.kplant-topbar__note::before {
+	content: "·";
+	margin-right: 20px;
+	color: var(--kplant-on-navy-soft);
+}
+
+/* 수정 1차 Codex 교차 검증(2026-11-19): 휴대폰에서도 "매주 월요일 휴진"이 보여야 한다 — 숨기지 않고 둘째 줄로(띠 높이도 같이 늘려 머리 고정 위치를 맞춘다). */
+@media (max-width: 767px) {
+	:root {
+		--kplant-topbar-h: 64px;
+	}
+
+	.kplant-topbar__inner {
+		flex-direction: column;
+		justify-content: center;
+		gap: 2px;
+		white-space: normal;
+		text-align: center;
+	}
+
+	.kplant-topbar .kplant-topbar__note {
+		font-size: 0.75rem;
+		line-height: 1.35;
+		text-wrap: balance;
+	}
+
+	.kplant-topbar .kplant-topbar__note::before {
+		content: none;
+	}
+}
+
+/* ── 머리 ─────────────────────────────────────────── */
+
+.kplant-site-header {
+	position: sticky;
+	top: calc(-1 * var(--kplant-topbar-h));
+	z-index: 60;
+}
+
+@media (min-width: 783px) {
+	.admin-bar .kplant-site-header {
+		top: calc(32px - var(--kplant-topbar-h));
+	}
+}
+
+.kplant-header {
+	position: relative;
+	background: #fff;
+	border-bottom: 1px solid var(--kplant-line);
+}
+
+.kplant-header__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	height: var(--kplant-header-h);
+	max-width: var(--kplant-header-max);
+	margin: 0 auto;
+	padding: 0 var(--kplant-gutter);
+}
+
+.kplant-header__logo {
+	display: block;
+	flex: none;
+	width: var(--kplant-logo-w);
+}
+
+.kplant-header__logo img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* PC 메가메뉴 — 1차 항목과 하위 열이 같은 열 비율(--kplant-gnb-cols, 서버가 1차 이름 길이로 계산)을 써서 하위 열이 항목 바로 아래에 온다. */
+.kplant-gnb {
+	display: none;
+}
+
+@media (min-width: 1200px) {
+	.kplant-header__inner {
+		display: grid;
+		grid-template-columns: var(--kplant-logo-w) minmax(0, 1fr);
+		column-gap: 40px;
+	}
+
+	.kplant-gnb {
+		display: block;
+		height: 100%;
+	}
+
+	.kplant-gnb__top {
+		display: grid;
+		grid-template-columns: var(--kplant-gnb-cols);
+		height: 100%;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.kplant-gnb__top > li {
+		display: flex;
+		margin: 0;
+	}
+
+	.kplant-gnb__hub {
+		position: relative;
+		display: flex;
+		flex: 1;
+		align-items: center;
+		justify-content: center;
+		padding: 0 6px;
+		font-size: 0.9375rem;
+		font-weight: 700;
+		color: var(--kplant-ink);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.kplant-gnb__hub::after {
+		content: "";
+		position: absolute;
+		left: 14%;
+		right: 14%;
+		bottom: -1px;
+		height: 3px;
+		border-radius: 3px 3px 0 0;
+		background: var(--kplant-sky);
+		transform: scaleX(0);
+		transition: transform 0.18s;
+	}
+
+	.kplant-gnb__hub:hover,
+	.kplant-gnb__hub:focus-visible {
+		color: var(--kplant-navy);
+	}
+
+	.kplant-gnb__hub:hover::after,
+	.kplant-gnb__hub:focus-visible::after {
+		transform: scaleX(1);
+	}
+
+	.kplant-mega {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		z-index: 2;
+		background: #fff;
+		border-bottom: 2px solid var(--kplant-navy);
+		box-shadow: 0 16px 24px rgba(21, 59, 122, 0.08);
+		visibility: hidden;
+		opacity: 0;
+		transition: opacity 0.15s, visibility 0s linear 0.15s;
+	}
+
+	.kplant-gnb:hover .kplant-mega,
+	.kplant-gnb:focus-within .kplant-mega {
+		visibility: visible;
+		opacity: 1;
+		transition: opacity 0.15s;
+	}
+
+	.kplant-mega__inner {
+		display: grid;
+		grid-template-columns: var(--kplant-gnb-cols);
+		max-width: var(--kplant-header-max);
+		margin: 0 auto;
+		padding: 18px var(--kplant-gutter) 26px calc(var(--kplant-gutter) + var(--kplant-logo-w) + 40px);
+	}
+
+	.kplant-gnb__sub {
+		margin: 0;
+		padding: 0 6px;
+		list-style: none;
+		text-align: center;
+		border-left: 1px solid var(--kplant-line);
+	}
+
+	.kplant-gnb__sub:first-child {
+		border-left: 0;
+	}
+
+	.kplant-gnb__sub li {
+		margin: 0;
+	}
+
+	.kplant-gnb__sub a {
+		display: block;
+		padding: 6px 0;
+		font-size: 0.875rem;
+		line-height: 1.45;
+		color: var(--kplant-ink);
+		text-decoration: none;
+	}
+
+	.kplant-gnb__sub a:hover,
+	.kplant-gnb__sub a:focus-visible {
+		color: var(--kplant-sky-ink);
+		text-decoration: underline;
+	}
+}
+
+/* 모바일 드로어 — 자바스크립트 없이 <details>. 2차 메뉴는 칩으로 처음부터 펼쳐 둔다(추가 탭 없음). */
+.kplant-drawer {
+	display: block;
+	flex: none;
+}
+
+@media (min-width: 1200px) {
+	.kplant-drawer {
+		display: none;
+	}
+}
+
+.kplant-drawer > summary {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	color: var(--kplant-navy);
+	cursor: pointer;
+	list-style: none;
+}
+
+.kplant-drawer > summary::-webkit-details-marker {
+	display: none;
+}
+
+.kplant-drawer__open,
+.kplant-drawer__close {
+	display: grid;
+	place-items: center;
+}
+
+.kplant-drawer__close,
+.kplant-drawer[open] .kplant-drawer__open {
+	display: none;
+}
+
+.kplant-drawer[open] .kplant-drawer__close {
+	display: grid;
+}
+
+.kplant-drawer[open] > summary {
+	position: fixed;
+	top: 10px;
+	right: var(--kplant-gutter);
+	z-index: 101;
+	background: var(--kplant-tint);
+}
+
+html:has(.kplant-drawer[open]) {
+	overflow: hidden;
+}
+
+/* 드로어가 열리면 머리(쌓임 맥락 60)를 하단 바(70) 위로. */
+.kplant-site-header:has(.kplant-drawer[open]) {
+	z-index: 90;
+}
+
+.kplant-drawer__panel {
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	background: #fff;
+	padding: 0 var(--kplant-gutter) calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.kplant-drawer__panel::before {
+	content: "전체 메뉴";
+	display: flex;
+	align-items: center;
+	height: 64px;
+	font-size: 1.0625rem;
+	font-weight: 800;
+	color: var(--kplant-navy);
+	border-bottom: 2px solid var(--kplant-navy);
+}
+
+.kplant-drawer__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* 허브 줄이 44px 로 커진 만큼 묶음 위아래 여백을 줄여 밀도 유지 */
+.kplant-drawer__group {
+	margin: 0;
+	padding: 8px 0 14px;
+	border-bottom: 1px solid var(--kplant-line);
+}
+
+/* 누르는 높이 44px(수정 1 R08) — 허브·칩·클리닉 카드 링크 */
+.kplant-drawer__hub {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: 1.0625rem;
+	font-weight: 700;
+	color: var(--kplant-navy);
+	text-decoration: none;
+}
+
+.kplant-drawer__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 4px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kplant-drawer__chips li {
+	margin: 0;
+	max-width: 100%;
+}
+
+.kplant-drawer__chips a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	max-width: 100%;
+	padding: 10px 16px;
+	border: 1px solid rgba(0, 159, 227, 0.4);
+	border-radius: 999px;
+	background: var(--kplant-tint);
+	color: var(--kplant-navy);
+	font-size: 0.875rem;
+	line-height: 1.3;
+	text-decoration: none;
+}
+
+.kplant-drawer__actions {
+	display: grid;
+	gap: 10px;
+	margin-top: 24px;
+}
+
+.kplant-drawer__actions .kplant-btn {
+	min-height: 54px;
+}
+
+/* ── 모바일 하단 4분할 바 · PC 우측 퀵바 ───────────────── */
+
+.kplant-bottom-bar {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 70;
+	background: #fff;
+	border-top: 1px solid var(--kplant-line);
+	box-shadow: 0 -6px 18px rgba(21, 59, 122, 0.08);
+	padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.kplant-bottom-bar ul {
+	display: grid;
+	/* 칸 수 = 그린 링크 수(바로가기 주소가 없으면 3칸 — 수정 1차), 같은 폭. */
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kplant-bottom-bar li {
+	margin: 0;
+}
+
+.kplant-bottom-bar li + li a {
+	border-left: 1px solid var(--kplant-line);
+}
+
+.kplant-bottom-bar a {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	height: var(--kplant-bottom-h);
+	padding: 0 4px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: center;
+	color: var(--kplant-navy);
+	text-decoration: none;
+}
+
+.kplant-bottom-bar a.is-call {
+	background: var(--kplant-navy);
+	color: #fff;
+}
+
+.kplant-bottom-bar .kplant-icon {
+	width: 22px;
+	height: 22px;
+}
+
+@media (min-width: 1280px) {
+	.kplant-bottom-bar {
+		display: none;
+	}
+}
+
+.kplant-quick-bar {
+	display: none;
+}
+
+@media (min-width: 1280px) {
+	.kplant-quick-bar {
+		display: block;
+		position: fixed;
+		right: 16px;
+		top: 50%;
+		z-index: 70;
+		transform: translateY(-50%);
+	}
+
+	.kplant-quick-bar ul {
+		display: grid;
+		gap: 10px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.kplant-quick-bar li {
+		margin: 0;
+	}
+
+	.kplant-quick-bar a {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 2px;
+		width: 56px;
+		height: 56px;
+		border: 1px solid var(--kplant-line);
+		border-radius: 50%;
+		background: #fff;
+		box-shadow: 0 6px 16px rgba(21, 59, 122, 0.14);
+		color: var(--kplant-navy);
+		font-size: 0.65625rem;
+		font-weight: 700;
+		line-height: 1.1;
+		text-decoration: none;
+	}
+
+	.kplant-quick-bar a:hover {
+		background: var(--kplant-tint);
+	}
+
+	.kplant-quick-bar a.is-top {
+		background: var(--kplant-navy);
+		border-color: var(--kplant-navy);
+		color: #fff;
+	}
+
+	.kplant-quick-bar .kplant-icon {
+		width: 20px;
+		height: 20px;
+	}
+
+	/* 유튜브·블로그 공식 로고(2026-11-23) — 색·모양 그대로, 크기만. */
+	.kplant-quick-bar .kplant-logo {
+		display: block;
+		width: 22px;
+		height: 22px;
+	}
+}
+
+/* 낮은 창 — 퀵바 최대 8칸(바로가기 3 + 전화·진료시간·유튜브·블로그·맨 위로)이 1440×500 에서도 화면 안에 들어가게 단추를 줄인다
+   (8×48 + 7×6 = 426px, 2026-11-23 Codex P1 — 시험 tests/e2e/consult.spec.ts). */
+@media (min-width: 1280px) and (max-height: 640px) {
+	.kplant-quick-bar ul {
+		gap: 6px;
+	}
+
+	.kplant-quick-bar a {
+		width: 48px;
+		height: 48px;
+		font-size: 0.625rem;
+	}
+
+	.kplant-quick-bar .kplant-icon {
+		width: 18px;
+		height: 18px;
+	}
+
+	.kplant-quick-bar .kplant-logo {
+		width: 20px;
+		height: 20px;
+	}
+}
+
+/* ── 바닥글 ───────────────────────────────────────── */
+
+.kplant-footer {
+	background: var(--kplant-navy);
+	color: #fff;
+	padding: 48px 0 32px;
+}
+
+.kplant-footer__inner {
+	display: grid;
+	gap: 32px;
+	max-width: var(--kplant-header-max);
+	margin: 0 auto;
+	padding: 0 var(--kplant-gutter);
+}
+
+.kplant-footer a {
+	color: var(--kplant-on-navy);
+	text-decoration: none;
+}
+
+.kplant-footer a:hover {
+	color: #fff;
+	text-decoration: underline;
+}
+
+.kplant-footer-nav__cols {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 28px 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 768px) {
+	.kplant-footer-nav__cols {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1200px) {
+	.kplant-footer-nav__cols {
+		grid-template-columns: repeat(8, minmax(0, 1fr));
+	}
+}
+
+.kplant-footer-nav__col {
+	margin: 0;
+}
+
+.kplant-footer .kplant-footer-nav__hub {
+	font-size: 0.9375rem;
+	font-weight: 700;
+	color: #fff;
+}
+
+.kplant-footer-nav__sub {
+	display: grid;
+	gap: 6px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.84375rem;
+	line-height: 1.45;
+}
+
+.kplant-footer-nav__local,
+.kplant-footer-nav__legal {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 20px;
+	margin: 28px 0 0;
+	padding: 18px 0 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.2);
+	list-style: none;
+	font-size: 0.84375rem;
+}
+
+.kplant-footer-nav__legal {
+	margin-top: 12px;
+	padding-top: 0;
+	border-top: 0;
+}
+
+.kplant-footer .kplant-footer-nav__legal a {
+	font-weight: 400;
+	color: var(--kplant-on-navy);
+}
+
+/* 개인정보처리방침만 굵게·흰색 — 다른 법적 링크와 구분(시행령 제31조 제2항, 2026-11-25). */
+.kplant-footer .kplant-footer-nav__legal a.kplant-footer-nav__privacy {
+	font-weight: 700;
+	color: #fff;
+}
+
+.kplant-clinic-info {
+	padding-top: 24px;
+	border-top: 1px solid rgba(255, 255, 255, 0.2);
+	color: var(--kplant-on-navy);
+	font-size: 0.84375rem;
+	line-height: 1.6;
+}
+
+.kplant-clinic-info__name {
+	margin: 0 0 8px;
+	font-size: 1rem;
+	font-weight: 700;
+	color: #fff;
+}
+
+.kplant-clinic-info dl {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 20px;
+	margin: 0;
+}
+
+.kplant-clinic-info dl > div {
+	display: flex;
+	gap: 6px;
+}
+
+.kplant-clinic-info dt {
+	color: var(--kplant-on-navy-soft);
+}
+
+.kplant-clinic-info dd {
+	margin: 0;
+}
+
+.kplant-clinic-info__copy {
+	margin: 12px 0 0;
+	color: var(--kplant-on-navy-soft);
+}
+
+/* ── 홈 공통 구역 ─────────────────────────────────── */
+
+.kplant-section {
+	padding: 56px 0;
+}
+
+@media (min-width: 1024px) {
+	.kplant-section {
+		padding: 88px 0;
+	}
+}
+
+.kplant-section.is-tint {
+	background: var(--kplant-tint);
+}
+
+.kplant-section.is-ivory {
+	background: var(--kplant-ivory);
+}
+
+.kplant-section__inner {
+	max-width: var(--kplant-max);
+	margin: 0 auto;
+	padding: 0 var(--kplant-gutter);
+}
+
+body .kplant-section__inner > * {
+	margin-block-start: 0;
+}
+
+.kplant-section__inner > h2 {
+	margin: 0 0 24px;
+}
+
+.kplant-section__inner > h2::before,
+.kplant-sec > h2::before,
+.kplant-related > h2::before,
+.kplant-sources > h2::before {
+	content: "";
+	display: block;
+	width: 28px;
+	height: 4px;
+	margin-bottom: 12px;
+	border-radius: 2px;
+	background: var(--kplant-sky);
+}
+
+.kplant-section__lead {
+	margin: -12px 0 24px;
+	color: var(--kplant-muted);
+}
+
+/* 히어로 */
+.kplant-section.kplant-home-hero {
+	padding: 0;
+	background: linear-gradient(180deg, var(--kplant-ivory) 0%, #fff 100%);
+}
+
+.kplant-hero {
+	display: grid;
+	gap: 24px;
+	max-width: var(--kplant-max);
+	margin: 0 auto;
+	padding: 0 var(--kplant-gutter) 48px;
+}
+
+.kplant-hero__media {
+	order: -1;
+	margin: 0 calc(-1 * var(--kplant-gutter)) !important;
+}
+
+.kplant-hero__media img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+}
+
+.kplant-hero__title {
+	margin: 8px 0 12px !important;
+	font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+	letter-spacing: -0.02em;
+	color: var(--kplant-navy);
+}
+
+/* 병원 정의 한 문장(수정 2) — H1 바로 다음, 캐치프레이즈 위 */
+.kplant-hero__definition {
+	margin: 0 0 10px !important;
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.6;
+	color: var(--kplant-navy);
+}
+
+.kplant-hero__lead {
+	margin: 0 0 20px !important;
+	font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+	font-weight: 500;
+	color: var(--kplant-ink);
+}
+
+.kplant-hero__facts {
+	display: grid;
+	gap: 8px;
+	margin: 0 0 28px !important;
+}
+
+.kplant-hero__facts > p {
+	position: relative;
+	margin: 0 !important;
+	padding-left: 26px;
+	font-size: 0.96875rem;
+	color: var(--kplant-ink);
+}
+
+.kplant-hero__facts > p::before {
+	content: "";
+	position: absolute;
+	left: 2px;
+	top: 0.5em;
+	width: 14px;
+	height: 8px;
+	border-left: 2.5px solid var(--kplant-sky);
+	border-bottom: 2.5px solid var(--kplant-sky);
+	transform: rotate(-45deg);
+}
+
+.kplant-hero__facts .kplant-topbar__note::before {
+	content: "";
+	margin: 0;
+}
+
+.kplant-cta--hero .kplant-cta__buttons {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.kplant-cta--hero .kplant-cta__buttons > :first-child {
+	grid-column: 1 / -1;
+}
+
+@media (min-width: 600px) {
+	.kplant-cta--hero .kplant-cta__buttons {
+		display: flex;
+		flex-wrap: wrap;
+	}
+}
+
+@media (min-width: 1024px) {
+	.kplant-hero {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		align-items: center;
+		gap: 48px;
+		padding-top: 56px;
+		padding-bottom: 72px;
+	}
+
+	.kplant-hero__media {
+		order: 0;
+		margin: 0 !important;
+	}
+
+	.kplant-hero__media img {
+		aspect-ratio: 3 / 2;
+		border-radius: 24px;
+		box-shadow: var(--kplant-shadow);
+	}
+}
+
+/* 보호자 고민 6칸 */
+.kplant-concerns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 640px) {
+	.kplant-concerns {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1024px) {
+	.kplant-concerns {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
+	}
+}
+
+.kplant-concerns > li {
+	margin: 0;
+}
+
+/* 수정 1차(병원 의견 2026-11-19): 성장·성조숙증 타일을 첫 줄 전체 폭·큰 글씨로. */
+.kplant-concerns > li.is-featured {
+	grid-column: 1 / -1;
+}
+
+.kplant-concerns > li.is-featured .kplant-concern {
+	grid-template-columns: 64px minmax(0, 1fr) 20px;
+	padding: 22px 24px;
+	border-color: rgba(0, 159, 227, 0.45);
+	background: var(--kplant-tint);
+}
+
+.kplant-concerns > li.is-featured .kplant-concern__icon {
+	width: 64px;
+	height: 64px;
+	background: #fff;
+}
+
+.kplant-concerns > li.is-featured .kplant-concern__icon .kplant-icon {
+	width: 34px;
+	height: 34px;
+}
+
+.kplant-concerns > li.is-featured .kplant-concern__label {
+	font-size: 1.375rem;
+}
+
+.kplant-concerns > li.is-featured .kplant-concern__line {
+	font-size: 0.9375rem;
+	color: var(--kplant-ink);
+}
+
+/* 2열(640~1023px)에서 강조 칸 뒤 3칸이면 마지막 칸을 한 줄 전체로(빈 칸 없이). */
+@media (min-width: 640px) and (max-width: 1023px) {
+	.kplant-concerns > li.is-featured ~ li:last-child:nth-child(even) {
+		grid-column: 1 / -1;
+	}
+}
+
+.kplant-concern {
+	display: grid;
+	grid-template-columns: 52px minmax(0, 1fr) 20px;
+	grid-template-areas:
+		"icon label chev"
+		"icon line chev";
+	align-items: center;
+	column-gap: 14px;
+	row-gap: 2px;
+	height: 100%;
+	padding: 18px;
+	border: 1px solid var(--kplant-line);
+	border-radius: var(--kplant-radius);
+	background: #fff;
+	color: var(--kplant-ink);
+	text-decoration: none;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.kplant-concern:hover {
+	border-color: var(--kplant-navy);
+	box-shadow: var(--kplant-shadow);
+}
+
+.kplant-concern__icon {
+	grid-area: icon;
+	display: grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	border-radius: 14px;
+	background: var(--kplant-tint);
+	color: var(--kplant-navy);
+}
+
+.kplant-concern__icon .kplant-icon {
+	width: 28px;
+	height: 28px;
+}
+
+.kplant-concern__label {
+	grid-area: label;
+	font-size: 1.0625rem;
+	font-weight: 700;
+	color: var(--kplant-navy);
+}
+
+.kplant-concern__line {
+	grid-area: line;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: var(--kplant-muted);
+}
+
+.kplant-concern > .kplant-icon--chevron {
+	grid-area: chev;
+	color: var(--kplant-line-strong);
+}
+
+/* 오늘 진료·진료시간 */
+.kplant-hours-grid {
+	display: grid;
+	gap: 20px;
+}
+
+@media (min-width: 900px) {
+	.kplant-hours-grid {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+		align-items: start;
+	}
+}
+
+body .kplant-hours-grid > *,
+body .kplant-hours-today > * {
+	margin-block-start: 0;
+}
+
+.kplant-hours-today {
+	padding: 24px;
+	border: 1px solid #cdebf8;
+	border-radius: 20px;
+	background: #fff;
+}
+
+.kplant-hours-today .kplant-today-bar p {
+	margin: 6px 0 18px;
+	font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+	font-weight: 800;
+	line-height: 1.4;
+	color: var(--kplant-navy);
+}
+
+.kplant-cta--inline .kplant-cta__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.kplant-cta--inline .kplant-btn {
+	min-height: 44px;
+	padding: 8px 16px;
+	font-size: 0.9375rem;
+}
+
+.kplant-hours-table,
+.kplant-hours-exceptions {
+	width: 100%;
+	border-collapse: collapse;
+	background: #fff;
+	font-size: 1rem;
+}
+
+.kplant-hours-table caption,
+.kplant-hours-exceptions caption {
+	padding: 0 0 10px;
+	text-align: left;
+	font-weight: 700;
+	color: var(--kplant-navy);
+}
+
+.kplant-hours-table th,
+.kplant-hours-table td,
+.kplant-hours-exceptions th,
+.kplant-hours-exceptions td {
+	padding: 14px 16px;
+	border: 0;
+	border-bottom: 1px solid var(--kplant-line);
+	text-align: left;
+	vertical-align: top;
+}
+
+.kplant-hours-table th,
+.kplant-hours-exceptions th {
+	width: 38%;
+	font-weight: 700;
+	color: var(--kplant-navy);
+	background: #fbfdfe;
+}
+
+.kplant-hours-exceptions {
+	margin-top: 16px;
+}
+
+.wp-block-kplant-hours-table {
+	border-radius: 16px;
+	overflow: hidden;
+}
+
+/* 의료진 */
+.kplant-doctor {
+	display: grid;
+	gap: 24px;
+	align-items: center;
+}
+
+@media (min-width: 768px) {
+	.kplant-doctor {
+		grid-template-columns: 280px minmax(0, 1fr);
+		gap: 40px;
+	}
+}
+
+body .kplant-doctor > *,
+body .kplant-doctor__text > * {
+	margin-block-start: 0;
+}
+
+.kplant-doctor__photo {
+	margin: 0;
+	max-width: 240px;
+}
+
+@media (min-width: 768px) {
+	.kplant-doctor__photo {
+		max-width: none;
+	}
+}
+
+.kplant-doctor__photo img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	object-position: top;
+	border-radius: 20px;
+	background: var(--kplant-ivory);
+}
+
+.kplant-doctor__role {
+	margin: 0;
+	font-weight: 700;
+	color: var(--kplant-sky-ink);
+}
+
+.kplant-doctor__name {
+	margin: 4px 0 14px !important;
+	font-size: 1.75rem;
+}
+
+.kplant-doctor__creds {
+	margin: 0;
+	padding-left: 1.2em;
+}
+
+.kplant-doctor-cards {
+	display: grid;
+	gap: 40px;
+	margin-block: 40px !important;
+}
+
+.kplant-doctor-cards .kplant-doctor__photo {
+	max-width: 500px;
+}
+
+.kplant-doctor-cards .kplant-doctor__photo img {
+	height: auto;
+	aspect-ratio: auto;
+}
+
+.kplant-doctor-cards .kplant-doctor--no-photo {
+	display: block;
+}
+
+.kplant-doctor-cards .kplant-doctor__text {
+	word-break: keep-all;
+	overflow-wrap: anywhere;
+}
+
+.kplant-doctor-cards .kplant-doctor__name {
+	text-wrap: balance;
+}
+
+/* 클리닉 카드 */
+.kplant-clinic-cards {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 768px) {
+	.kplant-clinic-cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1024px) {
+	.kplant-clinic-cards {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.kplant-clinic-card {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+	padding: 24px;
+	border: 1px solid var(--kplant-line);
+	border-radius: 20px;
+	background: #fff;
+}
+
+.kplant-clinic-card__title {
+	margin: 0;
+	font-size: 1.25rem;
+}
+
+.kplant-clinic-card__title a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	min-height: 44px;
+	color: var(--kplant-navy);
+	text-decoration: none;
+}
+
+.kplant-clinic-card__title a:hover {
+	text-decoration: underline;
+}
+
+.kplant-clinic-card__line {
+	margin: 0;
+	font-size: 0.9375rem;
+	line-height: 1.6;
+	color: var(--kplant-muted);
+}
+
+.kplant-clinic-card__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: auto 0 0;
+	padding: 14px 0 0;
+	border-top: 1px dashed var(--kplant-line);
+	list-style: none;
+}
+
+.kplant-clinic-card__links li {
+	margin: 0;
+}
+
+.kplant-clinic-card__links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 8px 14px;
+	border-radius: 999px;
+	background: var(--kplant-tint);
+	font-size: 0.84375rem;
+	color: var(--kplant-navy);
+	text-decoration: none;
+}
+
+.kplant-clinic-card__links a:hover {
+	text-decoration: underline;
+}
+
+/* 원내 사진 — 가로 스크롤은 목록 상자 안에서만(페이지 가로 넘침 없음) */
+.kplant-tour {
+	display: flex;
+	gap: 12px;
+	margin: 0 calc(-1 * var(--kplant-gutter));
+	padding: 0 var(--kplant-gutter) 8px;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: thin;
+}
+
+.kplant-tour > .kplant-tour__item {
+	flex: 0 0 68%;
+	max-width: 280px;
+	margin: 0;
+	scroll-snap-align: start;
+}
+
+.kplant-tour__item img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	border-radius: var(--kplant-radius);
+}
+
+@media (min-width: 1024px) {
+	.kplant-tour {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 16px;
+		margin: 0;
+		padding: 0;
+		overflow: visible;
+	}
+
+	.kplant-tour > .kplant-tour__item {
+		max-width: none;
+	}
+}
+
+/* 소식 보드 */
+.kplant-board {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 20px;
+}
+
+@media (min-width: 768px) {
+	.kplant-board {
+		grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+	}
+}
+
+.kplant-board__col {
+	min-width: 0;
+	padding: 24px;
+	border: 1px solid var(--kplant-line);
+	border-radius: 20px;
+	background: #fff;
+}
+
+.kplant-board__title {
+	margin: 0 0 6px;
+	font-size: 1.125rem;
+}
+
+.kplant-board ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kplant-board li {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+	margin: 0;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--kplant-line);
+}
+
+.kplant-board li a {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--kplant-ink);
+	text-decoration: none;
+}
+
+.kplant-board li a:hover {
+	text-decoration: underline;
+}
+
+.kplant-board time {
+	flex: none;
+	font-size: 0.875rem;
+	color: var(--kplant-muted);
+}
+
+.kplant-board__more {
+	display: inline-flex;
+	align-items: center;
+	margin-top: 14px;
+	font-size: 0.875rem;
+	font-weight: 700;
+	color: var(--kplant-sky-ink);
+	text-decoration: none;
+}
+
+/* 오시는 길 */
+.kplant-location dl {
+	margin: 0;
+	border-top: 1px solid var(--kplant-line);
+}
+
+.kplant-location dl > div {
+	display: grid;
+	grid-template-columns: 96px minmax(0, 1fr);
+	gap: 12px;
+	padding: 16px 0;
+	border-bottom: 1px solid var(--kplant-line);
+}
+
+.kplant-location dt {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 700;
+	color: var(--kplant-navy);
+}
+
+.kplant-location dt .kplant-icon {
+	width: 20px;
+	height: 20px;
+	color: var(--kplant-sky-ink);
+}
+
+.kplant-location dd {
+	margin: 0;
+}
+
+.kplant-location__maps {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 20px 0 0;
+}
+
+.kplant-location__maps .kplant-btn {
+	min-height: 44px;
+	font-size: 0.9375rem;
+}
+
+/* ── 하위 페이지 틀(서브 비주얼 → 브레드크럼 → 형제 탭 → 본문 → 이전/다음) ─── */
+
+.kplant-subvisual {
+	background-color: var(--kplant-navy);
+	background-image: radial-gradient(circle at 88% 30%, rgba(0, 159, 227, 0.38) 0, rgba(0, 159, 227, 0) 38%);
+	color: #fff;
+}
+
+.kplant-subvisual__inner {
+	display: flex;
+	align-items: center;
+	min-height: 120px;
+	max-width: var(--kplant-max);
+	margin: 0 auto;
+	padding: 28px var(--kplant-gutter);
+}
+
+@media (min-width: 1024px) {
+	.kplant-subvisual__inner {
+		min-height: 180px;
+	}
+}
+
+.kplant-subvisual__title {
+	margin: 0;
+	font-size: clamp(1.375rem, 1rem + 1.6vw, 2.125rem);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	color: #fff;
+}
+
+.kplant-pagehead {
+	max-width: var(--kplant-max);
+	margin: 0 auto;
+	padding: 0 var(--kplant-gutter);
+}
+
+body .kplant-pagehead > * {
+	margin-block-start: 0;
+}
+
+.kplant-breadcrumb ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 0;
+	margin: 0;
+	padding: 14px 0;
+	list-style: none;
+	font-size: 0.84375rem;
+	color: var(--kplant-muted);
+}
+
+.kplant-breadcrumb li {
+	margin: 0;
+}
+
+.kplant-breadcrumb li + li::before {
+	content: "›";
+	margin: 0 8px;
+	color: var(--kplant-line-strong);
+}
+
+.kplant-breadcrumb a {
+	color: var(--kplant-muted);
+	text-decoration: none;
+}
+
+.kplant-breadcrumb a:hover {
+	text-decoration: underline;
+}
+
+.kplant-breadcrumb [aria-current] {
+	font-weight: 700;
+	color: var(--kplant-ink);
+}
+
+.kplant-tabs {
+	margin: 0 calc(-1 * var(--kplant-gutter));
+	border-bottom: 1px solid var(--kplant-line);
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.kplant-tabs::-webkit-scrollbar {
+	display: none;
+}
+
+.kplant-tabs ul {
+	display: flex;
+	gap: 2px;
+	min-width: max-content;
+	margin: 0;
+	padding: 0 var(--kplant-gutter);
+	list-style: none;
+}
+
+.kplant-tabs li {
+	margin: 0;
+}
+
+.kplant-tabs a {
+	display: block;
+	padding: 12px 14px 11px;
+	border-bottom: 3px solid transparent;
+	font-size: 0.9375rem;
+	white-space: nowrap;
+	color: var(--kplant-muted);
+	text-decoration: none;
+}
+
+.kplant-tabs a:hover {
+	color: var(--kplant-navy);
+}
+
+/* 넓은 화면에서는 형제가 많아도(성장 7개) 잘리지 않게 줄바꿈, 좁은 화면은 탭 줄 안에서만 가로 스크롤. */
+@media (min-width: 1024px) {
+	.kplant-tabs {
+		overflow-x: visible;
+	}
+
+	.kplant-tabs ul {
+		flex-wrap: wrap;
+		min-width: 0;
+	}
+}
+
+.kplant-tabs a[aria-current] {
+	border-bottom-color: var(--kplant-sky);
+	font-weight: 700;
+	color: var(--kplant-navy);
+}
+
+.kplant-article {
+	padding: 28px var(--kplant-gutter) 72px;
+}
+
+.kplant-page-title,
+.kplant-t2__title,
+.kplant-t3__title,
+.kplant-t5__title,
+.kplant-post__title,
+.kplant-board__heading {
+	/* 위아래만 — 좌우는 본문 폭 가운데 정렬(constrained 레이아웃의 auto 여백)을 그대로 둔다(템플릿이 그리는 제목이 본문 폭 밖으로 나가지 않게, Task 8). */
+	margin-top: 8px !important;
+	margin-bottom: 20px !important;
+	font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+	letter-spacing: -0.02em;
+}
+
+/* 핵심 답변 상자(리베리 답변 상자 구성 — 왼쪽 띠 4px + 옅은 바탕) */
+.kplant-answer {
+	margin-top: 0;
+	padding: 24px 24px 20px 26px;
+	border-left: 4px solid var(--kplant-sky);
+	border-radius: 0 var(--kplant-radius) var(--kplant-radius) 0;
+	background: var(--kplant-tint);
+}
+
+body .kplant-answer > * {
+	margin-block-start: 0;
+}
+
+.kplant-answer > p {
+	margin: 0 0 var(--kplant-flow-sm);
+	font-size: 1.0625rem;
+	line-height: var(--kplant-lh-body);
+}
+
+.kplant-answer .kplant-answer__label {
+	margin-bottom: 8px;
+	font-size: 0.8125rem;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	color: var(--kplant-navy);
+}
+
+.kplant-review-badge {
+	margin: 12px 0 0 !important;
+	font-size: 0.8125rem;
+	color: var(--kplant-muted);
+}
+
+/* T4·T5 검토 배지(본문 맨 위 — 제목·기준일 바로 아래, Task 8 수정 1 F1): 아래 표·사진과 간격 */
+.kplant-t4 > .kplant-review-badge,
+.kplant-t5 > .kplant-review-badge {
+	margin-bottom: 20px !important;
+}
+
+.kplant-sec {
+	margin-top: 52px !important;
+}
+
+body .kplant-sec > * {
+	margin-block-start: 0;
+}
+
+.kplant-sec > h2,
+.kplant-related > h2,
+.kplant-sources > h2 {
+	margin: 0 0 16px;
+}
+
+.kplant-sec > p {
+	margin: 0 0 var(--kplant-flow);
+	line-height: var(--kplant-lh-body);
+}
+
+.kplant-sec > h3 {
+	margin: 20px 0 10px;
+	font-size: 1.0625rem;
+}
+
+.kplant-sec-process ol {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: kplant-step;
+}
+
+.kplant-sec-process li {
+	position: relative;
+	margin: 0;
+	padding: 14px 16px 14px 58px;
+	border-radius: 14px;
+	background: var(--kplant-ivory);
+	counter-increment: kplant-step;
+}
+
+.kplant-sec-process li::before {
+	content: counter(kplant-step);
+	position: absolute;
+	left: 16px;
+	top: 12px;
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background: var(--kplant-navy);
+	font-size: 0.875rem;
+	font-weight: 700;
+	color: #fff;
+}
+
+.kplant-sec-audience ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kplant-sec-audience li {
+	margin: 0;
+	padding: 6px 14px;
+	border: 1px solid var(--kplant-line);
+	border-radius: 999px;
+	background: var(--kplant-ivory);
+	font-size: 0.9375rem;
+}
+
+/* 표 — 좁은 화면에서는 표 상자 안에서만 가로 스크롤 */
+.kplant-table {
+	margin: 0;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.kplant-table table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.96875rem;
+	line-height: 1.55;
+}
+
+.kplant-sec-compare .kplant-table table {
+	min-width: 520px;
+}
+
+.kplant-table th,
+.kplant-table td {
+	padding: 12px 14px;
+	border: 0;
+	border-bottom: 1px solid var(--kplant-line);
+	text-align: left;
+	vertical-align: top;
+}
+
+.kplant-table thead th {
+	border-bottom: 2px solid var(--kplant-navy);
+	background: var(--kplant-tint);
+	font-weight: 700;
+	color: var(--kplant-navy);
+}
+
+.kplant-table tbody td:first-child,
+.kplant-table tbody th[scope="row"] {
+	font-weight: 700;
+	color: var(--kplant-navy);
+	white-space: nowrap;
+}
+
+.kplant-sec-info .kplant-table tbody td:first-child {
+	width: 32%;
+	background: var(--kplant-ivory);
+}
+
+.kplant-table figcaption {
+	margin-top: 8px;
+	font-size: 0.8125rem;
+	color: var(--kplant-muted);
+}
+
+/* 비교 표 아래 원문 안내 줄(수정 1 R06 — 묶음 안내·비급여 항목은 특정 검사 열에 확정하지 않는다) */
+.kplant-table-note {
+	margin: 10px 0 0;
+	padding: 12px 16px;
+	border-radius: 12px;
+	background: var(--kplant-ivory);
+	font-size: 0.9375rem;
+	line-height: 1.6;
+	color: var(--kplant-ink);
+}
+
+.kplant-table-note + .kplant-table-note {
+	margin-top: 8px;
+}
+
+/* FAQ 아코디언(수정 1 R05) — <details>/<summary>, 자바스크립트 없이 열고 닫힘. 첫 질문만 펼침, 답은 접혀 있어도 HTML 에(화면 FAQ = FAQPage 같은 원본) */
+#rank-math-faq .rank-math-list {
+	display: grid;
+	gap: 10px;
+}
+
+.kplant-faq {
+	margin: 0;
+	border: 1px solid var(--kplant-line);
+	border-radius: 14px;
+	background: #fff;
+}
+
+.kplant-faq[open] {
+	border-color: rgba(0, 159, 227, 0.45);
+}
+
+.kplant-faq__summary {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 44px;
+	padding: 14px 20px;
+	border-radius: 14px;
+	cursor: pointer;
+	list-style: none;
+}
+
+.kplant-faq__summary::-webkit-details-marker {
+	display: none;
+}
+
+/* 펼침 표시 — 아래 화살표(펼치면 위로) */
+.kplant-faq__summary::after {
+	content: "";
+	flex: none;
+	width: 9px;
+	height: 9px;
+	margin: 0 4px 4px auto;
+	border-right: 2px solid var(--kplant-navy);
+	border-bottom: 2px solid var(--kplant-navy);
+	transform: rotate(45deg);
+}
+
+.kplant-faq[open] > .kplant-faq__summary::after {
+	margin-bottom: -4px;
+	transform: rotate(-135deg);
+}
+
+.kplant-faq__summary:focus-visible {
+	outline: 3px solid var(--kplant-sky-ink);
+	outline-offset: 2px;
+}
+
+.kplant-faq .rank-math-question {
+	display: flex;
+	gap: 10px;
+	margin: 0;
+	font-size: 1.0625rem;
+	line-height: 1.5;
+	color: var(--kplant-navy);
+}
+
+.kplant-faq .rank-math-question::before {
+	content: "Q";
+	flex: none;
+	font-weight: 800;
+	color: var(--kplant-sky-ink);
+}
+
+.kplant-faq .rank-math-answer {
+	padding: 0 20px 16px 44px;
+	color: var(--kplant-ink);
+}
+
+.kplant-faq .rank-math-answer p {
+	margin: 0 0 var(--kplant-flow-sm);
+	line-height: var(--kplant-lh-body);
+}
+
+.kplant-faq .rank-math-answer p:last-child {
+	margin-bottom: 0;
+}
+
+/* 홈 FAQ 답 끝 관련 페이지 링크(수정 2) — 누르는 높이 44px */
+.kplant-faq__more {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-weight: 600;
+	color: var(--kplant-sky-ink);
+}
+
+/* 관련 · 예약 띠 · 출처 · 이전/다음 */
+.kplant-related {
+	margin-top: 52px !important;
+}
+
+.kplant-related ul {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kplant-related li {
+	margin: 0;
+}
+
+.kplant-related a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 14px 18px;
+	border: 1px solid var(--kplant-line);
+	border-radius: 12px;
+	font-weight: 700;
+	color: var(--kplant-navy);
+	text-decoration: none;
+}
+
+.kplant-related a:hover {
+	border-color: var(--kplant-navy);
+}
+
+.kplant-cta--band {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-top: 52px !important;
+	padding: 26px 24px;
+	border-radius: 20px;
+	background: var(--kplant-navy);
+	color: #fff;
+}
+
+.kplant-cta__lead {
+	margin: 0;
+	font-size: 1.25rem;
+	font-weight: 800;
+}
+
+.kplant-cta--band .kplant-cta__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.kplant-cta--band .kplant-btn--primary {
+	background: #fff;
+	color: var(--kplant-navy);
+}
+
+.kplant-cta--band .kplant-btn--primary:hover {
+	background: var(--kplant-tint);
+}
+
+.kplant-cta--band .kplant-btn--line {
+	background: transparent;
+	color: #fff;
+	border-color: rgba(255, 255, 255, 0.75);
+}
+
+.kplant-cta--band .kplant-btn--line:hover {
+	background: rgba(255, 255, 255, 0.12);
+	color: #fff;
+}
+
+.kplant-sources {
+	margin-top: 40px !important;
+	font-size: 0.875rem;
+	color: var(--kplant-muted);
+}
+
+.kplant-sources ol {
+	padding-left: 1.4em;
+}
+
+.kplant-prevnext {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 48px !important;
+	padding-top: 24px;
+	border-top: 1px solid var(--kplant-line);
+}
+
+.kplant-prevnext a {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	padding: 12px 16px;
+	border: 1px solid var(--kplant-line);
+	border-radius: 16px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--kplant-navy);
+	text-decoration: none;
+}
+
+.kplant-prevnext a:hover {
+	border-color: var(--kplant-navy);
+	background: var(--kplant-tint);
+}
+
+.kplant-prevnext small {
+	display: block;
+	font-size: 0.75rem;
+	font-weight: 400;
+	color: var(--kplant-muted);
+}
+
+.kplant-prevnext__next {
+	grid-column: 2;
+	justify-content: flex-end;
+	text-align: right;
+}
+
+/* ── Task 8: T3 질문형 가이드 ─────────────────────────── */
+
+/* 첫 문단 직답 — T2 핵심 답변 상자와 같은 띠, 라벨 없이 직답이 첫 글자 */
+.kplant-t3__answer .kplant-t3__lead {
+	margin: 0;
+	font-size: 1.125rem;
+	font-weight: 700;
+	line-height: 1.7;
+	color: var(--kplant-ink);
+}
+
+/* 목차(h2 3개 이상 — 같은 페이지 앵커, 자바스크립트 없음) */
+.kplant-toc {
+	margin-top: 28px !important;
+	padding: 18px 20px;
+	border: 1px solid var(--kplant-line);
+	border-radius: var(--kplant-radius);
+	background: #fff;
+}
+
+.kplant-toc__title {
+	margin: 0 0 8px !important;
+	font-size: 0.8125rem;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	color: var(--kplant-navy);
+}
+
+.kplant-toc ol {
+	display: grid;
+	gap: 2px;
+	margin: 0;
+	padding-left: 1.4em;
+}
+
+.kplant-toc li {
+	margin: 0;
+}
+
+.kplant-toc a {
+	display: inline-block;
+	padding: 6px 0;
+	color: var(--kplant-navy);
+	text-decoration: underline;
+	text-decoration-color: var(--kplant-sky);
+	text-underline-offset: 4px;
+}
+
+/* 앵커로 건너갔을 때 고정 머리에 제목이 가리지 않게 */
+.kplant-t3 h2[id] {
+	scroll-margin-top: calc(var(--kplant-header-h) + var(--kplant-topbar-h) + 16px);
+}
+
+/* "이럴 땐 바로 병원" 상자 */
+.kplant-urgent {
+	padding: 22px 22px 18px;
+	border: 2px solid var(--kplant-navy);
+	border-radius: var(--kplant-radius);
+	background: var(--kplant-ivory);
+}
+
+.kplant-urgent ul {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding-left: 1.2em;
+}
+
+.kplant-urgent li {
+	margin: 0;
+	font-weight: 600;
+	line-height: 1.6;
+}
+
+/* ── Task 8: T4 정보표 · T5 사실 표 ─────────────────────── */
+
+.kplant-asof {
+	margin-top: -8px !important;
+	margin-bottom: 20px !important;
+	font-size: 0.875rem;
+	color: var(--kplant-muted);
+}
+
+/* 넓은 표 — 좁은 화면에서는 열을 눌러 담지 않고 표 상자 안에서만 가로 스크롤(페이지는 가로로 넘치지 않는다) */
+.kplant-table--wide table {
+	min-width: 560px;
+}
+
+.kplant-sec-table {
+	margin-top: 8px !important;
+}
+
+/* 사실·이력 표 첫 열 = 행 머리글 th scope="row"(Task 8 수정 1 F3) — 앞 모양(첫 칸 td) 그대로 */
+.kplant-sec-facts .kplant-table tbody th[scope="row"],
+.kplant-sec-career .kplant-table tbody th[scope="row"] {
+	width: 30%;
+	background: var(--kplant-ivory);
+}
+
+.kplant-t5__photo {
+	margin: 0 0 8px !important;
+}
+
+.kplant-t5__photo img {
+	display: block;
+	width: 100%;
+	max-width: 280px;
+	height: auto;
+	border-radius: var(--kplant-radius);
+}
+
+/* 원장 이력 네 칸(주요경력·학술활동·대외활동·출간 저서 — 대표 2026-11-26 "그림처럼 4칸", 옛 홈페이지 배치):
+   넓은 화면 2×2, 휴대폰은 한 줄씩 쌓는다. 칸 머리 = 남색 둥근 이름표(옛 홈페이지 모양). */
+.kplant-history {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+	margin-top: 24px !important;
+}
+
+@media (min-width: 768px) {
+	.kplant-history {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px 24px;
+	}
+}
+
+body .kplant-history > .kplant-history__group {
+	min-width: 0;
+	margin: 0 !important;
+	padding: 20px 20px 16px;
+	border: 1px solid var(--kplant-line);
+	border-radius: var(--kplant-radius);
+	background: #fff;
+}
+
+body .kplant-history__group > h3 {
+	display: inline-block;
+	margin: 0 0 12px !important;
+	padding: 4px 18px;
+	border-radius: 999px;
+	background: var(--kplant-navy);
+	color: #fff;
+	font-size: 1.0625rem;
+	line-height: var(--kplant-lh-tight);
+}
+
+body .kplant-history__group > ul {
+	margin: 0 !important;
+	padding-left: 1.2em;
+}
+
+.kplant-history__group li {
+	margin-top: 6px;
+	line-height: var(--kplant-lh-tight);
+	word-break: keep-all;
+	overflow-wrap: anywhere;
+}
+
+.kplant-history__group li::marker {
+	color: var(--kplant-navy);
+}
+
+/* 외부 프로필(템플릿 — 메타 sameAs) */
+.kplant-profiles {
+	margin-top: 52px !important;
+}
+
+.kplant-profiles > h2 {
+	margin: 0 0 16px;
+}
+
+.kplant-profiles ul {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kplant-profiles a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 44px;
+	overflow-wrap: anywhere;
+	color: var(--kplant-navy);
+	font-weight: 700;
+}
+
+/* ── Task 8: 허브 하위 카드 ─────────────────────────── */
+
+.kplant-child-list {
+	margin-top: 40px !important;
+}
+
+.kplant-child-list ul {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 768px) {
+	.kplant-child-list ul {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1024px) {
+	.kplant-child-list ul {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.kplant-child-list li {
+	margin: 0;
+}
+
+.kplant-child-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	height: 100%;
+	min-height: 64px;
+	padding: 18px 44px 18px 20px;
+	border: 1px solid var(--kplant-line);
+	border-radius: var(--kplant-radius);
+	background: #fff;
+	color: var(--kplant-ink);
+	text-decoration: none;
+}
+
+.kplant-child-card:hover {
+	border-color: var(--kplant-navy);
+	background: var(--kplant-tint);
+}
+
+.kplant-child-card__title {
+	font-weight: 800;
+	color: var(--kplant-navy);
+}
+
+.kplant-child-card__line {
+	font-size: 0.9375rem;
+	color: var(--kplant-muted);
+}
+
+.kplant-child-card svg {
+	position: absolute;
+	right: 16px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--kplant-navy);
+}
+
+/* ── Task 8: T6 게시판(글 상세·카테고리 목록) ─────────────── */
+
+.kplant-post-meta {
+	display: grid;
+	gap: 4px;
+	margin-top: -8px !important;
+	margin-bottom: 28px !important;
+	padding-bottom: 18px;
+	border-bottom: 1px solid var(--kplant-line);
+	font-size: 0.9375rem;
+	color: var(--kplant-muted);
+}
+
+.kplant-post-meta p {
+	margin: 0;
+}
+
+.kplant-post-meta__author a,
+.kplant-post-meta__source a {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 44px;
+	color: var(--kplant-navy);
+	font-weight: 700;
+}
+
+.kplant-board-list {
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+	border-top: 2px solid var(--kplant-navy);
+}
+
+.kplant-board-list > li {
+	margin: 0;
+	border-bottom: 1px solid var(--kplant-line);
+}
+
+.kplant-board-item {
+	display: grid;
+	gap: 4px;
+	padding: 18px 4px;
+}
+
+body .kplant-board-item > * {
+	margin-block-start: 0;
+}
+
+.kplant-board-item__title {
+	margin: 0;
+	font-size: 1.0625rem;
+	line-height: 1.5;
+}
+
+.kplant-board-item__title a {
+	color: var(--kplant-ink);
+	text-decoration: none;
+}
+
+.kplant-board-item__title a:hover {
+	color: var(--kplant-navy);
+	text-decoration: underline;
+}
+
+.kplant-board-item__date {
+	font-size: 0.875rem;
+	color: var(--kplant-muted);
+}
+
+.kplant-board-item__excerpt p {
+	margin: 0;
+	font-size: 0.9375rem;
+	color: var(--kplant-muted);
+}
+
+.kplant-board-pagination {
+	gap: 6px;
+	margin-top: 28px !important;
+}
+
+.kplant-board-pagination a,
+.kplant-board-pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0 10px;
+	border-radius: 12px;
+	color: var(--kplant-navy);
+	text-decoration: none;
+}
+
+.kplant-board-pagination .current {
+	background: var(--kplant-navy);
+	color: #fff;
+	font-weight: 700;
+}
+
+/* ── 움직임 줄이기 ─────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition: none !important;
+		animation: none !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* ── 상담·예약 안내(/consult/ — 템플릿 page-consult, 수정 1차) ───────────────── */
+
+.kplant-consult-guide {
+	margin-top: 8px !important;
+}
+
+.kplant-consult-guide__lead {
+	margin: 0 0 var(--kplant-flow);
+	font-size: 1.0625rem;
+	line-height: var(--kplant-lh-body);
+}
+
+.kplant-consult-guide__buttons {
+	display: grid;
+	gap: 10px;
+}
+
+@media (min-width: 600px) {
+	.kplant-consult-guide__buttons {
+		display: flex;
+		flex-wrap: wrap;
+	}
+}
+
+.kplant-consult-guide__note {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+	margin: 24px 0 0;
+	padding: 14px 16px;
+	border-radius: 12px;
+	background: var(--kplant-ivory);
+	color: var(--kplant-ink);
+	font-size: 0.9375rem;
+	line-height: var(--kplant-lh-tight);
+}
+
+.kplant-consult-guide__note .kplant-icon {
+	margin-top: 1px;
+	color: var(--kplant-navy);
+}
+
+/* ── 외국어 쪽 시제품(2026-11-26) — 언어 전환 단추·외국어 머리·번역 안내 ─────────────── */
+
+/* 언어 전환 단추 — <details>(자바스크립트 없음). 모바일: 드로어 단추 바로 왼쪽. PC(1200px~): 머리 격자 셋째 칸. */
+.kplant-lang {
+	position: relative;
+	flex: none;
+	margin-left: auto;
+}
+
+.kplant-lang > summary {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 44px;
+	padding: 0 12px;
+	border: 1px solid var(--kplant-line);
+	border-radius: 999px;
+	color: var(--kplant-navy);
+	font-size: 0.875rem;
+	font-weight: 700;
+	white-space: nowrap;
+	cursor: pointer;
+	list-style: none;
+}
+
+.kplant-lang > summary::-webkit-details-marker {
+	display: none;
+}
+
+.kplant-lang > summary:hover,
+.kplant-lang[open] > summary {
+	background: var(--kplant-tint);
+	border-color: var(--kplant-sky);
+}
+
+.kplant-lang__list {
+	position: absolute;
+	top: calc(100% + 8px);
+	right: 0;
+	z-index: 80;
+	min-width: 200px;
+	margin: 0;
+	padding: 6px;
+	list-style: none;
+	background: #fff;
+	border: 1px solid var(--kplant-line);
+	border-radius: 14px;
+	box-shadow: var(--kplant-shadow);
+}
+
+.kplant-lang__list li {
+	margin: 0;
+}
+
+.kplant-lang__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	padding: 0 12px;
+	border-radius: 10px;
+	color: var(--kplant-ink);
+	text-decoration: none;
+}
+
+a.kplant-lang__item:hover,
+a.kplant-lang__item:focus-visible {
+	background: var(--kplant-tint);
+	color: var(--kplant-navy);
+}
+
+.kplant-lang__item[aria-current] {
+	background: var(--kplant-tint);
+	color: var(--kplant-navy);
+	font-weight: 700;
+}
+
+.kplant-lang__code {
+	min-width: 3.2em;
+	font-size: 0.8125rem;
+	font-weight: 800;
+	color: var(--kplant-navy);
+}
+
+.kplant-lang__item.is-pending {
+	color: var(--kplant-muted);
+	cursor: default;
+}
+
+.kplant-lang__item.is-pending .kplant-lang__code {
+	color: var(--kplant-muted);
+}
+
+.kplant-lang__item small {
+	margin-left: auto;
+	font-size: 0.75rem;
+}
+
+@media (min-width: 1200px) {
+	/* 언어 단추가 있을 때만 셋째 칸(단추가 없는 사이트 — 언어 홈 미게시 — 는 머리 격자가 지금과 같다). */
+	.kplant-header:has(.kplant-lang) .kplant-header__inner {
+		grid-template-columns: var(--kplant-logo-w) minmax(0, 1fr) auto;
+	}
+
+	.kplant-lang {
+		margin-left: 0;
+	}
+
+	/* 메가메뉴 하위 열이 1차 줄과 같은 폭(셋째 칸 = 언어 단추 폭만큼 오른쪽을 비운다). */
+	.kplant-header:has(.kplant-lang) .kplant-mega__inner {
+		padding-right: calc(var(--kplant-gutter) + var(--kplant-lang-w, 88px) + 40px);
+	}
+
+	.kplant-header:has(.kplant-lang) .kplant-lang > summary {
+		min-width: var(--kplant-lang-w, 88px);
+		justify-content: center;
+	}
+}
+
+/* 외국어 쪽 머리 — 메뉴 몇 개(홈·진료시간)만, 왼쪽 정렬. */
+@media (min-width: 1200px) {
+	.kplant-gnb--lang .kplant-gnb__top {
+		column-gap: 8px;
+	}
+
+	.kplant-gnb--lang .kplant-gnb__hub {
+		padding: 0 14px;
+	}
+}
+
+.kplant-header--lang .kplant-drawer__panel::before {
+	content: attr(data-title);
+}
+
+/* 외국어 쪽 본문 */
+body .kplant-lang-page > * {
+	margin-block-start: 0;
+}
+
+.kplant-lang-title {
+	margin: 0 0 16px;
+	font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+	letter-spacing: -0.01em;
+	color: var(--kplant-navy);
+}
+
+.kplant-lang-lead {
+	max-width: 760px;
+	margin: 0 0 28px;
+	line-height: var(--kplant-lh-body);
+}
+
+.kplant-lang-hours h2 {
+	margin: 48px 0 20px;
+}
+
+.kplant-lang-care__list {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 768px) {
+	.kplant-lang-care__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.kplant-lang-care__list li {
+	padding: 16px 20px;
+	border: 1px solid var(--kplant-line);
+	border-radius: 12px;
+	background: #fff;
+	font-weight: 700;
+	color: var(--kplant-navy);
+}
+
+.kplant-lang-note {
+	padding: 0 0 56px;
+}
+
+.kplant-lang-note__inner {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+	max-width: var(--kplant-max);
+	margin: 0 auto;
+	padding: 14px var(--kplant-gutter);
+	color: var(--kplant-muted);
+	font-size: 0.875rem;
+	line-height: var(--kplant-lh-tight);
+}
+
+.kplant-lang-note__inner p {
+	margin: 0;
+}
+
+.kplant-lang-note__inner .kplant-icon {
+	flex: none;
+	margin-top: 1px;
+	color: var(--kplant-navy);
+}
+
+.kplant-lang-page :lang(en) {
+	word-break: normal;
+}
+
+/* 외국어 쪽 주소 아래 한국어 주소(택시·지도 앱에 그대로 보여 주는 용도) — 손 줄바꿈 대신 한 줄 블록. */
+.kplant-location__ko {
+	display: block;
+	color: var(--kplant-muted);
+}
+
+/* 외국어 쪽 본문(2026-11-26 — 영어·베트남어·중국어 10쪽): 글 구역·사실 목록·링크 줄·진료시간 요약·원천 표·사진 없는 의료진. */
+.kplant-lang-body .kplant-section__inner > h2 {
+	margin: 40px 0 16px;
+}
+
+.kplant-lang-body .kplant-section__inner > h3,
+.kplant-doctor__text > h3 {
+	margin: 24px 0 8px;
+	font-size: 1.0625rem;
+	color: var(--kplant-navy);
+}
+
+.kplant-lang-body .kplant-section__inner > p,
+.kplant-lang-body .kplant-section__inner > ul,
+.kplant-doctor__text > ul {
+	max-width: 760px;
+	margin: 0 0 var(--kplant-flow);
+	line-height: var(--kplant-lh-body);
+}
+
+.kplant-lang-facts {
+	display: grid;
+	gap: 8px;
+	padding: 0;
+	list-style: none;
+}
+
+.kplant-lang-facts li {
+	padding: 12px 16px;
+	border-left: 4px solid var(--kplant-sky);
+	border-radius: 0 12px 12px 0;
+	background: var(--kplant-tint);
+}
+
+.kplant-lang-links {
+	margin-top: 28px !important;
+	font-weight: 700;
+}
+
+.kplant-lang-links a {
+	color: var(--kplant-sky-ink);
+}
+
+.kplant-lang-summary {
+	margin: 0 0 16px !important;
+}
+
+.kplant-lang-summary .kplant-topbar__note {
+	color: var(--kplant-ink);
+}
+
+.kplant-hours-line {
+	margin: 0 0 12px;
+	font-weight: 700;
+	color: var(--kplant-navy);
+}
+
+.kplant-source-table {
+	margin: 0 0 16px;
+	overflow-x: auto;
+}
+
+.kplant-doctor--text {
+	display: block;
+	margin-top: 40px;
+	padding-top: 32px;
+	border-top: 1px solid var(--kplant-line);
+}
+
+.kplant-lang-body .kplant-doctor {
+	margin-top: 32px;
+}
+
+/* 외국어 쪽 원천 표가 아직 없을 때(한국어 쪽 게시 전) 안내 — I18n\Cells::pending(). */
+.kplant-source-pending {
+	margin: 0 0 16px;
+	padding: 14px 16px;
+	border-radius: 12px;
+	background: var(--kplant-ivory);
+	color: var(--kplant-ink);
+}
+
+/* 편집기 미리보기(kplant 자동 블록 — kplant-core EditorBlocks, 2026-11-27): 미리보기가 비는 쪽의 안내 글. 홈페이지에는 나오지 않는다. */
+.kplant-ssr-empty {
+	margin: 0;
+	padding: 8px 12px;
+	border: 1px dashed var(--kplant-line-strong);
+	border-radius: 8px;
+	color: var(--kplant-muted);
+	font-size: 0.8125rem;
+}

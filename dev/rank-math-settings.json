@@ -1,0 +1,19 @@
+{
+  "_설명": "Rank Math 1.0.282 설정 중 우리가 정하는 키만(Task 9). 로컬은 dev/blueprint.json 이 이 파일을 복사한 뒤 kplant_dev_rank_math_settings()(dev/mu-plugins/kplant-dev-seed.php)로 기존 값 위에 병합한다. 주의: Rank Math 관리 화면의 '설정 가져오기'는 묶음(general·titles·sitemap·modules)을 통째로 바꿔 쓴다(includes/modules/status/class-import-export-settings.php set_options — update_option) → 이 파일을 그대로 가져오면 나머지 기본값이 지워진다. 운영 적용(Task 14)은 같은 병합으로 한다. modules.on/off = 켤·끌 모듈, 나머지 묶음 = 바꿀 키만.",
+  "modules": {
+    "on": ["sitemap", "rich-snippet"],
+    "off": ["local-seo", "llms-txt"]
+  },
+  "general": {
+    "breadcrumbs": "on"
+  },
+  "titles": {
+    "homepage_title": "부모의 마음으로 미래의 건강과 꿈을 키웁니다 %sep% %sitename%"
+  },
+  "sitemap": {
+    "pt_page_sitemap": "on",
+    "pt_post_sitemap": "on",
+    "tax_category_sitemap": "on",
+    "authors_sitemap": "off"
+  }
+}

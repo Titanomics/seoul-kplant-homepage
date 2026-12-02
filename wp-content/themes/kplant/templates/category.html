@@ -1,0 +1,37 @@
+<!-- wp:template-part {"slug":"header","theme":"kplant","tagName":"header","className":"kplant-site-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"kplant-main kplant-page kplant-board-page","layout":{"type":"default"}} -->
+<main class="wp-block-group kplant-main kplant-page kplant-board-page"><!-- wp:kplant/sub-visual /-->
+
+<!-- wp:group {"tagName":"div","className":"kplant-pagehead","layout":{"type":"default"}} -->
+<div class="wp-block-group kplant-pagehead"><!-- wp:kplant/breadcrumb /-->
+
+<!-- wp:kplant/tabs /--></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"article","className":"kplant-article","layout":{"type":"constrained"}} -->
+<article class="wp-block-group kplant-article"><!-- wp:query-title {"type":"archive","showPrefix":false,"level":1,"className":"kplant-board__heading"} /-->
+
+<!-- wp:query {"queryId":1,"query":{"inherit":true},"className":"kplant-board-query"} -->
+<div class="wp-block-query kplant-board-query"><!-- wp:post-template {"className":"kplant-board-list"} -->
+<!-- wp:group {"className":"kplant-board-item","layout":{"type":"default"}} -->
+<div class="wp-block-group kplant-board-item"><!-- wp:post-title {"level":2,"isLink":true,"className":"kplant-board-item__title"} /-->
+
+<!-- wp:post-date {"format":"Y.m.d","className":"kplant-board-item__date"} /-->
+
+<!-- wp:post-excerpt {"moreText":"","excerptLength":40,"className":"kplant-board-item__excerpt"} /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"paginationArrow":"chevron","className":"kplant-board-pagination","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":"이전"} /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next {"label":"다음"} /-->
+<!-- /wp:query-pagination --></div>
+<!-- /wp:query --></article>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","theme":"kplant","tagName":"footer","className":"kplant-site-footer"} /-->

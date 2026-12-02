@@ -1,0 +1,845 @@
+{
+  "note": "pnpm column-sync:golden 이 만든다 — 손으로 고치지 않는다. TS(tools/column-sync)와 PHP(iwell-core Columns\\Source)가 같은 결과인지 대조용.",
+  "syntheticHtml": "<html><body><div class=\"se-viewer\"><div class=\"se-main-container\" id=\"x\"><div class=\"se-component se-documentTitle\"><div class=\"se-module\"><p class=\"se-text-paragraph\"><span>제목 되풀이</span></p></div></div><div class=\"se-component se-text\"><div class=\"se-module\"><p class=\"se-text-paragraph\"><span>합성 글 제목</span></p></div></div><div class=\"se-component se-sectionTitle\"><div><p><span>1. 첫 줄</span></p></div></div><div class=\"se-component se-sectionTitle\"><div><p><span>둘째 줄</span></p></div></div><div class=\"se-component se-text\"><div><p><span>A&amp;B &lt;태그&gt; &#x41;&#66; &quot;따옴표&quot; &apos;홑&apos; &nbsp;공백　전각 줄​바꿈﻿</span></p><p><span>   둘째   줄  </span><br>셋째 줄</p><p></p><p>&#8203;</p><p>새 문단 &unknown; &#0; &#x110000;</p></div></div><div class=\"se-component se-quotation se-l-quotation_line\"><div><p>선 모양 인용은 문단</p></div></div><div class=\"se-component se-quotation se-l-default\"><div><p>진짜 인용 1</p><p>진짜 인용 2</p></div></div><div class=\"se-component se-oglink\"><div><p>링크 카드는 빼기</p><img src=\"https://postfiles.pstatic.net/og/card.jpg?type=w1\"></div></div><div class=\"se-component se-image\"><div class=\"se-module\"><img src=\"https://mblogthumb-phinf.pstatic.net/A/B.JPG?type=w80_blur\" data-lazy-src=\"https://mblogthumb-phinf.pstatic.net/A/B.JPG?type=w80_blur\" alt=\"흐린 &amp; 사진\"><button type=\"button\"><span class=\"se-blind\">사진 확대</span></button><span class=\"se-blind\">숨은 안내</span><div class=\"se-caption\"><p>사진 설명</p></div></div></div><div class=\"se-component se-image\"><video class=\"_gifmp4\" data-gif-url=\"https://mblogthumb-phinf.pstatic.net/G/anim.gif?type=w800\" src=\"x.mp4\"></video><video src=\"https://mblogthumb-phinf.pstatic.net/V/movie.mp4\"></video></div><div class=\"se-component se-image\"><img src=\"https://mblogthumb-phinf.pstatic.net/D/dup.jpg?x=a+b&amp;type=w80_blur&amp;&amp;type=w966\" alt=\"type 두 번·빈 조각\"></div><div class=\"se-component se-imageStrip\"><img data-lazy-src=\"\" src=\"https://blogfiles.pstatic.net/S/strip.png?type=w2\" alt='홑따옴표 alt'><img src=\"http://postfiles.pstatic.net/plain-http.jpg\"><img src=\"https://evil.example/x.jpg\"><img src=\"/relative.jpg\"></div><div class=\"se-component se-placesMap\"><div><p>지도는 빼기</p></div></div><div class=\"se-component se-text\"><script>var x = \"<p>스크립트</p>\";</script><style>p{}</style><div><p>마지막 <b>굵게</b> 문단</p></div></div></div></div></body></html>",
+  "rss": {
+    "samsungiwell-rss.xml": [
+      {
+        "title": "기흥역소아과, 밤마다 긁는 아이 아토피는 생활 관리가 먼저입니다",
+        "link": "https://blog.naver.com/samsungiwell/224491545642",
+        "pubDate": "2026-11-25T11:10:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "김량장동소아과, 병원만 가면 우는 아이를 진료하는 방법",
+        "link": "https://blog.naver.com/samsungiwell/224491544830",
+        "pubDate": "2026-11-25T09:10:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "용인처인구소아과, 아침마다 배 아프다는 아이 꾀병일까요?",
+        "link": "https://blog.naver.com/samsungiwell/224491544423",
+        "pubDate": "2026-11-25T08:10:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "고림동소아과, 늦게 자는 아이 수면 습관 어떻게 잡아야 할까요?",
+        "link": "https://blog.naver.com/samsungiwell/224491543913",
+        "pubDate": "2026-11-25T06:10:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "역북동소아과, 밥 안 먹는 아이 무엇부터 살펴봐야 할까요?",
+        "link": "https://blog.naver.com/samsungiwell/224491545187",
+        "pubDate": "2026-11-25T06:04:22.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "용인성조숙증, 가슴 몽우리 하나에 마음이 철렁하셨다면",
+        "link": "https://blog.naver.com/samsungiwell/224481899586",
+        "pubDate": "2026-11-18T08:30:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "경기광주성장검사, 피 뽑는 거 무서워하는 아이, 걱정 덜어드립니다",
+        "link": "https://blog.naver.com/samsungiwell/224481899061",
+        "pubDate": "2026-11-18T06:30:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "안성성장검사, 남자아이는 늦게 큰다? 다 그렇진 않습니다",
+        "link": "https://blog.naver.com/samsungiwell/224481898465",
+        "pubDate": "2026-11-18T04:23:13.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "용인성장검사, 키보다 먼저 봐야 할 것은 '속도'입니다",
+        "link": "https://blog.naver.com/samsungiwell/224466849110",
+        "pubDate": "2026-11-06T00:40:37.000Z",
+        "category": "성장클리닉"
+      },
+      {
+        "title": "여주성장검사, 키 성장 영양제만 먹이면 될까요?",
+        "link": "https://blog.naver.com/samsungiwell/224466295050",
+        "pubDate": "2026-11-05T11:00:00.000Z",
+        "category": "성장 발달 클리닉"
+      },
+      {
+        "title": "여주성조숙증, 혹시 내 탓일까 자책하는 부모님께 드리는 글",
+        "link": "https://blog.naver.com/samsungiwell/224466294766",
+        "pubDate": "2026-11-05T09:51:39.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "오산성장검사, 서울까지 안 가도 되는 이유 -30년차 소아내분비 의사",
+        "link": "https://blog.naver.com/samsungiwell/224465734710",
+        "pubDate": "2026-11-05T03:30:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "용인소아내분비내과, 검사 결과 설명 못 듣고 나오셨나요?",
+        "link": "https://blog.naver.com/samsungiwell/224465734294",
+        "pubDate": "2026-11-05T02:21:31.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "여주성장검사, '나중에 크겠지' 3년 기다리다 생기는 일",
+        "link": "https://blog.naver.com/samsungiwell/224455756165",
+        "pubDate": "2026-10-27T14:30:00.000Z",
+        "category": "성장클리닉"
+      },
+      {
+        "title": "여주성조숙증, 아들도 예외가 아닙니다",
+        "link": "https://blog.naver.com/samsungiwell/224455755633",
+        "pubDate": "2026-10-27T13:30:00.000Z",
+        "category": "성조숙증 클리닉"
+      },
+      {
+        "title": "용인성조숙증, 수치만 보고 주사 결정하면 안 되는 이유",
+        "link": "https://blog.naver.com/samsungiwell/224455755293",
+        "pubDate": "2026-10-27T12:30:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "오산성조숙증, 가슴 몽우리가 보이면 딱 1가지부터 확인하세요",
+        "link": "https://blog.naver.com/samsungiwell/224455755025",
+        "pubDate": "2026-10-27T11:30:00.000Z",
+        "category": "성조숙증 클리닉"
+      },
+      {
+        "title": "처인구성장검사, 반에서 앞줄에 서는 아이가 마음에 걸리는 부모님께",
+        "link": "https://blog.naver.com/samsungiwell/224455754695",
+        "pubDate": "2026-10-27T10:22:42.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "성조숙증, 남자아이는 '갑자기 큰다'가 신호일 수 있습니다",
+        "link": "https://blog.naver.com/samsungiwell/224455383445",
+        "pubDate": "2026-10-27T05:12:13.000Z",
+        "category": "성조숙증 클리닉"
+      },
+      {
+        "title": "용인성장검사, 부모 키가 작으면 아이도 작다? 꼭 그렇진 않습니다",
+        "link": "https://blog.naver.com/samsungiwell/224454458103",
+        "pubDate": "2026-10-26T09:43:30.000Z",
+        "category": "성장클리닉"
+      },
+      {
+        "title": "용인 감기, 항생제부터 찾으면 손해 봅니다",
+        "link": "https://blog.naver.com/samsungiwell/224443833901",
+        "pubDate": "2026-10-16T09:10:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "처인구 감기 항생제, 필요한 경우는 따로 있습니다",
+        "link": "https://blog.naver.com/samsungiwell/224443832445",
+        "pubDate": "2026-10-16T08:10:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "둔전 소아과 찾기 힘드셨죠? 이제 그만 찾으셔도 됩니다",
+        "link": "https://blog.naver.com/samsungiwell/224443831838",
+        "pubDate": "2026-10-16T07:01:57.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "용인 소아과 예방접종, 일정 놓치면 번거로워집니다",
+        "link": "https://blog.naver.com/samsungiwell/224433054139",
+        "pubDate": "2026-10-06T08:00:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "용인 성장검사, 미루다 시기를 놓칩니다",
+        "link": "https://blog.naver.com/samsungiwell/224433053268",
+        "pubDate": "2026-10-06T07:00:00.000Z",
+        "category": "성장클리닉"
+      },
+      {
+        "title": "처인구 성장검사, 사춘기가 시작되면 달라집니다",
+        "link": "https://blog.naver.com/samsungiwell/224433052034",
+        "pubDate": "2026-10-06T06:40:57.000Z",
+        "category": "성장 발달 클리닉"
+      },
+      {
+        "title": "용인 코로나와 독감 구분? 이 글로 정리해 드립니다",
+        "link": "https://blog.naver.com/samsungiwell/224425012837",
+        "pubDate": "2026-09-28T12:00:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "처인구 독감 예방접종, 지금 맞아도 될까요?",
+        "link": "https://blog.naver.com/samsungiwell/224425011971",
+        "pubDate": "2026-09-28T11:00:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "용인 구내염, 단순 입병이 아닐 수 있습니다",
+        "link": "https://blog.naver.com/samsungiwell/224425010266",
+        "pubDate": "2026-09-28T10:00:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "용인 독감, 밤새 아이 옆을 지킨부모님께 드리는 글",
+        "link": "https://blog.naver.com/samsungiwell/224425009773",
+        "pubDate": "2026-09-28T08:35:08.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "처인구 독감 예방접종, 지금 맞아도 될까요?",
+        "link": "https://blog.naver.com/samsungiwell/224418975293",
+        "pubDate": "2026-09-21T11:40:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "용인 감기, 항생제부터 찾으면 손해 봅니다",
+        "link": "https://blog.naver.com/samsungiwell/224418970982",
+        "pubDate": "2026-09-21T10:30:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "용인 구내염, 단순 입병이 아닐 수 있습니다",
+        "link": "https://blog.naver.com/samsungiwell/224418969419",
+        "pubDate": "2026-09-21T09:23:51.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "기흥구 소아과, 잘 맞는 곳 고르는 기준 2가지",
+        "link": "https://blog.naver.com/samsungiwell/224404533387",
+        "pubDate": "2026-09-08T06:10:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "둔전역 소아과, 30년 진료 의사가 부모님께 꼭 묻는 3가지",
+        "link": "https://blog.naver.com/samsungiwell/224404530571",
+        "pubDate": "2026-09-08T05:00:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "기흥구 RSV주사. 딱 2가지만 확인하고 결정하세요",
+        "link": "https://blog.naver.com/samsungiwell/224404528049",
+        "pubDate": "2026-09-08T03:50:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "용인 RSV 예방주사, 접종 기준 2가지로 정리해 드립니다",
+        "link": "https://blog.naver.com/samsungiwell/224404524540",
+        "pubDate": "2026-09-08T02:40:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "둔전역 RSV 예방주사, 비용보다 '시기'가 중요합니다",
+        "link": "https://blog.naver.com/samsungiwell/224404514415",
+        "pubDate": "2026-09-08T01:21:21.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "용인성장검사? 사춘기 시작 전과 후는 다릅니다",
+        "link": "https://blog.naver.com/samsungiwell/224383290780",
+        "pubDate": "2026-08-19T09:10:00.000Z",
+        "category": "성장 발달 클리닉"
+      },
+      {
+        "title": "오산성장검사, 부모님이 준비해야 할 3가지",
+        "link": "https://blog.naver.com/samsungiwell/224383289798",
+        "pubDate": "2026-08-19T08:10:00.000Z",
+        "category": "성장 발달 클리닉"
+      },
+      {
+        "title": "여주성조숙증, 주사부터 맞히자는 곳이라면 다시 보세요",
+        "link": "https://blog.naver.com/samsungiwell/224383288811",
+        "pubDate": "2026-08-19T07:10:00.000Z",
+        "category": "성장 발달 클리닉"
+      },
+      {
+        "title": "여주성장검사? 키 크는 데 늦은 때는 분명 있습니다",
+        "link": "https://blog.naver.com/samsungiwell/224383287887",
+        "pubDate": "2026-08-19T06:10:00.000Z",
+        "category": "성장클리닉"
+      },
+      {
+        "title": "용인소아내분비내과 언제 가야 하는지 2가지로 알려드립니다",
+        "link": "https://blog.naver.com/samsungiwell/224383287044",
+        "pubDate": "2026-08-19T05:06:33.000Z",
+        "category": "성장 발달 클리닉"
+      },
+      {
+        "title": "처인구성장검사, 딱 2가지 시기만 기억하세요",
+        "link": "https://blog.naver.com/samsungiwell/224369999779",
+        "pubDate": "2026-08-06T06:20:00.000Z",
+        "category": "성장 발달 클리닉"
+      },
+      {
+        "title": "오산성조숙증, 사춘기 시작 전이 마지막 기회일 수 있습니다",
+        "link": "https://blog.naver.com/samsungiwell/224369998656",
+        "pubDate": "2026-08-06T05:14:26.000Z",
+        "category": "성조숙증 클리닉"
+      },
+      {
+        "title": "용인소아과추천, 영유아검진 미루다 놓치는 것들",
+        "link": "https://blog.naver.com/samsungiwell/224359640951",
+        "pubDate": "2026-07-28T02:00:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "용인성장검사, 가슴 멍울 만져진다면 미루지 마세요",
+        "link": "https://blog.naver.com/samsungiwell/224359639816",
+        "pubDate": "2026-07-28T01:00:00.000Z",
+        "category": "성장클리닉"
+      },
+      {
+        "title": "용인마운자로, 평생 다이어트에 지친 분들께 드리는 글",
+        "link": "https://blog.naver.com/samsungiwell/224359639017",
+        "pubDate": "2026-07-28T00:00:00.000Z",
+        "category": "성인진료"
+      },
+      {
+        "title": "역북동소아과? 찾을 때 지인 말만 믿으면 안 되는 이유",
+        "link": "https://blog.naver.com/samsungiwell/224359638157",
+        "pubDate": "2026-07-27T23:00:00.000Z",
+        "category": "필독사항"
+      },
+      {
+        "title": "용인성장판검사, 키 크는 주사 알아보기 전에 먼저 하세요",
+        "link": "https://blog.naver.com/samsungiwell/224359637413",
+        "pubDate": "2026-07-27T22:00:00.000Z",
+        "category": "성장클리닉"
+      }
+    ],
+    "gfph-rss.xml": [
+      {
+        "title": "이제 다시 시작하고 싶다",
+        "link": "https://blog.naver.com/gfph/224410527296",
+        "pubDate": "2026-09-13T13:58:28.000Z",
+        "category": "짐을 풀지 못한 사람"
+      },
+      {
+        "title": "완장과 권력 — 인간의 본능과 자기 기만",
+        "link": "https://blog.naver.com/gfph/224376079883",
+        "pubDate": "2026-08-12T02:37:35.000Z",
+        "category": "푸우's 에세이 ~~~ 길"
+      },
+      {
+        "title": "학교도 이사를 가는구나",
+        "link": "https://blog.naver.com/gfph/224374793796",
+        "pubDate": "2026-08-11T00:00:55.000Z",
+        "category": "짐을 풀지 못한 사람"
+      },
+      {
+        "title": "\"퇴근한 의사 대신 다른 의사가 진료\"… 소아과 원장이 제안한 '의원 타임셰어링'",
+        "link": "https://blog.naver.com/gfph/224369864613",
+        "pubDate": "2026-08-06T03:07:07.000Z",
+        "category": "의사로서의작은주장"
+      },
+      {
+        "title": "왜 의대를 보내려 하시나요",
+        "link": "https://blog.naver.com/gfph/224368933138",
+        "pubDate": "2026-08-05T06:11:32.000Z",
+        "category": "짐을 풀지 못한 사람"
+      },
+      {
+        "title": "성조숙증, 치료중에도 보이는 초경",
+        "link": "https://blog.naver.com/gfph/224368927550",
+        "pubDate": "2026-08-05T06:06:43.000Z",
+        "category": "About 성조숙증"
+      },
+      {
+        "title": "성장호르몬 언제 접종하는게 좋을까?",
+        "link": "https://blog.naver.com/gfph/224368926613",
+        "pubDate": "2026-08-05T06:05:57.000Z",
+        "category": "성장클리닉 10cm 더 키우기"
+      },
+      {
+        "title": "파커에서 몽블랑까지",
+        "link": "https://blog.naver.com/gfph/224364032964",
+        "pubDate": "2026-07-31T08:05:06.000Z",
+        "category": "짐을 풀지 못한 사람"
+      },
+      {
+        "title": "키가 작다? 크다의 의미는?",
+        "link": "https://blog.naver.com/gfph/224364030288",
+        "pubDate": "2026-07-31T08:02:40.000Z",
+        "category": "성장클리닉 10cm 더 키우기"
+      },
+      {
+        "title": "성조숙증과 음식의 관계",
+        "link": "https://blog.naver.com/gfph/224364029215",
+        "pubDate": "2026-07-31T08:01:43.000Z",
+        "category": "About 성조숙증"
+      },
+      {
+        "title": "조부세대, 부모님세대, 지금 아이들의 세대 사춘기 연령대의 변화가 있는걸까?",
+        "link": "https://blog.naver.com/gfph/224364028236",
+        "pubDate": "2026-07-31T08:00:49.000Z",
+        "category": "About 성조숙증"
+      },
+      {
+        "title": "과거 부모님 세대에는 성조숙증이 없었을까?",
+        "link": "https://blog.naver.com/gfph/224364026837",
+        "pubDate": "2026-07-31T07:59:36.000Z",
+        "category": "About 성조숙증"
+      },
+      {
+        "title": "중앙선에서 날아온 공",
+        "link": "https://blog.naver.com/gfph/224355344756",
+        "pubDate": "2026-07-23T03:48:00.000Z",
+        "category": "짐을 풀지 못한 사람"
+      },
+      {
+        "title": "마운자로와 위고비 그 효능만큼 많은 이야기들과 오해",
+        "link": "https://blog.naver.com/gfph/224355294826",
+        "pubDate": "2026-07-23T02:54:57.000Z",
+        "category": "닥터고's 영양, 건강, 운동"
+      },
+      {
+        "title": "마운자로 위고비는 요요가 없을까?",
+        "link": "https://blog.naver.com/gfph/224355293308",
+        "pubDate": "2026-07-23T02:53:28.000Z",
+        "category": "닥터고's 영양, 건강, 운동"
+      },
+      {
+        "title": "성조숙증 치료를 하면 불임의 위험이?",
+        "link": "https://blog.naver.com/gfph/224354367183",
+        "pubDate": "2026-07-22T05:56:25.000Z",
+        "category": "About 성조숙증"
+      },
+      {
+        "title": "소설속의 의사를 꿈꾸다",
+        "link": "https://blog.naver.com/gfph/224354365655",
+        "pubDate": "2026-07-22T05:55:06.000Z",
+        "category": "짐을 풀지 못한 사람"
+      },
+      {
+        "title": "수족구 격리는 언제까지?",
+        "link": "https://blog.naver.com/gfph/224354363212",
+        "pubDate": "2026-07-22T05:53:07.000Z",
+        "category": "About 우리 아이 건강"
+      },
+      {
+        "title": "수족구 치료에서 가장 중요한 것은?",
+        "link": "https://blog.naver.com/gfph/224354362041",
+        "pubDate": "2026-07-22T05:52:19.000Z",
+        "category": "About 우리 아이 건강"
+      },
+      {
+        "title": "동대문운동장, 그리고 나이듦에 대하여",
+        "link": "https://blog.naver.com/gfph/224351927731",
+        "pubDate": "2026-07-20T03:53:40.000Z",
+        "category": "짐을 풀지 못한 사람"
+      },
+      {
+        "title": "성조숙증 치료 중단후 생리는 언제부터?",
+        "link": "https://blog.naver.com/gfph/224348222000",
+        "pubDate": "2026-07-16T01:16:22.000Z",
+        "category": "About 성조숙증"
+      },
+      {
+        "title": "아이들에게 성조숙증 진단후 이해시키기",
+        "link": "https://blog.naver.com/gfph/224348214263",
+        "pubDate": "2026-07-16T01:08:58.000Z",
+        "category": "About 성조숙증"
+      },
+      {
+        "title": "라디오, 그리고 엽서 크기의 그림",
+        "link": "https://blog.naver.com/gfph/224348207061",
+        "pubDate": "2026-07-16T01:01:45.000Z",
+        "category": "짐을 풀지 못한 사람"
+      },
+      {
+        "title": "키가 작으면 성조숙증이 아닐까?",
+        "link": "https://blog.naver.com/gfph/224347227226",
+        "pubDate": "2026-07-15T02:34:50.000Z",
+        "category": "About 성조숙증"
+      },
+      {
+        "title": "우유마시면 키가 클까?",
+        "link": "https://blog.naver.com/gfph/224347224290",
+        "pubDate": "2026-07-15T02:32:09.000Z",
+        "category": "성장클리닉 10cm 더 키우기"
+      },
+      {
+        "title": "여름감기는 고열로 인한 탈수를 주의해야합니다.",
+        "link": "https://blog.naver.com/gfph/224347222037",
+        "pubDate": "2026-07-15T02:30:09.000Z",
+        "category": "About 아이들의 홈케어"
+      },
+      {
+        "title": "주전자 뚜껑의 먼지",
+        "link": "https://blog.naver.com/gfph/224347192044",
+        "pubDate": "2026-07-15T02:04:10.000Z",
+        "category": "짐을 풀지 못한 사람"
+      },
+      {
+        "title": "수돗가의 주먹, 영릉의 연필",
+        "link": "https://blog.naver.com/gfph/224346047380",
+        "pubDate": "2026-07-14T01:56:11.000Z",
+        "category": "짐을 풀지 못한 사람"
+      },
+      {
+        "title": "라면 한 그릇과 축구공 하나",
+        "link": "https://blog.naver.com/gfph/224345236245",
+        "pubDate": "2026-07-13T07:00:31.000Z",
+        "category": "짐을 풀지 못한 사람"
+      },
+      {
+        "title": "나의 살아온 이야기",
+        "link": "https://blog.naver.com/gfph/224344030261",
+        "pubDate": "2026-07-12T03:01:11.000Z",
+        "category": "짐을 풀지 못한 사람"
+      },
+      {
+        "title": "하나와 둘",
+        "link": "https://blog.naver.com/gfph/224163680094",
+        "pubDate": "2026-01-29T00:19:10.000Z",
+        "category": "열어 놓은 일기장"
+      },
+      {
+        "title": "실비보험여부가 진료, 치료의 기준이 되가는 슬픈 현실 ㅠㅠ",
+        "link": "https://blog.naver.com/gfph/224143875118",
+        "pubDate": "2026-01-12T08:49:44.000Z",
+        "category": "의사로서의작은주장"
+      },
+      {
+        "title": "성조숙증 진단후 부모님들의 당혹감에 대한...",
+        "link": "https://blog.naver.com/gfph/224143869249",
+        "pubDate": "2026-01-12T08:45:15.000Z",
+        "category": "About 성조숙증"
+      },
+      {
+        "title": "'그래야 해서'가 아닌 '그래야 하는 줄'",
+        "link": "https://blog.naver.com/gfph/224041765869",
+        "pubDate": "2025-10-15T01:22:40.000Z",
+        "category": "열어 놓은 일기장"
+      },
+      {
+        "title": "선물",
+        "link": "https://blog.naver.com/gfph/224021244288",
+        "pubDate": "2025-09-25T03:56:56.000Z",
+        "category": "열어 놓은 일기장"
+      },
+      {
+        "title": "유유상종이 삶의 답인 듯",
+        "link": "https://blog.naver.com/gfph/224011426428",
+        "pubDate": "2025-09-17T03:45:21.000Z",
+        "category": "열어 놓은 일기장"
+      },
+      {
+        "title": "관계",
+        "link": "https://blog.naver.com/gfph/224008333292",
+        "pubDate": "2025-09-15T00:22:35.000Z",
+        "category": "열어 놓은 일기장"
+      },
+      {
+        "title": "삶과 죽음에 대한 선택권은 누구에게 있는걸까?",
+        "link": "https://blog.naver.com/gfph/224004272472",
+        "pubDate": "2025-09-11T09:34:31.000Z",
+        "category": "푸우's 에세이 ~~~ 길"
+      },
+      {
+        "title": "때로는 다름도 틀림이 될 수 있다",
+        "link": "https://blog.naver.com/gfph/224003978252",
+        "pubDate": "2025-09-11T05:51:58.000Z",
+        "category": "푸우's 에세이 ~~~ 길"
+      },
+      {
+        "title": "shell shock에 빠졌나보다",
+        "link": "https://blog.naver.com/gfph/224003658818",
+        "pubDate": "2025-09-11T01:45:43.000Z",
+        "category": "열어 놓은 일기장"
+      },
+      {
+        "title": "맞다 나 기러기였었지",
+        "link": "https://blog.naver.com/gfph/224002948433",
+        "pubDate": "2025-09-10T09:44:09.000Z",
+        "category": "열어 놓은 일기장"
+      },
+      {
+        "title": "!!! $$$",
+        "link": "https://blog.naver.com/gfph/223855048897",
+        "pubDate": "2025-05-04T04:05:12.000Z",
+        "category": "푸우's 에세이 ~~~ 길"
+      },
+      {
+        "title": "!!!",
+        "link": "https://blog.naver.com/gfph/223854970528",
+        "pubDate": "2025-05-04T01:55:32.000Z",
+        "category": "열어 놓은 일기장"
+      },
+      {
+        "title": "노답",
+        "link": "https://blog.naver.com/gfph/223854300560",
+        "pubDate": "2025-05-03T05:44:38.000Z",
+        "category": "열어 놓은 일기장"
+      },
+      {
+        "title": "기억",
+        "link": "https://blog.naver.com/gfph/223837810140",
+        "pubDate": "2025-04-17T09:25:36.000Z",
+        "category": "열어 놓은 일기장"
+      },
+      {
+        "title": "샤덴프로이데",
+        "link": "https://blog.naver.com/gfph/223831391286",
+        "pubDate": "2025-04-13T01:10:22.000Z",
+        "category": "푸우's 에세이 ~~~ 길"
+      },
+      {
+        "title": "숙제를 안한자가 안해도 되는 편안함을 느끼는걸까?",
+        "link": "https://blog.naver.com/gfph/223831376119",
+        "pubDate": "2025-04-13T00:43:05.000Z",
+        "category": "의사로서의작은주장"
+      },
+      {
+        "title": "원본과 AI의 차이는?",
+        "link": "https://blog.naver.com/gfph/223828639187",
+        "pubDate": "2025-04-10T06:46:57.000Z",
+        "category": "열어 놓은 일기장"
+      },
+      {
+        "title": "싫은 사람을 대할 때는!!!",
+        "link": "https://blog.naver.com/gfph/223827625180",
+        "pubDate": "2025-04-09T08:50:05.000Z",
+        "category": "열어 놓은 일기장"
+      },
+      {
+        "title": "체력, 힘들다 ㅠㅠ",
+        "link": "https://blog.naver.com/gfph/223826211972",
+        "pubDate": "2025-04-08T05:55:25.000Z",
+        "category": "열어 놓은 일기장"
+      }
+    ]
+  },
+  "logNos": {
+    "https://blog.naver.com/samsungiwell/224491545642": "224491545642",
+    "https://blog.naver.com/samsungiwell/224491544830": "224491544830",
+    "https://blog.naver.com/samsungiwell/224491544423": "224491544423",
+    "https://blog.naver.com/samsungiwell/224491543913": "224491543913",
+    "https://blog.naver.com/samsungiwell/224491545187": "224491545187",
+    "https://blog.naver.com/samsungiwell/224481899586": "224481899586",
+    "https://blog.naver.com/samsungiwell/224481899061": "224481899061",
+    "https://blog.naver.com/samsungiwell/224481898465": "224481898465",
+    "https://blog.naver.com/samsungiwell/224466849110": "224466849110",
+    "https://blog.naver.com/samsungiwell/224466295050": "224466295050",
+    "https://blog.naver.com/samsungiwell/224466294766": "224466294766",
+    "https://blog.naver.com/samsungiwell/224465734710": "224465734710",
+    "https://blog.naver.com/samsungiwell/224465734294": "224465734294",
+    "https://blog.naver.com/samsungiwell/224455756165": "224455756165",
+    "https://blog.naver.com/samsungiwell/224455755633": "224455755633",
+    "https://blog.naver.com/samsungiwell/224455755293": "224455755293",
+    "https://blog.naver.com/samsungiwell/224455755025": "224455755025",
+    "https://blog.naver.com/samsungiwell/224455754695": "224455754695",
+    "https://blog.naver.com/samsungiwell/224455383445": "224455383445",
+    "https://blog.naver.com/samsungiwell/224454458103": "224454458103",
+    "https://blog.naver.com/samsungiwell/224443833901": "224443833901",
+    "https://blog.naver.com/samsungiwell/224443832445": "224443832445",
+    "https://blog.naver.com/samsungiwell/224443831838": "224443831838",
+    "https://blog.naver.com/samsungiwell/224433054139": "224433054139",
+    "https://blog.naver.com/samsungiwell/224433053268": "224433053268",
+    "https://blog.naver.com/samsungiwell/224433052034": "224433052034",
+    "https://blog.naver.com/samsungiwell/224425012837": "224425012837",
+    "https://blog.naver.com/samsungiwell/224425011971": "224425011971",
+    "https://blog.naver.com/samsungiwell/224425010266": "224425010266",
+    "https://blog.naver.com/samsungiwell/224425009773": "224425009773",
+    "https://blog.naver.com/samsungiwell/224418975293": "224418975293",
+    "https://blog.naver.com/samsungiwell/224418970982": "224418970982",
+    "https://blog.naver.com/samsungiwell/224418969419": "224418969419",
+    "https://blog.naver.com/samsungiwell/224404533387": "224404533387",
+    "https://blog.naver.com/samsungiwell/224404530571": "224404530571",
+    "https://blog.naver.com/samsungiwell/224404528049": "224404528049",
+    "https://blog.naver.com/samsungiwell/224404524540": "224404524540",
+    "https://blog.naver.com/samsungiwell/224404514415": "224404514415",
+    "https://blog.naver.com/samsungiwell/224383290780": "224383290780",
+    "https://blog.naver.com/samsungiwell/224383289798": "224383289798",
+    "https://blog.naver.com/samsungiwell/224383288811": "224383288811",
+    "https://blog.naver.com/samsungiwell/224383287887": "224383287887",
+    "https://blog.naver.com/samsungiwell/224383287044": "224383287044",
+    "https://blog.naver.com/samsungiwell/224369999779": "224369999779",
+    "https://blog.naver.com/samsungiwell/224369998656": "224369998656",
+    "https://blog.naver.com/samsungiwell/224359640951": "224359640951",
+    "https://blog.naver.com/samsungiwell/224359639816": "224359639816",
+    "https://blog.naver.com/samsungiwell/224359639017": "224359639017",
+    "https://blog.naver.com/samsungiwell/224359638157": "224359638157",
+    "https://blog.naver.com/samsungiwell/224359637413": "224359637413",
+    "https://blog.naver.com/gfph/224410527296": "224410527296",
+    "https://blog.naver.com/gfph/224376079883": "224376079883",
+    "https://blog.naver.com/gfph/224374793796": "224374793796",
+    "https://blog.naver.com/gfph/224369864613": "224369864613",
+    "https://blog.naver.com/gfph/224368933138": "224368933138",
+    "https://blog.naver.com/gfph/224368927550": "224368927550",
+    "https://blog.naver.com/gfph/224368926613": "224368926613",
+    "https://blog.naver.com/gfph/224364032964": "224364032964",
+    "https://blog.naver.com/gfph/224364030288": "224364030288",
+    "https://blog.naver.com/gfph/224364029215": "224364029215",
+    "https://blog.naver.com/gfph/224364028236": "224364028236",
+    "https://blog.naver.com/gfph/224364026837": "224364026837",
+    "https://blog.naver.com/gfph/224355344756": "224355344756",
+    "https://blog.naver.com/gfph/224355294826": "224355294826",
+    "https://blog.naver.com/gfph/224355293308": "224355293308",
+    "https://blog.naver.com/gfph/224354367183": "224354367183",
+    "https://blog.naver.com/gfph/224354365655": "224354365655",
+    "https://blog.naver.com/gfph/224354363212": "224354363212",
+    "https://blog.naver.com/gfph/224354362041": "224354362041",
+    "https://blog.naver.com/gfph/224351927731": "224351927731",
+    "https://blog.naver.com/gfph/224348222000": "224348222000",
+    "https://blog.naver.com/gfph/224348214263": "224348214263",
+    "https://blog.naver.com/gfph/224348207061": "224348207061",
+    "https://blog.naver.com/gfph/224347227226": "224347227226",
+    "https://blog.naver.com/gfph/224347224290": "224347224290",
+    "https://blog.naver.com/gfph/224347222037": "224347222037",
+    "https://blog.naver.com/gfph/224347192044": "224347192044",
+    "https://blog.naver.com/gfph/224346047380": "224346047380",
+    "https://blog.naver.com/gfph/224345236245": "224345236245",
+    "https://blog.naver.com/gfph/224344030261": "224344030261",
+    "https://blog.naver.com/gfph/224163680094": "224163680094",
+    "https://blog.naver.com/gfph/224143875118": "224143875118",
+    "https://blog.naver.com/gfph/224143869249": "224143869249",
+    "https://blog.naver.com/gfph/224041765869": "224041765869",
+    "https://blog.naver.com/gfph/224021244288": "224021244288",
+    "https://blog.naver.com/gfph/224011426428": "224011426428",
+    "https://blog.naver.com/gfph/224008333292": "224008333292",
+    "https://blog.naver.com/gfph/224004272472": "224004272472",
+    "https://blog.naver.com/gfph/224003978252": "224003978252",
+    "https://blog.naver.com/gfph/224003658818": "224003658818",
+    "https://blog.naver.com/gfph/224002948433": "224002948433",
+    "https://blog.naver.com/gfph/223855048897": "223855048897",
+    "https://blog.naver.com/gfph/223854970528": "223854970528",
+    "https://blog.naver.com/gfph/223854300560": "223854300560",
+    "https://blog.naver.com/gfph/223837810140": "223837810140",
+    "https://blog.naver.com/gfph/223831391286": "223831391286",
+    "https://blog.naver.com/gfph/223831376119": "223831376119",
+    "https://blog.naver.com/gfph/223828639187": "223828639187",
+    "https://blog.naver.com/gfph/223827625180": "223827625180",
+    "https://blog.naver.com/gfph/223826211972": "223826211972",
+    "https://blog.naver.com/samsungiwell/224383290780?fromRss=true": "224383290780",
+    "https://m.blog.naver.com/PostView.naver?blogId=x&logNo=123": "123",
+    "https://blog.naver.com/x/abc": null,
+    "not a url": null
+  },
+  "posts": [
+    {
+      "name": "post-224369864613.html",
+      "title": "\"퇴근한 의사 대신 다른 의사가 진료\"… 소아과 원장이 제안한 '의원 타임셰어링'",
+      "parsed": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "\"퇴근한 의사 대신 다른 의사가 진료\"… 소아과 원장이 제안한 '의원 타임셰어링'"
+          },
+          {
+            "type": "p",
+            "text": "(뉴스메이커=이영수 기자) 강남 대치동에서 오랫동안 소아청소년과를 운영한 뒤 현재 용인에서 삼성아이웰소아청소년과를 운영 중인 고시환 소아청소년과 전문의가 평소에 의료체계의 모순점이나 환자, 국민들에게 혜택이 돌아가는 방법에 관해 고민하던 차에 진료실의 유휴 시간을 활용해 다른 의사가 별도 의원을 운영하는 '의원 시간분할 개설(타임셰어링)' 제도를 제안했다.\n고 원장은 최근 발표한 에세이 '가운을 벗지 못하는 자, 아직 입지 못한 자의 제안'에서 의료 현장의 현실과 제도 개선 방향을 담담하게 풀어냈다.\n그는 60대 개원의가 은퇴하지 못하는 현실과 젊은 의사들이 높은 개원 비용 때문에 병원을 열지 못하는 현실을 동시에 지적했다.\n고 원장은 \"나는 가운을 벗지 못해 갇혀 있고, 젊은 의사들은 가운을 아직 입지 못해 멈춰 있다\"며 \"서로 다른 위치에 있지만 결국 같은 구조적 문제에 막혀 있다\"고 진단했다.\n그가 제시한 해법은 병원의 빈 시간을 활용하는 '시간분할 개설'이다.\n현재 대부분 의원은 오전 9시부터 오후 6시까지 운영한 뒤 야간과 주말에는 진료실이 비어 있다. 고 원장은 이 시간대에 다른 의사가 자신의 명의와 책임 아래 별도의 의원을 개설해 진료할 수 있도록 하면 의료자원의 활용도를 높이고 의료 접근성을 개선할 수 있다고 주장했다.\n그는 \"수억 원을 들여 마련한 의료시설이 하루 절반 이상 사용되지 않고 있다\"며 \"야간이나 주말에 젊은 의사가 같은 공간에서 진료를 시작할 수 있다면 초기 개원 비용을 크게 줄이면서도 국민은 더 긴 시간 의료서비스를 받을 수 있다\"고 설명했다.\n또 이 제도가 신규 병원 건립이나 대규모 재정 투입 없이 의료 공급을 확대하는 방안이 될 수 있다고 강조했다.\n고 원장은 현행 의료법이 동일 장소에서 두 개 이상의 의료기관 개설을 명시적으로 금지하고 있는 것은 아니라고도 지적했다.\n그는 \"현재 제한은 법률이 아니라 행정해석과 관행에서 비롯된 것\"이라며 \"보건복지부의 유권해석 변경이나 시행규칙 개정만으로도 제도 개선이 가능할 수 있다\"고 주장했다.\n이어 \"1인 1개소 원칙을 훼손하지 않으면서 의료자원의 낭비를 줄일 수 있는 방안\"이라며 \"내가 불을 끄고 나간 진료실에서 다른 의사의 야간 진료가 시작될 수 있다면 환자와 젊은 의사, 기존 개원의 모두에게 도움이 되는 해법이 될 것\"이라고 제안했다.\n고 원장은 에세이 말미에서 \"후배 의사들이 포기한 것은 꿈이 아니라 제도가 만든 벽 앞에서 잠시 멈춘 것\"이라며 \"의료현장의 갈등을 줄이고 국민에게 더 나은 의료서비스를 제공할 수 있는 현실적인 대안을 함께 고민해야 할 때\"라고 강조했다."
+          }
+        ],
+        "text": "\"퇴근한 의사 대신 다른 의사가 진료\"… 소아과 원장이 제안한 '의원 타임셰어링'\n\n(뉴스메이커=이영수 기자) 강남 대치동에서 오랫동안 소아청소년과를 운영한 뒤 현재 용인에서 삼성아이웰소아청소년과를 운영 중인 고시환 소아청소년과 전문의가 평소에 의료체계의 모순점이나 환자, 국민들에게 혜택이 돌아가는 방법에 관해 고민하던 차에 진료실의 유휴 시간을 활용해 다른 의사가 별도 의원을 운영하는 '의원 시간분할 개설(타임셰어링)' 제도를 제안했다.\n\n고 원장은 최근 발표한 에세이 '가운을 벗지 못하는 자, 아직 입지 못한 자의 제안'에서 의료 현장의 현실과 제도 개선 방향을 담담하게 풀어냈다.\n\n그는 60대 개원의가 은퇴하지 못하는 현실과 젊은 의사들이 높은 개원 비용 때문에 병원을 열지 못하는 현실을 동시에 지적했다.\n\n고 원장은 \"나는 가운을 벗지 못해 갇혀 있고, 젊은 의사들은 가운을 아직 입지 못해 멈춰 있다\"며 \"서로 다른 위치에 있지만 결국 같은 구조적 문제에 막혀 있다\"고 진단했다.\n\n그가 제시한 해법은 병원의 빈 시간을 활용하는 '시간분할 개설'이다.\n\n현재 대부분 의원은 오전 9시부터 오후 6시까지 운영한 뒤 야간과 주말에는 진료실이 비어 있다. 고 원장은 이 시간대에 다른 의사가 자신의 명의와 책임 아래 별도의 의원을 개설해 진료할 수 있도록 하면 의료자원의 활용도를 높이고 의료 접근성을 개선할 수 있다고 주장했다.\n\n그는 \"수억 원을 들여 마련한 의료시설이 하루 절반 이상 사용되지 않고 있다\"며 \"야간이나 주말에 젊은 의사가 같은 공간에서 진료를 시작할 수 있다면 초기 개원 비용을 크게 줄이면서도 국민은 더 긴 시간 의료서비스를 받을 수 있다\"고 설명했다.\n\n또 이 제도가 신규 병원 건립이나 대규모 재정 투입 없이 의료 공급을 확대하는 방안이 될 수 있다고 강조했다.\n\n고 원장은 현행 의료법이 동일 장소에서 두 개 이상의 의료기관 개설을 명시적으로 금지하고 있는 것은 아니라고도 지적했다.\n\n그는 \"현재 제한은 법률이 아니라 행정해석과 관행에서 비롯된 것\"이라며 \"보건복지부의 유권해석 변경이나 시행규칙 개정만으로도 제도 개선이 가능할 수 있다\"고 주장했다.\n\n이어 \"1인 1개소 원칙을 훼손하지 않으면서 의료자원의 낭비를 줄일 수 있는 방안\"이라며 \"내가 불을 끄고 나간 진료실에서 다른 의사의 야간 진료가 시작될 수 있다면 환자와 젊은 의사, 기존 개원의 모두에게 도움이 되는 해법이 될 것\"이라고 제안했다.\n\n고 원장은 에세이 말미에서 \"후배 의사들이 포기한 것은 꿈이 아니라 제도가 만든 벽 앞에서 잠시 멈춘 것\"이라며 \"의료현장의 갈등을 줄이고 국민에게 더 나은 의료서비스를 제공할 수 있는 현실적인 대안을 함께 고민해야 할 때\"라고 강조했다."
+      },
+      "media": {},
+      "rendered": "<!-- wp:paragraph -->\n<p>(뉴스메이커=이영수 기자) 강남 대치동에서 오랫동안 소아청소년과를 운영한 뒤 현재 용인에서 삼성아이웰소아청소년과를 운영 중인 고시환 소아청소년과 전문의가 평소에 의료체계의 모순점이나 환자, 국민들에게 혜택이 돌아가는 방법에 관해 고민하던 차에 진료실의 유휴 시간을 활용해 다른 의사가 별도 의원을 운영하는 &#039;의원 시간분할 개설(타임셰어링)&#039; 제도를 제안했다.<br>고 원장은 최근 발표한 에세이 &#039;가운을 벗지 못하는 자, 아직 입지 못한 자의 제안&#039;에서 의료 현장의 현실과 제도 개선 방향을 담담하게 풀어냈다.<br>그는 60대 개원의가 은퇴하지 못하는 현실과 젊은 의사들이 높은 개원 비용 때문에 병원을 열지 못하는 현실을 동시에 지적했다.<br>고 원장은 &quot;나는 가운을 벗지 못해 갇혀 있고, 젊은 의사들은 가운을 아직 입지 못해 멈춰 있다&quot;며 &quot;서로 다른 위치에 있지만 결국 같은 구조적 문제에 막혀 있다&quot;고 진단했다.<br>그가 제시한 해법은 병원의 빈 시간을 활용하는 &#039;시간분할 개설&#039;이다.<br>현재 대부분 의원은 오전 9시부터 오후 6시까지 운영한 뒤 야간과 주말에는 진료실이 비어 있다. 고 원장은 이 시간대에 다른 의사가 자신의 명의와 책임 아래 별도의 의원을 개설해 진료할 수 있도록 하면 의료자원의 활용도를 높이고 의료 접근성을 개선할 수 있다고 주장했다.<br>그는 &quot;수억 원을 들여 마련한 의료시설이 하루 절반 이상 사용되지 않고 있다&quot;며 &quot;야간이나 주말에 젊은 의사가 같은 공간에서 진료를 시작할 수 있다면 초기 개원 비용을 크게 줄이면서도 국민은 더 긴 시간 의료서비스를 받을 수 있다&quot;고 설명했다.<br>또 이 제도가 신규 병원 건립이나 대규모 재정 투입 없이 의료 공급을 확대하는 방안이 될 수 있다고 강조했다.<br>고 원장은 현행 의료법이 동일 장소에서 두 개 이상의 의료기관 개설을 명시적으로 금지하고 있는 것은 아니라고도 지적했다.<br>그는 &quot;현재 제한은 법률이 아니라 행정해석과 관행에서 비롯된 것&quot;이라며 &quot;보건복지부의 유권해석 변경이나 시행규칙 개정만으로도 제도 개선이 가능할 수 있다&quot;고 주장했다.<br>이어 &quot;1인 1개소 원칙을 훼손하지 않으면서 의료자원의 낭비를 줄일 수 있는 방안&quot;이라며 &quot;내가 불을 끄고 나간 진료실에서 다른 의사의 야간 진료가 시작될 수 있다면 환자와 젊은 의사, 기존 개원의 모두에게 도움이 되는 해법이 될 것&quot;이라고 제안했다.<br>고 원장은 에세이 말미에서 &quot;후배 의사들이 포기한 것은 꿈이 아니라 제도가 만든 벽 앞에서 잠시 멈춘 것&quot;이라며 &quot;의료현장의 갈등을 줄이고 국민에게 더 나은 의료서비스를 제공할 수 있는 현실적인 대안을 함께 고민해야 할 때&quot;라고 강조했다.</p>\n<!-- /wp:paragraph -->",
+      "renderedNoMedia": "<!-- wp:paragraph -->\n<p>(뉴스메이커=이영수 기자) 강남 대치동에서 오랫동안 소아청소년과를 운영한 뒤 현재 용인에서 삼성아이웰소아청소년과를 운영 중인 고시환 소아청소년과 전문의가 평소에 의료체계의 모순점이나 환자, 국민들에게 혜택이 돌아가는 방법에 관해 고민하던 차에 진료실의 유휴 시간을 활용해 다른 의사가 별도 의원을 운영하는 &#039;의원 시간분할 개설(타임셰어링)&#039; 제도를 제안했다.<br>고 원장은 최근 발표한 에세이 &#039;가운을 벗지 못하는 자, 아직 입지 못한 자의 제안&#039;에서 의료 현장의 현실과 제도 개선 방향을 담담하게 풀어냈다.<br>그는 60대 개원의가 은퇴하지 못하는 현실과 젊은 의사들이 높은 개원 비용 때문에 병원을 열지 못하는 현실을 동시에 지적했다.<br>고 원장은 &quot;나는 가운을 벗지 못해 갇혀 있고, 젊은 의사들은 가운을 아직 입지 못해 멈춰 있다&quot;며 &quot;서로 다른 위치에 있지만 결국 같은 구조적 문제에 막혀 있다&quot;고 진단했다.<br>그가 제시한 해법은 병원의 빈 시간을 활용하는 &#039;시간분할 개설&#039;이다.<br>현재 대부분 의원은 오전 9시부터 오후 6시까지 운영한 뒤 야간과 주말에는 진료실이 비어 있다. 고 원장은 이 시간대에 다른 의사가 자신의 명의와 책임 아래 별도의 의원을 개설해 진료할 수 있도록 하면 의료자원의 활용도를 높이고 의료 접근성을 개선할 수 있다고 주장했다.<br>그는 &quot;수억 원을 들여 마련한 의료시설이 하루 절반 이상 사용되지 않고 있다&quot;며 &quot;야간이나 주말에 젊은 의사가 같은 공간에서 진료를 시작할 수 있다면 초기 개원 비용을 크게 줄이면서도 국민은 더 긴 시간 의료서비스를 받을 수 있다&quot;고 설명했다.<br>또 이 제도가 신규 병원 건립이나 대규모 재정 투입 없이 의료 공급을 확대하는 방안이 될 수 있다고 강조했다.<br>고 원장은 현행 의료법이 동일 장소에서 두 개 이상의 의료기관 개설을 명시적으로 금지하고 있는 것은 아니라고도 지적했다.<br>그는 &quot;현재 제한은 법률이 아니라 행정해석과 관행에서 비롯된 것&quot;이라며 &quot;보건복지부의 유권해석 변경이나 시행규칙 개정만으로도 제도 개선이 가능할 수 있다&quot;고 주장했다.<br>이어 &quot;1인 1개소 원칙을 훼손하지 않으면서 의료자원의 낭비를 줄일 수 있는 방안&quot;이라며 &quot;내가 불을 끄고 나간 진료실에서 다른 의사의 야간 진료가 시작될 수 있다면 환자와 젊은 의사, 기존 개원의 모두에게 도움이 되는 해법이 될 것&quot;이라고 제안했다.<br>고 원장은 에세이 말미에서 &quot;후배 의사들이 포기한 것은 꿈이 아니라 제도가 만든 벽 앞에서 잠시 멈춘 것&quot;이라며 &quot;의료현장의 갈등을 줄이고 국민에게 더 나은 의료서비스를 제공할 수 있는 현실적인 대안을 함께 고민해야 할 때&quot;라고 강조했다.</p>\n<!-- /wp:paragraph -->"
+    },
+    {
+      "name": "post-224163680094.html",
+      "title": "하나와 둘",
+      "parsed": {
+        "blocks": [
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMjlfNzMg/MDAxNzY5NjQ1OTE0Njk3.HpJK0-FSK02POIe6ze4sMDSYSTX2cj12alUpMdyFYcog.t3Cn1oJosV0BoBCkf23PXsh1DvTUr666Apyp1PKmaHsg.JPEG/L1000430.JPG?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "翩翩黃鳥 / 펄펄 나는 저 꾀꼬리\n雌雄相依 / 암수 서로 정답구나\n念我之獨 / 외롭구나 이내 몸은\n誰其與歸 / 뉘와 함께 돌아갈꼬"
+          }
+        ],
+        "text": "翩翩黃鳥 / 펄펄 나는 저 꾀꼬리\n\n雌雄相依 / 암수 서로 정답구나\n\n念我之獨 / 외롭구나 이내 몸은\n\n誰其與歸 / 뉘와 함께 돌아갈꼬"
+      },
+      "media": {
+        "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMjlfNzMg/MDAxNzY5NjQ1OTE0Njk3.HpJK0-FSK02POIe6ze4sMDSYSTX2cj12alUpMdyFYcog.t3Cn1oJosV0BoBCkf23PXsh1DvTUr666Apyp1PKmaHsg.JPEG/L1000430.JPG?type=w800": {
+          "id": 1001,
+          "url": "https://example.test/wp-content/uploads/m1001.jpg"
+        }
+      },
+      "rendered": "<!-- wp:image {\"id\":1001,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1001.jpg\" alt=\"\" class=\"wp-image-1001\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>翩翩黃鳥 / 펄펄 나는 저 꾀꼬리<br>雌雄相依 / 암수 서로 정답구나<br>念我之獨 / 외롭구나 이내 몸은<br>誰其與歸 / 뉘와 함께 돌아갈꼬</p>\n<!-- /wp:paragraph -->",
+      "renderedNoMedia": "<!-- wp:paragraph -->\n<p>翩翩黃鳥 / 펄펄 나는 저 꾀꼬리<br>雌雄相依 / 암수 서로 정답구나<br>念我之獨 / 외롭구나 이내 몸은<br>誰其與歸 / 뉘와 함께 돌아갈꼬</p>\n<!-- /wp:paragraph -->"
+    },
+    {
+      "name": "synthetic",
+      "title": "합성 글 제목",
+      "parsed": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "합성 글 제목"
+          },
+          {
+            "type": "h2",
+            "text": "1. 첫 줄 둘째 줄"
+          },
+          {
+            "type": "p",
+            "text": "A&B <태그> AB \"따옴표\" '홑' 공백 전각 줄바꿈\n둘째 줄\n셋째 줄"
+          },
+          {
+            "type": "p",
+            "text": "새 문단 &unknown; &#0; &#x110000;"
+          },
+          {
+            "type": "p",
+            "text": "선 모양 인용은 문단"
+          },
+          {
+            "type": "quote",
+            "text": "진짜 인용 1\n진짜 인용 2"
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/A/B.JPG?type=w800",
+            "alt": "흐린 & 사진"
+          },
+          {
+            "type": "p",
+            "text": "사진 설명"
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/G/anim.gif?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/D/dup.jpg?x=a+b&type=w800",
+            "alt": "type 두 번·빈 조각"
+          },
+          {
+            "type": "img",
+            "src": "https://blogfiles.pstatic.net/S/strip.png?type=w2",
+            "alt": "홑따옴표 alt"
+          },
+          {
+            "type": "p",
+            "text": "스크립트\n마지막 굵게 문단"
+          }
+        ],
+        "text": "제목 되풀이\n\n합성 글 제목\n\n1. 첫 줄\n\n둘째 줄\n\nA&B <태그> AB \"따옴표\" '홑' 공백 전각 줄바꿈\n\n둘째 줄\n셋째 줄\n\n새 문단 &unknown; &#0; &#x110000;\n\n선 모양 인용은 문단\n\n진짜 인용 1\n\n진짜 인용 2\n\n사진 설명\n\n지도는 빼기\n\n마지막 굵게 문단"
+      },
+      "media": {
+        "https://mblogthumb-phinf.pstatic.net/A/B.JPG?type=w800": {
+          "id": 1001,
+          "url": "https://example.test/wp-content/uploads/m1001.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/G/anim.gif?type=w800": {
+          "id": 1002,
+          "url": "https://example.test/wp-content/uploads/m1002.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/D/dup.jpg?x=a+b&type=w800": {
+          "id": 1003,
+          "url": "https://example.test/wp-content/uploads/m1003.jpg"
+        },
+        "https://blogfiles.pstatic.net/S/strip.png?type=w2": {
+          "id": 1004,
+          "url": "https://example.test/wp-content/uploads/m1004.jpg"
+        }
+      },
+      "rendered": "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">1. 첫 줄 둘째 줄</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>A&amp;B &lt;태그&gt; AB &quot;따옴표&quot; &#039;홑&#039; 공백 전각 줄바꿈<br>둘째 줄<br>셋째 줄</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>새 문단 &amp;unknown; &amp;#0; &amp;#x110000;</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>선 모양 인용은 문단</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>진짜 인용 1<br>진짜 인용 2</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:image {\"id\":1001,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1001.jpg\" alt=\"흐린 &amp; 사진\" class=\"wp-image-1001\"/><figcaption class=\"wp-element-caption\">흐린 &amp; 사진</figcaption></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>사진 설명</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":1002,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1002.jpg\" alt=\"\" class=\"wp-image-1002\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"id\":1003,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1003.jpg\" alt=\"type 두 번·빈 조각\" class=\"wp-image-1003\"/><figcaption class=\"wp-element-caption\">type 두 번·빈 조각</figcaption></figure>\n<!-- /wp:image -->\n\n<!-- wp:image {\"id\":1004,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1004.jpg\" alt=\"홑따옴표 alt\" class=\"wp-image-1004\"/><figcaption class=\"wp-element-caption\">홑따옴표 alt</figcaption></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>스크립트<br>마지막 굵게 문단</p>\n<!-- /wp:paragraph -->",
+      "renderedNoMedia": "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">1. 첫 줄 둘째 줄</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>A&amp;B &lt;태그&gt; AB &quot;따옴표&quot; &#039;홑&#039; 공백 전각 줄바꿈<br>둘째 줄<br>셋째 줄</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>새 문단 &amp;unknown; &amp;#0; &amp;#x110000;</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>선 모양 인용은 문단</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>진짜 인용 1<br>진짜 인용 2</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>사진 설명</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>스크립트<br>마지막 굵게 문단</p>\n<!-- /wp:paragraph -->"
+    }
+  ]
+}

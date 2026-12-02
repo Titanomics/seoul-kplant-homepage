@@ -1,0 +1,32 @@
+{
+  "name": "seoul-kplant-homepage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "tsx dev/start.ts",
+    "test": "vitest run",
+    "test:php": "tsx tools/php-test.ts",
+    "e2e": "playwright test",
+    "mockup": "tsx tools/mockup.ts",
+    "setup-site": "tsx tools/setup-site.ts",
+    "fixtures": "tsx tools/fixtures.ts",
+    "column-sync": "tsx tools/column-sync/src/cli.ts",
+    "column-sync:golden": "tsx tools/column-sync/src/golden.ts",
+    "seed-pages": "tsx tools/seed-pages/src/cli.ts",
+    "verify": "tsx tools/verify/src/cli.ts",
+    "probe-cafe24": "tsx tools/verify/probe-cafe24.ts",
+    "build-zip": "tsx tools/build-zip.ts",
+    "check:all": "tsx tools/check-all.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@wp-playground/cli": "3.1.64",
+    "tsx": "4.23.15",
+    "vitest": "5.1.0"
+  }
+}

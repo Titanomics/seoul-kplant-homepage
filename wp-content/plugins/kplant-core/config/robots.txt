@@ -1,0 +1,124 @@
+# 삼성아이웰소아청소년과 robots.txt 원본(kplant-core config/robots.txt — Task 9).
+# Kplant\Core\Crawl 이 robots_txt 필터(Rank Math 보다 늦게)에서 이 파일의 '#' 주석 줄을 뺀 나머지를 내고, 맨 위에 llms 안내 주석 1줄,
+# 끝에 Sitemap 2줄(사이트맵 색인·RSS — 사이트 주소로)을 붙인다. 이 파일에는 Sitemap 줄을 쓰지 않는다.
+# 차단: 관리자(/wp-admin/, 단 admin-ajax.php 허용)·상담 글 보기·쓰기·지우기(KBoard mod=document·editor·remove, 글 이동 주소).
+# 답변·검색·학습용 AI 봇 11개는 대표 결정(설계서 §8)으로 명시 허용 — 봇마다 자기 그룹만 읽으므로 그룹마다 같은 차단 줄을 둔다.
+
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /*mod=document
+Disallow: /*mod=editor
+Disallow: /*mod=remove
+Disallow: /*kboard_content_redirect=
+Disallow: /*kboard_redirect=
+
+User-agent: GPTBot
+Allow: /
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /*mod=document
+Disallow: /*mod=editor
+Disallow: /*mod=remove
+Disallow: /*kboard_content_redirect=
+Disallow: /*kboard_redirect=
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /*mod=document
+Disallow: /*mod=editor
+Disallow: /*mod=remove
+Disallow: /*kboard_content_redirect=
+Disallow: /*kboard_redirect=
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /*mod=document
+Disallow: /*mod=editor
+Disallow: /*mod=remove
+Disallow: /*kboard_content_redirect=
+Disallow: /*kboard_redirect=
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /*mod=document
+Disallow: /*mod=editor
+Disallow: /*mod=remove
+Disallow: /*kboard_content_redirect=
+Disallow: /*kboard_redirect=
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /*mod=document
+Disallow: /*mod=editor
+Disallow: /*mod=remove
+Disallow: /*kboard_content_redirect=
+Disallow: /*kboard_redirect=
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /*mod=document
+Disallow: /*mod=editor
+Disallow: /*mod=remove
+Disallow: /*kboard_content_redirect=
+Disallow: /*kboard_redirect=
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /*mod=document
+Disallow: /*mod=editor
+Disallow: /*mod=remove
+Disallow: /*kboard_content_redirect=
+Disallow: /*kboard_redirect=
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /*mod=document
+Disallow: /*mod=editor
+Disallow: /*mod=remove
+Disallow: /*kboard_content_redirect=
+Disallow: /*kboard_redirect=
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /*mod=document
+Disallow: /*mod=editor
+Disallow: /*mod=remove
+Disallow: /*kboard_content_redirect=
+Disallow: /*kboard_redirect=
+
+User-agent: CCBot
+Allow: /
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /*mod=document
+Disallow: /*mod=editor
+Disallow: /*mod=remove
+Disallow: /*kboard_content_redirect=
+Disallow: /*kboard_redirect=
+
+User-agent: Yeti
+Allow: /
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /*mod=document
+Disallow: /*mod=editor
+Disallow: /*mod=remove
+Disallow: /*kboard_content_redirect=
+Disallow: /*kboard_redirect=

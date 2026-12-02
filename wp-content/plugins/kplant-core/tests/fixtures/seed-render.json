@@ -1,0 +1,252 @@
+[
+ {
+  "name": "_sample.md",
+  "fn": "kplant_t2_markup",
+  "input": {
+   "title": "원고 시드 도구는 어떤 순서로 초안을 만드나요?",
+   "answer": [
+    "이 문단은 형식 시험용 핵심 답변 자리입니다. 의학 내용이 아니며 운영 사이트에는 올라가지 않습니다."
+   ],
+   "principle": [
+    "형식 시험 원리 문단 1입니다.",
+    "형식 시험 원리 문단 2입니다."
+   ],
+   "process": [
+    "형식 시험 1단계",
+    "형식 시험 2단계",
+    "형식 시험 3단계"
+   ],
+   "compare": {
+    "caption": "형식 시험 비교 표 설명(기준일 2026-11-16)",
+    "head": [
+     "항목",
+     "시험 A",
+     "시험 B"
+    ],
+    "rows": [
+     [
+      "무엇을 보나",
+      "형식 시험 칸",
+      "형식 시험 칸"
+     ],
+     [
+      "방법",
+      "형식 시험 칸",
+      "형식 시험 칸"
+     ]
+    ],
+    "notes": [
+     "형식 시험 표 아래 안내 줄입니다."
+    ]
+   },
+   "audience": {
+    "intro": "형식 시험 추천 대상 안내 한 줄입니다.",
+    "groups": {
+     "": [
+      "형식 시험 대상 1",
+      "형식 시험 대상 2"
+     ]
+    }
+   },
+   "info": [
+    [
+     "소요시간",
+     "상담 시 안내"
+    ],
+    [
+     "준비물",
+     "상담 시 안내"
+    ]
+   ],
+   "faq": [
+    [
+     "형식 시험 질문 하나는 무엇인가요?",
+     "형식 시험 답변 하나입니다."
+    ],
+    [
+     "형식 시험 질문 둘은 무엇인가요?",
+     "형식 시험 답변 둘입니다."
+    ],
+    [
+     "형식 시험 질문 셋은 무엇인가요?",
+     "형식 시험 답변 셋입니다."
+    ]
+   ]
+  },
+  "html": "<!-- wp:group {\"tagName\":\"div\",\"templateLock\":\"contentOnly\",\"lock\":{\"move\":true,\"remove\":true},\"className\":\"kplant-t2\",\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group kplant-t2\"><!-- wp:heading {\"level\":1,\"className\":\"kplant-t2__title\"} -->\n<h1 class=\"wp-block-heading kplant-t2__title\">원고 시드 도구는 어떤 순서로 초안을 만드나요?</h1>\n<!-- /wp:heading -->\n\n<!-- wp:group {\"tagName\":\"div\",\"className\":\"kplant-answer\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group kplant-answer\"><!-- wp:paragraph {\"className\":\"kplant-answer__label\"} -->\n<p class=\"kplant-answer__label\">핵심 답변</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이 문단은 형식 시험용 핵심 답변 자리입니다. 의학 내용이 아니며 운영 사이트에는 올라가지 않습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:kplant/review-badge /--></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-principle\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-principle\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">정의와 원리</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>형식 시험 원리 문단 1입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>형식 시험 원리 문단 2입니다.</p>\n<!-- /wp:paragraph --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-process\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-process\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">진행 과정</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\"><!-- wp:list-item -->\n<li>형식 시험 1단계</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>형식 시험 2단계</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>형식 시험 3단계</li>\n<!-- /wp:list-item --></ol>\n<!-- /wp:list --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-compare\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-compare\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">한눈에 비교</h2>\n<!-- /wp:heading -->\n\n<!-- wp:table {\"hasFixedLayout\":false,\"className\":\"kplant-table\"} -->\n<figure class=\"wp-block-table kplant-table\"><table><thead><tr><th>항목</th><th>시험 A</th><th>시험 B</th></tr></thead><tbody><tr><td>무엇을 보나</td><td>형식 시험 칸</td><td>형식 시험 칸</td></tr><tr><td>방법</td><td>형식 시험 칸</td><td>형식 시험 칸</td></tr></tbody></table><figcaption class=\"wp-element-caption\">형식 시험 비교 표 설명(기준일 2026-11-16)</figcaption></figure>\n<!-- /wp:table -->\n\n<!-- wp:paragraph {\"className\":\"kplant-table-note\"} -->\n<p class=\"kplant-table-note\">형식 시험 표 아래 안내 줄입니다.</p>\n<!-- /wp:paragraph --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-audience\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-audience\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">이런 분께 권합니다</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>형식 시험 추천 대상 안내 한 줄입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>형식 시험 대상 1</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>형식 시험 대상 2</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-info\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-info\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">검사·진료 정보</h2>\n<!-- /wp:heading -->\n\n<!-- wp:table {\"hasFixedLayout\":false,\"className\":\"kplant-table\"} -->\n<figure class=\"wp-block-table kplant-table\"><table><tbody><tr><td>소요시간</td><td>상담 시 안내</td></tr><tr><td>준비물</td><td>상담 시 안내</td></tr></tbody></table></figure>\n<!-- /wp:table --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-faq\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-faq\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">자주 묻는 질문</h2>\n<!-- /wp:heading -->\n\n<!-- wp:rank-math/faq-block {\"questions\":[{\"id\":\"faq-1\",\"title\":\"형식 시험 질문 하나는 무엇인가요?\",\"content\":\"형식 시험 답변 하나입니다.\",\"visible\":true},{\"id\":\"faq-2\",\"title\":\"형식 시험 질문 둘은 무엇인가요?\",\"content\":\"형식 시험 답변 둘입니다.\",\"visible\":true},{\"id\":\"faq-3\",\"title\":\"형식 시험 질문 셋은 무엇인가요?\",\"content\":\"형식 시험 답변 셋입니다.\",\"visible\":true}]} -->\n<div class=\"wp-block-rank-math-faq-block\"><div class=\"rank-math-faq-item\"><h3 class=\"rank-math-question\">형식 시험 질문 하나는 무엇인가요?</h3><div class=\"rank-math-answer\">형식 시험 답변 하나입니다.</div></div><div class=\"rank-math-faq-item\"><h3 class=\"rank-math-question\">형식 시험 질문 둘은 무엇인가요?</h3><div class=\"rank-math-answer\">형식 시험 답변 둘입니다.</div></div><div class=\"rank-math-faq-item\"><h3 class=\"rank-math-question\">형식 시험 질문 셋은 무엇인가요?</h3><div class=\"rank-math-answer\">형식 시험 답변 셋입니다.</div></div></div>\n<!-- /wp:rank-math/faq-block --></section>\n<!-- /wp:group --></div>\n<!-- /wp:group -->"
+ },
+ {
+  "name": "_guide.md",
+  "fn": "kplant_t3_markup",
+  "input": {
+   "title": "형식 시험 질문은 \"무엇\" & '어떻게' 쓰나요?",
+   "answer": "형식 시험 직답 문장입니다 <짧게>.",
+   "basis": {
+    "caption": "형식 시험 근거 표 설명",
+    "head": [
+     "기준",
+     "수치",
+     "기준일"
+    ],
+    "rows": [
+     [
+      "형식 시험 기준 1",
+      "상담 시 안내",
+      "2026-11-16"
+     ],
+     [
+      "형식 시험 기준 2",
+      "상담 시 안내",
+      "2026-11-16"
+     ]
+    ]
+   },
+   "questions": [
+    [
+     "형식 시험 하위 질문 1?",
+     [
+      "형식 시험 답 1 & 2."
+     ]
+    ],
+    [
+     "형식 시험 하위 질문 2?",
+     [
+      "형식 시험 답 문단 가.",
+      "형식 시험 답 문단 나."
+     ]
+    ]
+   ],
+   "urgent": {
+    "intro": "형식 시험 안내 문장 -- 하나.",
+    "items": [
+     "형식 시험 항목 1",
+     "형식 시험 항목 2"
+    ]
+   }
+  },
+  "html": "<!-- wp:group {\"tagName\":\"div\",\"templateLock\":\"contentOnly\",\"lock\":{\"move\":true,\"remove\":true},\"className\":\"kplant-t3\",\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group kplant-t3\"><!-- wp:heading {\"level\":1,\"className\":\"kplant-t3__title\"} -->\n<h1 class=\"wp-block-heading kplant-t3__title\">형식 시험 질문은 &quot;무엇&quot; &amp; &#039;어떻게&#039; 쓰나요?</h1>\n<!-- /wp:heading -->\n\n<!-- wp:group {\"tagName\":\"div\",\"className\":\"kplant-answer kplant-t3__answer\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group kplant-answer kplant-t3__answer\"><!-- wp:paragraph {\"className\":\"kplant-t3__lead\"} -->\n<p class=\"kplant-t3__lead\">형식 시험 직답 문장입니다 &lt;짧게&gt;.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:kplant/review-badge /--></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-basis\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-basis\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">한눈에 보는 기준</h2>\n<!-- /wp:heading -->\n\n<!-- wp:table {\"hasFixedLayout\":false,\"className\":\"kplant-table\"} -->\n<figure class=\"wp-block-table kplant-table\"><table><thead><tr><th>기준</th><th>수치</th><th>기준일</th></tr></thead><tbody><tr><td>형식 시험 기준 1</td><td>상담 시 안내</td><td>2026-11-16</td></tr><tr><td>형식 시험 기준 2</td><td>상담 시 안내</td><td>2026-11-16</td></tr></tbody></table><figcaption class=\"wp-element-caption\">형식 시험 근거 표 설명</figcaption></figure>\n<!-- /wp:table --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-question\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-question\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">형식 시험 하위 질문 1?</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>형식 시험 답 1 &amp; 2.</p>\n<!-- /wp:paragraph --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-question\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-question\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">형식 시험 하위 질문 2?</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>형식 시험 답 문단 가.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>형식 시험 답 문단 나.</p>\n<!-- /wp:paragraph --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-urgent kplant-urgent\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-urgent kplant-urgent\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">이럴 땐 바로 병원</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>형식 시험 안내 문장 -- 하나.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>형식 시험 항목 1</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>형식 시험 항목 2</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></section>\n<!-- /wp:group --></div>\n<!-- /wp:group -->"
+ },
+ {
+  "name": "_info.md",
+  "fn": "kplant_t4_markup",
+  "input": {
+   "table": {
+    "caption": "형식 시험 표 설명",
+    "head": [
+     "구분",
+     "항목",
+     "내용",
+     "비고"
+    ],
+    "rows": [
+     [
+      "형식 시험",
+      "칸 1",
+      "상담 시 안내",
+      "-"
+     ],
+     [
+      "형식 시험",
+      "칸 2",
+      "상담 시 안내",
+      "-"
+     ]
+    ]
+   },
+   "notes": [
+    "형식 시험 주석 하나.",
+    "진료문의 031-322-7799"
+   ]
+  },
+  "html": "<!-- wp:group {\"tagName\":\"div\",\"templateLock\":\"contentOnly\",\"lock\":{\"move\":true,\"remove\":true},\"className\":\"kplant-t4\",\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group kplant-t4\"><!-- wp:kplant/review-badge /-->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-table\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-table\"><!-- wp:table {\"hasFixedLayout\":false,\"className\":\"kplant-table kplant-table--wide\"} -->\n<figure class=\"wp-block-table kplant-table kplant-table--wide\"><table><thead><tr><th>구분</th><th>항목</th><th>내용</th><th>비고</th></tr></thead><tbody><tr><td>형식 시험</td><td>칸 1</td><td>상담 시 안내</td><td>-</td></tr><tr><td>형식 시험</td><td>칸 2</td><td>상담 시 안내</td><td>-</td></tr></tbody></table><figcaption class=\"wp-element-caption\">형식 시험 표 설명</figcaption></figure>\n<!-- /wp:table --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-notes\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-notes\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">안내·문의</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"className\":\"kplant-table-note\"} -->\n<p class=\"kplant-table-note\">형식 시험 주석 하나.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph {\"className\":\"kplant-table-note\"} -->\n<p class=\"kplant-table-note\">진료문의 031-322-7799</p>\n<!-- /wp:paragraph --></section>\n<!-- /wp:group --></div>\n<!-- /wp:group -->"
+ },
+ {
+  "name": "_info-hours.md",
+  "fn": "kplant_t4_markup",
+  "input": {
+   "hoursTable": true,
+   "notes": [
+    "형식 시험 주석 하나.",
+    "진료문의 031-322-7799"
+   ]
+  },
+  "html": "<!-- wp:group {\"tagName\":\"div\",\"templateLock\":\"contentOnly\",\"lock\":{\"move\":true,\"remove\":true},\"className\":\"kplant-t4\",\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group kplant-t4\"><!-- wp:kplant/review-badge /-->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-table\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-table\"><!-- wp:kplant/hours-table /--></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-notes\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-notes\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">안내·문의</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"className\":\"kplant-table-note\"} -->\n<p class=\"kplant-table-note\">형식 시험 주석 하나.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph {\"className\":\"kplant-table-note\"} -->\n<p class=\"kplant-table-note\">진료문의 031-322-7799</p>\n<!-- /wp:paragraph --></section>\n<!-- /wp:group --></div>\n<!-- /wp:group -->"
+ },
+ {
+  "name": "_entity-clinic.md",
+  "fn": "kplant_t5_clinic_markup",
+  "input": {
+   "title": "삼성아이웰소아청소년과",
+   "facts": [
+    [
+     "상호",
+     "삼성아이웰소아청소년과"
+    ],
+    [
+     "전화",
+     "031-322-7799"
+    ],
+    [
+     "주소",
+     "경기도 용인시 처인구 포곡읍 포곡로 113, 2층(우상빌딩)"
+    ]
+   ],
+   "intro": [
+    "형식 시험 소개 문단입니다."
+   ]
+  },
+  "html": "<!-- wp:group {\"tagName\":\"div\",\"templateLock\":\"contentOnly\",\"lock\":{\"move\":true,\"remove\":true},\"className\":\"kplant-t5 kplant-t5--clinic\",\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group kplant-t5 kplant-t5--clinic\"><!-- wp:heading {\"level\":1,\"className\":\"kplant-t5__title\"} -->\n<h1 class=\"wp-block-heading kplant-t5__title\">삼성아이웰소아청소년과</h1>\n<!-- /wp:heading -->\n\n<!-- wp:kplant/review-badge /-->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-facts\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-facts\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">병원 정보</h2>\n<!-- /wp:heading -->\n\n<!-- wp:table {\"hasFixedLayout\":false,\"className\":\"kplant-table\"} -->\n<figure class=\"wp-block-table kplant-table\"><table><tbody><tr><th scope=\"row\">상호</th><td>삼성아이웰소아청소년과</td></tr><tr><th scope=\"row\">전화</th><td>031-322-7799</td></tr><tr><th scope=\"row\">주소</th><td>경기도 용인시 처인구 포곡읍 포곡로 113, 2층(우상빌딩)</td></tr></tbody></table></figure>\n<!-- /wp:table --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-intro\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-intro\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">병원 소개</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>형식 시험 소개 문단입니다.</p>\n<!-- /wp:paragraph --></section>\n<!-- /wp:group --></div>\n<!-- /wp:group -->"
+ },
+ {
+  "name": "_entity-doctor.md",
+  "fn": "kplant_t5_doctor_markup",
+  "input": {
+   "title": "형식 시험 원장",
+   "photo": {
+    "src": "http://127.0.0.1:9413/wp-content/themes/kplant/assets/img/doctor-01-director.webp",
+    "alt": "고시환 대표원장"
+   },
+   "career": [
+    [
+     "전문의",
+     "형식 시험 값"
+    ],
+    [
+     "학력",
+     "형식 시험 값"
+    ]
+   ],
+   "history": [
+    [
+     "형식 시험 묶음 하나",
+     [
+      "형식 시험 항목 1",
+      "형식 시험 항목 2 & 기호"
+     ]
+    ],
+    [
+     "형식 시험 묶음 둘",
+     [
+      "형식 시험 항목 3"
+     ]
+    ]
+   ],
+   "philosophy": [
+    "형식 시험 철학 문단입니다."
+   ]
+  },
+  "html": "<!-- wp:group {\"tagName\":\"div\",\"templateLock\":\"contentOnly\",\"lock\":{\"move\":true,\"remove\":true},\"className\":\"kplant-t5 kplant-t5--doctor\",\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group kplant-t5 kplant-t5--doctor\"><!-- wp:heading {\"level\":1,\"className\":\"kplant-t5__title\"} -->\n<h1 class=\"wp-block-heading kplant-t5__title\">형식 시험 원장</h1>\n<!-- /wp:heading -->\n\n<!-- wp:kplant/review-badge /-->\n\n<!-- wp:image {\"sizeSlug\":\"full\",\"linkDestination\":\"none\",\"className\":\"kplant-t5__photo\"} -->\n<figure class=\"wp-block-image size-full kplant-t5__photo\"><img src=\"http://127.0.0.1:9413/wp-content/themes/kplant/assets/img/doctor-01-director.webp\" alt=\"고시환 대표원장\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-career\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-career\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">이력</h2>\n<!-- /wp:heading -->\n\n<!-- wp:table {\"hasFixedLayout\":false,\"className\":\"kplant-table\"} -->\n<figure class=\"wp-block-table kplant-table\"><table><tbody><tr><th scope=\"row\">전문의</th><td>형식 시험 값</td></tr><tr><th scope=\"row\">학력</th><td>형식 시험 값</td></tr></tbody></table></figure>\n<!-- /wp:table -->\n\n<!-- wp:group {\"tagName\":\"div\",\"className\":\"kplant-history\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group kplant-history\"><!-- wp:group {\"tagName\":\"div\",\"className\":\"kplant-history__group\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group kplant-history__group\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">형식 시험 묶음 하나</h3>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>형식 시험 항목 1</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>형식 시험 항목 2 &amp; 기호</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"div\",\"className\":\"kplant-history__group\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group kplant-history__group\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">형식 시험 묶음 둘</h3>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>형식 시험 항목 3</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></div>\n<!-- /wp:group --></div>\n<!-- /wp:group --></section>\n<!-- /wp:group -->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-philosophy\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-philosophy\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">진료 철학</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>형식 시험 철학 문단입니다.</p>\n<!-- /wp:paragraph --></section>\n<!-- /wp:group --></div>\n<!-- /wp:group -->"
+ },
+ {
+  "name": "_entity-team.md",
+  "fn": "kplant_t5_team_markup",
+  "input": {
+   "title": "의료진 소개",
+   "intro": [
+    "삼성아이웰소아청소년과는 소아청소년과 전문의가 아이와 온 가족을 진료합니다.",
+    "\"부모의 마음으로 미래의 건강과 꿈을 키웁니다\"를 마음에 두고, 아이의 몸과 마음을 함께 살핍니다."
+   ]
+  },
+  "html": "<!-- wp:group {\"tagName\":\"div\",\"templateLock\":\"contentOnly\",\"lock\":{\"move\":true,\"remove\":true},\"className\":\"kplant-t5 kplant-t5--team\",\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group kplant-t5 kplant-t5--team\"><!-- wp:heading {\"level\":1,\"className\":\"kplant-t5__title\"} -->\n<h1 class=\"wp-block-heading kplant-t5__title\">의료진 소개</h1>\n<!-- /wp:heading -->\n\n<!-- wp:kplant/review-badge /-->\n\n<!-- wp:group {\"tagName\":\"section\",\"className\":\"kplant-sec kplant-sec-intro\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group kplant-sec kplant-sec-intro\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">의료진 안내</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>삼성아이웰소아청소년과는 소아청소년과 전문의가 아이와 온 가족을 진료합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>&quot;부모의 마음으로 미래의 건강과 꿈을 키웁니다&quot;를 마음에 두고, 아이의 몸과 마음을 함께 살핍니다.</p>\n<!-- /wp:paragraph --></section>\n<!-- /wp:group --></div>\n<!-- /wp:group -->"
+ }
+]
