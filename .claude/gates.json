@@ -1,0 +1,23 @@
+{
+  "_설명": "팀 플러그인 gate_bash.py 가 읽는다(Python re.search). 밖으로 나가는 명령(match)이면 check 를 먼저 돌리고, 실패하면 명령이 취소된다. A안(2026-11-12 대표 확인 '유지') — 운영 실행은 대표가 터미널에서 직접. check(tools/gate-target.mjs)는 허용 목록 판정(3차, URL 해석 없음): zip 관문은 걸리면 항상 차단, wp 관문은 정확한 허용 형태 3종 + WP_URL 정확히 로컬일 때만 통과. match(무엇을 관문에 걸지)의 실행 파일은 확장자(.exe·.cmd·.bat·.ps1)·경로가 붙어도 잡고, echo·Write-Host 의 문자열(명령 치환 $( ) 없는 것)은 걸지 않는다. 정규식은 JS·Python 두 엔진에서 같은 결과가 나오게 \\w·\\b·\\s 대신 ASCII 문자 묶음을 쓴다 — 시험: tests/unit/gates.test.ts",
+  "gates": [
+    {
+      "name": "배포 zip 운영 업로드",
+      "match": "(?ais)^(?=.*(?<![A-Za-z0-9_.-])(?:curl|scp|sftp|rsync|lftp|ftp|wp|wp-cli\\.phar|Invoke-WebRequest|Invoke-RestMethod|iwr|irm)(?:\\.(?:exe|cmd|bat|ps1))?(?=[ \\t\"']))(?=.*kplant-(?:theme|core)[A-Za-z0-9_.-]*\\.zip)",
+      "check": "node tools/gate-target.mjs zip",
+      "why": "dist/kplant-*.zip 을 운영 사이트로 올리는 것은 대표가 직접 한다(A안). 이 관문은 걸리면 항상 차단한다 — 로컬 Playground는 폴더를 직접 마운트하므로 zip 업로드가 필요 없다(로컬·내려받기도 차단, 보수적 오탐 허용)."
+    },
+    {
+      "name": "칼럼 운영 게시(column-sync --publish)",
+      "match": "(?ai)(?:^|[;&|\\r\\n])(?![ \\t]*(?:echo|printf|Write-Host|Write-Output)(?![A-Za-z0-9_-])[^$`;&|\\r\\n]*(?:[;&|\\r\\n]|$))[^;&|\\r\\n]*?(?<![A-Za-z0-9_.-])(?:pnpm|npm|npx|yarn|tsx|node)(?:\\.(?:exe|cmd|bat|ps1))?(?=[ \\t\"'])[^;&|\\r\\n]*?(?<![A-Za-z0-9_.-])column-sync(?:\\.[cm]?[jt]s)?(?![A-Za-z0-9_.-])[^;&|\\r\\n]*?(?<![A-Za-z0-9_-])--publish(?![A-Za-z0-9_-])",
+      "check": "node tools/gate-target.mjs wp",
+      "why": "운영 워드프레스에 칼럼을 게시하는 실행은 대표가 직접 한다(A안). 명령이 정확히 'pnpm column-sync --publish'(또는 pnpm.cmd, 끝에 --backfill)이고 WP_URL(환경 변수·.env)이 있으며 모두 정확히 http://127.0.0.1:9412 또는 http://localhost:9412 일 때만 통과."
+    },
+    {
+      "name": "운영 사이트 쓰기(setup-site·seed-pages·probe-cafe24)",
+      "match": "(?ai)(?:^|[;&|\\r\\n])(?![ \\t]*(?:echo|printf|Write-Host|Write-Output)(?![A-Za-z0-9_-])[^$`;&|\\r\\n]*(?:[;&|\\r\\n]|$))[^;&|\\r\\n]*?(?<![A-Za-z0-9_.-])(?:pnpm|npm|npx|yarn|tsx|node)(?:\\.(?:exe|cmd|bat|ps1))?(?=[ \\t\"'])[^;&|\\r\\n]*?(?<![A-Za-z0-9_.-])(?:setup-site|seed-pages|probe-cafe24)(?:\\.[cm]?[jt]s)?(?![A-Za-z0-9_.-])",
+      "check": "node tools/gate-target.mjs wp",
+      "why": "허브·상담 페이지 생성, 원고 초안 생성, 카페24 실측(REST 초안 생성·삭제)은 운영 쓰기다 — 대표가 직접 한다(A안). 명령이 정확히 'pnpm setup-site|probe-cafe24 http://127.0.0.1:9412'(localhost·끝 / 허용) 또는 'pnpm seed-pages'(--only 경로) 형태이고, WP_URL(환경 변수·.env)이 있으면 모두 정확히 로컬 값일 때만 통과(seed-pages는 WP_URL 필수). 구분자·따옴표·$·# 이 있으면 차단."
+    }
+  ]
+}

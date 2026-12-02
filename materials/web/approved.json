@@ -3,103 +3,121 @@
   "file": "site/doctors/kang-insik.webp",
   "sha256": "98030f9d5e98c933189faa1c1d1664135e1c47204ee35b645c424e14e84a7f5a",
   "approved_on": "2026-12-02",
-  "basis": "기존 홈페이지 의료진 소개에 게시 중(병원 로고 가운) — https://seoulkplant.kr/sub/doctors.php"
- },
- {
-  "file": "site/doctors/kim-hanyoung.webp",
-  "sha256": "991a8c2c160c4d4f8d482737edb52297c7524ea5be93f0586696d91d728773b1",
-  "approved_on": "2026-12-02",
-  "basis": "기존 홈페이지 의료진 소개에 게시 중(병원 로고 가운) — https://seoulkplant.kr/sub/doctors.php"
+  "basis": "기존 홈페이지 의료진 소개에 게시 중(병원 로고 가운)"
  },
  {
   "file": "site/doctors/son-jihyun.webp",
   "sha256": "55d57f109c49770635c50a01865ca7948d7c577f379b6902e5d4ecdea5b25b5e",
   "approved_on": "2026-12-02",
-  "basis": "기존 홈페이지 의료진 소개에 게시 중(병원 로고 가운) — https://seoulkplant.kr/sub/doctors.php"
+  "basis": "기존 홈페이지 의료진 소개에 게시 중(병원 로고 가운)"
  },
  {
   "file": "site/doctors/kim-hyerin.webp",
   "sha256": "0029fc7266b00e4be3008ff6b276086be208cc23e965ecafa28b504b7daeaf20",
   "approved_on": "2026-12-02",
-  "basis": "기존 홈페이지 의료진 소개에 게시 중(병원 로고 가운) — https://seoulkplant.kr/sub/doctors.php"
+  "basis": "기존 홈페이지 의료진 소개에 게시 중(병원 로고 가운)"
  },
  {
   "file": "site/interior/interior-01.webp",
   "sha256": "7b7c2431b7c059669ec00ec90a838c90d35e77fa7f852056c778668fcc1defbe",
   "approved_on": "2026-12-02",
-  "basis": "기존 홈페이지 둘러보기에 게시 중, 모니터 방사선 영상 없음 — https://seoulkplant.kr/sub/interior.php"
+  "basis": "기존 홈페이지 둘러보기에 게시 중. 모니터 영상은 실제 환자 것이 아닌 모델(대표 답 2026-12-02)"
+ },
+ {
+  "file": "site/interior/interior-02.webp",
+  "sha256": "994bfa71421caf74f6ecfc6b22d82f15b403f6843241a08476aa38f6a44dbb9b",
+  "approved_on": "2026-12-02",
+  "basis": "기존 홈페이지 둘러보기에 게시 중. 모니터 영상은 실제 환자 것이 아닌 모델(대표 답 2026-12-02)"
  },
  {
   "file": "site/interior/interior-03.webp",
   "sha256": "635300fc348928b6118aa90ea755207c1e418046324e4e5d01f08488d60defd9",
   "approved_on": "2026-12-02",
-  "basis": "기존 홈페이지 둘러보기에 게시 중, 모니터 방사선 영상 없음 — https://seoulkplant.kr/sub/interior.php"
+  "basis": "기존 홈페이지 둘러보기에 게시 중. 모니터 영상은 실제 환자 것이 아닌 모델(대표 답 2026-12-02)"
+ },
+ {
+  "file": "site/interior/interior-04.webp",
+  "sha256": "61585a3932d33bd274c056a1d48cd0c314a128cea3ee311637927bccab934d1a",
+  "approved_on": "2026-12-02",
+  "basis": "기존 홈페이지 둘러보기에 게시 중. 모니터 영상은 실제 환자 것이 아닌 모델(대표 답 2026-12-02)"
  },
  {
   "file": "site/interior/interior-05.webp",
   "sha256": "57f76ad5a53f14b9b719ad41e3762fd38df3e27afa2fec9559fd30fbf279cff6",
   "approved_on": "2026-12-02",
-  "basis": "기존 홈페이지 둘러보기에 게시 중, 모니터 방사선 영상 없음 — https://seoulkplant.kr/sub/interior.php"
+  "basis": "기존 홈페이지 둘러보기에 게시 중. 모니터 영상은 실제 환자 것이 아닌 모델(대표 답 2026-12-02)"
  },
  {
   "file": "site/interior/interior-06.webp",
   "sha256": "a3ea067dd82840b1faa9288832d0c0042da4376029f9d06bcd9697700ca86448",
   "approved_on": "2026-12-02",
-  "basis": "기존 홈페이지 둘러보기에 게시 중, 모니터 방사선 영상 없음 — https://seoulkplant.kr/sub/interior.php"
+  "basis": "기존 홈페이지 둘러보기에 게시 중. 모니터 영상은 실제 환자 것이 아닌 모델(대표 답 2026-12-02)"
  },
  {
   "file": "site/interior/interior-07.webp",
   "sha256": "b7e035e676a43a2da17d956a2bc1244181c1b261b7877cba54a8deffeed04923",
   "approved_on": "2026-12-02",
-  "basis": "기존 홈페이지 둘러보기에 게시 중, 모니터 방사선 영상 없음 — https://seoulkplant.kr/sub/interior.php"
+  "basis": "기존 홈페이지 둘러보기에 게시 중. 모니터 영상은 실제 환자 것이 아닌 모델(대표 답 2026-12-02)"
  },
  {
   "file": "site/interior/interior-08.webp",
   "sha256": "f777cd497c6b71d4142b3bc2979ad85e346663e1117105d90e7c8c06ee194b84",
   "approved_on": "2026-12-02",
-  "basis": "기존 홈페이지 둘러보기에 게시 중, 모니터 방사선 영상 없음 — https://seoulkplant.kr/sub/interior.php"
+  "basis": "기존 홈페이지 둘러보기에 게시 중. 모니터 영상은 실제 환자 것이 아닌 모델(대표 답 2026-12-02)"
  },
  {
   "file": "site/interior/interior-09.webp",
   "sha256": "ce4cbe50c95e49a1525798268fa80ee2f9d404a159bd88527cd63818b4572388",
   "approved_on": "2026-12-02",
-  "basis": "기존 홈페이지 둘러보기에 게시 중, 모니터 방사선 영상 없음 — https://seoulkplant.kr/sub/interior.php"
+  "basis": "기존 홈페이지 둘러보기에 게시 중. 모니터 영상은 실제 환자 것이 아닌 모델(대표 답 2026-12-02)"
  },
  {
   "file": "site/interior/interior-10.webp",
   "sha256": "48905083392f03ee3bf3adb8b8e663dd3734bd01b7ee3c078181ea17f79bec8b",
   "approved_on": "2026-12-02",
-  "basis": "기존 홈페이지 둘러보기에 게시 중, 모니터 방사선 영상 없음 — https://seoulkplant.kr/sub/interior.php"
+  "basis": "기존 홈페이지 둘러보기에 게시 중. 모니터 영상은 실제 환자 것이 아닌 모델(대표 답 2026-12-02)"
  },
  {
   "file": "site/interior/interior-11.webp",
   "sha256": "595c8102b22e38a4c715cfbf9e3dd6c2e6d0598d81e80ba2b21fd38df2c24a94",
   "approved_on": "2026-12-02",
-  "basis": "기존 홈페이지 둘러보기에 게시 중, 모니터 방사선 영상 없음 — https://seoulkplant.kr/sub/interior.php"
+  "basis": "기존 홈페이지 둘러보기에 게시 중. 모니터 영상은 실제 환자 것이 아닌 모델(대표 답 2026-12-02)"
  },
  {
   "file": "site/interior/interior-12.webp",
   "sha256": "29dc64bf179844cb8355e3993834849c19f7347f3ba0e99672e79b1999faef1d",
   "approved_on": "2026-12-02",
-  "basis": "기존 홈페이지 둘러보기에 게시 중, 모니터 방사선 영상 없음 — https://seoulkplant.kr/sub/interior.php"
+  "basis": "기존 홈페이지 둘러보기에 게시 중. 모니터 영상은 실제 환자 것이 아닌 모델(대표 답 2026-12-02)"
  },
  {
   "file": "site/interior/interior-13.webp",
   "sha256": "5817a5546a755c7811a6467b4d3492ff0a5032ea95034ae014207863c8a94048",
   "approved_on": "2026-12-02",
-  "basis": "기존 홈페이지 둘러보기에 게시 중, 모니터 방사선 영상 없음 — https://seoulkplant.kr/sub/interior.php"
+  "basis": "기존 홈페이지 둘러보기에 게시 중. 모니터 영상은 실제 환자 것이 아닌 모델(대표 답 2026-12-02)"
  },
  {
   "file": "site/interior/interior-14.webp",
   "sha256": "53a70b62774368dd35c9062f03ebede78c6c58a31fdd154f0990c7610deca11f",
   "approved_on": "2026-12-02",
-  "basis": "기존 홈페이지 둘러보기에 게시 중, 모니터 방사선 영상 없음 — https://seoulkplant.kr/sub/interior.php"
+  "basis": "기존 홈페이지 둘러보기에 게시 중. 모니터 영상은 실제 환자 것이 아닌 모델(대표 답 2026-12-02)"
+ },
+ {
+  "file": "site/interior/interior-15.webp",
+  "sha256": "371cfdd4c5af748b19080f92ac67a0af199c0fb31113b4124114d225173b4b84",
+  "approved_on": "2026-12-02",
+  "basis": "기존 홈페이지 둘러보기에 게시 중. 모니터 영상은 실제 환자 것이 아닌 모델(대표 답 2026-12-02)"
+ },
+ {
+  "file": "site/interior/interior-16.webp",
+  "sha256": "a51a47c0a021a16013bda2db79edd8f3db5befbe6eec3985260753594e2c75a6",
+  "approved_on": "2026-12-02",
+  "basis": "기존 홈페이지 둘러보기에 게시 중. 모니터 영상은 실제 환자 것이 아닌 모델(대표 답 2026-12-02)"
  },
  {
   "file": "site/interior/interior-17.webp",
   "sha256": "8573b415dd3a0b77d896e1c985063adce3c706d3dfae2777211f284e455b2b22",
   "approved_on": "2026-12-02",
-  "basis": "기존 홈페이지 둘러보기에 게시 중, 모니터 방사선 영상 없음 — https://seoulkplant.kr/sub/interior.php"
+  "basis": "기존 홈페이지 둘러보기에 게시 중. 모니터 영상은 실제 환자 것이 아닌 모델(대표 답 2026-12-02)"
  },
  {
   "file": "site/logo/logo.svg",
@@ -129,48 +147,48 @@
   "file": "equipment/3d-printer.png",
   "sha256": "7c3953552e4344ad4dfe07205dd3f5ac47e4a2e0d5b3d3210a11dc6d15320b65",
   "approved_on": "2026-12-02",
-  "basis": "병원 제공 + 기존 홈페이지 장비소개에 게시 중 — https://seoulkplant.kr/sub/device.php"
+  "basis": "병원 제공 + 기존 홈페이지 장비소개에 게시 중"
  },
  {
   "file": "equipment/anesthesia-injector.png",
   "sha256": "754e1d67d4ff57497b3851aff23402374626b10749d40770646975bdb367406a",
   "approved_on": "2026-12-02",
-  "basis": "병원 제공 + 기존 홈페이지 장비소개에 게시 중 — https://seoulkplant.kr/sub/device.php"
+  "basis": "병원 제공 + 기존 홈페이지 장비소개에 게시 중"
  },
  {
   "file": "equipment/autoclave-plasma-sterilizer.png",
   "sha256": "932b0f4b320906272fbf3dfbae393e782b6194c68101788b866427b3e2d60fe0",
   "approved_on": "2026-12-02",
-  "basis": "병원 제공 + 기존 홈페이지 장비소개에 게시 중 — https://seoulkplant.kr/sub/device.php"
+  "basis": "병원 제공 + 기존 홈페이지 장비소개에 게시 중"
  },
  {
   "file": "equipment/ct-3d.png",
   "sha256": "017b7db5136565e5fea7e0a2dfa43052a80dc8e082810092ed883a0949ee7cc5",
   "approved_on": "2026-12-02",
-  "basis": "병원 제공 + 기존 홈페이지 장비소개에 게시 중 — https://seoulkplant.kr/sub/device.php"
+  "basis": "병원 제공 + 기존 홈페이지 장비소개에 게시 중"
  },
  {
   "file": "equipment/handpiece-sterilizer.png",
   "sha256": "edcfe101ab1447be4695518e2a62e7b183cf4d5960ef4e44180991a60ed18396",
   "approved_on": "2026-12-02",
-  "basis": "병원 제공 + 기존 홈페이지 장비소개에 게시 중 — https://seoulkplant.kr/sub/device.php"
+  "basis": "병원 제공 + 기존 홈페이지 장비소개에 게시 중"
  },
  {
   "file": "equipment/intraoral-scanner.png",
   "sha256": "51cbe80ac4099d52ea3e32af3ff00786633bb5c253edb40519b5cf75023f8cbc",
   "approved_on": "2026-12-02",
-  "basis": "병원 제공 + 기존 홈페이지 장비소개에 게시 중 — https://seoulkplant.kr/sub/device.php"
+  "basis": "병원 제공 + 기존 홈페이지 장비소개에 게시 중"
  },
  {
   "file": "equipment/novacare-water.png",
   "sha256": "cebae29c0f51a64e0ab2045f9d02f63834de4c657d85cbd7f90a15c22f4d208f",
   "approved_on": "2026-12-02",
-  "basis": "병원 제공 + 기존 홈페이지 장비소개에 게시 중 — https://seoulkplant.kr/sub/device.php"
+  "basis": "병원 제공 + 기존 홈페이지 장비소개에 게시 중"
  },
  {
   "file": "equipment/uv-implant-activator.png",
   "sha256": "83e8ac7a6040ba766a0a522c8bae998ee29038e32f802f2c26e473e2ba1b6e60",
   "approved_on": "2026-12-02",
-  "basis": "병원 제공 + 기존 홈페이지 장비소개에 게시 중 — https://seoulkplant.kr/sub/device.php"
+  "basis": "병원 제공 + 기존 홈페이지 장비소개에 게시 중"
  }
 ]

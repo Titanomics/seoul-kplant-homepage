@@ -15,7 +15,7 @@
 ## Global Constraints
 
 - **시작 조건**: 충족 — 대표 승인 2026-12-02(설계서 §3). 운영 배포·카페24·외부 게시·결제는 이 계획 범위 밖.
-- **대표 결정 2026-12-02 반영(아래 Task 본문보다 이 줄이 우선)**: ① 원장 4명(강인식·김한영 대표원장, 손지현·김혜린 원장 — 기존 사이트 기준) ② 원장 이력에 수상·자문위원·인증의 **넣는다**(사이트·원고 표기 그대로, 의료진 페이지 이력 표에만 + 출처 줄) ③ 비급여표 = 관리 화면(`kplant_fees` 옵션·권한 `kplant_manage_fees`·블록 `kplant/fees-table`), 직원 저장 즉시 반영 ④ 칼럼 = 블로그 `seoulkdent` 허용 분류 `치아건강컬럼` **바로 게시**(검토 대기 아님), 금지어 걸린 글만 건너뛰고 기록 ⑤ 사진 = `materials/web/site/`(사이트 게시본)와 장비 8장, 허용 목록 `materials/web/approved.json` ⑥ 색 = 남색 `#002063`·글자 `#3E3A39`(로고 SVG).
+- **대표 결정 2026-12-02 반영(아래 Task 본문보다 이 줄이 우선)**: ① 원장 3명(강인식 대표원장, 손지현·김혜린 원장 — 김한영 원장은 진료하지 않아 뺌: 대표 답 2026-12-02), 대표자 = 강인식, 원내 사진 17장 모두 사용, 주차 = 병원 이용 시간만큼 ② 원장 이력에 수상·자문위원·인증의 **넣는다**(사이트·원고 표기 그대로, 의료진 페이지 이력 표에만 + 출처 줄) ③ 비급여표 = 관리 화면(`kplant_fees` 옵션·권한 `kplant_manage_fees`·블록 `kplant/fees-table`), 직원 저장 즉시 반영 ④ 칼럼 = 블로그 `seoulkdent` 허용 분류 `치아건강컬럼` **바로 게시**(검토 대기 아님), 금지어 걸린 글만 건너뛰고 기록 ⑤ 사진 = `materials/web/site/`(사이트 게시본)와 장비 8장, 허용 목록 `materials/web/approved.json` ⑥ 색 = 남색 `#002063`·글자 `#3E3A39`(로고 SVG).
 - 본보기 저장소 `Titanomics/samsung-iwell-homepage` 는 **읽기만**(커밋 `d9a53ad` 고정). 그 저장소에 push·PR 하지 않는다.
 - 이 저장소: 로컬 커밋만. 깃허브 원격 만들기·push·외부 게시·배포는 대표 허락 뒤.
 - 이름: 테마 폴더 `kplant`, 플러그인 폴더 `kplant-core`, PHP 네임스페이스 `Kplant\Core`, 옵션·메타·훅 접두사 `kplant_`, 블록 네임스페이스 `kplant/`, 역할 `kplant_staff`·`kplant_director`·`kplant_columnbot`, 배포 zip `dist/kplant-theme.zip`·`dist/kplant-core.zip`, 로컬 주소 `http://127.0.0.1:9412`(삼성아이웰 9411 과 겹치지 않게).
