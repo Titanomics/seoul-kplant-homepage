@@ -61,6 +61,26 @@ export function seedMeta(src: PageSource): Record<string, unknown> {
     rank_math_description: src.seo_description,
     kplant_data_asof: src.data_asof,
     kplant_sources: src.sources.map((s) => ({ title: s.title, url: s.url, accessed: s.accessed })),
+    ...(physician(src) ? { kplant_physician: physician(src) } : {}),
+  };
+}
+
+/**
+ * 원장 원고(about/doctors/{slug} — "## 이력" 의 직함·학력 줄) → 메타 kplant_physician(구조화 데이터 Person 의 원천).
+ * 이름 = 제목의 첫 낱말, 학교 = 학력 줄에서 "…대학"·"…대학원"으로 끝나는 낱말까지. 화면 이력 표와 같은 값만 쓴다.
+ */
+export function physician(src: PageSource): { name: string; jobTitle: string; medicalSpecialty: string; alumniOf: string[] } | null {
+  if (src.kind !== 'entity' || !/^about\/doctors\/[^/]+$/.test(src.path) || !('이력' in src.sections)) return null;
+  const list = src.sections['이력'].find((b) => b.type === 'list');
+  if (!list || list.type !== 'list') return null;
+  const row = (label: string) => (list.items.find((i) => i.startsWith(`${label}:`)) ?? '').slice(label.length + 1).trim();
+  const words = row('학력').split(/\s+/);
+  const end = words.findIndex((w) => /(대학|대학원)$/.test(w));
+  return {
+    name: src.title.split(/\s+/)[0],
+    jobTitle: row('직함'),
+    medicalSpecialty: 'Dentistry',
+    alumniOf: end >= 0 ? [words.slice(0, end + 1).join(' ')] : [],
   };
 }
 

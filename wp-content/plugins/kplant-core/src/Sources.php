@@ -74,6 +74,7 @@ final class Sources {
 		'core/post-featured-image',  // 자기 _thumbnail_id(검토 대상 메타 + of() 첨부) · useFirstImageFromPost 면 자기 본문의 첫 이미지(같은 본문 스캔).
 		'kplant/today-bar',           // 병원 진료시간 설정·현재 시각 — 명시 예외(코디네이터 결정: 지문 밖, 검토 유지).
 		'kplant/hours-table',         // 병원 진료시간 설정 — 명시 예외.
+		'kplant/fees-table',          // 비급여 진료비 설정(직원 관리 화면 — 대표 결정 2026-12-02) — 명시 예외.
 		'kplant/review-badge',        // 자기 검토 기록(PageMeta::verifiedReview — 출력 직전 지문 재검사).
 		'rank-math/faq-block',       // 속성(본문)의 질문·답 + questions[].imageID·imageUrl 첨부(scan() faqReads — 수정 9 결정 2), 답·제목 문자열도 본문 규칙으로 스캔.
 		'rank-math/rich-snippet',    // 고정 페이지에서는 빈 출력(Graph::dropSchemaShortcode — 수정 6 ④ ②).

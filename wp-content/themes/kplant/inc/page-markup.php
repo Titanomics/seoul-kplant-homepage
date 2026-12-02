@@ -165,6 +165,7 @@ function kplant_t3_markup( array $c ): string {
  * @param array{
  *   table?: array{caption?: string, head: list<string>, rows: list<list<string>>},
  *   hoursTable?: bool,
+ *   feesTable?: bool,
  *   notes: list<string>,
  *   contact?: string,
  *   headings?: array<string, string>
@@ -178,9 +179,11 @@ function kplant_t4_markup( array $c ): string {
 		'<!-- wp:kplant/review-badge /-->',
 		Kplant_Markup::section(
 			'table',
-			! empty( $c['hoursTable'] )
+			! empty( $c['feesTable'] )
+				? '<!-- wp:kplant/fees-table /-->'
+				: ( ! empty( $c['hoursTable'] )
 				? '<!-- wp:kplant/hours-table /-->'
-				: Kplant_Markup::table( (array) ( $table['head'] ?? array() ), (array) ( $table['rows'] ?? array() ), (string) ( $table['caption'] ?? '' ), true )
+				: Kplant_Markup::table( (array) ( $table['head'] ?? array() ), (array) ( $table['rows'] ?? array() ), (string) ( $table['caption'] ?? '' ), true ) )
 		),
 	);
 	$notes = array_values( array_filter( array_map( 'strval', (array) ( $c['notes'] ?? array() ) ), static fn( string $s ): bool => '' !== trim( $s ) ) );

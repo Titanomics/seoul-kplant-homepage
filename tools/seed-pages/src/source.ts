@@ -19,6 +19,7 @@
  * YAML 부분: `키: 값`(따옴표 없는 값·"JSON 문자열"·'작은따옴표'), `키: []`, `키:` 아래 `  - 값` 또는 `  - 키: 값` + `    키: 값` 목록,
  * photo 한 단계 맵(인라인 또는 들여쓰기), true/false, 줄 첫머리 # 주석. 그 밖(여러 줄 값·중첩 맵 등)은 오류(줄 번호와 함께).
  */
+import { adHits, checkT2Source, SIDE_EFFECT_HEADING } from '../../ad-rules/rules';
 import { readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -57,6 +58,8 @@ export interface PageSource {
   local_only: boolean;
   /** true = info 표 자리에 진료시간 설정 표 블록(kplant/hours-table). 원고 표를 두 벌로 두지 않는다. */
   hours_table: boolean;
+  /** true = info 표 자리에 비급여 진료비 설정 표 블록(kplant/fees-table). */
+  fees_table: boolean;
   photo?: { src: string; alt: string };
   /** `## 이름` → 블록들(원고에 쓴 순서). */
   sections: Record<string, Block[]>;
@@ -66,7 +69,7 @@ export const KINDS: Kind[] = ['clinic', 'guide', 'info', 'entity'];
 
 /** kind 별 받는 구역 이름. 패턴 순서는 render.ts. */
 export const KIND_SECTIONS: Record<Kind, string[]> = {
-  clinic: ['원리', '과정', '비교', '이런 분께', '정보표', '관련'],
+  clinic: ['원리', '과정', '비교', '이런 분께', '부작용과 주의사항', '치료 후 관리', '정보표', '관련'],
   guide: ['근거', '하위 질문', '이럴 땐 바로 병원'],
   info: ['표', '주석'],
   entity: ['병원 정보', '병원 소개', '이력', '진료 철학', '의료진 안내'],
@@ -74,7 +77,7 @@ export const KIND_SECTIONS: Record<Kind, string[]> = {
 
 /** 패턴 구역이 비면 안 되는 것(잠긴 패턴 — 직원은 구역을 더할 수 없다). */
 const REQUIRED_SECTIONS: Record<Kind, string[]> = {
-  clinic: ['원리', '과정', '비교', '이런 분께', '정보표'],
+  clinic: ['원리', '과정', '부작용과 주의사항', '정보표'],
   guide: [],
   info: ['표'],
   entity: [],
@@ -82,7 +85,7 @@ const REQUIRED_SECTIONS: Record<Kind, string[]> = {
 
 /** 출처를 생략할 수 있는 병원 자기 정보 경로 — 병원소개(about)·진료안내(guide) 허브와 그 아래(Nav HUBS 이름). */
 const SOURCE_OPTIONAL = /^(about|guide)(\/|$)/;
-const KEYS = ['path', 'title', 'kind', 'question', 'answer', 'data_asof', 'sources', 'faq', 'seo_title', 'seo_description', 'local_only', 'photo', 'hours_table'];
+const KEYS = ['path', 'title', 'kind', 'question', 'answer', 'data_asof', 'sources', 'faq', 'seo_title', 'seo_description', 'local_only', 'photo', 'hours_table', 'fees_table'];
 const THEME_ROOT = fileURLToPath(new URL('../../../wp-content/themes/kplant/', import.meta.url));
 
 /**
@@ -93,6 +96,7 @@ const FORBIDDEN: [label: string, re: RegExp][] = [
   ['<br>', /<br\s*\/?>/i],
   ['000-0000', /000-0000/],
   ['HS신경외과', /HS신경외과/],
+  ['삼성아이웰', /삼성아이웰|아이웰|고시환|정헌종|소아청소년과|진심스마트/],
   ['박희승', /박희승/],
   ['hs-spine', /hs-spine/i],
   ['hsns', /hsns/i],
@@ -368,7 +372,10 @@ export function parseSource(text: string, fileName: string): { src: PageSource; 
 
   if (fm.local_only !== undefined && typeof fm.local_only !== 'boolean') fail('local_only 는 true 또는 false');
   if (fm.hours_table !== undefined && typeof fm.hours_table !== 'boolean') fail('hours_table 은 true 또는 false');
-  const hoursTable = fm.hours_table === true;
+  if (fm.fees_table !== undefined && typeof fm.fees_table !== 'boolean') fail('fees_table 은 true 또는 false');
+  const feesTable = fm.fees_table === true;
+  if (feesTable && (kind !== 'info' || fm.hours_table === true)) fail('fees_table 은 info(T4) 원고에만, hours_table 과 함께 쓰지 않는다');
+  const hoursTable = fm.hours_table === true || feesTable;
   if (hoursTable && kind !== 'info') fail('hours_table 은 info(T4) 원고에만 쓴다');
 
   const sections = parseBody(m[2] ?? '', frontLines + 3);
@@ -417,6 +424,24 @@ export function parseSource(text: string, fileName: string): { src: PageSource; 
   }
   if ('관련' in sections) warnings.push('"## 관련" 은 본문에 넣지 않는다 — 템플릿이 같은 허브의 게시된 하위 페이지로 그린다(Task 7 수정 3)');
 
+  // 의료광고 금지 표현(설계서 §6A — 정본 kplant-core/config/ad-rules.json). 머리말 주석 줄(# …)은 화면에 안 나가므로 뺀다.
+  const shown = text
+    .split('\n')
+    .filter((l) => !/^\s*#\s/.test(l))
+    .join('\n');
+  const ad = adHits(shown);
+  if (ad.length > 0) {
+    const line = shown.slice(0, [...shown].slice(0, ad[0].index).join('').length).split('\n').length;
+    fail(`의료광고 금지 표현: ${ad[0].match} (줄 ${line} — ${ad[0].rule})`);
+  }
+  if (kind === 'clinic') {
+    const flat: Record<string, string> = {};
+    for (const [name, bs] of Object.entries(sections)) flat[name] = bs.map((b) => JSON.stringify(b)).join('');
+    const side = (sections[SIDE_EFFECT_HEADING] ?? []).map((b) => (b.type === 'list' ? b.items.join('') : b.type === 'p' || b.type === 'h3' ? b.text : '')).join('');
+    const problems = checkT2Source({ sections: { [SIDE_EFFECT_HEADING]: side } });
+    if (problems.length > 0) fail(problems[0]);
+  }
+
   for (const [label, re] of FORBIDDEN) {
     if (re.test(text)) fail(`금지 문자열 ${label} 이 있다(Global Constraints — 검증 0건)`);
   }
@@ -434,7 +459,8 @@ export function parseSource(text: string, fileName: string): { src: PageSource; 
       seo_title: seoTitle,
       seo_description: seoDesc,
       local_only: fm.local_only === true,
-      hours_table: hoursTable,
+      hours_table: hoursTable && !feesTable,
+      fees_table: feesTable,
       ...(photo ? { photo } : {}),
       sections,
     },

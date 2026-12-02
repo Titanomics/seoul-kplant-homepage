@@ -30,9 +30,24 @@ register_activation_hook( __FILE__, array( Kplant\Core\Routes::class, 'install' 
 register_activation_hook( __FILE__, array( Kplant\Core\Jobs::class, 'install' ) );      // 예약 작업 2개(2026-11-29 — GitHub Actions 대신)
 register_deactivation_hook( __FILE__, array( Kplant\Core\Jobs::class, 'uninstall' ) );
 
+// 활성화 시: 사이트 이름을 병원 이름으로(워드프레스 기본 이름 "My WordPress Website" 등 — 한 번만, 그 뒤에는 설정 → 일반에서 고친 값을 건드리지 않는다).
+register_activation_hook(
+	__FILE__,
+	static function (): void {
+		if ( '1' === get_option( 'kplant_blogname_set', '' ) ) {
+			return;
+		}
+		$info = Kplant\Core\Schema\Graph::clinicInfo();
+		update_option( 'blogname', (string) $info['name'] );
+		update_option( 'kplant_blogname_set', '1', false );
+	}
+);
+
 Kplant\Core\Roles::register();
+Kplant\Core\PublishGuard::register(); // 게시·승인 서버 검사 — 의료광고 금지 표현·부작용 구역(Task 9A)
 Kplant\Core\ApprovalGuard::register();
 Kplant\Core\Hours\Render::register(); // 블록 kplant/today-bar·kplant/hours-table(Task 5)
+Kplant\Core\Fees::register();         // 비급여 진료비 — 관리 화면(직원 바로 수정)·블록 kplant/fees-table
 Kplant\Core\Hours\Admin::register();  // 관리자 메뉴 `진료시간`(Task 5)
 Kplant\Core\Sources::register();      // 고정 페이지 공개 원천 의존성 해석기(Task 6 수정 7 결정 2) — PageMeta 보다 먼저(같은 훅에서 기억을 먼저 비운다)
 Kplant\Core\Fingerprint::register();  // 출력 지문 — 공개 화면 결과·관찰한 의존성·세대 캐시(Task 6 수정 10)

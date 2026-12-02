@@ -17,6 +17,8 @@
     "fixtures": "tsx tools/fixtures.ts",
     "column-sync": "tsx tools/column-sync/src/cli.ts",
     "column-sync:golden": "tsx tools/column-sync/src/golden.ts",
+    "manuscripts": "node tools/manuscripts/build.mjs && tsx tools/manuscripts/render-json.ts",
+    "render-pages": "tsx tools/manuscripts/render-json.ts",
     "seed-pages": "tsx tools/seed-pages/src/cli.ts",
     "verify": "tsx tools/verify/src/cli.ts",
     "probe-cafe24": "tsx tools/verify/probe-cafe24.ts",

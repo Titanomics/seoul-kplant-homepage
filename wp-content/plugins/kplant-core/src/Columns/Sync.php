@@ -174,7 +174,7 @@ final class Sync {
 	 *   config?: array, fetch?: callable(string): ?array, client?: array, now?: callable(): DateTimeImmutable,
 	 *   sleep?: callable(int): void, log?: callable(string): void, clock?: callable(): float, budgetSeconds?: int
 	 * } $deps
-	 * @return array{seen: int, created: int, skipped: int, failed: int, deferred: int, preview: list<string>, publish: bool, reason: ?string}
+	 * @return array{seen: int, created: int, skipped: int, failed: int, deferred: int, skippedAd: list<array{logNo: string, title: string, hits: list<string>}>, preview: list<string>, publish: bool, reason: ?string}
 	 * @throws RuntimeException RSS 실패·빈 응답·서버 상태 읽기 실패·설정 오류.
 	 */
 	public static function run( array $opts, array $deps = array() ): array {
@@ -196,6 +196,7 @@ final class Sync {
 			'skipped'  => 0,
 			'failed'   => 0,
 			'deferred' => 0,
+			'skippedAd' => array(),
 			'preview'  => array(),
 			'publish'  => $mode['publish'],
 			'reason'   => $mode['reason'],
@@ -284,6 +285,19 @@ final class Sync {
 				continue;
 			}
 
+			// 의료광고 금지 표현(설계서 §6A — 정본 config/ad-rules.json)이 든 글은 올리지 않고 기록한다(대표 결정 2026-12-02: 블로그 연결은 하되 이 검사는 유지).
+			$ad = \Kplant\Core\AdRules::matches( $post['title'] . "\n" . $content['text'] );
+			if ( array() !== $ad ) {
+				$res['skippedAd'][] = array(
+					'logNo' => (string) $log_no,
+					'title' => (string) $post['title'],
+					'hits'  => array_slice( $ad, 0, 5 ),
+				);
+				$log( "[columns] ad-rules {$log_no} " . implode( ',', array_slice( $ad, 0, 5 ) ) );
+				$fail( 'ad-rules', 'skipped' );
+				continue;
+			}
+
 			// 사진: 같은 주소면 같은 첨부(부분 실패 뒤 재실행에도 1장). 하나라도 실패하면 이 글은 다음 기회로.
 			$media = array();
 			try {
@@ -335,6 +349,10 @@ final class Sync {
 	/** 사람이 읽는 한 줄(관리 화면·대시보드). */
 	public static function summary( array $r ): string {
 		$line = sprintf( '읽은 글 %d · 새로 올림 %d · 건너뜀 %d · 실패 %d', $r['seen'], $r['created'], $r['skipped'], $r['failed'] );
+		if ( ! empty( $r['skippedAd'] ) ) {
+			$titles = array_map( static fn( array $a ): string => $a['title'] . '(' . implode( ', ', $a['hits'] ) . ')', array_slice( $r['skippedAd'], 0, 3 ) );
+			$line  .= sprintf( ' · 의료광고 검사로 건너뜀 %d건: %s', count( $r['skippedAd'] ), implode( ' / ', $titles ) );
+		}
 		if ( $r['deferred'] > 0 ) {
 			$line .= sprintf( ' · 다음 실행으로 %d', $r['deferred'] );
 		}

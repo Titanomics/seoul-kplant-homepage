@@ -97,8 +97,10 @@ export interface T2Input {
   answer: string[];
   principle: string[];
   process: string[];
-  compare: TableIn & { notes: string[] };
-  audience: { intro: string; groups: Record<string, string[]> };
+  compare: (TableIn & { notes: string[] }) | null;
+  audience: { intro: string; groups: Record<string, string[]> } | null;
+  sideEffects: string[];
+  aftercare: string[];
   info: Pair[];
   faq: Pair[];
 }
@@ -113,6 +115,8 @@ export interface T4Input {
   table?: TableIn;
   /** true = 표 자리에 진료시간 설정 표 블록(kplant/hours-table — 검토 허용 목록 안, 지문 가림). table 은 받지 않는다. */
   hoursTable?: true;
+  /** true = 표 자리에 비급여 진료비 설정 표 블록(kplant/fees-table — 관리 화면 값). */
+  feesTable?: true;
   notes: string[];
 }
 export interface T5ClinicInput {
@@ -149,14 +153,20 @@ function t2(c: T2Input): string {
   for (const s of c.answer) answer += `\n\n${p(s)}`;
   answer += `\n\n${BADGE}`;
   out.push(`<!-- wp:group {"tagName":"div","className":"kplant-answer","layout":{"type":"default"}} -->\n<div class="wp-block-group kplant-answer">${answer}</div>\n<!-- /wp:group -->`);
-  out.push(section('principle', `${h2('정의와 원리')}\n\n${c.principle.map((t) => p(t)).join('\n\n')}`));
-  out.push(section('process', `${h2('진행 과정')}\n\n${ul(c.process, true)}`));
-  const notes = c.compare.notes.map((n) => `\n\n${p(n, 'kplant-table-note')}`).join('');
-  out.push(section('compare', `${h2('한눈에 비교')}\n\n${table(c.compare.head, c.compare.rows, c.compare.caption)}${notes}`));
-  let aud = h2('이런 분께 권합니다') + (c.audience.intro === '' ? '' : `\n\n${p(c.audience.intro)}`);
-  for (const [label, items] of Object.entries(c.audience.groups)) aud += `${label === '' ? '' : `\n\n${h(3, label)}`}\n\n${ul(items)}`;
-  out.push(section('audience', aud));
-  out.push(section('info', `${h2('검사·진료 정보')}\n\n${table([], c.info, '')}`));
+  out.push(section('principle', `${h2('어떤 치료인가요')}\n\n${c.principle.map((t) => p(t)).join('\n\n')}`));
+  out.push(section('process', `${h2('치료 과정')}\n\n${ul(c.process, true)}`));
+  if (c.compare) {
+    const notes = c.compare.notes.map((n) => `\n\n${p(n, 'kplant-table-note')}`).join('');
+    out.push(section('compare', `${h2('한눈에 비교')}\n\n${table(c.compare.head, c.compare.rows, c.compare.caption)}${notes}`));
+  }
+  if (c.audience) {
+    let aud = h2('이런 분께 권합니다') + (c.audience.intro === '' ? '' : `\n\n${p(c.audience.intro)}`);
+    for (const [label, items] of Object.entries(c.audience.groups)) aud += `${label === '' ? '' : `\n\n${h(3, label)}`}\n\n${ul(items)}`;
+    out.push(section('audience', aud));
+  }
+  out.push(section('side-effects', `${h2('부작용과 주의사항')}\n\n${c.sideEffects.map((t) => p(t)).join('\n\n')}`));
+  if (c.aftercare.length > 0) out.push(section('aftercare', `${h2('치료 후 관리')}\n\n${ul(c.aftercare)}`));
+  out.push(section('info', `${h2('진료 정보')}\n\n${table([], c.info, '')}`));
   const questions = c.faq.map(([q, a], i) => ({ id: `faq-${i + 1}`, title: q, content: a, visible: true }));
   let faq: string;
   if (questions.length === 0) faq = '<!-- wp:rank-math/faq-block /-->';
@@ -166,7 +176,7 @@ function t2(c: T2Input): string {
       .join('');
     faq = `<!-- wp:rank-math/faq-block ${serializeBlockAttributes({ questions })} -->\n<div class="wp-block-rank-math-faq-block">${items}</div>\n<!-- /wp:rank-math/faq-block -->`;
   }
-  out.push(section('faq', `${h2('자주 묻는 질문')}\n\n${faq}`));
+  if (questions.length > 0) out.push(section('faq', `${h2('자주 묻는 질문')}\n\n${faq}`));
   return locked('kplant-t2', [out.join('\n\n')]);
 }
 
@@ -186,10 +196,11 @@ function t3(c: T3Input): string {
 }
 
 const HOURS_TABLE = '<!-- wp:kplant/hours-table /-->';
+const FEES_TABLE = '<!-- wp:kplant/fees-table /-->';
 
 function t4(c: T4Input): string {
   const t = c.table ?? { caption: '', head: [], rows: [] };
-  const parts = [BADGE, section('table', c.hoursTable ? HOURS_TABLE : table(t.head, t.rows, t.caption, true))];
+  const parts = [BADGE, section('table', c.feesTable ? FEES_TABLE : c.hoursTable ? HOURS_TABLE : table(t.head, t.rows, t.caption, true))];
   const notes = c.notes.filter((s) => s.trim() !== '');
   if (notes.length) parts.push(section('notes', `${h(2, '안내·문의')}\n\n${notes.map((n) => p(n, 'kplant-table-note')).join('\n\n')}`));
   return locked('kplant-t4', parts);
@@ -303,7 +314,19 @@ function tableSection(src: PageSource, name: string, allowNotes: boolean): Table
   };
 }
 
-function audience(src: PageSource): T2Input['audience'] {
+/** 문단·목록을 줄 목록으로(부작용·치료 후 관리 — 문단과 목록을 섞어 써도 된다). */
+function lines(src: PageSource, name: string): string[] {
+  const out: string[] = [];
+  for (const b of blocks(src, name)) {
+    if (b.type === 'p') out.push(b.text);
+    else if (b.type === 'list') out.push(...b.items);
+    else shape(src, name, '문단과 목록만');
+  }
+  if (out.length === 0) shape(src, name, '내용이 비었다');
+  return out;
+}
+
+function audience(src: PageSource): NonNullable<T2Input['audience']> {
   const name = '이런 분께';
   const bs = [...blocks(src, name)];
   const intro = bs[0]?.type === 'p' ? (bs.shift() as { text: string }).text : '';
@@ -344,8 +367,10 @@ export function toMarkupInput(src: PageSource, themeUrl?: string): MarkupCall {
           answer: [src.answer],
           principle: paragraphs(src, '원리'),
           process: oneList(src, '과정'),
-          compare: tableSection(src, '비교', true),
-          audience: audience(src),
+          compare: '비교' in src.sections ? tableSection(src, '비교', true) : null,
+          audience: '이런 분께' in src.sections ? audience(src) : null,
+          sideEffects: lines(src, '부작용과 주의사항'),
+          aftercare: '치료 후 관리' in src.sections ? lines(src, '치료 후 관리') : [],
           info: pairs(src, '정보표'),
           faq: src.faq.map((f) => [f.q, f.a] as Pair),
         },
@@ -367,6 +392,7 @@ export function toMarkupInput(src: PageSource, themeUrl?: string): MarkupCall {
       };
     }
     case 'info': {
+      if (src.fees_table) return { fn: 'kplant_t4_markup', input: { feesTable: true, notes: paragraphs(src, '주석') } };
       if (src.hours_table) return { fn: 'kplant_t4_markup', input: { hoursTable: true, notes: paragraphs(src, '주석') } };
       const t = tableSection(src, '표', false);
       return { fn: 'kplant_t4_markup', input: { table: { caption: t.caption, head: t.head, rows: t.rows }, notes: paragraphs(src, '주석') } };

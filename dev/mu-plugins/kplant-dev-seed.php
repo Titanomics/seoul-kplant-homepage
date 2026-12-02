@@ -10,8 +10,8 @@
  *  - sitemap.json 의 페이지: phase 1 은 게시, phase 2(지역 안내·FAQ·용어 사전)는 초안. 허브 9개는 템플릿 page-hub.
  *  - 사실만으로 되는 쪽은 실제 값으로: 병원 소개·의료진 3명·장비·둘러보기·진료시간·오시는 길·비급여 진료비.
  *    출처 = 기존 홈페이지 https://seoulkplant.kr/ (2026-12-02 실측 — analysis/kplant/content/site-survey.md) · 병원 원고 · 대표 답 2026-12-02.
- *  - 진료 상세는 원고 전 자리 표시 한 줄(의학 원고는 2단계 범위). 예시 2쪽만 병원 원고의 사실 문장으로 채운다:
- *    T2 general/wisdom-tooth(사랑니 발치 — 원고 5-5) · T3 kids/dental-trauma(치아 외상 응급처치 — 원고 5-6).
+ *  - 원고(content/pages/*.md)가 있는 쪽은 그 원고를 그린 결과(content/rendered.json — `pnpm manuscripts`)로 채운다: 진료 상세 24 · 가이드 2 · 사실 쪽 9.
+ *    로컬 시안이라 원장 승인 없이 게시 상태로 넣는다(운영에서는 초안 → 원장 승인).
  *  - /consult/(상담·예약 안내 — 템플릿 page-consult) · 공지 1건.
  * 운영 시드(seed-pages)와 섞지 않는다 — 이 파일은 로컬 Playground 에만 있다.
  */
@@ -115,6 +115,18 @@ function kplant_dev_seed_page( string $path, string $title, int $parent, string 
 	return (int) $id;
 }
 
+/** content/rendered.json(원고를 그린 결과 — tools/manuscripts/render-json.ts). 없으면 빈 배열. */
+function kplant_dev_seed_rendered(): array {
+	static $data = null;
+	if ( null === $data ) {
+		$file = WP_CONTENT_DIR . '/kplant-content/rendered.json';
+		$raw  = is_file( $file ) ? file_get_contents( $file ) : false; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$json = false === $raw ? null : json_decode( $raw, true );
+		$data = is_array( $json ) ? $json : array();
+	}
+	return $data;
+}
+
 function kplant_dev_seed_paragraphs( array $lines ): string {
 	return implode(
 		"\n\n",
@@ -206,6 +218,25 @@ function kplant_dev_seed_content( string $path, string $kind ): string {
 	$c   = Kplant_Theme_Blocks::clinic();
 	$img = static fn( string $file ): string => get_theme_file_uri( 'assets/img/' . $file );
 	$fig = static fn( string $file, string $alt ): string => "<!-- wp:image {\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"" . esc_url( $img( $file ) ) . '" alt="' . esc_attr( $alt ) . "\"/></figure>\n<!-- /wp:image -->\n\n";
+	// 원고(content/pages/*.md)를 그린 결과가 있으면 그것을 쓴다 — 운영 초안과 같은 원고·같은 렌더(content/rendered.json, `pnpm manuscripts`).
+	$rendered = kplant_dev_seed_rendered();
+	if ( isset( $rendered[ $path ] ) ) {
+		$html = str_replace( 'https://theme.invalid/kplant', untrailingslashit( get_stylesheet_directory_uri() ), (string) $rendered[ $path ]['html'] );
+		if ( 'about/tour' === $path ) {
+			foreach ( kplant_dev_seed_tour() as $t ) {
+				$html .= "\n\n" . $fig( 'interior/' . $t[0], $t[1] );
+			}
+		}
+		if ( 'about/equipment' === $path ) {
+			foreach ( kplant_dev_seed_equipment() as $e ) {
+				$html .= "\n\n" . $fig( 'equipment/' . $e[2], $e[0] );
+			}
+		}
+		if ( 'guide/hours' === $path ) {
+			$html = "<!-- wp:kplant/today-bar /-->\n\n" . $html . "\n\n<!-- wp:heading {\"anchor\":\"map\"} -->\n<h2 class=\"wp-block-heading\" id=\"map\">오시는 길</h2>\n<!-- /wp:heading -->\n\n<!-- wp:kplant/location /-->";
+		}
+		return $html;
+	}
 	$doctors = kplant_dev_seed_doctors();
 	if ( str_starts_with( $path, 'about/doctors/' ) && isset( $doctors[ basename( $path ) ] ) ) {
 		$d = $doctors[ basename( $path ) ];
@@ -360,10 +391,11 @@ function kplant_dev_seed_t2(): array {
 			),
 			'notes'   => array( '부기·통증·출혈의 정도와 회복 기간은 사람마다 다릅니다. 3일이 지나도 통증이 더 심해지면 병원에 오셔야 합니다.' ),
 		),
-		'audience'  => array(
-			'intro'  => '',
-			'groups' => array(),
+		'sideEffects' => array(
+			'발치 뒤에는 출혈·부기·통증이 있을 수 있고, 드물게 감염이 생길 수 있습니다. 부기와 통증은 약 3일째 가장 심하고 약 1주일이면 대부분 가라앉습니다.',
+			'3일이 지났는데 통증이 더 심해지거나 피가 멎지 않으면 병원에 연락해 주세요. 증상의 정도와 회복 기간은 사람마다 다릅니다.',
 		),
+		'aftercare'   => array( '당일에는 부드러운 음식을 반대쪽으로 씹습니다.', '당일에는 반대쪽만 양치하고, 다음 날부터 수술 부위를 부드럽게 닦습니다.', '처방받은 약은 안내대로 드세요.' ),
 		'info'      => array(
 			array( '마취', '국소마취' ),
 			array( '검사', '3D CT' ),
@@ -445,6 +477,29 @@ function kplant_dev_seed_notice( array &$result ): void {
 
 /** 경로 → 페이지 메타(만들 때 한 번). */
 function kplant_dev_seed_meta( string $path ): array {
+	$rendered = kplant_dev_seed_rendered();
+	if ( isset( $rendered[ $path ]['meta'] ) && is_array( $rendered[ $path ]['meta'] ) ) {
+		return $rendered[ $path ]['meta'];
+	}
+	// 원고(content/pages/*.md)를 그린 결과가 있으면 그것을 쓴다 — 운영 초안과 같은 원고·같은 렌더(content/rendered.json, `pnpm manuscripts`).
+	$rendered = kplant_dev_seed_rendered();
+	if ( isset( $rendered[ $path ] ) ) {
+		$html = str_replace( 'https://theme.invalid/kplant', untrailingslashit( get_stylesheet_directory_uri() ), (string) $rendered[ $path ]['html'] );
+		if ( 'about/tour' === $path ) {
+			foreach ( kplant_dev_seed_tour() as $t ) {
+				$html .= "\n\n" . $fig( 'interior/' . $t[0], $t[1] );
+			}
+		}
+		if ( 'about/equipment' === $path ) {
+			foreach ( kplant_dev_seed_equipment() as $e ) {
+				$html .= "\n\n" . $fig( 'equipment/' . $e[2], $e[0] );
+			}
+		}
+		if ( 'guide/hours' === $path ) {
+			$html = "<!-- wp:kplant/today-bar /-->\n\n" . $html . "\n\n<!-- wp:heading {\"anchor\":\"map\"} -->\n<h2 class=\"wp-block-heading\" id=\"map\">오시는 길</h2>\n<!-- /wp:heading -->\n\n<!-- wp:kplant/location /-->";
+		}
+		return $html;
+	}
 	$doctors = kplant_dev_seed_doctors();
 	if ( str_starts_with( $path, 'about/doctors/' ) && isset( $doctors[ basename( $path ) ] ) ) {
 		$d = $doctors[ basename( $path ) ];

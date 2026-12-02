@@ -17,8 +17,10 @@ defined( 'ABSPATH' ) || exit;
  *   answer: list<string>,
  *   principle: list<string>,
  *   process: list<string>,
- *   compare: array{caption: string, head: list<string>, rows: list<list<string>>, notes?: list<string>},
- *   audience: array{intro: string, groups: array<string, list<string>>},
+ *   compare?: array{caption: string, head: list<string>, rows: list<list<string>>, notes?: list<string>}|null,
+ *   audience?: array{intro: string, groups: array<string, list<string>>}|null,
+ *   sideEffects: list<string>,
+ *   aftercare?: list<string>,
  *   info: list<array{0: string, 1: string}>,
  *   faq: list<array{0: string, 1: string}>,
  *   headings?: array<string, string>
@@ -26,11 +28,13 @@ defined( 'ABSPATH' ) || exit;
  */
 function kplant_t2_markup( array $c ): string {
 	$h = ( $c['headings'] ?? array() ) + array(
-		'principle' => '정의와 원리',
-		'process'   => '진행 과정',
-		'compare'   => '한눈에 비교',
-		'audience'  => '이런 분께 권합니다',
-		'info'      => '검사·진료 정보',
+		'principle'   => '어떤 치료인가요',
+		'process'     => '치료 과정',
+		'compare'     => '한눈에 비교',
+		'audience'    => '이런 분께 권합니다',
+		'sideEffects' => '부작용과 주의사항',
+		'aftercare'   => '치료 후 관리',
+		'info'        => '진료 정보',
 		'faq'       => '자주 묻는 질문',
 	);
 	$p       = static fn( string $text, string $class = '' ): string => '' === $class
@@ -77,17 +81,28 @@ function kplant_t2_markup( array $c ): string {
 	$out[] = $section( 'principle', $h2( $h['principle'] ) . "\n\n" . implode( "\n\n", array_map( $p, $c['principle'] ) ) );
 	$out[] = $section( 'process', $h2( $h['process'] ) . "\n\n" . $list( $c['process'], true ) );
 	// 표 아래 안내 줄(notes) — 원문이 여러 검사를 묶어 말한 내용(시간·금식·비급여 항목 등)은 특정 검사 열에 확정하지 않고 여기에 원문대로(수정 1 R06).
-	$notes = '';
-	foreach ( (array) ( $c['compare']['notes'] ?? array() ) as $note ) {
-		$notes .= "\n\n" . $p( (string) $note, 'kplant-table-note' );
+	// 비교 표·이런 분께는 원고에 있을 때만(치과판 — 빈 제목만 남지 않게).
+	if ( ! empty( $c['compare'] ) ) {
+		$notes = '';
+		foreach ( (array) ( $c['compare']['notes'] ?? array() ) as $note ) {
+			$notes .= "\n\n" . $p( (string) $note, 'kplant-table-note' );
+		}
+		$out[] = $section( 'compare', $h2( $h['compare'] ) . "\n\n" . $table( $c['compare']['head'], $c['compare']['rows'], $c['compare']['caption'] ) . $notes );
 	}
-	$out[] = $section( 'compare', $h2( $h['compare'] ) . "\n\n" . $table( $c['compare']['head'], $c['compare']['rows'], $c['compare']['caption'] ) . $notes );
 
-	$aud = $h2( $h['audience'] ) . ( '' === $c['audience']['intro'] ? '' : "\n\n" . $p( $c['audience']['intro'] ) );
-	foreach ( $c['audience']['groups'] as $label => $items ) {
-		$aud .= ( '' === (string) $label ? '' : "\n\n" . $h3( (string) $label ) ) . "\n\n" . $list( $items );
+	if ( ! empty( $c['audience'] ) ) {
+		$aud = $h2( $h['audience'] ) . ( '' === $c['audience']['intro'] ? '' : "\n\n" . $p( $c['audience']['intro'] ) );
+		foreach ( $c['audience']['groups'] as $label => $items ) {
+			$aud .= ( '' === (string) $label ? '' : "\n\n" . $h3( (string) $label ) ) . "\n\n" . $list( $items );
+		}
+		$out[] = $section( 'audience', $aud );
 	}
-	$out[] = $section( 'audience', $aud );
+
+	// 부작용과 주의사항 — 필수 구역(의료법 56조 ②7호: 부작용 등 중요 정보 누락 금지 — 설계서 §6A-7). 본문과 같은 글자 크기·색, 접지 않는다.
+	$out[] = $section( 'side-effects', $h2( $h['sideEffects'] ) . "\n\n" . implode( "\n\n", array_map( $p, (array) ( $c['sideEffects'] ?? array() ) ) ) );
+	if ( ! empty( $c['aftercare'] ) ) {
+		$out[] = $section( 'aftercare', $h2( $h['aftercare'] ) . "\n\n" . $list( (array) $c['aftercare'] ) );
+	}
 
 	$out[] = $section( 'info', $h2( $h['info'] ) . "\n\n" . $table( array(), $c['info'], '' ) );
 
@@ -114,7 +129,10 @@ function kplant_t2_markup( array $c ): string {
 		}
 		$faq = '<!-- wp:rank-math/faq-block ' . serialize_block_attributes( array( 'questions' => $questions ) ) . " -->\n<div class=\"wp-block-rank-math-faq-block\">$items</div>\n<!-- /wp:rank-math/faq-block -->";
 	}
-	$out[] = $section( 'faq', $h2( $h['faq'] ) . "\n\n" . $faq );
+	// 질문이 없으면 FAQ 구역을 내지 않는다(빈 제목만 남지 않게 — 치과판).
+	if ( array() !== $questions ) {
+		$out[] = $section( 'faq', $h2( $h['faq'] ) . "\n\n" . $faq );
+	}
 
 	// 바깥 그룹 templateLock contentOnly + lock{move, remove}(Task 8 — 직원은 글자만, 구역 추가·삭제·이동 불가, 그룹 자체도 지울 수 없음.
 	// 잠금 해제 = kplant_unlock_blocks 권한, functions.php). Kplant_Markup::locked(inc/page-markup.php)와 같은 잠금.

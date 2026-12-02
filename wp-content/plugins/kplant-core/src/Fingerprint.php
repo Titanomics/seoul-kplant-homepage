@@ -62,7 +62,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Fingerprint {
 	/** 검토 범위 영역 안에서 고정 토큰으로 바꾸는 블록(결정 1 가림 — 목록은 여기 한 곳). 영역 안 core/post-content(자기 본문 재귀)도 토큰(Screen). */
-	public const MASKED = array( 'kplant/today-bar', 'kplant/hours-table', 'kplant/review-badge' );
+	public const MASKED = array( 'kplant/today-bar', 'kplant/hours-table', 'kplant/fees-table', 'kplant/review-badge' );
 
 	/** 캐시(보호 내부 메타): {g: 세대, w: 워드프레스 판, t: 계산 시각, i: 입력 값 해시(수정 11), h: 조각 → 해시, a: 관찰 첨부, b: 관찰 패턴, u: 렌더 중 검토 불가 사유(수정 11)}. */
 	public const CACHE_KEY = '_kplant_fp_cache';

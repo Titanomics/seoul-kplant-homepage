@@ -63,6 +63,7 @@ final class Roles {
 
 	public const CUSTOM_CAPS = array(
 		'kplant_manage_hours',
+		'kplant_manage_fees',
 		'kplant_read_consult',
 		'kplant_reply_consult',
 		'kplant_delete_consult',
@@ -143,7 +144,7 @@ final class Roles {
 					array( 'edit_pages', 'edit_others_pages', 'delete_pages', 'read_private_pages' ),
 					// 글: 공지 바로 게시(카테고리 정책으로 notices 만 공개).
 					array( 'edit_posts', 'edit_others_posts', 'edit_published_posts', 'publish_posts', 'delete_posts', 'delete_published_posts' ),
-					array( 'kplant_manage_hours', 'kplant_manage_popups', 'kplant_read_consult', 'kplant_reply_consult' ),
+					array( 'kplant_manage_hours', 'kplant_manage_fees', 'kplant_manage_popups', 'kplant_read_consult', 'kplant_reply_consult' ),
 					self::RANK_MATH_AUTHOR
 				),
 			),

@@ -389,7 +389,7 @@
    "path": "kids/infant-oral-checkup",
    "title": "영유아 구강검진",
    "parent": "kids",
-   "kind": "clinic",
+   "kind": "guide",
    "menu_order": 10,
    "phase": 1
   },

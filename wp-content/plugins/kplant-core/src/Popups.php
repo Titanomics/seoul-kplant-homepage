@@ -202,7 +202,8 @@ final class Popups {
 
 	/** 의료광고 금지 표현 — 걸린 말(없으면 null). */
 	public static function bannedHit( string $text ): ?string {
-		return 1 === preg_match( self::BANNED, $text, $m ) ? $m[0] : null;
+		$hits = AdRules::matches( $text ); // 정본 config/ad-rules.json(게시 검사·칼럼과 같은 규칙)
+		return array() === $hits ? null : $hits[0];
 	}
 
 	/** 누르면 갈 주소 정리 — '' = 없음, null = 틀림. 이 홈페이지 안 경로(/…, // 아님) 또는 http(s) 주소만. */
