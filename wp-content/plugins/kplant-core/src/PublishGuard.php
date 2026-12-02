@@ -48,6 +48,7 @@ final class PublishGuard {
 	public static function register(): void {
 		add_filter( 'wp_insert_post_data', array( self::class, 'filterData' ), 9999, 2 );
 		add_action( 'save_post', array( self::class, 'record' ), 9999, 2 );
+		add_action( 'future_to_publish', array( self::class, 'recheckScheduled' ), 1 );
 		foreach ( self::TYPES as $type ) {
 			add_filter( "rest_pre_insert_{$type}", array( self::class, 'restPreInsert' ), 9999, 2 );
 		}
@@ -104,7 +105,7 @@ final class PublishGuard {
 	public static function problems( array $in ): array {
 		$out     = array();
 		$content = (string) ( $in['content'] ?? '' );
-		$text    = trim( (string) ( $in['title'] ?? '' ) . "\n" . AdRules::plain( $content ) . "\n" . self::attrText( $content ) . "\n" . AdRules::plain( (string) ( $in['excerpt'] ?? '' ) ) . "\n" . implode( "\n", array_map( 'strval', (array) ( $in['seo'] ?? array() ) ) ) );
+		$text    = trim( AdRules::plain( (string) ( $in['title'] ?? '' ) ) . "\n" . AdRules::plain( $content ) . "\n" . self::attrText( $content ) . "\n" . AdRules::plain( (string) ( $in['excerpt'] ?? '' ) ) . "\n" . implode( "\n", array_map( static fn( $v ): string => AdRules::plain( (string) $v ), (array) ( $in['seo'] ?? array() ) ) ) );
 		$bad     = AdRules::matches( $text );
 		if ( array() !== $bad ) {
 			$out[] = '의료광고 금지 표현: ' . implode( ', ', array_slice( $bad, 0, 5 ) );
@@ -141,7 +142,8 @@ final class PublishGuard {
 				array_walk_recursive(
 					$json,
 					static function ( $v ) use ( &$out ): void {
-						if ( is_string( $v ) && '' !== $v ) {
+						// 한글이 든 값만 본다 — 너비 "100%" 같은 설정 값은 화면 글자가 아니다.
+						if ( is_string( $v ) && 1 === preg_match( '/[가-힣]/u', $v ) ) {
 							$out[] = AdRules::plain( $v );
 						}
 					}
@@ -169,10 +171,62 @@ final class PublishGuard {
 		$from = $m[0][1] + strlen( $m[0][0] );
 		$rest = substr( $content, $from );
 		$next = preg_match( '/<h2\b/', $rest, $n, PREG_OFFSET_CAPTURE ) ? $n[0][1] : strlen( $rest );
-		// 구역을 감싼 여는 태그도 본다(구역 자체를 숨기는 경우) — h2 앞 300바이트.
-		$wrap = substr( $content, max( 0, $m[0][1] - 300 ), min( 300, $m[0][1] ) );
-		$open = strrpos( $wrap, '<section' );
-		return ( false === $open ? '' : substr( $wrap, $open ) ) . substr( $rest, 0, $next );
+		// 구역을 감싼 조상 태그도 본다(구역을 통째로 숨기는 경우) — 제목 앞에서 아직 닫히지 않은 여는 태그들.
+		return implode( '', self::openAncestors( substr( $content, 0, $m[0][1] ) ) ) . substr( $rest, 0, $next );
+	}
+
+	/** 글의 이 자리에서 아직 닫히지 않은 감싸개 여는 태그 목록(div·section·details 등). @return list<string> */
+	public static function openAncestors( string $before ): array {
+		$stack = array();
+		if ( preg_match_all( '/<(\/?)(div|section|details|article|aside|figure|span|main)\b[^>]*>/i', $before, $tags, PREG_SET_ORDER ) ) {
+			foreach ( $tags as $t ) {
+				$name = strtolower( $t[2] );
+				if ( '' === $t[1] ) {
+					$stack[] = array( $name, $t[0] );
+					continue;
+				}
+				for ( $i = count( $stack ) - 1; $i >= 0; $i-- ) {
+					if ( $stack[ $i ][0] === $name ) {
+						array_splice( $stack, $i, 1 );
+						break;
+					}
+				}
+			}
+		}
+		return array_column( $stack, 1 );
+	}
+
+	/**
+	 * 예약 글이 시간이 되어 공개될 때(wp_publish_post — 저장 필터를 거치지 않는다) 한 번 더 검사한다.
+	 * 예약한 뒤 규칙이 바뀌었거나 규칙 파일을 못 읽게 된 경우 공개하지 않고 초안으로 돌린다.
+	 */
+	public static function recheckScheduled( $post ): void {
+		if ( ! $post instanceof WP_Post || ! in_array( $post->post_type, self::TYPES, true ) ) {
+			return;
+		}
+		$problems = self::problems(
+			array(
+				'title'   => $post->post_title,
+				'content' => $post->post_content,
+				'excerpt' => $post->post_excerpt,
+				'clinic'  => self::isClinicPost( (int) $post->ID ),
+				'seo'     => self::seoValues( (int) $post->ID ),
+			)
+		);
+		if ( array() === $problems ) {
+			return;
+		}
+		global $wpdb;
+		$wpdb->update( $wpdb->posts, array( 'post_status' => 'draft' ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- 공개 전환 도중이라 저장 함수를 다시 부르지 않는다.
+		clean_post_cache( $post->ID );
+		update_post_meta(
+			(int) $post->ID,
+			self::META,
+			array(
+				'at'       => wp_date( 'Y-m-d H:i:s' ),
+				'problems' => $problems,
+			)
+		);
 	}
 
 	/** 지금 요청이 넣으려는 SEO 값(편집 화면 POST·REST 본문) + 저장된 값. @return list<string> */
@@ -313,7 +367,7 @@ final class PublishGuard {
 		if ( array() === $parts ) {
 			return $check;
 		}
-		return array() === AdRules::hits( implode( "\n", $parts ) ) ? $check : false;
+		return array() === AdRules::hits( AdRules::plain( implode( "\n", $parts ) ) ) ? $check : false;
 	}
 
 	/** 진료 상세 표시(kplant_kind = clinic)는 관리자만 바꾼다 — 표시를 바꿔 부작용 구역 검사를 피하지 못하게. */

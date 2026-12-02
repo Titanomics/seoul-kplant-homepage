@@ -281,9 +281,14 @@ export function analyzePage(url: string, html: string, origin: string): { info: 
 
   // 의료광고 금지 표현(설계서 §6A — 정본 config/ad-rules.json) — 본문(main)의 보이는 글자 + title + description.
   const mainHtml = /<main\b[\s\S]*?<\/main\s*>/i.exec(doc)?.[0] ?? '';
-  // 태그 자리를 공백으로 본 글자와, 글자 안 태그(굵게·링크 등)를 붙여 읽은 글자 둘 다 본다("통<b>증</b> 없이"도 잡히게 — 서버 검사와 같은 눈).
-  const joined = squash(decodeEntities(mainHtml.replace(/<\/?(?:b|strong|em|i|u|s|span|a|mark|sup|sub|small|font)\b[^>]*>/gi, '').replace(/<[^>]*>/g, ' ')));
-  const adText = [title ?? '', description ?? '', textOf(mainHtml), joined].join('\n');
+  // 서버 검사와 같은 눈: 문단·목록·칸 경계는 줄바꿈(부정문 판정이 문단을 넘지 않게), 글자 안 태그(굵게·링크 등)는 붙여 읽는다("통<b>증</b> 없이").
+  const lines = (h: string) =>
+    decodeEntities(h.replace(/<br\b[^>]*>|<\/(?:p|div|li|h[1-6]|td|th|tr|dd|dt|blockquote|figcaption|section|summary)\s*>/gi, '\n').replace(/<[^>]*>/g, ''))
+      .split('\n')
+      .map(squash)
+      .filter(Boolean)
+      .join('\n');
+  const adText = [title ?? '', description ?? '', lines(mainHtml)].join('\n');
   const ad = [...new Set(adHits(adText).map((h) => h.match))];
   if (ad.length) add('fail', 'ad-rules', `의료광고 금지 표현: ${ad.slice(0, 5).join(', ')}`);
 
@@ -297,7 +302,18 @@ export function analyzePage(url: string, html: string, origin: string): { info: 
       const section = next < 0 ? rest : rest.slice(0, next);
       const n = charCount(textOf(section).replace(/\s/g, ''));
       if (n < SIDE_EFFECT_MIN) add('fail', 'side-effects', `부작용 구역 ${n}자(${SIDE_EFFECT_MIN}자 이상이어야 함)`);
-      if (/<details\b|\shidden[\s=>]|display\s*:\s*none/i.test(section)) add('fail', 'side-effects', '부작용 구역이 접히거나 숨겨져 있음');
+      // 구역을 감싼 조상(아직 닫히지 않은 여는 태그)까지 본다 — 구역을 통째로 숨긴 경우.
+      const stack: [string, string][] = [];
+      for (const m of mainHtml.slice(0, at).matchAll(/<(\/?)(div|section|details|article|aside|figure|span|main)\b[^>]*>/gi)) {
+        const name = m[2].toLowerCase();
+        if (m[1] === '') stack.push([name, m[0]]);
+        else {
+          const i = stack.map((x) => x[0]).lastIndexOf(name);
+          if (i >= 0) stack.splice(i, 1);
+        }
+      }
+      const scope = stack.map((x) => x[1]).join('') + section;
+      if (/<details\b|\shidden(?:[\s=>]|$)|display\s*:\s*none|visibility\s*:\s*hidden/i.test(scope)) add('fail', 'side-effects', '부작용 구역이 접히거나 숨겨져 있음');
     }
   }
 

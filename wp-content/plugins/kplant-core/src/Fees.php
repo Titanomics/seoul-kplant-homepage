@@ -122,7 +122,7 @@ final class Fees {
 			if ( ! in_array( $vat, self::VAT, true ) ) {
 				$errors[] = "{$no}번째 줄: 부가세 칸은 \"포함\" 또는 \"별도\" 입니다 — \"{$vat}\".";
 			}
-			$bad = AdRules::matches( implode( ' ', array( $group, $item, $unit, $note ) ) );
+			$bad = AdRules::matches( AdRules::plain( implode( "\n", array( $group, $item, $unit, $note ) ) ) );
 			if ( array() !== $bad ) {
 				$errors[] = "{$no}번째 줄: 의료광고 금지 표현이 있습니다 — " . implode( ', ', $bad ) . '.';
 			}
@@ -181,7 +181,7 @@ final class Fees {
 				}
 			}
 		);
-		$bad = AdRules::matches( implode( "\n", $flat ) );
+		$bad = AdRules::matches( AdRules::plain( implode( "\n", $flat ) ) );
 		if ( array() !== $bad ) {
 			set_transient( 'kplant_fees_errors_' . get_current_user_id(), array( 'errors' => array( '의료광고 금지 표현: ' . implode( ', ', array_slice( $bad, 0, 5 ) ) ), 'text' => $text, 'asof' => $asof ), 300 );
 			wp_safe_redirect( admin_url( 'admin.php?page=' . self::PAGE . '&saved=0' ) );

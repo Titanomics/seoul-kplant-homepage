@@ -28,6 +28,12 @@ final class AdRules {
 			$raw        = (string) file_get_contents( dirname( __DIR__ ) . '/config/ad-rules.json' ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- 플러그인 안 설정 파일.
 			$json       = json_decode( $raw, true );
 			self::$broken = ! is_array( $json ) || ! is_array( $json['banned'] ?? null ) || array() === $json['banned'];
+			foreach ( self::$broken ? array() : $json['banned'] as $rule ) {
+				// 항목마다 term(글자)이 있어야 한다 — 빈 항목이 하나라도 있으면 규칙 파일 오류로 본다.
+				if ( ! is_array( $rule ) || ! is_string( $rule['term'] ?? null ) || '' === $rule['term'] ) {
+					self::$broken = true;
+				}
+			}
 			$json         = is_array( $json ) ? $json : array();
 			self::$data = array(
 				'negationTails' => array_values( (array) ( $json['negationTails'] ?? array() ) ),
@@ -164,10 +170,11 @@ final class AdRules {
 		return array_values( array_unique( array_column( self::hits( $text ), 'match' ) ) );
 	}
 
-	/** HTML → 보이는 글자(태그·주석 뺌, 엔티티 풀기). */
+	/** HTML → 보이는 글자(태그·주석 뺌, 엔티티 풀기). 문단·목록·칸 같은 블록 경계는 줄바꿈으로 남긴다(부정문 판정이 문단을 넘지 않게). */
 	public static function plain( string $html ): string {
 		$html = preg_replace( '/<!--.*?-->/s', ' ', $html ) ?? $html;
 		$html = preg_replace( '/<(script|style)\b[^>]*>.*?<\/\1>/is', ' ', $html ) ?? $html;
+		$html = preg_replace( '/<br\b[^>]*>|<\/(?:p|div|li|h[1-6]|td|th|tr|dd|dt|blockquote|figcaption|section|summary)\s*>/i', "\n", $html ) ?? $html;
 		return trim( html_entity_decode( wp_strip_all_tags( $html, false ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
 	}
 }

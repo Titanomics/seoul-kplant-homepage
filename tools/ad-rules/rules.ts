@@ -24,7 +24,13 @@ export interface AdHit {
 const FILE = fileURLToPath(new URL('../../wp-content/plugins/kplant-core/config/ad-rules.json', import.meta.url));
 const DATA = JSON.parse(readFileSync(FILE, 'utf8')) as { negationTails: string[]; banned: AdRule[] };
 
-export const AD_RULES: AdRule[] = DATA.banned;
+/** 규칙 파일 오류(빈 목록·term 없는 항목) — PHP 와 같이 모든 글을 걸리게 한다(검사 없이 통과시키지 않는다). */
+export const rulesBroken = (data: unknown): boolean => {
+  const banned = (data as { banned?: unknown } | null)?.banned;
+  return !Array.isArray(banned) || banned.length === 0 || banned.some((r) => !r || typeof (r as AdRule).term !== 'string' || (r as AdRule).term === '');
+};
+const BROKEN = rulesBroken(DATA);
+export const AD_RULES: AdRule[] = BROKEN ? [] : DATA.banned;
 export const NEGATION_TAILS: string[] = DATA.negationTails;
 export const ALLOWED_SPECIALIST = ['통합치의학과 전문의', '치과보존과 전문의', '치과교정과 전문의'];
 
@@ -37,6 +43,7 @@ const STOPS = ['.', '!', '?', '\n', ',', '·', '|', '(', ')', '/'];
 const chars = (s: string): string[] => Array.from(s);
 
 export function adHits(text: string): AdHit[] {
+  if (BROKEN) return text.trim() === '' ? [] : [{ match: '(금지 표현 규칙 파일을 읽지 못했습니다)', index: 0, rule: '규칙 파일 오류' }];
   const t = chars(text);
   const hits: AdHit[] = [];
   const at = (i: number, word: string): boolean => {

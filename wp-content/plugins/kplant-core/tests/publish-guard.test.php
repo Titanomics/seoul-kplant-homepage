@@ -148,3 +148,48 @@ test(
 		wp_set_current_user( 0 );
 	}
 );
+
+test(
+	'PublishGuard — 숨긴 감싸개 안의 부작용 구역·예약 글 재검사·블록 속성 설정 값·엔티티',
+	function () {
+		$body = str_repeat( '수술 뒤에는 붓기와 통증이 생길 수 있습니다. ', 8 );
+		$t2   = static fn( string $open, string $close ): string => '<div class="wp-block-group kplant-t2">' . $open . '<h2 class="wp-block-heading">부작용과 주의사항</h2><p>' . $body . '</p>' . $close . '</div>';
+		assert_same( array(), PublishGuard::problems( array( 'title' => '시험', 'content' => $t2( '<section>', '</section>' ) ) ) );
+		foreach ( array( '<section hidden>', '<div hidden>', '<div style="display:none">', '<details>' ) as $open ) {
+			$tag      = substr( $open, 1, (int) strcspn( $open, ' >' ) - 1 );
+			$problems = PublishGuard::problems( array( 'title' => '시험', 'content' => $t2( $open, '</' . $tag . '>' ) ) );
+			assert_same( true, str_contains( implode( ' ', $problems ), '숨길 수 없습니다' ), $open );
+		}
+		// 이미 닫힌 숨김 상자는 조상이 아니다.
+		assert_same( array(), PublishGuard::problems( array( 'title' => '시험', 'content' => $t2( '<div hidden></div><section>', '</section>' ) ) ) );
+		// 블록 속성의 설정 값("100%")은 화면 글자가 아니다 / 한글 문구는 본다.
+		assert_same( array(), PublishGuard::problems( array( 'title' => '시험', 'content' => '<!-- wp:image {"width":"100%"} --><figure class="wp-block-image"><img src="a.jpg" alt=""/></figure><!-- /wp:image -->' ) ) );
+		assert_same( 1, count( PublishGuard::problems( array( 'title' => '시험', 'content' => '<!-- wp:kplant/faq {"items":[{"q":"아픈가요?","a":"100% 만족합니다"}]} /-->' ) ) ) );
+		// 엔티티로 적은 금지 표현(제목·SEO).
+		assert_same( 1, count( PublishGuard::problems( array( 'title' => '&#xBB34;&#xD1B5; 마취', 'content' => '' ) ) ) );
+		assert_same( 1, count( PublishGuard::problems( array( 'title' => '시험', 'content' => '', 'seo' => array( '&#xBB34;&#xD1B5; 마취' ) ) ) ) );
+		// 문단이 다르면 부정문 예외가 넘어가지 않는다.
+		assert_same( 1, count( PublishGuard::problems( array( 'title' => '시험', 'content' => '<p>무통</p><p>권하지 않습니다.</p>' ) ) ) );
+
+		// 예약 글이 공개되는 순간 다시 검사 — 문제가 있으면 초안으로.
+		wp_set_current_user( get_user_by( 'login', 'admin' )->ID );
+		$id = wp_insert_post(
+			array(
+				'post_type'    => 'post',
+				'post_status'  => 'draft',
+				'post_title'   => '예약 재검사 시험',
+				'post_content' => '<!-- wp:paragraph --><p>정상 본문입니다.</p><!-- /wp:paragraph -->',
+			)
+		);
+		global $wpdb;
+		$wpdb->update( $wpdb->posts, array( 'post_status' => 'future', 'post_content' => '<p>통증 없이 치료합니다.</p>' ), array( 'ID' => $id ) ); // 예약 뒤 규칙이 바뀐 상황을 흉내.
+		clean_post_cache( $id );
+		wp_publish_post( $id );
+		clean_post_cache( $id );
+		assert_same( 'draft', get_post_status( $id ) );
+		assert_same( true, is_array( get_post_meta( $id, PublishGuard::META, true ) ) );
+		wp_delete_post( $id, true );
+		wp_set_current_user( 0 );
+	}
+);
+
