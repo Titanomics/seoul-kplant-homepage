@@ -137,7 +137,7 @@ async function savePost(page: Page) {
 }
 
 async function revise(staff: Actor, id: number): Promise<number> {
-  const res = await staff.ctx.get(`/wp-admin/admin.php?page=rvy-revisions&post=${id}&action=revise`, { maxRedirects: 0 });
+  const res = await staff.ctx.get(`/wp-admin/admin.php?page=rvy-revisions&post=${id}&action=revise&_wpnonce=${await adminNonce(staff, `rvy-revise-${id}`)}`, { maxRedirects: 0 });
   const location = res.headers()['location'] ?? '';
   const rev = Number(location.match(/[?&]post=(\d+)/)?.[1] ?? 0);
   expect(rev, `수정안 생성(응답 ${res.status()} ${location})`).toBeGreaterThan(0);
@@ -599,7 +599,7 @@ test('수정 2 ① — 예약 고정 페이지: staff1·seedbot 은 REST 수정 
       expect((await restPost(actor, `/wp/v2/pages/${id}`, { content: paragraph(`${who} 고침`) })).status, `${tag} · REST 본문`).toBe(403);
       expect((await restPost(actor, `/wp/v2/pages/${id}`, { meta: { kplant_data_asof: '2026-11-09' } })).status, `${tag} · REST 메타`).toBe(403);
       expect((await actor.ctx.get(`/wp-admin/post.php?post=${id}&action=edit`, { maxRedirects: 0 })).status(), `${tag} · 편집기`).toBe(403);
-      const revise = await actor.ctx.get(`/wp-admin/admin.php?page=rvy-revisions&post=${id}&action=revise`, { maxRedirects: 0 });
+      const revise = await actor.ctx.get(`/wp-admin/admin.php?page=rvy-revisions&post=${id}&action=revise&_wpnonce=${await adminNonce(actor, `rvy-revise-${id}`)}`, { maxRedirects: 0 });
       expect(revise.headers()['location'] ?? '', `${tag} · 수정안 만들기(응답 ${revise.status()})`).not.toMatch(/rvy_new=1/);
     }
   }

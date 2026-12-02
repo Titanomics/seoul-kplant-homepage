@@ -131,7 +131,7 @@ test('원장 승인 흐름 — 직원 수정안(본문·SEO 제목·설명) 제�
   expect(direct.status, '직원 · 게시 페이지 직접 수정').toBe(403);
 
   // 직원: 수정안 만들기(편집 화면의 "수정안 만들기"와 같은 주소).
-  const revise = await staff.ctx.get(`/wp-admin/admin.php?page=rvy-revisions&post=${id}&action=revise`, { maxRedirects: 0 });
+  const revise = await staff.ctx.get(`/wp-admin/admin.php?page=rvy-revisions&post=${id}&action=revise&_wpnonce=${await adminNonce(staff, `rvy-revise-${id}`)}`, { maxRedirects: 0 });
   const location = revise.headers()['location'] ?? '';
   const rev = Number(location.match(/[?&]post=(\d+)/)?.[1] ?? 0);
   expect(rev, `수정안 생성(응답 ${revise.status()} ${location})`).toBeGreaterThan(0);

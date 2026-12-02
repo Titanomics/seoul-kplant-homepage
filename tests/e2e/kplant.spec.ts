@@ -38,7 +38,7 @@ test('홈 — 사이트 이름·Dentist 구조화 데이터·원장 3명·오늘
   expect(ld).toContain('"@type":"Dentist"');
   expect(ld).toContain('032-542-2879');
   expect(ld).toContain('계양대로 32');
-  expect((html.match(/class="kplant-doctor__name/g) ?? []).length, '원장 3명').toBe(3);
+  expect((html.match(/kplant-doctor__name[" ]/g) ?? []).length, '원장 3명').toBe(3);
   for (const name of ['강인식', '손지현', '김혜린']) expect(html).toContain(name);
   expect(html).not.toContain('김한영');
   expect(html).toMatch(/kplant-today-bar__text">[^<]+/);

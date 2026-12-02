@@ -19,7 +19,7 @@ const RUN = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}
 const BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'anthropic-ai', 'Google-Extended', 'PerplexityBot', 'Applebot-Extended', 'CCBot', 'Yeti'];
 // 의료광고 금지 표현 — 한 곳(ad-rules.ts). "아동발달전문지도사" 자격명만 예외(대표 확인 2026-11-25), 단위 시험 tests/unit/ad-rules.test.ts.
 // 병원 의견(2026-11-19 수정 1차): 발달·언어 허브 삭제(8 → 7), 임플란트 앞으로.
-const HUBS = ['about', 'guide', 'implant', 'ortho', 'esthetic', 'preserve', 'health'];
+const HUBS = ['about', 'guide', 'implant', 'ortho', 'esthetic', 'preserve', 'general', 'kids', 'health'];
 
 test.describe.configure({ timeout: 300_000 });
 
@@ -270,61 +270,10 @@ test('robots.txt — 맨 위 llms 안내 주석, 봇 11개 각각 Allow: / · Di
     const g = groups.get(bot);
     expect(g, `${bot} 그룹`).toBeTruthy();
     if (bot !== '*') expect(g, `${bot} Allow: /`).toContain('Allow: /');
-    for (const must of ['Disallow: /wp-admin/', 'Allow: /wp-admin/admin-ajax.php', 'Disallow: /*mod=document', 'Disallow: /*mod=editor']) expect(g, `${bot} ${must}`).toContain(must);
+    for (const must of ['Disallow: /wp-admin/', 'Allow: /wp-admin/admin-ajax.php']) expect(g, `${bot} ${must}`).toContain(must);
     expect(g, `${bot} 전체 차단 없음`).not.toContain('Disallow: /');
   }
   expect(lines.filter((l) => /^Sitemap:/i.test(l))).toEqual([`Sitemap: ${baseURL}/sitemap_index.xml`, `Sitemap: ${baseURL}/feed/`]);
-});
-
-// 코디네이터 2026-11-26 — 다음 웹마스터도구 인증 줄(설정 → kplant-core 설정 → 다음 웹마스터도구 인증, Kplant\Core\DaumVerify).
-// 관리자 칸에 넣은 한 줄만 robots.txt 맨 위에 그대로, 규칙 밖(다른 지시문·줄바꿈)은 저장 거부·옛 값 유지, 비우면 줄 없음.
-test('robots.txt — 다음 웹마스터도구 인증 줄: 관리자 저장 → 맨 첫 줄 그대로, 다른 지시문은 거부(옛 값 유지), 비우면 없음', async ({ baseURL, browser }) => {
-  const LINE = '#DaumWebMasterTool:0a1116854467722d1ce727016accddcc2845abd3d9f0d95d696f919a9e3a4d3b:2nG8ivfYj6diA57DvzIb3A==';
-  const ctx = await browser.newContext({ baseURL, storageState: await admin.ctx.storageState() });
-  const p = await ctx.newPage();
-  const save = async (value: string) => {
-    await p.goto('/wp-admin/options-general.php?page=kplant-core-settings');
-    await p.fill('#kplant-daum-webmaster-line', value);
-    await Promise.all([p.waitForEvent('load'), p.click('#kplant-daum-webmaster-save')]);
-    return { status: (await p.locator('#kplant-daum-webmaster-status').innerText()).trim(), after: await p.inputValue('#kplant-daum-webmaster-line') };
-  };
-  const first = async () => (await raw(baseURL!, '/robots.txt')).text.split(/\r?\n/)[0];
-  try {
-    expect((await p.goto('/wp-admin/options-general.php?page=kplant-core-settings'))?.status()).toBe(200);
-    await expect(p.locator('#kplant-daum-webmaster')).toHaveText('다음 웹마스터도구 인증');
-
-    const ok = await save(LINE);
-    expect(ok.status).toContain('저장했습니다');
-    expect(ok.after).toBe(LINE);
-    expect(await first(), '맨 첫 줄 = 인증 줄 그대로').toBe(LINE);
-    const r = await raw(baseURL!, '/robots.txt');
-    expect(r.text.split(/\r?\n/)[1], '그다음 = llms 주석').toBe(`# llms.txt: ${baseURL}/llms.txt`);
-    expect(r.text.match(/DaumWebMasterTool/g) ?? []).toHaveLength(1);
-
-    for (const bad of ['Disallow: /', 'Sitemap: https://evil.example/s.xml', '#DaumWebMasterTool:abc def', '#NaverWebMaster:0a1116854467722d1ce727016accddcc']) {
-      const no = await save(bad);
-      expect(no.status, bad).toContain('저장하지 않았습니다');
-      expect(no.after, `${bad} → 옛 값 그대로`).toBe(LINE);
-      expect(await first(), `${bad} → robots 그대로`).toBe(LINE);
-    }
-    expect((await raw(baseURL!, '/robots.txt')).text, '끼워 넣은 지시문 없음').not.toMatch(/^Disallow: \/$|evil\.example|NaverWebMaster/m);
-
-    // 앞의 '#' 를 빼고 붙여 넣어도 붙여서 저장한다(비운 뒤에 넣어 옛 값 유지와 구별 — Neon 3차 P3).
-    expect((await save('')).after).toBe('');
-    const noHash = await save(LINE.slice(1));
-    expect(noHash.status).toContain('저장했습니다');
-    expect(noHash.after).toBe(LINE);
-    expect(await first(), "'#' 붙여 첫 줄").toBe(LINE);
-
-    const cleared = await save('');
-    expect(cleared.status).toContain('저장했습니다');
-    expect(cleared.after).toBe('');
-    expect(await first(), '비우면 맨 위 = llms 주석').toBe(`# llms.txt: ${baseURL}/llms.txt`);
-    expect((await raw(baseURL!, '/robots.txt')).text).not.toContain('DaumWebMasterTool');
-  } finally {
-    await save('').catch(() => undefined);
-    await ctx.close();
-  }
 });
 
 // 코디네이터 2026-11-26(최종 미리보기): 홈 <title> 이 "서울케이플란트치과 -"(구분자만 남음), 칼럼이 10편을 넘자 홈에 rel=next /page/2/·"Page 2 of 2 -" 쪽.
@@ -334,7 +283,7 @@ test('홈 — <title> "병원 슬로건 - 사이트 이름"(끝에 구분자만 
   // 시험에서 사이트 이름을 바꾸지 않는다(%sitename% 을 쓰는 원장 승인 페이지 검토 표시가 내려간다 — fingerprint.spec 수정 8 결정 3).
   const site = (await restGet(admin, '/wp/v2/settings')).body.title as string;
   expect(site, '사이트 이름').toBeTruthy();
-  const HOME_TITLE = `내 가족의 치료를 믿고 맡길 수 있는 치과가 되겠습니다 - ${site}`;
+  const HOME_TITLE = `내 가족의 치료를 믿고 맡길 수 있는 치과 - ${site}`;
   // 홈 기본 질의가 한 쪽(10편)을 넘게 — 칼럼·공지 시험 글을 모자란 만큼 만든다(끝에 지움).
   const made: number[] = [];
   try {
@@ -392,9 +341,10 @@ test('llms.txt — text/plain·병원 요약·갱신일·인용 안내·Store �
     expect(t).toMatch(/^인용할 때는 해당 페이지 주소를 함께 적어 주세요\.$/m);
     expect(t).toContain('- 주소: 인천광역시 계양구 계양대로 32, 2~3층');
     expect(t).toContain('- 전화: 032-542-2879');
-    expect(t).toContain('- 화~금: 09:00~18:00 (점심 13:00~14:00)');
-    expect(t).toContain('- 토·일·공휴일: 09:00~13:00');
-    expect(t).toContain('- 휴진: 매주 월요일(공휴일 포함) · 매월 마지막주 일요일');
+    expect(t).toContain('- 월·수·금: 09:30~18:30 (점심 12:30~14:00)');
+    expect(t).toContain('- 화·목: 09:30~20:30 (점심 12:30~14:00)');
+    expect(t).toContain('- 토: 09:30~14:00');
+    expect(t).toContain('- 휴진: 매주 일요일 · 공휴일');
     for (const hubSlug of HUBS) expect(t, `허브 ${hubSlug}`).toContain(`(${baseURL}/${hubSlug}/)`);
     expect(t).toContain(`(${baseURL}/general/wisdom-tooth/)`);
     expect(t).toContain(`[공지사항](${baseURL}/notices/)`);

@@ -6,7 +6,7 @@
  * 로컬 전용 시험 도우미(dev/mu-plugins/kplant-hours-test.php)뿐이고, 배포 코드(kplant-core)는 요청 값으로 시각을 바꾸지 않는다.
  * 관리자 화면(src/Hours/Admin.php): 메뉴 `진료시간`(권한 kplant_manage_hours), 날짜별 예외(임시 휴진+사유 / 임시 진료시간) 추가·삭제.
  *
- * 기본 진료시간(config/hours.php, 공지 #37): 화~금 09:00~18:00(점심 13:00~14:00) / 토·일·공휴일 09:00~13:00 / 휴진 매주 월요일·매월 마지막주 일요일.
+ * 기본 진료시간(config/hours.php): 월·수·금 09:30~18:30 · 화·목 09:30~20:30(야간) · 토 09:30~14:00 · 점심 12:30~14:00 / 휴진 일요일·공휴일.
  */
 import { expect, request as playwrightRequest, test, type Browser, type Page } from '@playwright/test';
 import { login, restDelete, restGet, restPost, type Actor } from './wp';
@@ -141,49 +141,41 @@ test.afterAll(async () => {
 // 오늘 진료 바(서버 렌더)
 // ─────────────────────────────────────────────────────────────────────────────
 
-test('11-29(일, 일요일 5번째 = 마지막주) 10:00 KST → 바 "오늘 휴진 · 정기 휴진(마지막주 일요일)"', async ({ baseURL }) => {
+test('11-29(일) 10:00 KST → 바 "오늘 휴진 · 정기 휴진(일요일)"', async ({ baseURL }) => {
   const v = await view(baseURL!, link, kst('2026-11-29'));
   expect(v.status).toBe(200);
   expect(v.bar, '오늘 진료 바').not.toBeNull();
-  expect(v.bar).toContain('오늘 휴진');
-  expect(v.bar).toContain('마지막주 일요일');
-  expect(v.bar).toBe('오늘 휴진 · 정기 휴진(마지막주 일요일)');
+  expect(v.bar).toBe('오늘 휴진 · 정기 휴진(일요일)');
 });
 
-test('11-17(화) → 바 "오늘 진료 09:00~18:00 (점심 13:00~14:00)"', async ({ baseURL }) => {
-  const v = await view(baseURL!, link, kst('2026-11-17'));
-  expect(v.bar).toContain('오늘 진료');
-  expect(v.bar).toBe('오늘 진료 09:00~18:00 (점심 13:00~14:00)');
+test('11-17(화, 야간진료) → "오늘 진료 09:30~20:30 (점심 12:30~14:00)" · 11-18(수) → 18:30 까지 · 11-21(토) → "오늘 진료 09:30~14:00"', async ({ baseURL }) => {
+  expect((await view(baseURL!, link, kst('2026-11-17'))).bar).toBe('오늘 진료 09:30~20:30 (점심 12:30~14:00)');
+  expect((await view(baseURL!, link, kst('2026-11-18'))).bar).toBe('오늘 진료 09:30~18:30 (점심 12:30~14:00)');
+  expect((await view(baseURL!, link, kst('2026-11-21'))).bar).toBe('오늘 진료 09:30~14:00');
 });
 
-test('11-22(일, 마지막주 아님) → "오늘 진료 09:00~13:00" · 12-27(일, 일요일 4번째 = 마지막주) → 휴진 · 11-16(월) → 정기 휴진(월요일)', async ({ baseURL }) => {
-  expect((await view(baseURL!, link, kst('2026-11-22'))).bar).toBe('오늘 진료 09:00~13:00');
-  expect((await view(baseURL!, link, kst('2026-12-27'))).bar).toBe('오늘 휴진 · 정기 휴진(마지막주 일요일)');
-  expect((await view(baseURL!, link, kst('2026-11-16'))).bar).toBe('오늘 휴진 · 정기 휴진(월요일)');
-});
-
-test('시간대 — UTC 2026-11-16 15:30(= KST 11-17 00:30)의 오늘은 11-17(화) → 진료', async ({ baseURL }) => {
+test('시간대 — UTC 2026-11-16 15:30(= KST 11-17 00:30)의 오늘은 11-17(화) → 야간진료', async ({ baseURL }) => {
   const v = await view(baseURL!, link, '2026-11-16T15:30:00Z');
-  expect(v.bar).toBe('오늘 진료 09:00~18:00 (점심 13:00~14:00)');
+  expect(v.bar).toBe('오늘 진료 09:30~20:30 (점심 12:30~14:00)');
 });
 
-test('공휴일 진료일 12-25(금, 기독탄신일) → "오늘 진료 09:00~13:00", 바에 공휴일명 없음', async ({ baseURL }) => {
+test('공휴일 12-25(금, 기독탄신일) → "오늘 휴진 · 공휴일 휴진(기독탄신일)"', async ({ baseURL }) => {
   const v = await view(baseURL!, link, kst('2026-12-25'));
-  expect(v.bar).toBe('오늘 진료 09:00~13:00');
-  expect(v.barHtml).not.toContain('기독탄신일');
+  expect(v.bar).toBe('오늘 휴진 · 공휴일 휴진(기독탄신일)');
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 진료시간 표(서버 렌더 — JS 없이 HTML 에 문구)
 // ─────────────────────────────────────────────────────────────────────────────
 
-test('JS 끈 화면·HTML 원문에 표 문구 "화~금 09:00~18:00"(점심 13:00~14:00) · "토·일·공휴일 09:00~13:00" · 휴진 "매주 월요일 · 매월 마지막주 일요일"', async ({ baseURL, browser }) => {
+test('JS 끈 화면·HTML 원문에 표 문구 "월·수·금 09:30~18:30" · "화·목 09:30~20:30" · "토 09:30~14:00" · 휴진 "매주 일요일 · 공휴일"', async ({ baseURL, browser }) => {
   // HTML 원문(스크립트 실행 없음)
   const v = await view(baseURL!, link, kst('2026-11-17'));
   expect(v.table, '진료시간 표').not.toBeNull();
-  expect(v.table).toContain('화~금 09:00~18:00 (점심 13:00~14:00)');
-  expect(v.table).toContain('토·일·공휴일 09:00~13:00');
-  expect(v.table).toContain('휴진 매주 월요일(공휴일 포함) · 매월 마지막주 일요일');
+  expect(v.table).toContain('월·수·금 09:30~18:30 (점심 12:30~14:00)');
+  expect(v.table).toContain('화·목 09:30~20:30 (점심 12:30~14:00)');
+  expect(v.table).toContain('토 09:30~14:00');
+  expect(v.table).toContain('휴진 매주 일요일 · 공휴일');
   expect(v.tableHtml).toContain('<table');
 
   // 자바스크립트를 끈 브라우저
@@ -199,12 +191,12 @@ test('JS 끈 화면·HTML 원문에 표 문구 "화~금 09:00~18:00"(점심 13:0
     const table = page.locator('.wp-block-kplant-hours-table');
     await expect(table).toBeVisible();
     const text = (await table.innerText()).replace(/\s+/g, ' ');
-    expect(text).toContain('화~금 09:00~18:00');
-    expect(text).toContain('토·일·공휴일 09:00~13:00');
-    expect(text).toContain('매주 월요일(공휴일 포함) · 매월 마지막주 일요일');
-    // Task 7: 머리 슬림 바에도 같은 블록이 있다 → 본문(main) 안의 바를 본다(머리 바 문구도 같은 계산).
-    await expect(page.locator('main .wp-block-kplant-today-bar')).toHaveText(/오늘 진료 09:00~18:00 \(점심 13:00~14:00\)/);
-    await expect(page.locator('header .wp-block-kplant-today-bar')).toHaveText(/오늘 진료 09:00~18:00 \(점심 13:00~14:00\)/);
+    expect(text).toContain('화·목 09:30~20:30');
+    expect(text).toContain('토 09:30~14:00');
+    expect(text).toContain('매주 일요일 · 공휴일');
+    // 머리 슬림 바에도 같은 블록이 있다 → 본문(main) 안의 바를 본다(머리 바 문구도 같은 계산).
+    await expect(page.locator('main .wp-block-kplant-today-bar')).toHaveText(/오늘 진료 09:30~20:30 \(점심 12:30~14:00\)/);
+    await expect(page.locator('header .wp-block-kplant-today-bar')).toHaveText(/오늘 진료 09:30~20:30 \(점심 12:30~14:00\)/);
   } finally {
     await ctx.close();
   }
@@ -236,8 +228,8 @@ test('staff1 관리 화면에서 12-31 임시 휴진+사유 저장 → 그날 �
   const day = await view(baseURL!, link, kst('2026-12-31'));
   expect(day.bar).toBe(`오늘 휴진 · ${reason}`);
 
-  const before = await view(baseURL!, link, kst('2026-12-20'));
-  expect(before.bar, '다른 날은 그대로').toBe('오늘 진료 09:00~13:00');
+  const before = await view(baseURL!, link, kst('2026-12-19'));
+  expect(before.bar, '다른 날은 그대로').toBe('오늘 진료 09:30~14:00');
   expect(before.table).toContain(`12월 31일(목) 휴진 · ${reason}`);
 
   const after = await view(baseURL!, link, kst('2027-01-02'));
@@ -265,7 +257,7 @@ test('staff1 임시 진료시간(12-24 09:00~13:00) 추가 → 바 반영, 삭�
     await page.context().close();
   }
 
-  expect((await view(baseURL!, link, kst('2026-12-24'))).bar).toBe('오늘 진료 09:00~18:00 (점심 13:00~14:00)');
+  expect((await view(baseURL!, link, kst('2026-12-24'))).bar).toBe('오늘 진료 09:30~20:30 (점심 12:30~14:00)');
   // 12-31 휴진은 그대로 남는다(삭제는 그 날짜만).
   expect(Object.keys(((await hoursOption(admin)).value as { exceptions: object }).exceptions)).toEqual(['2026-12-31']);
 });
@@ -414,55 +406,6 @@ test('사유·날짜·종류가 문자열이 아니면(reason[]=x 등) 거부하
     const saved = ((await hoursOption(admin)).value as { exceptions: Record<string, unknown> }).exceptions['2027-01-19'];
     expect(saved).toEqual({ closed: true, reason: '' });
     expect((await view(baseURL!, link, kst('2027-01-19'))).bar).toBe('오늘 휴진');
-  } finally {
-    await staff.ctx.dispose();
-  }
-});
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 일요일 진료 원장(설정 sundayDoctor — 매주 일요일 같은 원장, 대표 2026-11-26 · 설정 값은 대표 결정 2026-11-25)
-// ─────────────────────────────────────────────────────────────────────────────
-
-test('일요일 진료 원장 — 기본 "매주 일요일 손지현 원장 · 매월 마지막주 일요일 휴진"(대표 2026-11-26), staff1 관리 화면에서 바꾸면 표에 바로 반영, 비우면 줄 없음, 30자 초과·배열 값은 저장 안 함', async ({ baseURL, browser }) => {
-  expect((await view(baseURL!, link, kst('2026-11-17'))).table, '기본값').toContain('일요일 진료 매주 일요일 손지현 원장 · 매월 마지막주 일요일 휴진');
-
-  const name = `시험 원장 ${RUN}`;
-  const page = await browserLogin(browser, baseURL!, 'staff1');
-  try {
-    await page.goto(ADMIN_PAGE);
-    const field = page.getByLabel('일요일 진료 원장', { exact: true });
-    await expect(field).toHaveValue('손지현 원장');
-    await field.fill(name);
-    await page.getByRole('button', { name: '일요일 진료 원장 저장' }).click();
-    await expect(page.locator('.notice-success')).toContainText('일요일 진료 원장을 저장했습니다');
-    await expect(page.getByLabel('일요일 진료 원장', { exact: true })).toHaveValue(name);
-    await expect(page.locator('.kplant-hours-table')).toContainText(name);
-    expect((await view(baseURL!, link, kst('2026-11-22'))).table).toContain(`일요일 진료 매주 일요일 ${name} · 매월 마지막주 일요일 휴진`);
-    expect(((await hoursOption(admin)).value as { sundayDoctor?: string }).sundayDoctor).toBe(name);
-
-    await page.getByLabel('일요일 진료 원장', { exact: true }).fill('');
-    await page.getByRole('button', { name: '일요일 진료 원장 저장' }).click();
-    await expect(page.locator('.notice-success')).toContainText('일요일 진료 원장을 저장했습니다');
-    const cleared = await view(baseURL!, link, kst('2026-11-22'));
-    expect(cleared.table).not.toContain('일요일 진료');
-    expect(cleared.table, '나머지 표는 그대로').toContain('토·일·공휴일 09:00~13:00');
-  } finally {
-    await page.context().close();
-  }
-
-  const staff = await login(baseURL!, 'staff1');
-  try {
-    const nonce = await formNonce(staff);
-    const before = await hoursOption(admin);
-    const long = await adminPost(staff, { action: 'kplant_hours_sunday_doctor', _wpnonce: nonce, sunday_doctor: '가'.repeat(31) });
-    expect(long.status).toBe(302);
-    expect(long.location).toContain('kplant_hours_notice=doctor_too_long');
-    const arr = await adminPost(staff, { action: 'kplant_hours_sunday_doctor', _wpnonce: nonce, 'sunday_doctor[]': 'x' });
-    expect(arr.location).toContain('kplant_hours_notice=doctor_invalid');
-    const shown = await staff.ctx.get(`${ADMIN_PAGE}&kplant_hours_notice=doctor_invalid`);
-    expect(await shown.text(), '전용 문구(날짜·시간 문구 아님)').toContain('일요일 진료 원장 칸의 값을 읽을 수 없습니다');
-    expect((await adminPost(staff, { action: 'kplant_hours_sunday_doctor', sunday_doctor: '바꿈' })).status, 'nonce 없음').toBe(403);
-    expect(await hoursOption(admin), '옵션 그대로').toEqual(before);
   } finally {
     await staff.ctx.dispose();
   }
