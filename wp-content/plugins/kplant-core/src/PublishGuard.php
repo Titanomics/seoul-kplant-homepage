@@ -219,6 +219,7 @@ final class PublishGuard {
 		global $wpdb;
 		$wpdb->update( $wpdb->posts, array( 'post_status' => 'draft' ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- 공개 전환 도중이라 저장 함수를 다시 부르지 않는다.
 		clean_post_cache( $post->ID );
+		self::$blocked[ (int) $post->ID ] = $problems; // 뒤따르는 save_post(record)가 사유를 지우지 않게.
 		update_post_meta(
 			(int) $post->ID,
 			self::META,
