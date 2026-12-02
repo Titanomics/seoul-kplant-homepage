@@ -8,6 +8,7 @@
  * 판정 수준: fail(오픈 전 고쳐야 함) / warn(설계서 §8 "범위 밖은 경고" — 길이 항목).
  */
 
+import { LEAK_TERMS, PLACEHOLDER_TERMS } from '../../ad-rules/leak';
 export type Level = 'fail' | 'warn';
 
 export interface Issue {
@@ -21,7 +22,7 @@ export interface Issue {
 export const BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'anthropic-ai', 'Google-Extended', 'PerplexityBot', 'Applebot-Extended', 'CCBot', 'Yeti'] as const;
 
 /** 금지 문자열(Global Constraints, 검증 0건). 문서 전체(속성·스크립트·JSON-LD 포함)에서 찾는다. */
-export const FORBIDDEN = ['000-0000', 'HS신경외과', '박희승', 'hs-spine', 'hsns', 'centralbone', 'Heal without Scalpel'] as const;
+export const FORBIDDEN: readonly string[] = [...PLACEHOLDER_TERMS, ...LEAK_TERMS];
 
 /** 화면 텍스트에 문자 그대로 나오면 안 되는 줄바꿈 태그(이스케이프되어 글자로 보이는 경우). */
 const BR_TEXT = /<br\s*\/?>/i;
@@ -216,7 +217,7 @@ export function analyzePage(url: string, html: string, origin: string): { info: 
   const titleLength = title === null ? 0 : charCount(title);
   if (title === null || title === '') add('fail', 'title', 'title 없음');
   else {
-    // 2026-11-26: 홈 "삼성아이웰소아청소년과 -"(빈 사이트 설명 변수)·"… Page 2 of 2 -"(Rank Math %page%) — 실패로 잡는다.
+    // 2026-11-26: 홈 "서울케이플란트치과 -"(빈 사이트 설명 변수)·"… Page 2 of 2 -"(Rank Math %page%) — 실패로 잡는다.
     if (TITLE_DANGLING_SEP.test(title)) add('fail', 'title-sep', `title 앞·끝에 구분자만 남음(빈 변수): ${title}`);
     if (TITLE_PAGE_EN.test(title)) add('fail', 'title-page-en', `title 에 영어 쪽 번호: ${title}`);
     if (selfCanonical && (titleLength < TITLE_RANGE[0] || titleLength > TITLE_RANGE[1]))

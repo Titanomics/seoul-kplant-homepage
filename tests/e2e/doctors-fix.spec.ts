@@ -4,8 +4,8 @@
  * CI(.github/workflows/ci.yml)는 새로 띄운 9412 Playground 를 쓰므로 포트는 묶지 않는다(2026-11-23 CI 실측: 9412 에서 beforeAll 실패).
  * 출처 정리(2026-11-20 대표 "병원소개,진료안내 등에는 굳이 출처가 필요없지 않을까?"): 병원소개·진료안내 원고는 '병원 제공 자료' 출처를 뺐다
  * → 출처 구역·citation 없음. 제증명 수수료는 법정 상한 문장의 근거(법령)만 남는다.
- * 대표 지시(2026-11-26): 정헌종 원장(매주 일요일 진료, 사진 없음)을 의료진 카드·원장 쪽에 넣고, 고시환 대표원장 이력은 옛 홈페이지 그림처럼 네 칸
- * (주요경력·학술활동·대외활동·출간 저서 — 넓은 화면 2×2, 390 은 한 줄씩), 진료시간 표 일요일 줄 = '매주 일요일 정헌종 원장 · 매월 마지막주 일요일 휴진'.
+ * 대표 지시(2026-11-26): 손지현 원장(매주 일요일 진료, 사진 없음)을 의료진 카드·원장 쪽에 넣고, 강인식 대표원장 이력은 옛 홈페이지 그림처럼 네 칸
+ * (주요경력·학술활동·대외활동·출간 저서 — 넓은 화면 2×2, 390 은 한 줄씩), 진료시간 표 일요일 줄 = '매주 일요일 손지현 원장 · 매월 마지막주 일요일 휴진'.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
@@ -17,11 +17,11 @@ import { AD_BANNED } from './ad-rules';
 
 const OUTPUT = process.env.KPLANT_DOCTORS_OUTPUT ?? 'logs/doctors-fix';
 const CAPTURE_ONLY = process.env.KPLANT_DOCTORS_CAPTURE_ONLY?.split(',');
-const FILES = ['about__doctors', 'about__doctors__go-sihwan', 'about__doctors__jeong-heonjong', 'about__tour', 'guide__certificates', 'guide__fees', 'guide__hours', 'guide__tests'];
+const FILES = ['about__doctors', 'about__doctors__kang-insik', 'about__doctors__son-jihyun', 'about__tour', 'guide__certificates', 'guide__fees', 'guide__hours', 'guide__tests'];
 const TARGETS = [
   { path: '/about/doctors/', name: 'team', photo: '.kplant-doctor-cards img' },
-  { path: '/about/doctors/go-sihwan/', name: 'doctor', photo: '.kplant-t5__photo img' },
-  { path: '/about/doctors/jeong-heonjong/', name: 'jeong', photo: '' },
+  { path: '/about/doctors/kang-insik/', name: 'doctor', photo: '.kplant-t5__photo img' },
+  { path: '/about/doctors/son-jihyun/', name: 'jeong', photo: '' },
   { path: '/guide/hours/', name: 'hours', photo: '' },
 ];
 
@@ -99,22 +99,22 @@ for (const width of [1440, 1024, 390]) {
         return found;
       });
       expect(reviewKeys, '검토 필드 없음').toEqual([]);
-      // 적용한 원고 화면에 의료광고 금지 표현 0(고시환 "아동발달전문지도사"만 예외 — tests/e2e/ad-rules.ts).
+      // 적용한 원고 화면에 의료광고 금지 표현 0(강인식 "아동발달전문지도사"만 예외 — tests/e2e/ad-rules.ts).
       expect((await page.locator('main').innerText()).match(AD_BANNED)?.[0] ?? null, '의료광고 금지 표현').toBeNull();
       if (target.name === 'team') {
         await expect(page.locator('.kplant-t5--team h2')).toHaveText('의료진 안내');
-        await expect(page.locator('.kplant-t5--team')).toContainText('삼성아이웰소아청소년과는 고시환 대표원장(소아청소년과 전문의)과 정헌종 원장이 아이와 온 가족을 진료합니다. 매주 일요일은 정헌종 원장이 진료하고, 매월 마지막주 일요일은 휴진합니다.');
+        await expect(page.locator('.kplant-t5--team')).toContainText('서울케이플란트치과는 강인식 대표원장(통합치의학과 전문의)과 손지현 원장이 아이와 온 가족을 진료합니다. 매주 일요일은 손지현 원장이 진료하고, 매월 마지막주 일요일은 휴진합니다.');
         await expect(page.locator('.kplant-t5--team')).not.toContainText('병원 정보');
-        // 카드 = 게시된 원장 쪽, 메뉴 순서(고시환 10 → 정헌종 20). 정헌종 원장은 사진이 없어 사진 없는 카드(자리 표시 이미지 없음).
+        // 카드 = 게시된 원장 쪽, 메뉴 순서(강인식 10 → 손지현 20). 손지현 원장은 사진이 없어 사진 없는 카드(자리 표시 이미지 없음).
         const cards = page.locator('.kplant-doctor-cards article');
         await expect(cards).toHaveCount(2);
-        await expect(cards.locator('.kplant-doctor__name')).toHaveText(['고시환 대표원장', '정헌종 원장']);
-        await expect(cards.nth(0).locator('.kplant-doctor__creds li')).toHaveText(['소아청소년과 전문의', '순천향대학교 의학과 박사']);
+        await expect(cards.locator('.kplant-doctor__name')).toHaveText(['강인식 대표원장', '손지현 원장']);
+        await expect(cards.nth(0).locator('.kplant-doctor__creds li')).toHaveText(['통합치의학과 전문의', '연세대학교 치과대학 영상치의학 박사 과정수료']);
         await expect(cards.nth(1).locator('.kplant-doctor__creds li')).toHaveText(['매주 일요일 진료(매월 마지막주 일요일 휴진)', '중앙대학교, 서울대학교 소아과 전공의 수료']);
         await expect(cards.nth(1)).toHaveClass(/kplant-doctor--no-photo/);
         await expect(cards.nth(1).locator('img')).toHaveCount(0);
-        await expect(cards.nth(0).locator('a')).toHaveAttribute('href', /\/about\/doctors\/go-sihwan\/$/);
-        await expect(cards.nth(1).locator('a')).toHaveAttribute('href', /\/about\/doctors\/jeong-heonjong\/$/);
+        await expect(cards.nth(0).locator('a')).toHaveAttribute('href', /\/about\/doctors\/kang-insik\/$/);
+        await expect(cards.nth(1).locator('a')).toHaveAttribute('href', /\/about\/doctors\/son-jihyun\/$/);
       } else {
         await expect(page.locator('.kplant-doctor-cards')).toHaveCount(0);
       }
@@ -123,9 +123,9 @@ for (const width of [1440, 1024, 390]) {
         const live = page.locator('main .kplant-sec-table .wp-block-kplant-hours-table');
         await expect(live).toHaveCount(1);
         await expect(live).toContainText('일요일 진료');
-        await expect(live.locator('tr', { hasText: '일요일 진료' }).locator('td')).toHaveText('매주 일요일 정헌종 원장 · 매월 마지막주 일요일 휴진');
+        await expect(live.locator('tr', { hasText: '일요일 진료' }).locator('td')).toHaveText('매주 일요일 손지현 원장 · 매월 마지막주 일요일 휴진');
         // 원장 이름은 이 쪽에서 표(설정 값) 한 곳만 — 주석 문단에 고정 글로 두 벌 쓰지 않는다(관리 화면에서 바꾸면 어긋남, agy Neon P3).
-        await expect(page.locator('main .kplant-sec-notes')).not.toContainText('정헌종');
+        await expect(page.locator('main .kplant-sec-notes')).not.toContainText('손지현');
         await expect(live).toContainText('매주 월요일');
         await expect(page.locator('main .kplant-sec-table figure.wp-block-table')).toHaveCount(0);
       }
@@ -147,7 +147,7 @@ for (const width of [1440, 1024, 390]) {
         }
       }
       if (target.name === 'jeong') {
-        await expect(page.locator('main h1')).toHaveText('정헌종 원장');
+        await expect(page.locator('main h1')).toHaveText('손지현 원장');
         await expect(page.locator('main .kplant-t5 img')).toHaveCount(0);
         await expect(page.locator('main .kplant-sec-career tbody tr')).toHaveText(['직함원장', '진료매주 일요일 진료(매월 마지막주 일요일 휴진)', '경력중앙대학교, 서울대학교 소아과 전공의 수료']);
       }
@@ -155,7 +155,7 @@ for (const width of [1440, 1024, 390]) {
       if (target.photo) {
         const image = page.locator(target.photo);
         await image.scrollIntoViewIfNeeded();
-        await expect(image).toHaveAttribute('alt', '고시환 대표원장');
+        await expect(image).toHaveAttribute('alt', '강인식 대표원장');
         await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBe(500);
         const dimensions = await image.evaluate((el: HTMLImageElement) => ({ width: el.width, height: el.height, naturalWidth: el.naturalWidth, naturalHeight: el.naturalHeight }));
         expect(dimensions.naturalHeight).toBe(868);

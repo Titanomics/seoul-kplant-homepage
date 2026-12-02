@@ -102,7 +102,7 @@ test(
 		}
 		$r = kplant_t7_rand();
 		kplant_t7_with_hub(
-			'growth',
+			'implant',
 			static function ( int $hub ) use ( $content, $r ): void {
 				$made = array();
 				try {
@@ -134,7 +134,7 @@ test(
 					$related = kplant_t7f3_template_block( $page, 'kplant/related' );
 					assert_same( true, str_contains( $related, "원장 확인 형제 $r" ) && str_contains( $related, 'href="' . esc_url( get_permalink( $sibling ) ) . '"' ), '템플릿 관련 — 같은 허브 게시 하위(제목·주소)' );
 					assert_same( false, str_contains( $related, 'href="' . esc_url( get_permalink( $page ) ) . '"' ), '템플릿 관련 — 자기 제외' );
-					assert_same( true, str_contains( kplant_t7f3_template_block( $page, 'kplant/cta' ), 'tel:0313227799' ), '템플릿 예약·전화 — 병원 전화' );
+					assert_same( true, str_contains( kplant_t7f3_template_block( $page, 'kplant/cta' ), 'tel:0325422879' ), '템플릿 예약·전화 — 병원 전화' );
 					assert_same( true, str_contains( kplant_t7f3_template_block( $page, 'kplant/sources' ), "원장 확인 출처 $r" ), '템플릿 출처 — 페이지 메타' );
 
 					kplant_t6_run_as( 'admin', '2026-11-20', static fn() => update_post_meta( $page, 'kplant_sources', array( array( 'title' => "관리자 미검토 출처 $r", 'url' => 'https://example.org/', 'accessed' => '2026-11-20' ) ) ) );
@@ -153,7 +153,7 @@ test(
 	function () {
 		$r = kplant_t7_rand();
 		kplant_t7_with_hub(
-			'adult', // 수정 1차(2026-11-19): 발달·언어 허브 삭제 → 성인 진료 허브를 빌린다
+			'preserve', // 수정 1차(2026-11-19): 발달·언어 허브 삭제 → 자연치아 허브를 빌린다
 			static function ( int $hub ) use ( $r ): void {
 				$made = array();
 				try {
@@ -162,7 +162,7 @@ test(
 					$current = $made[] = kplant_t7_page( "t7f3-cur-$r", "관련 현재 $r", $hub, 'publish', -100 );
 					$target  = $made[] = kplant_t7_page( "t7f3-target-$r", "원장 확인 관련 제목 $r", $hub, 'publish', -99 );
 					kplant_t7f3_staff_move( $draft, "t7f3-target-$r", $hub, -101 );
-					kplant_t7f3_assert_trap( "adult/t7f3-target-$r", $draft, $target );
+					kplant_t7f3_assert_trap( "preserve/t7f3-target-$r", $draft, $target );
 
 					$list = Nav::related( $current );
 					assert_same( array( "원장 확인 관련 제목 $r", get_permalink( $target ) ), array( $list[0]['title'] ?? null, $list[0]['url'] ?? null ), 'Nav::related 첫 항목 = 게시본 제목·주소' );
@@ -182,7 +182,7 @@ test(
 	function () {
 		$r = kplant_t7_rand();
 		kplant_t7_with_hub(
-			'checkup',
+			'ortho',
 			static function ( int $hub ) use ( $r ): void {
 				$slug  = 'infant-checkup'; // 홈 FAQ 5번(HOME_FAQ) 목적지.
 				$made  = array();
@@ -197,7 +197,7 @@ test(
 					}
 					$target = $made[] = kplant_t7_page( $slug, "원장 확인 영유아검진 $r", $hub );
 					kplant_t7f3_staff_move( $draft, $slug, $hub );
-					kplant_t7f3_assert_trap( "checkup/$slug", $draft, $target );
+					kplant_t7f3_assert_trap( "ortho/$slug", $draft, $target );
 
 					$html = Kplant_Theme_Blocks::homeFaq( array(), null );
 					assert_same( true, str_contains( $html, "원장 확인 영유아검진 $r 안내" ), '홈 FAQ 링크 — 게시본 제목' );

@@ -313,7 +313,7 @@ test( 'T9-C03 비밀번호 하위 — 허브는 비밀번호 하위만으로 공
 
 test( 'T9-C03 llms — 비밀번호 페이지(허브 하위·바닥글 최상위)의 제목·주소 없음, 그 아래 비밀번호 없는 게시 하위는 남음', function () {
 	$rand   = kplant_t9_rand();
-	$growth = get_page_by_path( 'growth', OBJECT, 'page' );
+	$growth = get_page_by_path( 'implant', OBJECT, 'page' );
 	$secret = kplant_t9_page( 'admin', array( 'post_title' => "T9 비밀 페이지 $rand", 'post_name' => "t9-pw-$rand", 'post_parent' => $growth ? $growth->ID : 0, 'post_status' => 'publish', 'post_password' => 'secret' ) );
 	$under  = kplant_t9_page( 'admin', array( 'post_title' => "T9 그 아래 공개 $rand", 'post_name' => "t9-open-$rand", 'post_parent' => $secret, 'post_status' => 'publish' ) );
 	$footer = kplant_t9_page( 'admin', array( 'post_title' => "T9 비밀 바닥글 $rand", 'post_name' => "t9-pwfoot-$rand", 'post_status' => 'publish', 'post_password' => 'secret' ) );
@@ -538,12 +538,12 @@ test( 'T9-C04 kses — 전환 중 예외가 나도 원래 사용자·kses 상태
 
 test( 'llms — 머리(이름·정의 문장·갱신·인용 안내)·병원 정보·Store 진료시간·Nav 게시 페이지만', function () {
 	$rand  = kplant_t9_rand();
-	$hub   = get_page_by_path( 'growth', OBJECT, 'page' );
+	$hub   = get_page_by_path( 'implant', OBJECT, 'page' );
 	$draft = kplant_t9_page( 'admin', array( 'post_title' => "T9 초안 $rand", 'post_name' => "t9-d-$rand", 'post_parent' => $hub ? $hub->ID : 0, 'post_status' => 'draft' ) );
 	try {
 		$t = Crawl::llms();
 		$l = explode( "\n", $t );
-		assert_same( '# 삼성아이웰소아청소년과', $l[0] );
+		assert_same( '# 서울케이플란트치과', $l[0] );
 		assert_same( true, (bool) preg_match( '/^갱신 \d{4}-\d{2}-\d{2}$/m', $t ), '갱신 줄' );
 		assert_same( true, str_contains( $t, "\n인용할 때는 해당 페이지 주소를 함께 적어 주세요.\n" ), '인용 안내' );
 		assert_same( true, str_contains( $t, '- 화~금: 09:00~18:00 (점심 13:00~14:00)' ), '진료시간(Render::weeklyRows)' );
@@ -588,7 +588,7 @@ test( 'Rank Math 설정(로컬 블루프린트가 dev/rank-math-settings.json �
 	$sitemap = (array) get_option( 'rank-math-options-sitemap' );
 	assert_same( array( 'on', 'on', 'off' ), array( $sitemap['pt_page_sitemap'] ?? null, $sitemap['pt_post_sitemap'] ?? null, $sitemap['authors_sitemap'] ?? null ), '사이트맵 키' );
 	assert_same( true, count( (array) get_option( 'rank-math-options-titles' ) ) > 10, '다른 묶음(titles)은 병합으로 그대로' );
-	assert_same( '부모의 마음으로 미래의 건강과 꿈을 키웁니다 %sep% %sitename%', ( (array) get_option( 'rank-math-options-titles' ) )['homepage_title'] ?? null, '홈 제목 형식(2026-11-26)' );
+	assert_same( '내 가족의 치료를 믿고 맡길 수 있는 치과가 되겠습니다 %sep% %sitename%', ( (array) get_option( 'rank-math-options-titles' ) )['homepage_title'] ?? null, '홈 제목 형식(2026-11-26)' );
 } );
 
 test( '홈 쪽 나눔 없음(2026-11-26) — pagedHomeTarget: 홈 page/N·?paged=N → 홈, 게시판 쪽 나눔·다른 주소·1쪽은 그대로', function () {

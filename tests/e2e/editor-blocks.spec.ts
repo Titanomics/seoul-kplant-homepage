@@ -71,7 +71,7 @@ test('직원 수정안 편집기 — 외국어 진료시간·예방접종·한�
   let adminPage: Page | undefined;
   try {
     const cases = [
-      { path: 'en/hours', ready: '.kplant-hours-table', expect: ['Opening hours', 'Tue–Fri', '+82-31-322-7799'] },
+      { path: 'en/hours', ready: '.kplant-hours-table', expect: ['Opening hours', 'Tue–Fri', '+82-32-542-2879'] },
       { path: 'en/vaccinations', ready: '.kplant-source-table table', expect: ['Hepatitis B', 'KRW'] },
       { path: 'guide/hours', ready: '.kplant-hours-table', expect: ['진료시간', '화~금'] },
     ];

@@ -2,7 +2,7 @@
 /**
  * 수정 1차(병원 의견·대표 지시 2026-11-19) — `pnpm test:php`
  *
- * ① 메뉴 정리: 1차 허브 7개(발달·언어 삭제), 성장·성조숙증이 진료 허브 맨 앞. 계획 Global Constraints(8개)와 다르다 — 병원 의견으로 바뀜.
+ * ① 메뉴 정리: 1차 허브 7개(발달·언어 삭제), 임플란트이 진료 허브 맨 앞. 계획 Global Constraints(8개)와 다르다 — 병원 의견으로 바뀜.
  * ② 홈 진료 타일: 키·사춘기·성조숙증 맨 앞(강조), 말 늦음·발열·독감 타일 없음, 한 줄 설명에 검사 이름 나열 없음.
  * ③ 월요일 휴진: 진료시간 요약(Render::summary — Store 설정에서 계산)에 "매주 월요일 휴진". 맨 위 띠·홈 체크 목록이 같은 함수를 쓴다.
  * ④ 줄바꿈: 메뉴 이름은 '·' 뒤·'(' 앞에서만 끊기고(<wbr>) 짧은 마디 안("오시는 길", "(따라잡기 접종)")에서는 끊기지 않는다. 홈 FAQ 에 손으로 넣은 <br> 없음.
@@ -54,20 +54,20 @@ const KPLANT_REV1_LINKS = array(
 	'kakao_channel' => 'https://pf.kakao.com/_testchannel',
 );
 
-test( '① 1차 허브 7개 — 발달·언어 없음, 순서 = 병원소개·진료안내·성장·성조숙증·영유아검진·알레르기·성인·건강정보', function () {
-	assert_same( array( 'about', 'guide', 'growth', 'checkup', 'allergy', 'adult', 'health' ), array_keys( Nav::HUBS ) );
+test( '① 1차 허브 7개 — 발달·언어 없음, 순서 = 병원소개·진료안내·임플란트·영유아검진·알레르기·성인·건강정보', function () {
+	assert_same( array( 'about', 'guide', 'implant', 'ortho', 'esthetic', 'preserve', 'health' ), array_keys( Nav::HUBS ) );
 	$paths = array_column( Nav::tree(), 'path' );
 	assert_same( false, in_array( 'development', $paths, true ), '메뉴에 발달·언어 없음' );
 	assert_same( array_values( array_intersect( array_keys( Nav::HUBS ), $paths ) ), $paths, '메뉴 순서 = 허브 목록 순서' );
 } );
 
-test( '② 홈 진료 타일 — 키·사춘기·성조숙증 맨 앞(강조 is-featured), 다음 영유아검진·예방접종 → 알레르기 → 온가족 접종·내과, 말 늦음·발열 없음', function () {
+test( '② 홈 진료 타일 — 키·사춘기·성조숙증 맨 앞(강조 is-featured), 다음 치아교정 → 알레르기 → 온가족 접종·내과, 말 늦음·발열 없음', function () {
 	assert_same(
-		array( '키·사춘기·성조숙증', '영유아검진·예방접종', '비염·아토피·알레르기', '온가족 접종·내과' ),
+		array( '키·사춘기·성조숙증', '치아교정', '비염·아토피·알레르기', '온가족 접종·내과' ),
 		array_column( Kplant_Theme_Blocks::CONCERNS, 1 ),
 		'타일 순서'
 	);
-	assert_same( array( 'growth', 'checkup', 'allergy', 'adult' ), array_column( Kplant_Theme_Blocks::CONCERNS, 3 ), '목적지 = 허브' );
+	assert_same( array( 'implant', 'ortho', 'esthetic', 'preserve' ), array_column( Kplant_Theme_Blocks::CONCERNS, 3 ), '목적지 = 허브' );
 	foreach ( Kplant_Theme_Blocks::CONCERNS as list( , $label, $line ) ) {
 		assert_same( 0, preg_match( '~LH|RH|CDI|자극검사|인플루엔자|RSV|코로나|HbA1c~u', $line ), "$label 설명에 검사 이름 나열 없음: $line" );
 		assert_same( true, mb_strlen( $line ) <= 24, "$label 설명 한 줄(24자 이하): $line" );
@@ -75,7 +75,7 @@ test( '② 홈 진료 타일 — 키·사춘기·성조숙증 맨 앞(강조 is-
 	$html = Kplant_Theme_Blocks::concerns( array(), null );
 	assert_same( false, str_contains( $html, '말 늦음' ), '말 늦음 타일 없음' );
 	assert_same( false, str_contains( $html, '발열' ), '발열·독감 타일 없음' );
-	assert_same( 1, preg_match( '~^<ul[^>]*><li class="is-featured"><a class="kplant-concern" href="[^"]*/growth/"~', $html ), '첫 타일 = 성장(강조): ' . substr( $html, 0, 300 ) );
+	assert_same( 1, preg_match( '~^<ul[^>]*><li class="is-featured"><a class="kplant-concern" href="[^"]*/implant/"~', $html ), '첫 타일 = 성장(강조): ' . substr( $html, 0, 300 ) );
 	assert_same( 1, substr_count( $html, 'is-featured' ), '강조는 첫 타일 하나' );
 } );
 
@@ -254,7 +254,7 @@ test( '⑤ 단추 — 값이 있으면 그 주소로 가는 링크(rel noopener,
 			assert_same( array_values( KPLANT_REV1_LINKS ), array_slice( array_column( $quick, 0 ), 1, 3 ), '퀵바 = 전화 다음 바로가기 3개' );
 
 			$guide = kplant_rev1_anchors( Kplant_Theme_Blocks::consultGuide( array(), null ) );
-			assert_same( array_merge( array_values( KPLANT_REV1_LINKS ), array( 'tel:0313227799' ) ), array_column( $guide, 0 ), '상담·예약 안내 = 바로가기 3 + 전화' );
+			assert_same( array_merge( array_values( KPLANT_REV1_LINKS ), array( 'tel:0325422879' ) ), array_column( $guide, 0 ), '상담·예약 안내 = 바로가기 3 + 전화' );
 		}
 	);
 	kplant_rev1_with_links(
@@ -318,7 +318,7 @@ test( '⑤ 상담·예약 안내(/consult/) — 바로가기 + 전화 + "증상�
 		null,
 		static function (): void {
 			$html = Kplant_Theme_Blocks::consultGuide( array(), null );
-			assert_same( array( 'tel:0313227799' ), array_column( kplant_rev1_anchors( $html ), 0 ), '값이 없으면 전화만' );
+			assert_same( array( 'tel:0325422879' ), array_column( kplant_rev1_anchors( $html ), 0 ), '값이 없으면 전화만' );
 			assert_same( true, str_contains( $html, '증상' ) && str_contains( $html, '개인정보' ) && str_contains( $html, '쓰지 마세요' ), '안내 문구' );
 			assert_same( false, str_contains( $html, 'kboard' ), '게시판 없음' );
 		}

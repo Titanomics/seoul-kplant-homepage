@@ -17,7 +17,7 @@ describe('parseBaseUrl — http(s) 절대 주소만', () => {
     ['http://127.0.0.1:9414', 'http://127.0.0.1:9414'],
     ['http://127.0.0.1:9414/', 'http://127.0.0.1:9414'],
     ['https://seoulkplant.kr', 'https://seoulkplant.kr'],
-    ['HTTPS://Samsungkplant.com/', 'https://seoulkplant.kr'],
+    ['HTTPS://SeoulKplant.kr/', 'https://seoulkplant.kr'],
     ['https://example.com/wp/', 'https://example.com/wp'],
   ])('%s → %s', (input, out) => {
     expect(parseBaseUrl(input)).toBe(out);
@@ -64,7 +64,7 @@ describe('T9-C01 — http:// 는 루프백만, 그 밖의 호스트는 https:// 
   it.each([
     'http://example.test',
     'http://seoulkplant.kr',
-    'HTTP://Samsungkplant.com/',
+    'HTTP://SeoulKplant.kr/',
     'http://example.test/wp',
     'http://127.0.0.1.evil.test',
     'http://localhost.evil.test:9414',
@@ -147,7 +147,7 @@ describe('T9-C05 — setup-site 거부 오류·스택에 주소 속 비밀번호
   });
 
   it('주소로 읽히면 스킴·호스트·포트만 보이고 사용자 정보는 ***@', () => {
-    expect(() => parseBaseUrl(`http://admin:${SENTINEL}@seoulkplant.kr:8080/wp`)).toThrow(/http:\/\/\*\*\*@seoulkdent\.com:8080(?!\/wp)/);
+    expect(() => parseBaseUrl(`http://admin:${SENTINEL}@seoulkplant.kr:8080/wp`)).toThrow(/http:\/\/\*\*\*@seoulkplant\.kr:8080(?!\/wp)/);
   });
 
   it('CLI 출력에도 없음', async () => {
@@ -192,10 +192,10 @@ describe('readCredentials — .env 원문을 node:util parseEnv 로만', () => {
   });
 });
 
-describe('sitemapHubs — content/sitemap.json 의 kind hub(최상위) 7개, 메뉴 순서', () => {
-  it('1차 허브 7개(병원 의견 2026-11-19 — 발달·언어 삭제, 성장·성조숙증 앞으로)', () => {
+describe('sitemapHubs — content/sitemap.json 의 kind hub(최상위) 9개, 메뉴 순서', () => {
+  it('1차 허브 9개(설계서 §4)', () => {
     const json = JSON.parse(readFileSync(new URL('../../content/sitemap.json', import.meta.url), 'utf8'));
-    expect(sitemapHubs(json).map((h) => h.path)).toEqual(['about', 'guide', 'growth', 'checkup', 'allergy', 'adult', 'health']);
+    expect(sitemapHubs(json).map((h) => h.path)).toEqual(['about', 'guide', 'implant', 'ortho', 'esthetic', 'preserve', 'general', 'kids', 'health']);
     expect(sitemapHubs(json)[0]).toEqual({ path: 'about', title: '병원소개', menu_order: 1 });
   });
 });

@@ -20,7 +20,7 @@ const clientOf = (a: Actor, baseUrl: string): SeedClient => ({ baseUrl, get: (p)
 test('seedbot 초안 — 두 번 실행해도 1페이지 · 상태 draft(게시 불가) · 본문 = 렌더 · 메타 4개 · 검토자·검토일 없음 · FAQ 3', async ({ baseURL }) => {
   const seedbot = await login(baseURL!, 'seedbot');
   const admin = await login(baseURL!, 'admin');
-  const src = { ...parseSource(SAMPLE, '_sample.md').src, path: `growth/seed-sample-${RUN}` };
+  const src = { ...parseSource(SAMPLE, '_sample.md').src, path: `implant/seed-sample-${RUN}` };
   const client = clientOf(seedbot, baseURL!);
   let id = 0;
   try {

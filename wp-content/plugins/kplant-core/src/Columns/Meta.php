@@ -1,6 +1,6 @@
 <?php
 /**
- * 원장 칼럼 글 메타 계약(Task 8 — 값 쓰기는 Task 12 네이버 블로그 칼럼 자동 등록).
+ * 치아건강 칼럼 글 메타 계약(Task 8 — 값 쓰기는 Task 12 네이버 블로그 칼럼 자동 등록).
  *
  * 글(post) 메타 2개 — register_post_meta, REST 노출(show_in_rest), 쓰기 권한 = 관리자(manage_options)·칼럼 봇(kplant_columnbot)만(직원·원장 편집기·
  * 사용자 지정 필드로는 못 쓴다 — 원문 링크·정리일을 손으로 지어 넣지 못하게). Task 12 서버 수신 API(POST /kplant/v1/columns/import)는 update_post_meta 로
@@ -24,8 +24,8 @@ final class Meta {
 	public const LOG_NO      = 'kplant_naver_log_no';
 	public const IMPORTED_AT = 'kplant_imported_at';
 
-	/** 원장 칼럼 네이버 블로그(계획 Global Constraints — HS columns sync.ts 값). */
-	public const BLOG_ID = 'seoulkdent'; // 2026-11-25 대표 결정 — 칼럼 원본 블로그(네이버 플레이스 대표 블로그), 예전 gfph.
+	/** 치아건강 칼럼 네이버 블로그(계획 Global Constraints — HS columns sync.ts 값). */
+	public const BLOG_ID = 'seoulkdent'; // 2026-11-25 대표 결정 — 칼럼 원본 블로그(네이버 플레이스 대표 블로그), 예전 seoulkdent.
 
 	public const ORIGIN = 'https://blog.naver.com/';
 

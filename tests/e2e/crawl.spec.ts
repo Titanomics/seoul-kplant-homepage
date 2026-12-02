@@ -18,8 +18,8 @@ import { runFixtures } from '../../tools/fixtures';
 const RUN = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 const BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'anthropic-ai', 'Google-Extended', 'PerplexityBot', 'Applebot-Extended', 'CCBot', 'Yeti'];
 // 의료광고 금지 표현 — 한 곳(ad-rules.ts). "아동발달전문지도사" 자격명만 예외(대표 확인 2026-11-25), 단위 시험 tests/unit/ad-rules.test.ts.
-// 병원 의견(2026-11-19 수정 1차): 발달·언어 허브 삭제(8 → 7), 성장·성조숙증 앞으로.
-const HUBS = ['about', 'guide', 'growth', 'checkup', 'allergy', 'adult', 'health'];
+// 병원 의견(2026-11-19 수정 1차): 발달·언어 허브 삭제(8 → 7), 임플란트 앞으로.
+const HUBS = ['about', 'guide', 'implant', 'ortho', 'esthetic', 'preserve', 'health'];
 
 test.describe.configure({ timeout: 300_000 });
 
@@ -180,8 +180,8 @@ test('빈 게시판 — 칼럼 0건이면 /columns/ 404·메뉴·더보기·llms
     expect((await raw(baseURL!, '/columns/')).status, '1건 /columns/').toBe(200);
     const home = (await raw(baseURL!, '/')).text;
     const gnb = home.match(/<nav[^>]*kplant-gnb[\s\S]*?<\/nav>/)?.[0] ?? '';
-    expect(gnb, '머리 메뉴에 원장 칼럼').toContain(`href="${baseURL}/columns/"`);
-    expect((await raw(baseURL!, '/llms.txt')).text).toContain(`[원장 칼럼](${baseURL}/columns/)`);
+    expect(gnb, '머리 메뉴에 치아건강 칼럼').toContain(`href="${baseURL}/columns/"`);
+    expect((await raw(baseURL!, '/llms.txt')).text).toContain(`[치아건강 칼럼](${baseURL}/columns/)`);
     await restDelete(admin, `/wp/v2/posts/${made}?force=true`);
     made = 0;
     await closed('다시 0건');
@@ -209,7 +209,7 @@ test('비밀번호 글·페이지 — 비밀번호 칼럼만 있으면 /columns/
     expect(await pageStatus(hub.id), '비밀번호 하위만 → 허브 비공개').toBe('private');
     expect((await raw(baseURL!, `/t9-pwhub-${RUN}/`)).status, '허브 익명 404').toBe(404);
 
-    const growth = (await byPath('growth')).body.id as number;
+    const growth = (await byPath('implant')).body.id as number;
     const pw = await page(admin, { title: `T9 비밀 페이지 ${RUN}`, slug: `t9-pwpage-${RUN}`, parent: growth, status: 'publish', password: 'secret' });
     pages.unshift(pw.id);
     const t = (await raw(baseURL!, '/llms.txt')).text;
@@ -327,14 +327,14 @@ test('robots.txt — 다음 웹마스터도구 인증 줄: 관리자 저장 → 
   }
 });
 
-// 코디네이터 2026-11-26(최종 미리보기): 홈 <title> 이 "삼성아이웰소아청소년과 -"(구분자만 남음), 칼럼이 10편을 넘자 홈에 rel=next /page/2/·"Page 2 of 2 -" 쪽.
+// 코디네이터 2026-11-26(최종 미리보기): 홈 <title> 이 "서울케이플란트치과 -"(구분자만 남음), 칼럼이 10편을 넘자 홈에 rel=next /page/2/·"Page 2 of 2 -" 쪽.
 // 홈 = 다른 쪽과 같은 형식(쪽 이름 - 사이트 이름, 쪽 이름 = 대표 승인 병원 슬로건), 홈 쪽 나눔 없음(/page/N/·?paged=N → 홈 301, rel=next·prev 없음).
 test('홈 — <title> "병원 슬로건 - 사이트 이름"(끝에 구분자만 남지 않음), rel=next·prev 없음, /page/N/·?paged=N 은 홈으로 301, 영어 "Page N of M" 없음', async ({ baseURL }) => {
-  // 사이트 이름(blogname)은 설정 값 그대로 — 운영은 "삼성아이웰소아청소년과"(runbook §3-5), 로컬 Playground 는 기본값.
+  // 사이트 이름(blogname)은 설정 값 그대로 — 운영은 "서울케이플란트치과"(runbook §3-5), 로컬 Playground 는 기본값.
   // 시험에서 사이트 이름을 바꾸지 않는다(%sitename% 을 쓰는 원장 승인 페이지 검토 표시가 내려간다 — fingerprint.spec 수정 8 결정 3).
   const site = (await restGet(admin, '/wp/v2/settings')).body.title as string;
   expect(site, '사이트 이름').toBeTruthy();
-  const HOME_TITLE = `부모의 마음으로 미래의 건강과 꿈을 키웁니다 - ${site}`;
+  const HOME_TITLE = `내 가족의 치료를 믿고 맡길 수 있는 치과가 되겠습니다 - ${site}`;
   // 홈 기본 질의가 한 쪽(10편)을 넘게 — 칼럼·공지 시험 글을 모자란 만큼 만든다(끝에 지움).
   const made: number[] = [];
   try {
@@ -373,7 +373,7 @@ test('AI 봇 이름(GPTBot·ClaudeBot·Yeti)으로 접속해도 홈·llms.txt·r
 });
 
 test('llms.txt — text/plain·병원 요약·갱신일·인용 안내·Store 진료시간·게시 페이지 제목+주소(전부 익명 200), 초안·비공개·빈 허브·상담 글 주소 0, 금지 문구 0', async ({ baseURL }) => {
-  const growth = (await byPath('growth')).body.id as number;
+  const growth = (await byPath('implant')).body.id as number;
   const draft = await page(admin, { title: `T9 초안 ${RUN}`, slug: `t9-draft-${RUN}`, parent: growth, status: 'draft' });
   const priv = await page(admin, { title: `T9 비공개 ${RUN}`, slug: `t9-private-${RUN}`, parent: growth, status: 'private' });
   const hub = await page(admin, { title: `T9 빈 허브 ${RUN}`, slug: `t9-emptyhub-${RUN}`, status: 'publish', template: 'page-hub' });
@@ -383,20 +383,20 @@ test('llms.txt — text/plain·병원 요약·갱신일·인용 안내·Store �
     expect(r.type).toBe('text/plain; charset=utf-8');
     const t = r.text;
     const lines = t.split('\n');
-    expect(lines[0]).toBe('# 삼성아이웰소아청소년과');
-    expect(t).toContain('> 삼성아이웰소아청소년과는 경기도 용인시 처인구 포곡읍에 있는 소아청소년과입니다.');
+    expect(lines[0]).toBe('# 서울케이플란트치과');
+    expect(t).toContain('> 서울케이플란트치과는 인천광역시 계양구에 있는 치과입니다.');
     // 갱신일 = 이번 시험 사이트에서 만든 페이지의 날짜(KST). 전체 검사는 몇 시간 걸려 자정을 넘길 수 있다 → 오늘 또는 어제(2026-11-29 — 날짜에 따라 깨지지 않게).
     const kstDay = (ms: number) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date(ms));
     const updated = /^갱신 (\d{4}-\d{2}-\d{2})$/m.exec(t)?.[1];
     expect([kstDay(Date.now()), kstDay(Date.now() - 86_400_000)], '갱신일 = 이번 사이트에서 만든 페이지(KST — 오늘 또는 자정 넘긴 어제)').toContain(updated);
     expect(t).toMatch(/^인용할 때는 해당 페이지 주소를 함께 적어 주세요\.$/m);
-    expect(t).toContain('- 주소: 경기도 용인시 처인구 포곡읍 포곡로 113, 2층(우상빌딩)');
-    expect(t).toContain('- 전화: 031-322-7799');
+    expect(t).toContain('- 주소: 인천광역시 계양구 계양대로 32, 2~3층');
+    expect(t).toContain('- 전화: 032-542-2879');
     expect(t).toContain('- 화~금: 09:00~18:00 (점심 13:00~14:00)');
     expect(t).toContain('- 토·일·공휴일: 09:00~13:00');
     expect(t).toContain('- 휴진: 매주 월요일(공휴일 포함) · 매월 마지막주 일요일');
     for (const hubSlug of HUBS) expect(t, `허브 ${hubSlug}`).toContain(`(${baseURL}/${hubSlug}/)`);
-    expect(t).toContain(`(${baseURL}/growth/precocious-puberty-test/)`);
+    expect(t).toContain(`(${baseURL}/general/wisdom-tooth/)`);
     expect(t).toContain(`[공지사항](${baseURL}/notices/)`);
     for (const hidden of [draft.link, priv.link, `${baseURL}/t9-emptyhub-${RUN}/`, `t9-draft-${RUN}`, `t9-private-${RUN}`, `t9-emptyhub-${RUN}`]) expect(t, `숨김 ${hidden}`).not.toContain(hidden);
     expect(t).not.toMatch(/mod=document|mod=editor|kboard|uid=|\/category\//);
@@ -427,7 +427,7 @@ test('llms.txt — 관리자 진료시간 화면에서 임시 휴진을 저장�
 
 test('sitemap_index.xml — 페이지·글(공지·칼럼) 사이트맵, 칼럼·공지 새 주소, 초안·비공개 페이지·빈 허브·상담 글 0, 모든 주소 익명 200', async ({ baseURL }) => {
   const column = await post(admin, `t9-sm-column-${RUN}`, 'columns');
-  const growth = (await byPath('growth')).body.id as number;
+  const growth = (await byPath('implant')).body.id as number;
   const draft = await page(admin, { title: `T9 초안 ${RUN}`, slug: `t9-sm-draft-${RUN}`, parent: growth, status: 'draft' });
   const priv = await page(admin, { title: `T9 비공개 ${RUN}`, slug: `t9-sm-private-${RUN}`, parent: growth, status: 'private' });
   const hub = await page(admin, { title: `T9 빈 허브 ${RUN}`, slug: `t9-sm-emptyhub-${RUN}`, status: 'publish', template: 'page-hub' });
@@ -445,8 +445,8 @@ test('sitemap_index.xml — 페이지·글(공지·칼럼) 사이트맵, 칼럼�
     }
     expect(all).toContain(`${baseURL}/columns/t9-sm-column-${RUN}/`);
     expect(all.some((u) => u.startsWith(`${baseURL}/notices/`)), '공지 글 새 주소').toBe(true);
-    expect(all).toContain(`${baseURL}/growth/`);
-    expect(all).toContain(`${baseURL}/growth/precocious-puberty-test/`);
+    expect(all).toContain(`${baseURL}/implant/`);
+    expect(all).toContain(`${baseURL}/general/wisdom-tooth/`);
     for (const hidden of [`t9-sm-draft-${RUN}`, `t9-sm-private-${RUN}`, `t9-sm-emptyhub-${RUN}`]) expect(all.filter((u) => u.includes(hidden)), hidden).toEqual([]);
     expect(all.filter((u) => /mod=document|mod=editor|kboard|uid=|\/category\/(notices|columns)/.test(u))).toEqual([]);
     await allOk(baseURL!, all.filter((u) => !u.includes('/author/')));
@@ -562,7 +562,7 @@ test('Dentist @id 하나 — 홈·허브·T2·원장·공지 목록·공지 글�
   const column = await post(admin, `t9-ld-column-${RUN}`, 'columns');
   const clinicId = `${baseURL}/#clinic`;
   try {
-    for (const p of ['/', '/growth/', '/growth/precocious-puberty-test/', '/about/doctors/go-sihwan/', '/notices/', `/notices/t9-ld-notice-${RUN}/`, '/columns/', `/columns/t9-ld-column-${RUN}/`]) {
+    for (const p of ['/', '/implant/', '/general/wisdom-tooth/', '/about/doctors/kang-insik/', '/notices/', `/notices/t9-ld-notice-${RUN}/`, '/columns/', `/columns/t9-ld-column-${RUN}/`]) {
       const r = await raw(baseURL!, p);
       expect(r.status, p).toBe(200);
       const g = graph(r.text);

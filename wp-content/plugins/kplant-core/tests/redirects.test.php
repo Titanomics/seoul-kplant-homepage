@@ -1,8 +1,8 @@
 <?php
 /**
  * Task 10 — 옛 주소 301(Redirects). `pnpm test:php`
- * 계획 Step 2: sub04_00 → /growth/ · 공지 상세 idx=5566 → 매핑값(없으면 /notices/) · /m/sub/sub03_01.html → 영유아검진 대상 ·
- *   /growth/ → null · 대상 페이지를 비공개로 바꾸면 허브로, 허브도 비공개면 / 로.
+ * 계획 Step 2: sub04_00 → /implant/ · 공지 상세 idx=5566 → 매핑값(없으면 /notices/) · /m/sub/sub03_01.html → 영유아검진 대상 ·
+ *   /implant/ → null · 대상 페이지를 비공개로 바꾸면 허브로, 허브도 비공개면 / 로.
  * 시드(dev/mu-plugins/kplant-dev-seed.php) 페이지 상태를 바꾼 시험은 끝에 되돌린다.
  */
 
@@ -47,13 +47,13 @@ test( 'CSV — 열 from_path,from_query,to_path · 행을 읽는다 · from/to �
 		assert_same( '/', $row['from_path'][0], 'from_path ' . $row['from_path'] );
 		assert_same( '/', $row['to_path'][0], 'to_path ' . $row['to_path'] );
 	}
-	$parsed = Redirects::parse( "from_path,from_query,to_path\n/a.html,,/growth/\n\nnot-a-path,,/x/\n/b.html,*,nope\n/c.html,x=1,/guide/\n" );
+	$parsed = Redirects::parse( "from_path,from_query,to_path\n/a.html,,/implant/\n\nnot-a-path,,/x/\n/b.html,*,nope\n/c.html,x=1,/guide/\n" );
 	assert_same(
 		array(
 			array(
 				'from_path'  => '/a.html',
 				'from_query' => '',
-				'to_path'    => '/growth/',
+				'to_path'    => '/implant/',
 			),
 			array(
 				'from_path'  => '/c.html',
@@ -64,7 +64,7 @@ test( 'CSV — 열 from_path,from_query,to_path · 행을 읽는다 · from/to �
 		$parsed,
 		'빈 줄·/ 로 시작하지 않는 행은 건너뜀'
 	);
-	assert_same( array(), Redirects::parse( "a,b,c\n/a.html,,/growth/\n" ), '머리줄이 다르면 0행' );
+	assert_same( array(), Redirects::parse( "a,b,c\n/a.html,,/implant/\n" ), '머리줄이 다르면 0행' );
 } );
 
 test( '쿼리 규칙 — 빈칸 = 쿼리 없음 · * = 쿼리 무시 · 그 밖 = 정확 일치(순서 무관) · 정확 > 빈칸 > *', function () {
@@ -90,10 +90,10 @@ test( '쿼리 규칙 — 빈칸 = 쿼리 없음 · * = 쿼리 무시 · 그 밖 
 	assert_same( null, Redirects::find( $rows, '/nope.html', array() ), '없는 경로' );
 } );
 
-test( '계획 Step 2 — sub04_00 → /growth/ · 공지 상세 idx=5566 → /notices/ · /m/sub/sub03_01.html → 영유아검진 · /growth/ → null', function () {
-	assert_same( true, Nav::isPublic( 'growth' ), '전제: 시드 허브 growth 공개' );
-	assert_same( '/growth/', Redirects::match( '/sub/sub04_00.html', array() ) );
-	assert_same( '/growth/', Redirects::match( '/sub/sub04_00.html', array( 'utm_source' => 'naver' ) ), '쿼리가 붙어도(* 행)' );
+test( '계획 Step 2 — sub04_00 → /implant/ · 공지 상세 idx=5566 → /notices/ · /m/sub/sub03_01.html → 영유아검진 · /implant/ → null', function () {
+	assert_same( true, Nav::isPublic( 'implant' ), '전제: 시드 허브 growth 공개' );
+	assert_same( '/implant/', Redirects::match( '/sub/sub04_00.html', array() ) );
+	assert_same( '/implant/', Redirects::match( '/sub/sub04_00.html', array( 'utm_source' => 'naver' ) ), '쿼리가 붙어도(* 행)' );
 
 	assert_same( true, Routes::boardOpen( 'notices' ), '전제: 시드 공지 1건 → /notices/ 열림' );
 	assert_same( '/notices/', Redirects::find( Redirects::rows(), '/sub/sub01_04.html', array( 'ptype' => 'view', 'idx' => '5566' ) ), '매핑값(이전한 공지 없음 → /notices/)' );
@@ -102,12 +102,12 @@ test( '계획 Step 2 — sub04_00 → /growth/ · 공지 상세 idx=5566 → /no
 	assert_same( '/notices/', Redirects::match( '/sub/sub01_04.html', array() ), '공지 목록' );
 	assert_same( '/notices/', Redirects::match( '/m/sub/sub01_04.html', array( 'ptype' => 'view', 'idx' => '5566' ) ), '모바일 공지 상세' );
 
-	assert_same( true, Nav::isPublic( 'checkup/infant-checkup' ), '전제: 시드 영유아검진 공개' );
-	assert_same( '/checkup/infant-checkup/', Redirects::match( '/m/sub/sub03_01.html', array() ), '모바일(계획 꼴)' );
-	assert_same( '/checkup/infant-checkup/', Redirects::match( '/m/sub03_01.html', array() ), '모바일(실측 꼴)' );
-	assert_same( '/checkup/infant-checkup/', Redirects::match( '/sub/sub03_01.html', array() ), 'PC' );
+	assert_same( true, Nav::isPublic( 'ortho/infant-checkup' ), '전제: 시드 영유아검진 공개' );
+	assert_same( '/ortho/infant-ortho/', Redirects::match( '/m/sub/sub03_01.html', array() ), '모바일(계획 꼴)' );
+	assert_same( '/ortho/infant-ortho/', Redirects::match( '/m/sub03_01.html', array() ), '모바일(실측 꼴)' );
+	assert_same( '/ortho/infant-ortho/', Redirects::match( '/sub/sub03_01.html', array() ), 'PC' );
 
-	assert_same( null, Redirects::match( '/growth/', array() ), '새 주소는 건드리지 않음' );
+	assert_same( null, Redirects::match( '/implant/', array() ), '새 주소는 건드리지 않음' );
 	assert_same( null, Redirects::match( '/', array() ), '홈' );
 	assert_same( null, Redirects::match( '/sub/sub99_99.html', array() ), '표에 없는 옛 주소' );
 	assert_same( '/', Redirects::match( '/m/', array() ), '모바일 홈 → 홈' );
@@ -122,28 +122,28 @@ test( '숨김 4쪽 — sub02_06 → 비급여 · sub03_02 → 상담 · sub04_01
 	assert_same( '/', Redirects::match( '/sub/sub04_01.html', array() ), '홈' );
 	assert_same( '/', Redirects::match( '/m/sub04_02.html', array() ), '모바일 → 홈' );
 	assert_same( '/', Redirects::match( '/m/sub/sub04_03.html', array() ), '옛 언어치료 → 홈' );
-	assert_same( '/adult/', Redirects::match( '/sub/sub05_02.html', array() ), '옛 갱년기 → 성인 진료 허브' );
+	assert_same( '/preserve/', Redirects::match( '/sub/sub05_02.html', array() ), '옛 갱년기 → 자연치아 허브' );
 	assert_same( false, Nav::isPublic( 'development' ), '발달 허브 없음' );
 } );
 
 test( '공개 목적지 규칙 — 대상 페이지를 비공개로 바꾸면 match 가 그 1차 허브로, 허브도 비공개면 / 로(되돌리면 다시 대상)', function () {
-	$page = kplant_t10_page_id( 'checkup/infant-checkup' );
-	$hub  = kplant_t10_page_id( 'checkup' );
+	$page = kplant_t10_page_id( 'ortho/infant-checkup' );
+	$hub  = kplant_t10_page_id( 'ortho' );
 	assert_same( 'publish', get_post_status( $page ), '전제: 대상 공개' );
 	assert_same( 'publish', get_post_status( $hub ), '전제: 허브 공개' );
 	try {
 		kplant_t10_set_status( $page, 'private' );
-		assert_same( '/checkup/', Redirects::match( '/sub/sub03_01.html', array() ), '대상 비공개 → 허브' );
-		assert_same( '/checkup/', Redirects::match( '/m/sub03_01.html', array() ), '모바일도 같음' );
+		assert_same( '/ortho/', Redirects::match( '/sub/sub03_01.html', array() ), '대상 비공개 → 허브' );
+		assert_same( '/ortho/', Redirects::match( '/m/sub03_01.html', array() ), '모바일도 같음' );
 		kplant_t10_set_status( $hub, 'private' );
 		assert_same( '/', Redirects::match( '/sub/sub03_01.html', array() ), '허브도 비공개 → 홈' );
-		assert_same( '/checkup/vaccination-schedule/', Redirects::match( '/sub/sub02_04.html', array() ), '허브가 비공개여도 대상이 공개면 대상 그대로' );
+		assert_same( '/ortho/vaccination-schedule/', Redirects::match( '/sub/sub02_04.html', array() ), '허브가 비공개여도 대상이 공개면 대상 그대로' );
 	} finally {
 		kplant_t10_set_status( $hub, 'publish' );
 		kplant_t10_set_status( $page, 'publish' );
 	}
 	assert_same( 'publish', get_post_status( $hub ), '되돌림: 허브' );
-	assert_same( '/checkup/infant-checkup/', Redirects::match( '/sub/sub03_01.html', array() ), '되돌리면 다시 대상' );
+	assert_same( '/ortho/infant-ortho/', Redirects::match( '/sub/sub03_01.html', array() ), '되돌리면 다시 대상' );
 } );
 
 test( '게시판 대상 — 공지 게시 글 0건(목록 닫힘)이면 /notices/ 대신 소속 허브 /about/ 로', function () {

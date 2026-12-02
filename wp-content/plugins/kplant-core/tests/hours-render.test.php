@@ -341,21 +341,21 @@ test(
 // ── 일요일 진료 원장(sundayDoctor — 매주 일요일 같은 원장, 대표 2026-11-26 · 설정 값은 대표 결정 2026-11-25) ─────────────
 
 test(
-	'표 — 기본값: 휴진 줄 바로 앞에 "일요일 진료 | 매주 일요일 정헌종 원장 · 매월 마지막주 일요일 휴진"(대표 2026-11-26), 요일 묶음(weeklyRows)은 그대로',
+	'표 — 기본값: 휴진 줄 바로 앞에 "일요일 진료 | 매주 일요일 손지현 원장 · 매월 마지막주 일요일 휴진"(대표 2026-11-26), 요일 묶음(weeklyRows)은 그대로',
 	function () {
 		$config = kplant_t5_defaults();
 		assert_same(
 			array(
 				array( '화~금', '09:00~18:00 (점심 13:00~14:00)' ),
 				array( '토·일·공휴일', '09:00~13:00' ),
-				array( '일요일 진료', '매주 일요일 정헌종 원장 · 매월 마지막주 일요일 휴진' ),
+				array( '일요일 진료', '매주 일요일 손지현 원장 · 매월 마지막주 일요일 휴진' ),
 				array( '휴진', '매주 월요일(공휴일 포함) · 매월 마지막주 일요일' ),
 			),
 			Render::tableRows( $config )
 		);
 		assert_same( 3, count( Render::weeklyRows( $config ) ), 'weeklyRows 에는 원장 줄이 없다' );
 		$html = Render::weeklyTableHtml( $config );
-		assert_same( true, str_contains( $html, '<tr><th scope="row">일요일 진료</th><td>매주 일요일 정헌종 원장 · 매월 마지막주 일요일 휴진</td></tr><tr><th scope="row">휴진</th>' ), '표 HTML: ' . $html );
+		assert_same( true, str_contains( $html, '<tr><th scope="row">일요일 진료</th><td>매주 일요일 손지현 원장 · 매월 마지막주 일요일 휴진</td></tr><tr><th scope="row">휴진</th>' ), '표 HTML: ' . $html );
 	}
 );
 
@@ -385,7 +385,7 @@ test(
 		$config['weekly'][1]       = kplant_t5_sessions( '09:00-13:00', '14:00-18:00' );
 		$config['closeLastSunday'] = false;
 		$rows                      = Render::tableRows( $config );
-		assert_same( array( '일요일 진료', '매주 일요일 정헌종 원장' ), $rows[ count( $rows ) - 1 ], '휴진 줄 없음 → 맨 뒤(마지막주 휴진 꺼짐 → 뒤 문구 없음)' );
+		assert_same( array( '일요일 진료', '매주 일요일 손지현 원장' ), $rows[ count( $rows ) - 1 ], '휴진 줄 없음 → 맨 뒤(마지막주 휴진 꺼짐 → 뒤 문구 없음)' );
 	}
 );
 
@@ -401,7 +401,7 @@ test(
 			remove_filter( 'pre_option_kplant_hours', $option );
 		}
 		assert_same( true, str_contains( $html, '<th scope="row">일요일 진료</th><td>매주 일요일 시험 원장 · 매월 마지막주 일요일 휴진</td>' ), '블록 표: ' . $html );
-		assert_same( false, str_contains( $html, '정헌종' ), '기본값 대신 옵션 값' );
+		assert_same( false, str_contains( $html, '손지현' ), '기본값 대신 옵션 값' );
 		assert_same( true, str_contains( $llms, "\n- 일요일 진료: 매주 일요일 시험 원장 · 매월 마지막주 일요일 휴진\n" ), 'llms 진료시간 줄' );
 	}
 );

@@ -14,7 +14,7 @@ test.describe.configure({ mode: 'serial' });
 
 const COLUMNS = 'kplant_column_sync';
 const RETENTION = 'kplant_consult_retention';
-const GFPH = { blogId: 'gfph', rss: 'https://rss.blog.naver.com/gfph.xml', allowCategories: ['의사로서의작은주장'], excludeLogNos: [] };
+const BLOG = { blogId: 'seoulkdent', rss: 'https://rss.blog.naver.com/seoulkdent.xml', allowCategories: ['치아건강컬럼'], excludeLogNos: [] };
 const kst = (ts: number) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ts * 1000));
 
 let admin: Actor;
@@ -106,15 +106,15 @@ test('칼럼 미리보기(운영 설정 seoulkdent · 게시 꺼짐) — [지금
 
 test('WP-Cron 경로 — 예약을 지금으로 당기고 /wp-cron.php → 사본 글 1편 게시(나머지 2편은 사본 없음 → 실패 기록) · 다시 돌리면 새 글 0 · /columns/ 에 보임', async ({ baseURL }) => {
   test.setTimeout(400_000);
-  await setup({ reset: true, config: GFPH, publish: true });
+  await setup({ reset: true, config: BLOG, publish: true });
   const first = await runByCron(baseURL!, COLUMNS);
   expect(first.via).toBe('cron');
   expect(first.summary, first.summary).toContain('새로 올림 1');
   expect(first.summary).toContain('실패 2');
   expect(first.state, '실패한 글이 있으면 결과 = 실패(화면에 빨리 보이게)').toBe('fail');
   const posts = await restGet(admin, `/wp/v2/posts?search=${encodeURIComponent('타임셰어링')}&context=edit&status=publish,draft,pending`);
-  const made = (posts.body as any[]).filter((p) => p.meta?.kplant_naver_log_no === '224369864613');
-  expect(made, '원문 번호 224369864613 글 1개').toHaveLength(1);
+  const made = (posts.body as any[]).filter((p) => p.meta?.kplant_naver_log_no === '224436940716');
+  expect(made, '원문 번호 224436940716 글 1개').toHaveLength(1);
   try {
     const list = await publicView(baseURL!, new URL('/columns/', baseURL!).href);
     expect(list.html).toContain(new URL(made[0].link).pathname);
@@ -127,7 +127,7 @@ test('WP-Cron 경로 — 예약을 지금으로 당기고 /wp-cron.php → 사�
     expect(second.summary, second.summary).toContain('새로 올림 0');
     expect(second.state, '실패 글은 24시간 안 다시 묻지 않음 → 이번엔 실패 0').toBe('ok');
     const again = await restGet(admin, `/wp/v2/posts?search=${encodeURIComponent('타임셰어링')}&context=edit&status=publish,draft,pending`);
-    expect((again.body as any[]).filter((p) => p.meta?.kplant_naver_log_no === '224369864613')).toHaveLength(1);
+    expect((again.body as any[]).filter((p) => p.meta?.kplant_naver_log_no === '224436940716')).toHaveLength(1);
     const next = (await jobs()).next[COLUMNS] as number;
     expect(next, '돈 뒤 다음 예약은 미래(12시간 뒤)').toBeGreaterThan(Date.now() / 1000);
   } finally {

@@ -1273,7 +1273,7 @@ final class Kplant_Theme_Blocks {
 
 	/**
 	 * 진료 타일 — 목적지(대체 규칙 적용 전)가 비공개인 칸은 숨긴다("홈 → 홈" 카드 방지). 모두 숨으면 구역 없음.
-	 * 처음 그리는 칸(성장·성조숙증)은 is-featured — 첫 줄 전체 폭·큰 글씨(수정 1차 병원 의견 "성장·성조숙증이 앞에 보여야").
+	 * 처음 그리는 칸(임플란트)은 is-featured — 첫 줄 전체 폭·큰 글씨(수정 1차 병원 의견 "임플란트이 앞에 보여야").
 	 */
 	public static function concerns( array $attrs, $block ): string {
 		$cells = '';
@@ -1453,7 +1453,7 @@ final class Kplant_Theme_Blocks {
 		$columns = '';
 		foreach ( array(
 			'notices' => '공지사항',
-			'columns' => '원장 칼럼',
+			'columns' => '치아건강 칼럼',
 		) as $slug => $label ) {
 			$posts = get_posts(
 				array(

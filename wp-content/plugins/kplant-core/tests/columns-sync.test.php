@@ -46,7 +46,7 @@ function kplant_cs_same( $expected, $actual, string $label ): void {
 
 // ── 같은 결과(golden) ──────────────────────────────────────────────────────
 
-test( 'Source::parseRss — 사본 RSS 2개(seoulkdent·gfph) 결과 = 도구 golden.json(제목·주소·ISO 시각·분류 100건)', function () {
+test( 'Source::parseRss — 사본 RSS 2개(seoulkdent·seoulkdent) 결과 = 도구 golden.json(제목·주소·ISO 시각·분류 100건)', function () {
 	foreach ( kplant_cs_golden()['rss'] as $name => $expected ) {
 		kplant_cs_same( $expected, Source::parseRss( kplant_cs_fixture( $name ) ), $name );
 	}
@@ -149,12 +149,12 @@ final class Kplant_CS_Fake {
 	}
 }
 
-const KPLANT_CS_RSS = 'https://rss.blog.naver.com/gfph.xml';
+const KPLANT_CS_RSS = 'https://rss.blog.naver.com/seoulkdent.xml';
 
 function kplant_cs_config( array $over = array() ): array {
 	return array_merge(
 		array(
-			'blogId'          => 'gfph',
+			'blogId'          => 'seoulkdent',
 			'rss'             => KPLANT_CS_RSS,
 			'minChars'        => 300,
 			'runLimit'        => 10,
@@ -173,7 +173,7 @@ function kplant_cs_config( array $over = array() ): array {
 function kplant_cs_rss( array $items ): string {
 	$out = '<rss><channel>';
 	foreach ( $items as $i ) {
-		$out .= '<item><title><![CDATA[' . $i['title'] . ']]></title><link><![CDATA[https://blog.naver.com/gfph/' . $i['logNo'] . '?fromRss=true&trackingCode=rss]]></link>'
+		$out .= '<item><title><![CDATA[' . $i['title'] . ']]></title><link><![CDATA[https://blog.naver.com/seoulkdent/' . $i['logNo'] . '?fromRss=true&trackingCode=rss]]></link>'
 			. ( isset( $i['category'] ) ? '<category><![CDATA[' . $i['category'] . ']]></category>' : '' )
 			. '<pubDate>' . ( $i['pubDate'] ?? 'Mon, 16 Nov 2026 09:00:00 +0900' ) . '</pubDate></item>';
 	}
@@ -219,19 +219,19 @@ function kplant_cs_deps( array $routes, array $config = array(), ?Kplant_CS_Fake
 }
 
 test( 'Sync — allowCategories=[] 이면 게시를 켜도 미리보기: 제목 목록만, 본문·사진·글 요청 0, 상태 읽기만', function () {
-	$x = kplant_cs_deps( array( KPLANT_CS_RSS => kplant_cs_fixture( 'gfph-rss.xml' ) ) );
+	$x = kplant_cs_deps( array( KPLANT_CS_RSS => kplant_cs_fixture( 'seoulkdent-rss.xml' ) ) );
 	$r = Sync::run( array( 'publish' => true ), $x['deps'] );
 	assert_same( array( false, 50, 0 ), array( $r['publish'], $r['seen'], $r['created'] ) );
 	assert_same( 50, count( $r['preview'] ), '제목 50' );
 	assert_same( array( KPLANT_CS_RSS ), $x['seen']->getArrayCopy(), 'RSS 만' );
 	assert_same( array( 1, array(), array(), array() ), array( $x['fake']->calls['state'], $x['fake']->calls['recordAttempt'], $x['fake']->calls['importMedia'], $x['fake']->calls['importColumn'] ) );
 	assert_same( true, str_contains( (string) $r['reason'], 'allowCategories' ) );
-	$off = Sync::run( array( 'publish' => false ), kplant_cs_deps( array( KPLANT_CS_RSS => kplant_cs_fixture( 'gfph-rss.xml' ) ), array( 'allowCategories' => array( '의사로서의작은주장' ) ) )['deps'] );
+	$off = Sync::run( array( 'publish' => false ), kplant_cs_deps( array( KPLANT_CS_RSS => kplant_cs_fixture( 'seoulkdent-rss.xml' ) ), array( 'allowCategories' => array( '치아건강컬럼' ) ) )['deps'] );
 	assert_same( array( false, 3 ), array( $off['publish'], count( $off['preview'] ) ), '게시 꺼짐 → 허용 분류 글만 미리보기(3편)' );
 } );
 
 test( 'Sync — 게시: 허용 분류 1편만 본문 요청 → 글 등록 1(date = 원문 pubDate, 첫 문단 = 제목은 지움), 다른 분류·분류 없음은 요청 없이 건너뜀', function () {
-	$long = kplant_cs_fixture( 'post-224369864613.html' );
+	$long = kplant_cs_fixture( 'post-224436940716.html' );
 	$rss  = kplant_cs_rss(
 		array(
 			array( 'logNo' => '3', 'title' => '분류 없음' ),
@@ -239,10 +239,10 @@ test( 'Sync — 게시: 허용 분류 1편만 본문 요청 → 글 등록 1(dat
 			array( 'logNo' => '1', 'title' => '칼럼 제목', 'category' => ' 성장  클리닉 ' ),
 		)
 	);
-	$x    = kplant_cs_deps( array( KPLANT_CS_RSS => $rss, Source::postUrl( 'gfph', '1' ) => $long ), array( 'allowCategories' => array( '성장 클리닉' ) ) );
+	$x    = kplant_cs_deps( array( KPLANT_CS_RSS => $rss, Source::postUrl( 'seoulkdent', '1' ) => $long ), array( 'allowCategories' => array( '성장 클리닉' ) ) );
 	$r    = Sync::run( array( 'publish' => true ), $x['deps'] );
 	assert_same( array( 3, 1, 2, 0 ), array( $r['seen'], $r['created'], $r['skipped'], $r['failed'] ) );
-	assert_same( array( KPLANT_CS_RSS, Source::postUrl( 'gfph', '1' ) ), $x['seen']->getArrayCopy() );
+	assert_same( array( KPLANT_CS_RSS, Source::postUrl( 'seoulkdent', '1' ) ), $x['seen']->getArrayCopy() );
 	$p = $x['fake']->calls['importColumn'][0];
 	assert_same( array( '1', '칼럼 제목', '2026-11-16T00:00:00.000Z' ), array( $p['logNo'], $p['title'], $p['date'] ) );
 	$parsed = Source::parsePost( $long );
@@ -258,14 +258,14 @@ test( 'Sync — 본문 299자 → 건너뜀 + 실패 기록(empty-body), 300자 
 		)
 	);
 	$x   = kplant_cs_deps(
-		array( KPLANT_CS_RSS => $rss, Source::postUrl( 'gfph', '11' ) => kplant_cs_post( 299 ), Source::postUrl( 'gfph', '12' ) => kplant_cs_post( 300 ), Source::postUrl( 'gfph', '13' ) => kplant_cs_post( 900 ) ),
+		array( KPLANT_CS_RSS => $rss, Source::postUrl( 'seoulkdent', '11' ) => kplant_cs_post( 299 ), Source::postUrl( 'seoulkdent', '12' ) => kplant_cs_post( 300 ), Source::postUrl( 'seoulkdent', '13' ) => kplant_cs_post( 900 ) ),
 		array( 'allowCategories' => array( 'A' ), 'excludeLogNos' => array( '13' ) )
 	);
 	$r   = Sync::run( array( 'publish' => true ), $x['deps'] );
 	assert_same( array( 1, 2, 0 ), array( $r['created'], $r['skipped'], $r['failed'] ) );
 	assert_same( array( array( '11', 'empty-body' ) ), $x['fake']->calls['recordAttempt'] );
 	assert_same( array( '12' ), array_map( 'strval', array_keys( $x['fake']->posts ) ) );
-	assert_same( false, in_array( Source::postUrl( 'gfph', '13' ), $x['seen']->getArrayCopy(), true ), '제외 글 본문 요청 0' );
+	assert_same( false, in_array( Source::postUrl( 'seoulkdent', '13' ), $x['seen']->getArrayCopy(), true ), '제외 글 본문 요청 0' );
 	assert_same( 600, Sync::jsLength( str_repeat( '😀', 300 ) ), '길이는 도구와 같은 UTF-16 단위' );
 } );
 
@@ -275,7 +275,7 @@ test( 'Sync — 실패 기록 23시간 전 → 요청 없이 건너뜀, 25시간
 	foreach ( array( 23 => 0, 25 => 1 ) as $hours => $created ) {
 		$fake                  = new Kplant_CS_Fake( $now );
 		$fake->attempts['21'] = $now->modify( "-{$hours} hours" )->format( 'Y-m-d\TH:i:s\Z' );
-		$x                     = kplant_cs_deps( array( KPLANT_CS_RSS => $rss, Source::postUrl( 'gfph', '21' ) => kplant_cs_post( 400 ) ), array( 'allowCategories' => array( 'A' ) ), $fake, $now );
+		$x                     = kplant_cs_deps( array( KPLANT_CS_RSS => $rss, Source::postUrl( 'seoulkdent', '21' ) => kplant_cs_post( 400 ) ), array( 'allowCategories' => array( 'A' ) ), $fake, $now );
 		$r                     = Sync::run( array( 'publish' => true ), $x['deps'] );
 		assert_same( $created, $r['created'], "{$hours}시간" );
 		assert_same( 1 + $created, count( $x['seen'] ), "{$hours}시간 요청 수" );
@@ -285,7 +285,7 @@ test( 'Sync — 실패 기록 23시간 전 → 요청 없이 건너뜀, 25시간
 test( 'Sync — 사진 실패 → failed(media)·글 안 만듦 / 사진 성공 뒤 글 예외 → 다음 실행(25시간 뒤) 같은 사진 existing·같은 id → 사진 1·글 1', function () {
 	$img = 'https://postfiles.pstatic.net/a/b.jpg?type=w966';
 	$rss = kplant_cs_rss( array( array( 'logNo' => '31', 'title' => 'x', 'category' => 'A' ) ) );
-	$routes = array( KPLANT_CS_RSS => $rss, Source::postUrl( 'gfph', '31' ) => kplant_cs_post( 400, array( $img ) ) );
+	$routes = array( KPLANT_CS_RSS => $rss, Source::postUrl( 'seoulkdent', '31' ) => kplant_cs_post( 400, array( $img ) ) );
 	$now  = new DateTimeImmutable( '2026-11-17T00:00:00Z' );
 	$fake = new Kplant_CS_Fake( $now );
 	$fake->failMedia = 1;
@@ -310,17 +310,17 @@ test( 'Sync — 이미 가져온 글 → 요청 0 skipped / 서버가 existing �
 	$now  = new DateTimeImmutable( '2026-11-17T00:00:00Z' );
 	$fake = new Kplant_CS_Fake( $now );
 	$fake->posts['41'] = array( 'id' => 7, 'payload' => array() );
-	$x = kplant_cs_deps( array( KPLANT_CS_RSS => $rss, Source::postUrl( 'gfph', '42' ) => kplant_cs_post( 400 ), Source::postUrl( 'gfph', '43' ) => 500 ), array( 'allowCategories' => array( 'A' ) ), $fake, $now );
+	$x = kplant_cs_deps( array( KPLANT_CS_RSS => $rss, Source::postUrl( 'seoulkdent', '42' ) => kplant_cs_post( 400 ), Source::postUrl( 'seoulkdent', '43' ) => 500 ), array( 'allowCategories' => array( 'A' ) ), $fake, $now );
 	$r = Sync::run( array( 'publish' => true ), $x['deps'] );
 	assert_same( array( 3, 1, 1, 1 ), array( $r['seen'], $r['created'], $r['skipped'], $r['failed'] ) );
-	assert_same( false, in_array( Source::postUrl( 'gfph', '41' ), $x['seen']->getArrayCopy(), true ) );
+	assert_same( false, in_array( Source::postUrl( 'seoulkdent', '41' ), $x['seen']->getArrayCopy(), true ) );
 	assert_same( array( array( '43', 'fetch-post' ) ), $fake->calls['recordAttempt'] );
 	// 서버 상태에는 없는데 등록 때 existing(동시 실행이 먼저 넣음) → skipped
 	$fake2 = new Kplant_CS_Fake( $now );
 	$client = $fake2->client();
 	$client['state'] = static fn(): array => array( 'imported' => array(), 'attempts' => array() );
 	$client['importColumn'] = static fn( array $p ): array => array( 'id' => 9, 'link' => '/columns/9/', 'existing' => true );
-	$y = kplant_cs_deps( array( KPLANT_CS_RSS => kplant_cs_rss( array( array( 'logNo' => '44', 'title' => 'd', 'category' => 'A' ) ) ), Source::postUrl( 'gfph', '44' ) => kplant_cs_post( 400 ) ), array( 'allowCategories' => array( 'A' ) ), $fake2, $now );
+	$y = kplant_cs_deps( array( KPLANT_CS_RSS => kplant_cs_rss( array( array( 'logNo' => '44', 'title' => 'd', 'category' => 'A' ) ) ), Source::postUrl( 'seoulkdent', '44' ) => kplant_cs_post( 400 ) ), array( 'allowCategories' => array( 'A' ) ), $fake2, $now );
 	$y['deps']['client'] = $client;
 	$r2 = Sync::run( array( 'publish' => true ), $y['deps'] );
 	assert_same( array( 0, 1 ), array( $r2['created'], $r2['skipped'] ) );
@@ -331,7 +331,7 @@ test( 'Sync — 1회 10건·글 사이 1초 / 소급 50건·3초 — 오래된 �
 	$routes = array();
 	for ( $i = 60; $i >= 1; $i-- ) { // RSS 는 최신 글이 위
 		$items[]                                   = array( 'logNo' => (string) ( 500 + $i ), 'title' => "t{$i}", 'category' => 'A' );
-		$routes[ Source::postUrl( 'gfph', (string) ( 500 + $i ) ) ] = kplant_cs_post( 400 );
+		$routes[ Source::postUrl( 'seoulkdent', (string) ( 500 + $i ) ) ] = kplant_cs_post( 400 );
 	}
 	$routes[ KPLANT_CS_RSS ] = kplant_cs_rss( $items );
 	$x = kplant_cs_deps( $routes, array( 'allowCategories' => array( 'A' ) ) );
@@ -403,7 +403,7 @@ test( 'Jobs::runColumns — 실제 등록: 칼럼 봇 작성·공개·columns �
 	$log_no = '9' . substr( (string) time(), -7 ) . '01';
 	$img    = 'https://postfiles.pstatic.net/kplant-php/' . $log_no . '/a.jpg?type=w966';
 	$rss    = kplant_cs_rss( array( array( 'logNo' => $log_no, 'title' => "PHP 예약 등록 시험 {$log_no}", 'category' => 'A' ) ) );
-	$routes = array( KPLANT_CS_RSS => $rss, Source::postUrl( 'gfph', $log_no ) => kplant_cs_post( 400, array( $img ) ) );
+	$routes = array( KPLANT_CS_RSS => $rss, Source::postUrl( 'seoulkdent', $log_no ) => kplant_cs_post( 400, array( $img ) ) );
 	$before_user    = get_current_user_id();
 	$before_publish = get_option( Sync::PUBLISH_OPTION, '' );
 	$deps           = static function () use ( $routes ): array {
@@ -447,7 +447,7 @@ test( 'Jobs::runColumns — 실제 등록: 칼럼 봇 작성·공개·columns �
 test( 'Jobs::runColumns — 게시 켬 + 칼럼 봇 계정 없음 → 게시하지 않고 실패 기록(작성자 없는 글 0) · 네이버 요청 0', function () {
 	$bot    = get_user_by( 'login', 'columnbot' );
 	$before = get_option( Sync::PUBLISH_OPTION, '' );
-	$x      = kplant_cs_deps( array( KPLANT_CS_RSS => kplant_cs_fixture( 'gfph-rss.xml' ) ), array( 'allowCategories' => array( '의사로서의작은주장' ) ) );
+	$x      = kplant_cs_deps( array( KPLANT_CS_RSS => kplant_cs_fixture( 'seoulkdent-rss.xml' ) ), array( 'allowCategories' => array( '치아건강컬럼' ) ) );
 	unset( $x['deps']['client'] );
 	try {
 		$bot->set_role( 'subscriber' );
@@ -472,7 +472,7 @@ test( 'Jobs::runColumns — RSS 실패면 기록 "실패: RSS …"(조용히 0�
 	$before = get_option( Sync::PUBLISH_OPTION, '' );
 	try {
 		delete_option( Sync::PUBLISH_OPTION );
-		$y = kplant_cs_deps( array( KPLANT_CS_RSS => kplant_cs_fixture( 'gfph-rss.xml' ) ), array( 'allowCategories' => array( '의사로서의작은주장' ) ) );
+		$y = kplant_cs_deps( array( KPLANT_CS_RSS => kplant_cs_fixture( 'seoulkdent-rss.xml' ) ), array( 'allowCategories' => array( '치아건강컬럼' ) ) );
 		unset( $y['deps']['client'] );
 		$p = Jobs::runColumns( 'manual', false, $y['deps'] );
 		assert_same( 'ok', $p['state'] );

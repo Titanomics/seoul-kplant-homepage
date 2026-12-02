@@ -1,9 +1,10 @@
 /**
  * Task 14 Step 1 — 크롤러 눈 검증(pnpm verify) fixture 판정.
- * 계획: 화면 FAQ 3·스키마 2 → 실패 1 / 본문 텍스트에 `<br />` → 실패 / `박희승` → 실패 / 본문 안 깨진 내부 링크 1개 → 실패 /
+ * 계획: 화면 FAQ 3·스키마 2 → 실패 1 / 본문 텍스트에 `<br />` → 실패 / 다른 병원 이름 → 실패 / 본문 안 깨진 내부 링크 1개 → 실패 /
  *       title 70자 → 경고(실패 아님) / 정상 fixture → 실패 0. 그 밖에 Interfaces 의 항목(사이트맵 전 URL 200·title 고유·canonical·h1 1개·
  *       JSON-LD 파싱·img alt·robots 봇 11·llms 200·없는 주소 404·RSS 200)을 하나씩 망가뜨려 그 항목만 실패하는지 본다.
  */
+import { LEAK_SAMPLE, LEAK_TERMS, PLACEHOLDER_TERMS } from '../../ad-rules/leak';
 import { describe, expect, it } from 'vitest';
 import { runVerify, type VerifyResult } from '../src/crawl';
 import { BASE, BOTS, buildSite, fakeFetch, pad, renderPage, type Seen, type SiteOptions } from './fixtures/site';
@@ -20,7 +21,7 @@ describe('정상 fixture', () => {
     expect(fails(r), JSON.stringify(fails(r), null, 1)).toEqual([]);
     expect(warns(r), JSON.stringify(warns(r), null, 1)).toEqual([]);
     expect(r.summary.sitemapUrls).toBe(4);
-    expect(r.pages.map((p) => p.url).sort()).toEqual(['/', '/growth/', '/growth/height/', '/notices/'].map((p) => BASE + p).sort());
+    expect(r.pages.map((p) => p.url).sort()).toEqual(['/', '/implant/', '/implant/height/', '/notices/'].map((p) => BASE + p).sort());
     // robots 가 막은 주소(/consult/?mod=editor)·바깥 주소·tel:·#조각은 요청하지 않는다.
     expect(seen.some((s) => s.url.includes('mod=editor'))).toBe(false);
     expect(seen.every((s) => s.url.startsWith(BASE))).toBe(true);
@@ -35,7 +36,7 @@ describe('계획 Step 1 fixture', () => {
   it('화면 FAQ 3·스키마 2 → 실패 1', async () => {
     const r = await run({
       pages: {
-        '/growth/height/': {
+        '/implant/height/': {
           faqSchema: [
             ['진료 예약이 필요한가요?', '예약 없이 오셔도 됩니다.'],
             ['주차할 수 있나요?', '건물 주차장을 쓰실 수 있습니다.'],
@@ -44,13 +45,13 @@ describe('계획 Step 1 fixture', () => {
       },
     });
     expect(checksOf(fails(r))).toEqual(['faq']);
-    expect(fails(r)[0].url).toBe(`${BASE}/growth/height/`);
+    expect(fails(r)[0].url).toBe(`${BASE}/implant/height/`);
   });
 
   it('FAQ 글자가 다르면(개수 같음) 실패 1', async () => {
     const r = await run({
       pages: {
-        '/growth/height/': {
+        '/implant/height/': {
           faqSchema: [
             ['진료 예약이 필요한가요?', '예약 없이 오셔도 됩니다.'],
             ['주차할 수 있나요?', '주차는 안 됩니다.'],
@@ -63,72 +64,72 @@ describe('계획 Step 1 fixture', () => {
   });
 
   it('스키마 FAQ 만 있고 화면 FAQ 가 없으면 실패', async () => {
-    const r = await run({ pages: { '/growth/': { faqSchema: [['질문', '답']] } } });
+    const r = await run({ pages: { '/implant/': { faqSchema: [['질문', '답']] } } });
     expect(checksOf(fails(r))).toEqual(['faq']);
   });
 
   it('본문 텍스트에 <br /> 문자 그대로 → 실패', async () => {
-    const r = await run({ pages: { '/growth/': { body: '<p>첫 줄&lt;br /&gt;둘째 줄</p>' } } });
+    const r = await run({ pages: { '/implant/': { body: '<p>첫 줄&lt;br /&gt;둘째 줄</p>' } } });
     expect(checksOf(fails(r))).toEqual(['forbidden']);
     expect(fails(r)[0].detail).toContain('<br />');
   });
 
   it('본문 텍스트에 <br> 문자 그대로 → 실패', async () => {
-    const r = await run({ pages: { '/growth/': { body: '<p>첫 줄&lt;br&gt;둘째 줄</p>' } } });
+    const r = await run({ pages: { '/implant/': { body: '<p>첫 줄&lt;br&gt;둘째 줄</p>' } } });
     expect(checksOf(fails(r))).toEqual(['forbidden']);
   });
 
   it('진짜 줄바꿈 태그 <br />·스크립트·스타일 안 글자는 실패 아님', async () => {
-    const r = await run({ pages: { '/growth/': { body: '<p>첫 줄<br />둘째 줄<br>셋째</p>' } } });
+    const r = await run({ pages: { '/implant/': { body: '<p>첫 줄<br />둘째 줄<br>셋째</p>' } } });
     expect(fails(r)).toEqual([]);
   });
 
-  it('`박희승` → 실패', async () => {
-    const r = await run({ pages: { '/notices/': { body: '<p>박희승 원장</p>' } } });
+  it('다른 병원 이름 → 실패', async () => {
+    const r = await run({ pages: { '/notices/': { body: `<p>${LEAK_SAMPLE} 원장</p>` } } });
     expect(checksOf(fails(r))).toEqual(['forbidden']);
-    expect(fails(r)[0].detail).toContain('박희승');
+    expect(fails(r)[0].detail).toContain(LEAK_SAMPLE);
   });
 
-  it.each(['000-0000', 'HS신경외과', 'hs-spine', 'hsns', 'centralbone', 'Heal without Scalpel'])('금지 문자열 %s(속성·JSON-LD 포함) → 실패', async (s) => {
-    const r = await run({ pages: { '/growth/': { imgs: [`<img src="/wp-content/uploads/logo.webp" alt="로고 ${s}">`] } } });
+  it.each([...PLACEHOLDER_TERMS, ...LEAK_TERMS.filter((t) => t !== LEAK_SAMPLE && !t.endsWith('  '))])('금지 문자열 %s(속성·JSON-LD 포함) → 실패', async (s) => {
+    const r = await run({ pages: { '/implant/': { imgs: [`<img src="/wp-content/uploads/logo.webp" alt="로고 ${s}">`] } } });
     expect(checksOf(fails(r))).toEqual(['forbidden']);
   });
 
   it('JSON-LD 안 유니코드 이스케이프 금지 문자열(\\ubc15\\ud76c\\uc2b9)도 실패', async () => {
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'X' }).replace('"X"', '"\\ubc15\\ud76c\\uc2b9"');
-    const r = await run({ pages: { '/growth/': { ld: [ld] } } });
+    const r = await run({ pages: { '/implant/': { ld: [ld] } } });
     expect(checksOf(fails(r))).toEqual(['forbidden']);
   });
 
   it('본문 안 깨진 내부 링크 1개 → 실패 1', async () => {
-    const r = await run({ pages: { '/growth/': { body: '<p><a href="/growth/missing/">없는 쪽</a></p>' } } });
+    const r = await run({ pages: { '/implant/': { body: '<p><a href="/implant/missing/">없는 쪽</a></p>' } } });
     expect(checksOf(fails(r))).toEqual(['link']);
     expect(fails(r)[0].detail).toContain('404');
-    expect(fails(r)[0].detail).toContain('/growth/missing/');
-    expect(fails(r)[0].detail).toContain(`${BASE}/growth/`); // 어느 쪽에서 나왔는지
+    expect(fails(r)[0].detail).toContain('/implant/missing/');
+    expect(fails(r)[0].detail).toContain(`${BASE}/implant/`); // 어느 쪽에서 나왔는지
   });
 
   it('내부 링크가 301 이면 실패(최종 주소로 고쳐 걸어야 함)', async () => {
     const r = await run({
-      pages: { '/growth/': { body: '<p><a href="/old/">옛 주소</a></p>' } },
-      override: { '/old/': { status: 301, type: 'text/html', body: '', location: `${BASE}/growth/` } },
+      pages: { '/implant/': { body: '<p><a href="/old/">옛 주소</a></p>' } },
+      override: { '/old/': { status: 301, type: 'text/html', body: '', location: `${BASE}/implant/` } },
     });
     expect(checksOf(fails(r))).toEqual(['link']);
     expect(fails(r)[0].detail).toContain('301');
   });
 
   it('title 70자 → 경고(실패 아님)', async () => {
-    const r = await run({ pages: { '/growth/': { title: pad('긴 제목', 70) } } });
+    const r = await run({ pages: { '/implant/': { title: pad('긴 제목', 70) } } });
     expect(fails(r)).toEqual([]);
     expect(checksOf(warns(r))).toEqual(['title-length']);
     expect(warns(r)[0].detail).toContain('70');
   });
 
   it('description 120자 → 경고(실패 아님), 없으면 경고', async () => {
-    const short = await run({ pages: { '/growth/': { description: pad('짧은 설명', 120) } } });
+    const short = await run({ pages: { '/implant/': { description: pad('짧은 설명', 120) } } });
     expect(fails(short)).toEqual([]);
     expect(checksOf(warns(short))).toEqual(['description-length']);
-    const none = await run({ pages: { '/growth/': { description: null } } });
+    const none = await run({ pages: { '/implant/': { description: null } } });
     expect(fails(none)).toEqual([]);
     expect(checksOf(warns(none))).toEqual(['description-length']);
   });
@@ -137,7 +138,7 @@ describe('계획 Step 1 fixture', () => {
 describe('Interfaces 항목 하나씩', () => {
   it('title 이 두 쪽에서 같으면 실패(고유)', async () => {
     const t = pad('같은 제목', 55);
-    const r = await run({ pages: { '/growth/': { title: t }, '/notices/': { title: t } } });
+    const r = await run({ pages: { '/implant/': { title: t }, '/notices/': { title: t } } });
     expect(checksOf(fails(r))).toEqual(['title-unique']);
   });
 
@@ -161,25 +162,25 @@ describe('Interfaces 항목 하나씩', () => {
   it('쿼리 사본의 canonical 이 엉뚱한 주소면 실패', async () => {
     const r = await run({
       pages: { '/notices/': { body: '<p><a href="/notices/?pageid=2">2쪽</a></p>' } },
-      override: { '/notices/?pageid=2': { status: 200, type: 'text/html', body: renderPage({ path: '/notices/?pageid=2', canonical: `${BASE}/growth/` }) } },
+      override: { '/notices/?pageid=2': { status: 200, type: 'text/html', body: renderPage({ path: '/notices/?pageid=2', canonical: `${BASE}/implant/` }) } },
     });
     expect(checksOf(fails(r))).toEqual(['canonical']);
   });
 
   it('canonical 이 다른 주소·없음 → 실패', async () => {
-    const other = await run({ pages: { '/growth/': { canonical: `${BASE}/` } } });
+    const other = await run({ pages: { '/implant/': { canonical: `${BASE}/` } } });
     expect(checksOf(fails(other))).toEqual(['canonical']);
-    const none = await run({ pages: { '/growth/': { canonical: null } } });
+    const none = await run({ pages: { '/implant/': { canonical: null } } });
     expect(checksOf(fails(none))).toEqual(['canonical']);
   });
 
   it('h1 0개·2개 → 실패', async () => {
-    expect(checksOf(fails(await run({ pages: { '/growth/': { h1s: [] } } })))).toEqual(['h1']);
-    expect(checksOf(fails(await run({ pages: { '/growth/': { h1s: ['하나', '둘'] } } })))).toEqual(['h1']);
+    expect(checksOf(fails(await run({ pages: { '/implant/': { h1s: [] } } })))).toEqual(['h1']);
+    expect(checksOf(fails(await run({ pages: { '/implant/': { h1s: ['하나', '둘'] } } })))).toEqual(['h1']);
   });
 
   it('JSON-LD 파싱 실패 → 실패', async () => {
-    const r = await run({ pages: { '/growth/': { ld: ['{"@type": "WebPage",'] } } });
+    const r = await run({ pages: { '/implant/': { ld: ['{"@type": "WebPage",'] } } });
     expect(checksOf(fails(r))).toEqual(['jsonld']);
   });
 
@@ -193,9 +194,9 @@ describe('Interfaces 항목 하나씩', () => {
   });
 
   it('img alt 없음 → 실패, alt="" 는 장식 그림으로 통과', async () => {
-    const none = await run({ pages: { '/growth/': { imgs: ['<img src="/wp-content/uploads/logo.webp">'] } } });
+    const none = await run({ pages: { '/implant/': { imgs: ['<img src="/wp-content/uploads/logo.webp">'] } } });
     expect(checksOf(fails(none))).toEqual(['img-alt']);
-    const empty = await run({ pages: { '/growth/': { imgs: ['<img src="/wp-content/uploads/logo.webp" alt="">'] } } });
+    const empty = await run({ pages: { '/implant/': { imgs: ['<img src="/wp-content/uploads/logo.webp" alt="">'] } } });
     expect(fails(empty)).toEqual([]);
   });
 
@@ -226,23 +227,23 @@ describe('Interfaces 항목 하나씩', () => {
   });
 });
 
-// 2026-11-26 코디네이터(최종 미리보기): 홈 <title> "삼성아이웰소아청소년과 -"·홈 /page/2/ "… Page 2 of 2 -"·홈 rel=next.
+// 2026-11-26 코디네이터(최종 미리보기): 홈 <title> "서울케이플란트치과 -"·홈 /page/2/ "… Page 2 of 2 -"·홈 rel=next.
 describe('홈 제목·홈 쪽 나눔', () => {
   const page2 = (status: number, location = '') => ({ '/page/2/': { status, type: 'text/html; charset=UTF-8', body: '', location } });
 
-  it('title 끝에 구분자만("삼성아이웰소아청소년과 -") → 실패 title-sep', async () => {
-    const r = await run({ pages: { '/': { title: '삼성아이웰소아청소년과 -' } } });
+  it('title 끝에 구분자만("서울케이플란트치과 -") → 실패 title-sep', async () => {
+    const r = await run({ pages: { '/': { title: '서울케이플란트치과 -' } } });
     expect(checksOf(fails(r))).toEqual(['title-sep']);
     expect(fails(r)[0].url).toBe(`${BASE}/`);
   });
 
-  it.each(['- 삼성아이웰소아청소년과', '삼성아이웰소아청소년과 |', '삼성아이웰소아청소년과 —'])('앞·끝 구분자 %s → 실패', async (t) => {
-    const r = await run({ pages: { '/growth/': { title: t } } });
+  it.each(['- 서울케이플란트치과', '서울케이플란트치과 |', '서울케이플란트치과 —'])('앞·끝 구분자 %s → 실패', async (t) => {
+    const r = await run({ pages: { '/implant/': { title: t } } });
     expect(checksOf(fails(r))).toEqual(['title-sep']);
   });
 
   it('가운데 구분자(쪽 이름 - 사이트 이름)·가운데점 낱말은 통과', async () => {
-    const r = await run({ pages: { '/': { title: pad('부모의 마음으로 미래의 건강과 꿈을 키웁니다 - 삼성아이웰소아청소년과', 55) }, '/growth/': { title: pad('진료시간·오시는 길·주차 - 시험 병원', 55) } } });
+    const r = await run({ pages: { '/': { title: pad('내 가족의 치료를 믿고 맡길 수 있는 치과가 되겠습니다 - 서울케이플란트치과', 55) }, '/implant/': { title: pad('진료시간·오시는 길·주차 - 시험 병원', 55) } } });
     expect(fails(r)).toEqual([]);
   });
 
@@ -252,7 +253,7 @@ describe('홈 제목·홈 쪽 나눔', () => {
   });
 
   it('홈에 rel=next → 실패 home-paged, 다른 목록의 rel=next 는 통과', async () => {
-    const r = await run({ pages: { '/': { body: `<link rel="next" href="${BASE}/page/2/" /><p>홈 본문 <a href="/growth/height/">키 성장 안내</a></p>` } } });
+    const r = await run({ pages: { '/': { body: `<link rel="next" href="${BASE}/page/2/" /><p>홈 본문 <a href="/implant/height/">키 성장 안내</a></p>` } } });
     expect(checksOf(fails(r))).toEqual(['home-paged']);
     const ok = await run({ pages: { '/notices/': { body: `<link rel="next" href="${BASE}/notices/page/2/" /><p>목록</p>` } } });
     expect(fails(ok)).toEqual([]);

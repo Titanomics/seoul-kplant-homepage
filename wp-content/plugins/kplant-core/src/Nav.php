@@ -3,7 +3,7 @@
  * 메뉴·브레드크럼·형제 이동(Task 7) — 저장해 둔 메뉴가 없다. 요청마다 **게시된** 고정 페이지 계층에서 만든다(계획 Global Constraints
  * "최종 기준은 워드프레스 게시 상태"). 머리 메가메뉴·모바일 드로어·바닥글 사이트맵·브레드크럼·형제 탭·이전/다음이 모두 이것을 쓴다.
  *
- * tree() — 1차 = 허브 7개 고정 목록(HUBS — 수정 1차 병원 의견 2026-11-19: 발달·언어 삭제, 성장·성조숙증을 진료 허브 맨 앞. 계획 Global Constraints 의 8개와 다르다. 코디네이터 Ruling ①: 최상위 비허브 페이지 = 지역 안내·법적
+ * tree() — 1차 = 허브 7개 고정 목록(HUBS — 수정 1차 병원 의견 2026-11-19: 발달·언어 삭제, 임플란트을 진료 허브 맨 앞. 계획 Global Constraints 의 8개와 다르다. 코디네이터 Ruling ①: 최상위 비허브 페이지 = 지역 안내·법적
  *   페이지는 1차에 넣지 않는다 → 바닥글 전용 footerPages()). 하위 = 게시된 자식(menu_order → ID 순, 아래로 모두).
  *   고정 메뉴 항목 3개(FIXED)를 소속 허브 하위의 맨 끝에 끼운다 — 메뉴 소속 ≠ 주소 계층(/notices/ → 병원소개, /consult/ → 진료안내,
  *   /columns/ → 건강정보). 단 **목적지가 열린 항목만**(routeAvailable — 필터 kplant/nav/route_available, 기본 상담만 열림. 공지·칼럼 목록 주소는
@@ -34,7 +34,7 @@ defined( 'ABSPATH' ) || exit;
 final class Nav {
 	/**
 	 * 1차 허브 7개 — slug → 기본 이름(허브 페이지가 없을 때만 쓴다). 순서 = 메뉴·바닥글·홈 클리닉 카드 순서.
-	 * 수정 1차(병원 의견 2026-11-19): "발달·언어"(development) 삭제, 성장·성조숙증을 영유아검진 앞으로("키, 사춘기? … 앞에 보여야할 듯"). 계획 Global Constraints 와 다름.
+	 * 수정 1차(병원 의견 2026-11-19): "발달·언어"(development) 삭제, 임플란트을 영유아검진 앞으로("키, 사춘기? … 앞에 보여야할 듯"). 계획 Global Constraints 와 다름.
 	 */
 	public const HUBS = array(
 		'about'    => '병원소개',
@@ -162,7 +162,7 @@ final class Nav {
 	/**
 	 * 공개 목적지 규칙 — 공개면 그 주소, 아니면 1차 허브(공개일 때), 아니면 홈.
 	 *
-	 * @param string      $path 'growth/bone-age' · '/guide/hours/#map' 형식.
+	 * @param string      $path 'implant/bone-age' · '/guide/hours/#map' 형식.
 	 * @param string|null $hub  대체할 1차 허브(없으면 주소 첫 단계가 허브 목록에 있을 때 그 허브).
 	 */
 	public static function publicUrl( string $path, ?string $hub = null ): string {
@@ -303,7 +303,7 @@ final class Nav {
 		return null;
 	}
 
-	/** 페이지 ID → 경로('growth/bone-age'). 색인에 없으면 ''. */
+	/** 페이지 ID → 경로('implant/bone-age'). 색인에 없으면 ''. */
 	public static function pathOf( int $post_id ): string {
 		return self::index()['byId'][ $post_id ]['path'] ?? '';
 	}

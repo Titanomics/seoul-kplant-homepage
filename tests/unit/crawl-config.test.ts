@@ -28,7 +28,7 @@ describe('config/robots.txt', () => {
   it('명시 허용 봇 11개(계획 Global Constraints) + 나머지(*) — 그룹마다 같은 차단 경로', () => {
     expect([...g.keys()].sort()).toEqual(['*', ...BOTS].sort());
     const common = g.get('*')!;
-    expect(common).toEqual(['Disallow: /wp-admin/', 'Allow: /wp-admin/admin-ajax.php', 'Disallow: /*mod=document', 'Disallow: /*mod=editor', 'Disallow: /*mod=remove', 'Disallow: /*kboard_content_redirect=', 'Disallow: /*kboard_redirect=']);
+    expect(common).toEqual(['Disallow: /wp-admin/', 'Allow: /wp-admin/admin-ajax.php']);
     for (const bot of BOTS) expect(g.get(bot), bot).toEqual(['Allow: /', ...common]);
   });
 
@@ -50,13 +50,12 @@ describe('dev/rank-math-settings.json', () => {
     expect(s.sitemap).toMatchObject({ pt_page_sitemap: 'on', pt_post_sitemap: 'on', authors_sitemap: 'off' });
   });
 
-  // 코디네이터 2026-11-26: 홈 <title> 이 "삼성아이웰소아청소년과 -"(Rank Math 기본 '%sitename% %page% %sep% %sitedesc%' — 태그라인이 비어 구분자만 남음)·
+  // 코디네이터 2026-11-26: 홈 <title> 이 "서울케이플란트치과 -"(Rank Math 기본 '%sitename% %page% %sep% %sitedesc%' — 태그라인이 비어 구분자만 남음)·
   // 2쪽 "… Page 2 of 2 -". 다른 쪽(%title% %sep% %sitename%)과 같은 형식 + 대표 승인 문구만(홈 히어로 보조 문구 = 병원 슬로건, docs/design/copy-sources.md §2-1 "확인").
   it('홈 제목 형식 = "병원 슬로건 %sep% %sitename%" — 빈 사이트 설명(%sitedesc%)·영어 쪽 번호(%page%) 변수 없음', () => {
-    expect(s.titles.homepage_title).toBe('부모의 마음으로 미래의 건강과 꿈을 키웁니다 %sep% %sitename%');
+    expect(s.titles.homepage_title).toBe('내 가족의 치료를 믿고 맡길 수 있는 치과 %sep% %sitename%');
     expect(s.titles.homepage_title).not.toMatch(/%sitedesc%|%page%|%pagenumber%/);
-    expect(read('docs/design/copy-sources.md')).toContain('| 보조 문구 | "부모의 마음으로 미래의 건강과 꿈을 키웁니다" |');
-    expect(read('wp-content/themes/kplant/patterns/home-hero.php')).toContain('<p class="kplant-hero__lead">부모의 마음으로 미래의 건강과 꿈을 키웁니다</p>');
+    expect(read('wp-content/themes/kplant/patterns/home-hero.php')).toContain('<p class="kplant-hero__lead">내 가족의 치료를 믿고 맡길 수 있는 치과가 되겠습니다</p>');
   });
 
   it('블루프린트가 이 파일을 적용한다(파일 쓰기 → runPHP 병합)', () => {

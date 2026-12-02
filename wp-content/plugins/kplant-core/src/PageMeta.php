@@ -1689,7 +1689,7 @@ final class PageMeta {
 	}
 
 	/**
-	 * 'growth/precocious-puberty' → 그 계층의 고정 페이지(모든 상태: 게시·초안·검토 대기·비공개·예약). 휴지통·자동 초안·PublishPress 수정안은 제외.
+	 * 'implant/precocious-puberty' → 그 계층의 고정 페이지(모든 상태: 게시·초안·검토 대기·비공개·예약). 휴지통·자동 초안·PublishPress 수정안은 제외.
 	 * 같은 부모 아래 같은 slug 가 여럿이면(초안은 slug 중복이 허용된다) 게시본 → 작은 ID 순으로 하나.
 	 */
 	public static function byPath( string $path ): ?WP_Post {

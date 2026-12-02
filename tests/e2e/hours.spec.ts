@@ -423,15 +423,15 @@ test('사유·날짜·종류가 문자열이 아니면(reason[]=x 등) 거부하
 // 일요일 진료 원장(설정 sundayDoctor — 매주 일요일 같은 원장, 대표 2026-11-26 · 설정 값은 대표 결정 2026-11-25)
 // ─────────────────────────────────────────────────────────────────────────────
 
-test('일요일 진료 원장 — 기본 "매주 일요일 정헌종 원장 · 매월 마지막주 일요일 휴진"(대표 2026-11-26), staff1 관리 화면에서 바꾸면 표에 바로 반영, 비우면 줄 없음, 30자 초과·배열 값은 저장 안 함', async ({ baseURL, browser }) => {
-  expect((await view(baseURL!, link, kst('2026-11-17'))).table, '기본값').toContain('일요일 진료 매주 일요일 정헌종 원장 · 매월 마지막주 일요일 휴진');
+test('일요일 진료 원장 — 기본 "매주 일요일 손지현 원장 · 매월 마지막주 일요일 휴진"(대표 2026-11-26), staff1 관리 화면에서 바꾸면 표에 바로 반영, 비우면 줄 없음, 30자 초과·배열 값은 저장 안 함', async ({ baseURL, browser }) => {
+  expect((await view(baseURL!, link, kst('2026-11-17'))).table, '기본값').toContain('일요일 진료 매주 일요일 손지현 원장 · 매월 마지막주 일요일 휴진');
 
   const name = `시험 원장 ${RUN}`;
   const page = await browserLogin(browser, baseURL!, 'staff1');
   try {
     await page.goto(ADMIN_PAGE);
     const field = page.getByLabel('일요일 진료 원장', { exact: true });
-    await expect(field).toHaveValue('정헌종 원장');
+    await expect(field).toHaveValue('손지현 원장');
     await field.fill(name);
     await page.getByRole('button', { name: '일요일 진료 원장 저장' }).click();
     await expect(page.locator('.notice-success')).toContainText('일요일 진료 원장을 저장했습니다');

@@ -6,82 +6,58 @@
 User-agent: *
 Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
-Disallow: /*kboard_content_redirect=
-Disallow: /*kboard_redirect=
 
 User-agent: GPTBot
 Allow: /
 Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
-Disallow: /*kboard_content_redirect=
-Disallow: /*kboard_redirect=
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
-Disallow: /*kboard_content_redirect=
-Disallow: /*kboard_redirect=
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
-Disallow: /*kboard_content_redirect=
-Disallow: /*kboard_redirect=
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
-Disallow: /*kboard_content_redirect=
-Disallow: /*kboard_redirect=
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
-Disallow: /*kboard_content_redirect=
-Disallow: /*kboard_redirect=
 
 User-agent: anthropic-ai
 Allow: /
 Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
-Disallow: /*kboard_content_redirect=
-Disallow: /*kboard_redirect=
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
-Disallow: /*kboard_content_redirect=
-Disallow: /*kboard_redirect=
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
-Disallow: /*kboard_content_redirect=
-Disallow: /*kboard_redirect=
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
-Disallow: /*kboard_content_redirect=
-Disallow: /*kboard_redirect=
 
 User-agent: CCBot
 Allow: /
 Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
-Disallow: /*kboard_content_redirect=
-Disallow: /*kboard_redirect=
 
 User-agent: Yeti
 Allow: /
 Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
-Disallow: /*kboard_content_redirect=
-Disallow: /*kboard_redirect=

@@ -1,6 +1,6 @@
 <?php
 /**
- * 네이버 블로그 → 원장 칼럼 자동 등록을 워드프레스 안에서 돈다(2026-11-29 — GitHub Actions `column-sync.yml` 매시 실행 대신 예약 작업 Jobs.php).
+ * 네이버 블로그 → 치아건강 칼럼 자동 등록을 워드프레스 안에서 돈다(2026-11-29 — GitHub Actions `column-sync.yml` 매시 실행 대신 예약 작업 Jobs.php).
  * 흐름·값은 도구 tools/column-sync/src/sync.ts 그대로: RSS 를 오래된 글부터 → 이미 가져온 글·허용 분류 밖·원장 검토 제외(excludeLogNos)·24시간 안
  * 실패한 글은 건너뜀 → (게시일 때만) 글 페이지 1회 + 사진 N장(Import::importMedia — 같은 주소면 같은 첨부) → 글 등록(Import::importColumn — 같은
  * logNo 면 그 글). 한 번에 runLimit(10)건·글 사이 runPauseMs(1초), 소급은 50건·3초. AI 호출 없음 — 원문 그대로.

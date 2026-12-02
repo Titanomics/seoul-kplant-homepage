@@ -2,7 +2,7 @@
  * Task 8 — 자식 테마 2: T3 질문형 가이드·T4 정보표·T5 병원/원장·허브 하위 목록·T6 게시판(공지·칼럼)·블록 잠금.
  *
  * 쓰는 페이지 = 로컬 시드(dev/mu-plugins/kplant-dev-seed.php — 병원 자료 원문)의 Task 8 시험 페이지:
- *   T3 checkup/vaccination-precautions · T4 guide/tests · T5 병원 about(허브 본문) · T5 원장 about/doctors/go-sihwan.
+ *   T3 kids/dental-trauma · T4 guide/tests · T5 병원 about(허브 본문) · T5 원장 about/doctors/kang-insik.
  *   h2 2개 T3·칼럼·공지 글은 이 시험이 만든다(이름에 RUN). 공개 화면은 JS 끈 브라우저(크롤러 눈) 또는 비로그인 요청(wp.ts publicView).
  * 대표 승인 GEO 2건(2026-11-13): T3 목차(h2 3개 이상, 같은 페이지 앵커) · 칼럼 두 날짜 + 네이버 블로그 원문 링크.
  * T6 목록 주소: Task 9 재작성 뒤 /notices/·/columns/(옛 /category/notices/ 는 301 — Task 8 판단 ① 을 Task 9 가 새 주소로 옮김).
@@ -89,7 +89,7 @@ async function articleText(page: Page): Promise<string> {
 // ── T3 ────────────────────────────────────────────────────────────
 
 test('T3(시드 예방접종 전후 주의사항) — JS 끈 HTML: H1 질문 → 첫 문단 직답 → 목차 → 근거 표 → 하위 질문 → 이럴 땐 바로 병원 → 관련(템플릿) / 목차 링크 수 = h2 수, 각 앵커 존재 / 금지 문구 0', async ({ browser, baseURL }) => {
-  const t3 = await seed('checkup/vaccination-precautions');
+  const t3 = await seed('kids/dental-trauma');
   const page = await open(browser, baseURL!, 1440);
   try {
     await go(page, t3.link);
@@ -116,7 +116,7 @@ test('T3(시드 예방접종 전후 주의사항) — JS 끈 HTML: H1 질문 →
 });
 
 test('T3 h2 2개 — 목차 없음(같은 구조에서 하위 질문을 뺀 페이지를 원장이 게시)', async ({ browser, baseURL }) => {
-  const t3 = await seed('checkup/vaccination-precautions');
+  const t3 = await seed('kids/dental-trauma');
   // 하위 질문 구역(그룹 안은 제목·문단뿐 — 중첩 그룹 없음)을 통째로 뺀다.
   const two = t3.raw.replace(/<!-- wp:group \{[^\n]*?"className":"kplant-sec kplant-sec-question"[^\n]*? -->[\s\S]*?<!-- \/wp:group -->\s*/g, '');
   expect(two, '하위 질문 구역을 뺐다').not.toContain('kplant-sec-question');
@@ -185,7 +185,7 @@ test('T5 병원(시드 병원소개 허브) — H1 → 사실 표(상호·대표
     const labels = await page.locator('.kplant-sec-facts tbody tr > :first-child').allTextContents();
     expect(labels.map((l) => l.trim()), '사실 표 항목').toEqual(['상호', '대표원장', '진료과목', '전화', '주소', '주차']);
     const facts = await page.locator('.kplant-sec-facts tbody tr > :last-child').allTextContents();
-    expect(facts.join('|'), '사실 표 = 병원 정보').toContain('031-322-7799');
+    expect(facts.join('|'), '사실 표 = 병원 정보').toContain('032-542-2879');
     const cards = await page.locator('nav.kplant-child-list a').evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
     expect(cards, '게시된 하위(의료진 소개·병원 둘러보기)').toEqual(expect.arrayContaining(['/about/doctors/', '/about/tour/']));
     expect(await articleText(page), '금지 문구 0').not.toMatch(AD_BANNED);
@@ -194,8 +194,8 @@ test('T5 병원(시드 병원소개 허브) — H1 → 사실 표(상호·대표
   }
 });
 
-test('T5 원장 — 시드(고시환 대표원장): H1 → 이력 표 → 진료 철학, 확인된 외부 프로필이 없어 구역 없음 / 메타 sameAs 가 있는 원장 페이지: 진료 철학 뒤 외부 프로필(템플릿) = JSON-LD Physician sameAs', async ({ browser, baseURL }) => {
-  const doc = await seed('about/doctors/go-sihwan');
+test('T5 원장 — 시드(강인식 대표원장): H1 → 이력 표 → 진료 철학, 확인된 외부 프로필이 없어 구역 없음 / 메타 sameAs 가 있는 원장 페이지: 진료 철학 뒤 외부 프로필(템플릿) = JSON-LD Physician sameAs', async ({ browser, baseURL }) => {
+  const doc = await seed('about/doctors/kang-insik');
   const page = await open(browser, baseURL!, 1440);
   // 시험 원장 페이지(시드 본문 그대로 + 시험 sameAs) — 원장이 만들고 게시.
   const profiles = [`https://example.org/t8-profile-${RUN}`, `https://example.net/t8-profile-${RUN}`];
@@ -281,7 +281,7 @@ test('T6 칼럼 상세 — 원문 번호·정리일: 제목 아래 "원문 게�
     await expect(page.locator('h1')).toHaveText(`T8 원문 칼럼 ${RUN}`);
     expectOrder(await positions(page, ['h1', '.kplant-post-meta__dates', '.kplant-post-meta__author', '.wp-block-post-content', 'nav.kplant-prevnext']), '칼럼 순서(제목 → 날짜 → 작성자 → 본문 → 이전/다음)');
     await expect(page.locator('.kplant-post-meta__dates')).toHaveText(/원문 게시 2025\.03\.04\s*·\s*홈페이지 정리 2026\.11\.14/);
-    await expect(page.locator('.kplant-post-meta__author')).toContainText('고시환 대표원장');
+    await expect(page.locator('.kplant-post-meta__author')).toContainText('강인식 대표원장');
     const src = page.locator('.kplant-post-meta a', { hasText: '네이버 블로그 원문' });
     await expect(src).toHaveCount(1);
     expect(await src.getAttribute('href'), '원문 주소').toBe(`${NAVER}${logNo}`);
@@ -335,7 +335,7 @@ test('T6 공지 상세(시드 공지 #37) — 제목 → 작성일 → 작성자
     await go(page, n2.link);
     expectOrder(await positions(page, ['h1', '.kplant-post-meta__dates', '.kplant-post-meta__author', '.wp-block-post-content', 'nav.kplant-prevnext']), '공지 순서');
     await expect(page.locator('.kplant-post-meta__dates')).toHaveText(/작성일 2019\.05\.03/);
-    await expect(page.locator('.kplant-post-meta__author')).toContainText('삼성아이웰소아청소년과');
+    await expect(page.locator('.kplant-post-meta__author')).toContainText('서울케이플란트치과');
     const pathOf = async (rel: string) => new URL((await page.locator(`nav.kplant-prevnext a[rel="${rel}"]`).getAttribute('href'))!, 'http://x').pathname;
     expect(await pathOf('prev'), '이전 = 같은 카테고리').toBe(new URL(n1.link).pathname);
     expect(await pathOf('next'), '다음 = 같은 카테고리').toBe(new URL(n3.link).pathname);
@@ -344,7 +344,7 @@ test('T6 공지 상세(시드 공지 #37) — 제목 → 작성일 → 작성자
     expect(seeded.length, '시드 공지 #37').toBe(1);
     await go(page, seeded[0].link);
     await expect(page.locator('.kplant-post-meta__dates')).toHaveText(/작성일 2025\.12\.12/);
-    await expect(page.locator('.kplant-post-meta__author')).toContainText('삼성아이웰소아청소년과');
+    await expect(page.locator('.kplant-post-meta__author')).toContainText('서울케이플란트치과');
   } finally {
     await page.context().close();
   }
@@ -424,7 +424,7 @@ async function editor(browser: Browser, baseURL: string, user: string, postId: n
 }
 
 test('블록 잠금 — 직원: canLockBlocks false · T2 바깥 그룹 templateLock contentOnly · FAQ 블록 삭제 시도 후에도 있음(글자는 고칠 수 있음) / 원장: canLockBlocks true', async ({ browser, baseURL }) => {
-  const t2 = await seed('growth/precocious-puberty-test');
+  const t2 = await seed('general/wisdom-tooth');
   const mine = async (a: Actor, label: string) => {
     const r = await restPost(a, '/wp/v2/pages', { title: `T8 잠금 ${label} ${RUN}`, status: 'draft', content: t2.raw });
     expect(r.status, `${label} 초안`).toBe(201);
@@ -483,10 +483,10 @@ test('블록 잠금 — 직원: canLockBlocks false · T2 바깥 그룹 template
 // ── Task 8 수정 1(Codex 교차 검증 F1·F3·F5·F6 — 코디네이터 Ruling 2026-11-15) ───────────────────────
 
 const T8_SEEDS = [
-  { label: 'T3', path: 'checkup/vaccination-precautions' },
+  { label: 'T3', path: 'kids/dental-trauma' },
   { label: 'T4', path: 'guide/tests' },
   { label: 'T5 병원', path: 'about' },
-  { label: 'T5 원장', path: 'about/doctors/go-sihwan' },
+  { label: 'T5 원장', path: 'about/doctors/kang-insik' },
 ] as const;
 
 const badgeCount = (html: string) => (html.match(/<p\b[^>]*\bclass="[^"]*\bkplant-review-badge\b/g) ?? []).length;
@@ -530,7 +530,7 @@ test('수정 1 F1 — 시드 T3·T4·T5 병원·T5 원장 본문 그대로: 관�
 test('수정 1 F3 — T5 사실·이력 표 첫 열 = 행 머리글(th scope="row"), 값 = td (JS 끈 HTML)', async ({ browser, baseURL }) => {
   const page = await open(browser, baseURL!, 390);
   try {
-    for (const [path, sec, rows] of [['about', 'facts', 6], ['about/doctors/go-sihwan', 'career', 0]] as const) {
+    for (const [path, sec, rows] of [['about', 'facts', 6], ['about/doctors/kang-insik', 'career', 0]] as const) {
       await go(page, (await seed(path)).link);
       const shape = await page.locator(`.kplant-sec-${sec} tbody tr`).evaluateAll((trs) => trs.map((tr) => [...tr.children].map((c) => `${c.tagName.toLowerCase()}${c.getAttribute('scope') ? `[${c.getAttribute('scope')}]` : ''}`).join(' ')));
       expect(shape.length, `${path} 행 수`).toBeGreaterThan(rows > 0 ? rows - 1 : 0);
@@ -542,7 +542,7 @@ test('수정 1 F3 — T5 사실·이력 표 첫 열 = 행 머리글(th scope="ro
 });
 
 test('수정 1 F5 — 시드 공개 시험 페이지(T2·T3·T4·T5 병원·T5 원장) HTML 에 [미확인]·C## 표시 없음', async ({ baseURL }) => {
-  for (const path of ['growth/precocious-puberty-test', ...T8_SEEDS.map((s) => s.path)]) {
+  for (const path of ['general/wisdom-tooth', ...T8_SEEDS.map((s) => s.path)]) {
     const v = await publicView(baseURL!, (await seed(path)).link);
     expect(v.status, path).toBe(200);
     expect(v.html.match(/\[미확인\]/g) ?? [], `${path} · [미확인]`).toEqual([]);
@@ -604,11 +604,11 @@ async function validity(page: Page): Promise<{ invalid: string[]; warnings: numb
 
 test('수정 1 F3 — T5 병원·원장 본문(행 머리글 표)을 편집기에서 열어도 "잘못된 콘텐츠" 경고 없음(core/table 직렬화 유효) — 직원', async ({ browser, baseURL }) => {
   // 원장 이력 네 칸(대표 2026-11-26 — kplant-history 묶음 그룹·h3·목록)은 원고를 시드 렌더로 바꾼 본문으로도 연다(agy Neon P3: 시드 본문에는 네 칸이 없다).
-  const doctorSrc = parseSource(readFileSync('content/pages/about__doctors__go-sihwan.md', 'utf8'), 'about__doctors__go-sihwan.md').src;
+  const doctorSrc = parseSource(readFileSync('content/pages/about__doctors__kang-insik.md', 'utf8'), 'about__doctors__kang-insik.md').src;
   const cases: [label: string, raw: string][] = [
     ['about', (await seed('about')).raw],
-    ['about/doctors/go-sihwan', (await seed('about/doctors/go-sihwan')).raw],
-    ['about/doctors/go-sihwan 원고(이력 네 칸)', renderPage(doctorSrc, `${baseURL}/wp-content/themes/kplant`)],
+    ['about/doctors/kang-insik', (await seed('about/doctors/kang-insik')).raw],
+    ['about/doctors/kang-insik 원고(이력 네 칸)', renderPage(doctorSrc, `${baseURL}/wp-content/themes/kplant`)],
   ];
   expect(cases[2][1], '원고 본문에 네 칸').toContain('kplant-history__group');
   for (const [path, raw] of cases) {
@@ -653,7 +653,7 @@ test('수정 1 F3 — T5 병원·원장 본문(행 머리글 표)을 편집기�
 
 test('수정 1 F6 — T2 FAQ: 직원(staff1)·원장(director1)이 편집기에서 FAQ 질문 글자를 실제로 입력 → 저장 → 다시 열기: "잘못된 콘텐츠" 경고 없음·입력 글자 저장됨 / 직원은 FAQ 블록·바깥 그룹 삭제가 여전히 막힘', async ({ browser, baseURL }) => {
   test.setTimeout(540_000); // 두 계정 × (편집기 열기 → 입력·저장 → 다시 열기) — 이 PC 부하에서 편집기 한 번 여는 데 약 1분.
-  const t2 = await seed('growth/precocious-puberty-test');
+  const t2 = await seed('general/wisdom-tooth');
   for (const [login, actor] of [['staff1', staff], ['director1', director]] as const) {
     const d = await restPost(actor, '/wp/v2/pages', { title: `T8F6 FAQ ${login} ${RUN}`, status: 'draft', content: t2.raw });
     expect(d.status, `${login} 초안`).toBe(201);

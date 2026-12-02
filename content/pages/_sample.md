@@ -1,6 +1,6 @@
 ---
 # 형식 시험용 원고(로컬 전용) — 의학 내용 없음. 구조(frontmatter·구역·FAQ)만 시험한다. 운영 사이트에는 만들지 않는다(local_only).
-path: growth/seed-sample
+path: implant/seed-sample
 title: 원고 시드 형식 시험 페이지
 kind: clinic
 question: 원고 시드 도구는 어떤 순서로 초안을 만드나요?

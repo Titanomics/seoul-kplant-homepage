@@ -130,7 +130,7 @@ async function scheduleImage(browser: Browser, file: string): Promise<string> {
   const page = await ctx.newPage();
   await page.setContent(`<!doctype html><html lang="ko"><body style="margin:0;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:#f0f9fd;color:#1c1c1b">
     <div style="padding:36px 40px">
-      <div style="font-size:18px;font-weight:700;color:#0074a6">삼성아이웰소아청소년과 · 예시 그림</div>
+      <div style="font-size:18px;font-weight:700;color:#0074a6">서울케이플란트치과 · 예시 그림</div>
       <div style="margin-top:8px;font-size:40px;font-weight:800;color:#153b7a">12월 진료일정 안내</div>
       <div style="margin-top:28px;background:#fff;border-radius:16px;padding:24px 28px;font-size:24px;line-height:1.8;border:2px solid #153b7a">
         <div><b style="color:#b42318">12월 25일(금)</b> 성탄절 휴진</div>

@@ -65,8 +65,8 @@ describe('T9-C05 — 거부 오류·스택에 주소 속 비밀번호 0', () => 
   });
 
   it('주소로 읽히면 스킴·호스트·포트만(사용자 정보 ***@, 경로·쿼리 없음)', () => {
-    expect(() => assertLocalTarget(`https://admin:${SENTINEL}@seoulkplant.kr:8443/wp?x=1`)).toThrow(/받은 값 https:\/\/\*\*\*@seoulkdent\.com:8443\)/);
-    expect(() => assertLocalTarget('https://seoulkplant.kr/wp')).toThrow(/받은 값 https:\/\/seoulkdent\.com\)/);
+    expect(() => assertLocalTarget(`https://admin:${SENTINEL}@seoulkplant.kr:8443/wp?x=1`)).toThrow(/받은 값 https:\/\/\*\*\*@seoulkplant\.kr:8443\)/);
+    expect(() => assertLocalTarget('https://seoulkplant.kr/wp')).toThrow(/받은 값 https:\/\/seoulkplant\.kr\)/);
   });
 
   it('CLI 인자·.env WP_URL 의 감시 문자열도 출력 0', async () => {

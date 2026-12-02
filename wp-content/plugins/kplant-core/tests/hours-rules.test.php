@@ -4,7 +4,7 @@
  *
  * 기준(공지 #37, 2026-01-19~ · 병원 확인 전 잠정값): 화~금 09:00~18:00(점심 13:00~14:00) / 토·일·공휴일 09:00~13:00(점심 없이) /
  * 휴진 매주 월요일·매월 마지막주 일요일 / 월요일이 공휴일이면 휴진(mondayHolidayPolicy — 2026-11-25 확정: 옛 홈페이지 2026년 공휴일 월요일 시간표 5건 모두 휴진.
- * 설정으로 변경 가능). 일요일 진료 원장 sundayDoctor 기본 '정헌종 원장'(매주 일요일 — 대표 2026-11-26). 시간대 Asia/Seoul.
+ * 설정으로 변경 가능). 일요일 진료 원장 sundayDoctor 기본 '손지현 원장'(매주 일요일 — 대표 2026-11-26). 시간대 Asia/Seoul.
  *
  * Store::config()는 실제 옵션 kplant_hours 를 읽는다. 시험은 옵션을 잠시 바꾸고 끝나면 원래 값(없었으면 삭제)으로 되돌린다.
  */
@@ -137,7 +137,7 @@ test(
 );
 
 test(
-	'기본 설정 키(계획 인터페이스) — weekly 1~7, holidayHours, closedWeekdays=[1], closeLastSunday=true, mondayHolidayPolicy=closed, exceptions, doctorsByDate, sundayDoctor=정헌종 원장, holidays',
+	'기본 설정 키(계획 인터페이스) — weekly 1~7, holidayHours, closedWeekdays=[1], closeLastSunday=true, mondayHolidayPolicy=closed, exceptions, doctorsByDate, sundayDoctor=손지현 원장, holidays',
 	function () {
 		$c       = kplant_t4_defaults();
 		assert_same( array( 'weekly', 'holidayHours', 'closedWeekdays', 'closeLastSunday', 'mondayHolidayPolicy', 'exceptions', 'doctorsByDate', 'sundayDoctor', 'holidays' ), array_keys( $c ), '키 목록' );
@@ -150,7 +150,7 @@ test(
 		assert_same( 'closed', $c['mondayHolidayPolicy'], 'mondayHolidayPolicy' );
 		assert_same( array(), $c['exceptions'], 'exceptions' );
 		assert_same( array(), $c['doctorsByDate'], 'doctorsByDate' );
-		assert_same( '정헌종 원장', $c['sundayDoctor'], 'sundayDoctor(2026년 11·12월 진료시간표 일요일 칸)' );
+		assert_same( '손지현 원장', $c['sundayDoctor'], 'sundayDoctor(2026년 11·12월 진료시간표 일요일 칸)' );
 		assert_same( true, is_array( $c['holidays'] ) && array() !== $c['holidays'], 'holidays' );
 	}
 );
@@ -162,7 +162,7 @@ test(
 		assert_same( '', kplant_t4_config_with( array( 'sundayDoctor' => '' ) )['sundayDoctor'], '빈 값 보존(표시 안 함)' );
 		assert_same( '', kplant_t4_config_with( array( 'sundayDoctor' => " \r\n" ) )['sundayDoctor'], '공백·줄바꿈만 = 빈 값' );
 		foreach ( array( null, 5, true, array( '시험 원장' ), "\xC3\x28" ) as $i => $bad ) {
-			assert_same( '정헌종 원장', kplant_t4_config_with( array( 'sundayDoctor' => $bad ) )['sundayDoctor'], "sundayDoctor 오류 #$i" );
+			assert_same( '손지현 원장', kplant_t4_config_with( array( 'sundayDoctor' => $bad ) )['sundayDoctor'], "sundayDoctor 오류 #$i" );
 		}
 		assert_same( null, Store::sundayDoctor( array( 'x' ) ), 'Store::sundayDoctor 배열 거부' );
 		assert_same( '정 원장', Store::sundayDoctor( "정\x00원장" ), 'Store::sundayDoctor NUL 정리' );

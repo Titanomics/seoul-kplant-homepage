@@ -1,5 +1,5 @@
 /**
- * `pnpm column-sync [--publish] [--backfill]` — 네이버 블로그(samsungkplant — 2026-11-25 대표 결정, 예전 gfph) 칼럼을 워드프레스에 원문 그대로 등록(Task 12). 기본은 미리보기.
+ * `pnpm column-sync [--publish] [--backfill]` — 네이버 블로그(samsungkplant — 2026-11-25 대표 결정, 예전 seoulkdent) 칼럼을 워드프레스에 원문 그대로 등록(Task 12). 기본은 미리보기.
  * - 올리는 글 = allowCategories(블로그 분류 이름) 안 + excludeLogNos(글 번호) 밖. 제외 목록은 원장 검토로 뺀 글(치료 결과 사례·비방 소지 —
  *   대표 결정 2026-11-25, 근거 병원확인 최소화 03 칼럼 조사 5절 B·C).
  *

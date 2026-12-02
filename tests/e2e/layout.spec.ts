@@ -12,7 +12,7 @@ const RUN = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}
 const SITEMAP = JSON.parse(readFileSync(new URL('../../content/sitemap.json', import.meta.url), 'utf8')) as {
   pages: { path: string; title: string; parent: string | null; kind: string; menu_order: number }[];
 };
-const T2 = 'growth/precocious-puberty-test';
+const T2 = 'general/wisdom-tooth';
 const WIDTHS = [390, 768, 1024, 1440];
 
 // Playground 는 요청이 느리다(페이지 하나 만들기·화면 하나 열기에 수 초) → 시험마다 넉넉히.
@@ -52,9 +52,9 @@ async function ensureBasics(admin: Actor) {
   for (const hub of SITEMAP.pages.filter((p) => p.kind === 'hub')) await ensurePage(admin, hub.path);
   await ensurePage(admin, 'consult', 'publish', { title: '상담·예약 안내' });
   await ensurePage(admin, 'guide/hours');
-  await ensurePage(admin, 'growth/precocious-puberty');
+  await ensurePage(admin, 'implant/precocious-puberty');
   await ensurePage(admin, T2);
-  await ensurePage(admin, 'growth/precocious-puberty-treatment');
+  await ensurePage(admin, 'implant/precocious-puberty-treatment');
 }
 
 let admin: Actor;
@@ -112,7 +112,7 @@ test('390 — 하단 바: 바로가기 주소가 없으면 전화·진료시간�
     await expect(links).toHaveCount(3);
     for (let i = 0; i < 3; i++) await expect(links.nth(i)).toBeVisible();
     const hrefs = (await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).map(path);
-    expect(await links.nth(0).getAttribute('href')).toBe('tel:0313227799');
+    expect(await links.nth(0).getAttribute('href')).toBe('tel:0325422879');
     expect(hrefs.slice(1)).toEqual(['/guide/hours/', '/guide/hours/#map']);
     await expect(links.nth(0)).toContainText('전화');
     await expect(links.nth(1)).toContainText('진료시간');
@@ -138,7 +138,7 @@ test('1440 — 하단 바 숨김 · 우측 퀵바(전화·진료시간·유튜�
     const links = quick.locator('a');
     await expect(links).toHaveCount(5);
     for (let i = 0; i < 5; i++) await expect(links.nth(i)).toBeVisible();
-    expect(await links.nth(0).getAttribute('href')).toBe('tel:0313227799');
+    expect(await links.nth(0).getAttribute('href')).toBe('tel:0325422879');
     expect(path(await links.nth(1).getAttribute('href'))).toBe('/guide/hours/');
     // 유튜브·블로그(대표 지시 2026-11-23) — 병원 채널·블로그, 새 창, rel noopener, 공식 로고.
     for (const [i, href, name] of [
@@ -208,7 +208,7 @@ test('390 — 메뉴 버튼 한 번으로 드로어가 열리고 2차 메뉴 칩
     await expect(chips.first()).toBeHidden();
     await drawer.locator('summary').click();
     await expect(drawer.locator('.kplant-drawer__hub')).toHaveCount(SITEMAP.pages.filter((p) => p.kind === 'hub').length);
-    // 공지사항·원장 칼럼은 목적지(Task 9 목록 주소)가 열리기 전엔 메뉴에 없다(수정 1 R03) — 열린 고정 항목 상담만.
+    // 공지사항·치아건강 칼럼은 목적지(Task 9 목록 주소)가 열리기 전엔 메뉴에 없다(수정 1 R03) — 열린 고정 항목 상담만.
     for (const name of ['진료시간·오시는 길·주차', '성조숙증 검사', '상담·예약 안내']) {
       await expect(drawer.locator('.kplant-drawer__chips').getByRole('link', { name, exact: true }), name).toBeVisible();
     }
@@ -261,7 +261,7 @@ async function menus(browser: Browser, baseURL: string) {
   }
 }
 
-// 수정 1 R03(코디네이터 Ruling): "목적지가 열린 고정 항목만 소속 허브 아래". Task 9 부터 공지사항(/notices/)·원장 칼럼(/columns/)은
+// 수정 1 R03(코디네이터 Ruling): "목적지가 열린 고정 항목만 소속 허브 아래". Task 9 부터 공지사항(/notices/)·치아건강 칼럼(/columns/)은
 // 그 카테고리에 게시 글이 1건 이상이면 열린다(Routes — 코디네이터 2026-11-15 ③). 열렸으면 소속 허브 하위 맨 끝, 닫혔으면 어디에도 없다.
 /** 게시판(카테고리 slug)에 게시 글이 있는가 = 목록 주소가 열렸는가(Task 9). */
 async function boardOpen(a: Actor, slug: string): Promise<boolean> {
@@ -271,14 +271,14 @@ async function boardOpen(a: Actor, slug: string): Promise<boolean> {
   return Number(r.headers()['x-wp-total'] ?? '0') > 0;
 }
 
-test('고정 메뉴 — 목적지가 열린 고정 항목만 소속 허브 아래 맨 끝: 진료안내 ← 상담·예약 안내(/consult/), 병원소개 ← 공지사항(/notices/, 공지 있을 때), 건강정보 ← 원장 칼럼(/columns/, 칼럼 있을 때) — 머리·드로어·바닥글 모두', async ({ browser, baseURL }) => {
+test('고정 메뉴 — 목적지가 열린 고정 항목만 소속 허브 아래 맨 끝: 진료안내 ← 상담·예약 안내(/consult/), 병원소개 ← 공지사항(/notices/, 공지 있을 때), 건강정보 ← 치아건강 칼럼(/columns/, 칼럼 있을 때) — 머리·드로어·바닥글 모두', async ({ browser, baseURL }) => {
   const open = { notices: await boardOpen(admin, 'notices'), columns: await boardOpen(admin, 'columns') };
   expect(open.notices, '시드 공지 #37 이 있어 공지 목록은 열림').toBe(true);
   const all = await menus(browser, baseURL!);
   const fixed = [
     { hub: '진료안내', name: '상담·예약 안내', href: '/consult/', open: true },
     { hub: '병원소개', name: '공지사항', href: '/notices/', open: open.notices },
-    { hub: '건강정보', name: '원장 칼럼', href: '/columns/', open: open.columns },
+    { hub: '건강정보', name: '치아건강 칼럼', href: '/columns/', open: open.columns },
   ];
   for (const [where, cols] of Object.entries(all)) {
     const col = (hub: string) => cols.find((c) => c.hub === hub);
@@ -319,8 +319,8 @@ test('초안 페이지는 메뉴에 없고, 게시하면 다음 요청부터 머
     const at = items.indexOf(href);
     if (items.includes('/health/faq/')) expect(at).toBeGreaterThan(items.indexOf('/health/faq/'));
     if (items.includes('/health/glossary/')) expect(at).toBeLessThan(items.indexOf('/health/glossary/'));
-    // 원장 칼럼(고정 항목)은 열렸을 때만(Task 9 — 칼럼 1건 이상), 열렸으면 새 페이지보다 뒤 맨 끝.
-    if (items.includes('/columns/')) expect(items.at(-1), '고정 항목 원장 칼럼은 맨 끝').toBe('/columns/');
+    // 치아건강 칼럼(고정 항목)은 열렸을 때만(Task 9 — 칼럼 1건 이상), 열렸으면 새 페이지보다 뒤 맨 끝.
+    if (items.includes('/columns/')) expect(items.at(-1), '고정 항목 치아건강 칼럼은 맨 끝').toBe('/columns/');
   } finally {
     await restPost(admin, `/wp/v2/pages/${created.body.id}`, { status: 'draft' });
   }
@@ -331,7 +331,7 @@ test('T2 시험 페이지 — 자바스크립트 없이 HTML 에 서브 비주�
   try {
     const res = await page.goto(`/${T2}/`);
     expect(res?.status()).toBe(200);
-    await expect(page.locator('.kplant-subvisual')).toContainText('성장·성조숙증');
+    await expect(page.locator('.kplant-subvisual')).toContainText('임플란트');
     expect(await page.locator('.kplant-subvisual h1').count(), '서브 비주얼은 H1 아님').toBe(0);
     await expect(page.locator('h1')).toHaveCount(1);
 
@@ -340,18 +340,18 @@ test('T2 시험 페이지 — 자바스크립트 없이 HTML 에 서브 비주�
     const crumbLinks = await crumbs.locator('a').evaluateAll((as) => as.map((a) => [a.textContent!.trim(), new URL((a as HTMLAnchorElement).href).pathname]));
     expect(crumbLinks).toEqual([
       ['홈', '/'],
-      ['성장·성조숙증', '/growth/'],
+      ['임플란트', '/implant/'],
     ]);
     await expect(crumbs.locator('[aria-current="page"]')).toHaveText('성조숙증 검사');
 
     const tabs = page.locator('nav.kplant-tabs');
     const tabHrefs = await tabs.locator('a').evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
-    expect(tabHrefs).toEqual(expect.arrayContaining(['/growth/precocious-puberty/', `/${T2}/`, '/growth/precocious-puberty-treatment/']));
+    expect(tabHrefs).toEqual(expect.arrayContaining(['/implant/precocious-puberty/', `/${T2}/`, '/implant/precocious-puberty-treatment/']));
     await expect(tabs.locator('a[aria-current="page"]')).toHaveText('성조숙증 검사');
 
     const pn = page.locator('nav.kplant-prevnext');
-    expect(path(await pn.locator('a[rel="prev"]').getAttribute('href'))).toBe('/growth/precocious-puberty/');
-    expect(path(await pn.locator('a[rel="next"]').getAttribute('href'))).toBe('/growth/precocious-puberty-treatment/');
+    expect(path(await pn.locator('a[rel="prev"]').getAttribute('href'))).toBe('/implant/precocious-puberty/');
+    expect(path(await pn.locator('a[rel="next"]').getAttribute('href'))).toBe('/implant/precocious-puberty-treatment/');
     await expect(pn.locator('a[rel="prev"]')).toContainText('성조숙증 증상·자가 체크');
     // 다음 = content/sitemap.json 의 지금 제목 "성조숙증 치료"(b65e54b 에서 원고 제목에 맞춤). 링크 글자 = "다음" + 제목.
     await expect(pn.locator('a[rel="next"]')).toHaveText(/^\s*다음\s*성조숙증 치료\s*$/);
@@ -359,7 +359,7 @@ test('T2 시험 페이지 — 자바스크립트 없이 HTML 에 서브 비주�
     // 관련 페이지(템플릿 — 수정 3): 같은 1차 허브(성장)의 게시된 하위 메뉴 순서 앞 3개, 자기 제외.
     const related = await page.locator('section.kplant-related a').evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
     expect(related.length, '관련 페이지 3개').toBe(3);
-    expect(related.every((p) => p.startsWith('/growth/') && p !== `/${T2}/`), `관련 = 성장 허브 하위·자기 제외 ${JSON.stringify(related)}`).toBe(true);
+    expect(related.every((p) => p.startsWith('/implant/') && p !== `/${T2}/`), `관련 = 성장 허브 하위·자기 제외 ${JSON.stringify(related)}`).toBe(true);
     await expect(page.locator('.kplant-cta--band'), '예약·전화 띠 1개(템플릿)').toHaveCount(1);
 
     // 화면 순서: 서브 비주얼 → 브레드크럼 → 형제 탭 → H1 → … → FAQ(본문 끝) → 관련 → 예약·전화(템플릿) → 이전/다음
@@ -379,7 +379,7 @@ test('T2 시험 페이지 — 자바스크립트 없이 HTML 에 서브 비주�
   const list = graph.find((n) => n['@type'] === 'BreadcrumbList');
   expect(list.itemListElement.map((i: any) => [i.item.name, new URL(i.item['@id']).pathname])).toEqual([
     ['홈', '/'],
-    ['성장·성조숙증', '/growth/'],
+    ['임플란트', '/implant/'],
     ['성조숙증 검사', `/${T2}/`],
   ]);
 });
@@ -409,7 +409,7 @@ test('패턴 kplant/clinic-detail(T2) — 본문 섹션 순서: 핵심 답변 �
 });
 
 test('링크 목적지가 비공개면 공개 목적지 규칙 — 브레드크럼·메뉴의 비공개 허브는 홈, 비공개 상담은 진료안내 허브', async ({ browser, baseURL }) => {
-  const adult = await ensurePage(admin, 'adult');
+  const adult = await ensurePage(admin, 'preserve');
   const child = await restPost(admin, '/wp/v2/pages', { title: `T7 공개 하위 ${RUN}`, slug: `t7-pub-${RUN}`, parent: adult.id, status: 'publish', menu_order: 990 });
   expect(child.status).toBe(201);
   const consult = await ensurePage(admin, 'consult');
@@ -424,9 +424,9 @@ test('링크 목적지가 비공개면 공개 목적지 규칙 — 브레드크�
       expect(crumbHrefs).toEqual([['홈', '/']]);
       await expect(page.locator('nav.kplant-breadcrumb [aria-current="page"]')).toHaveText(`T7 공개 하위 ${RUN}`);
       const sub = page.locator('.kplant-gnb__sub').filter({ has: page.locator(`a[href*="t7-pub-${RUN}"]`) });
-      expect(await sub.getAttribute('data-hub'), '게시된 하위는 비공개 허브 열에 그대로').toBe('adult');
-      const hubLink = page.locator('.kplant-gnb__hub[data-hub="adult"]');
-      await expect(hubLink).toHaveText('성인 진료');
+      expect(await sub.getAttribute('data-hub'), '게시된 하위는 비공개 허브 열에 그대로').toBe('preserve');
+      const hubLink = page.locator('.kplant-gnb__hub[data-hub="preserve"]');
+      await expect(hubLink).toHaveText('자연치아');
       expect(new URL((await hubLink.getAttribute('href'))!).pathname, '비공개 허브 메뉴 링크 → 홈').toBe('/');
       const consultLink = page.locator('.kplant-gnb__sub a', { hasText: '상담·예약 안내' });
       expect(new URL((await consultLink.getAttribute('href'))!).pathname, '비공개 상담 → 진료안내').toBe('/guide/');
@@ -434,7 +434,7 @@ test('링크 목적지가 비공개면 공개 목적지 규칙 — 브레드크�
       const bottomHrefs = await page.locator('.kplant-bottom-bar a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href') ?? ''));
       expect(bottomHrefs.filter((h) => /\/(consult|guide)\/$/.test(new URL(h, 'http://x').pathname)), '하단 바에 상담 페이지 링크 없음').toEqual([]);
       const html = await page.content();
-      expect(html, '비공개 페이지 주소가 링크로 나가지 않음').not.toContain('href="' + new URL('/adult/', baseURL).href + '"');
+      expect(html, '비공개 페이지 주소가 링크로 나가지 않음').not.toContain('href="' + new URL('/preserve/', baseURL).href + '"');
     } finally {
       await page.context().close();
     }
@@ -460,24 +460,24 @@ test('홈(T1) — 구역 순서(히어로 → 보호자 고민 6칸 → 오늘 �
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(v.html).toContain(`T7 공지 ${RUN}`);
     expect(v.html).toMatch(/오늘 (진료|휴진)/);
-    expect(v.html).toContain('tel:0313227799');
+    expect(v.html).toContain('tel:0325422879');
     expect(v.html).toContain('/consult/');
     expect(v.html).toMatch(/wp-content\/themes\/kplant\//);
     expect((v.html.match(/application\/ld\+json/g) ?? []).length, 'ld+json 1개').toBe(1);
     expect((v.html.match(/<h1[\s>]/g) ?? []).length, 'H1 1개').toBe(1);
     expect(v.html, '화면 글자 <br />').not.toMatch(/&lt;br\s*\/?&gt;/);
     // 계획 금지 문자열 + 근거 확인 전 문구(content-inventory C1·C9·C13·C25) + 병원 확인 대상(코디네이터 Ruling ④).
-    // 정헌종 원장은 대표 결정(2026-11-25)으로 일요일 진료 원장 설정 값이 되어 홈 진료시간 표에만 나온다 — 금지 목록에서 빼고 자리를 확인한다.
-    for (const banned of ['000-0000', 'HS신경외과', '박희승', 'hs-spine', '365일', '5인 의사', '83배', '100% 선착순', '108종', '72대', '오후 2~3시']) {
+    // 손지현 원장은 대표 결정(2026-11-25)으로 일요일 진료 원장 설정 값이 되어 홈 진료시간 표에만 나온다 — 금지 목록에서 빼고 자리를 확인한다.
+    for (const banned of ['000-0000', '365일', '5인 의사', '83배', '100% 선착순', '108종', '72대', '오후 2~3시']) {
       expect(v.html, banned).not.toContain(banned);
     }
     const hoursStart = v.html.search(/class="[^"]*\bkplant-home-hours\b/);
     const hoursSection = hoursStart < 0 ? '' : v.html.slice(hoursStart, v.html.search(/class="[^"]*\bkplant-home-doctors\b/));
-    expect(hoursSection, '홈 진료시간 표에 일요일 진료 원장(설정 값 — 매주 일요일, 대표 2026-11-26)').toContain('<th scope="row">일요일 진료</th><td>매주 일요일 정헌종 원장 · 매월 마지막주 일요일 휴진</td>');
-    // 화면 글자 기준(구조화 데이터 <script> 제외 — 정헌종 원장 Physician 노드는 JSON-LD 에 있다, agy Neon P3 2026-11-26).
+    expect(hoursSection, '홈 진료시간 표에 일요일 진료 원장(설정 값 — 매주 일요일, 대표 2026-11-26)').toContain('<th scope="row">일요일 진료</th><td>매주 일요일 손지현 원장 · 매월 마지막주 일요일 휴진</td>');
+    // 화면 글자 기준(구조화 데이터 <script> 제외 — 손지현 원장 Physician 노드는 JSON-LD 에 있다, agy Neon P3 2026-11-26).
     const visible = v.html.replace(/<script(?:\s[^>]*)?>[\s\S]*?<\/script>/gi, ' ');
-    expect(visible.split('정헌종').length - 1, '정헌종은 화면에서 진료시간 표 한 곳에만').toBe(hoursSection.split('정헌종').length - 1);
-    expect(hoursSection.split('정헌종').length - 1, '진료시간 표에 한 번').toBe(1);
+    expect(visible.split('손지현').length - 1, '손지현은 화면에서 진료시간 표 한 곳에만').toBe(hoursSection.split('손지현').length - 1);
+    expect(hoursSection.split('손지현').length - 1, '진료시간 표에 한 번').toBe(1);
     const imgs = [...v.html.matchAll(/<img\s[^>]*src="([^"]+)"[^>]*>/g)].map((m) => m[1]);
     expect(imgs.length).toBeGreaterThan(0);
     expect(imgs.every((s) => s.includes('/wp-content/themes/kplant/assets/img/')), JSON.stringify(imgs)).toBe(true);
@@ -605,7 +605,7 @@ test('R02 390 T2 — 첫 표시 때 현재 형제 탭(성조숙증 검사)이 �
   }
 });
 
-test('R03 — 목적지가 없는(게시 글 0건) 원장 칼럼(/columns/) 링크는 홈·T2 어디에도 없다(머리·드로어·바닥글·소식 더보기). 글이 있는 공지사항(/notices/)·열린 상담(/consult/)은 있다(Task 9)', async ({ browser, baseURL }) => {
+test('R03 — 목적지가 없는(게시 글 0건) 치아건강 칼럼(/columns/) 링크는 홈·T2 어디에도 없다(머리·드로어·바닥글·소식 더보기). 글이 있는 공지사항(/notices/)·열린 상담(/consult/)은 있다(Task 9)', async ({ browser, baseURL }) => {
   // 칼럼 게시 글을 잠시 초안으로(끝나면 되돌림) → 칼럼 목록 닫힘. 소식 보드가 보이도록 공지 1건(끝나면 지움).
   const columns = (await restGet(admin, '/wp/v2/categories?slug=columns')).body as { id: number }[];
   const live = ((await restGet(admin, `/wp/v2/posts?categories=${columns[0].id}&status=publish&per_page=100&_fields=id`)).body as { id: number }[]).map((p) => p.id);
@@ -629,7 +629,7 @@ test('R03 — 목적지가 없는(게시 글 0건) 원장 칼럼(/columns/) 링�
     for (const [where, cols] of Object.entries(all)) {
       const names = cols.flatMap((c) => c.items.map((i) => i.name));
       expect(names, `${where} 공지사항 항목 있음`).toContain('공지사항');
-      expect(names, `${where} 원장 칼럼 항목 없음`).not.toContain('원장 칼럼');
+      expect(names, `${where} 치아건강 칼럼 항목 없음`).not.toContain('치아건강 칼럼');
     }
   } finally {
     await admin.ctx.delete(`/wp-json/wp/v2/posts/${notice.body.id}?force=true`, { headers: admin.headers });
@@ -638,7 +638,7 @@ test('R03 — 목적지가 없는(게시 글 0건) 원장 칼럼(/columns/) 링�
 });
 
 test('R04 — 성장 허브가 초안이면 T2 화면 브레드크럼과 JSON-LD BreadcrumbList 가 같은 항목(이름·주소·순서) — 비공개 허브는 양쪽에서 생략', async ({ browser, baseURL }) => {
-  const growth = await ensurePage(admin, 'growth');
+  const growth = await ensurePage(admin, 'implant');
   const t2 = await ensurePage(admin, T2);
   try {
     expect((await restPost(admin, `/wp/v2/pages/${growth.id}`, { status: 'draft' })).status).toBe(200);
@@ -774,14 +774,14 @@ test('수정 1차 — 맨 위 띠·홈 체크 목록에 "매주 월요일 휴진
   }
 });
 
-test('수정 1차 — 홈 진료 타일: 키·사춘기·성조숙증 맨 앞(첫 줄 전체 폭), 영유아검진·예방접종 → 알레르기 → 온가족 접종·내과, 말 늦음·발열 없음', async ({ browser, baseURL }) => {
+test('수정 1차 — 홈 진료 타일: 키·사춘기·성조숙증 맨 앞(첫 줄 전체 폭), 치아교정 → 알레르기 → 온가족 접종·내과, 말 늦음·발열 없음', async ({ browser, baseURL }) => {
   for (const width of [1440, 1024, 390]) {
     const page = await open(browser, baseURL!, width);
     try {
       await page.goto('/');
       const tiles = page.locator('.kplant-concerns > li');
       const labels = await page.locator('.kplant-concern__label').allInnerTexts();
-      expect(labels, `@${width}`).toEqual(['키·사춘기·성조숙증', '영유아검진·예방접종', '비염·아토피·알레르기', '온가족 접종·내과']);
+      expect(labels, `@${width}`).toEqual(['키·사춘기·성조숙증', '치아교정', '비염·아토피·알레르기', '온가족 접종·내과']);
       const main = await page.locator('.kplant-home-concerns').innerText();
       expect(main).not.toContain('말 늦음');
       expect(main).not.toContain('발열');

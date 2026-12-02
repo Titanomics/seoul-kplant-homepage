@@ -21,10 +21,10 @@ function workspace(env: string): string {
   return dir;
 }
 
-/** 가짜 워드프레스: growth(비공개 허브)만 있음. 응답은 Response. */
+/** 가짜 워드프레스: implant(비공개 허브)만 있음. 응답은 Response. */
 function fakeFetch(opts: { canPublish?: boolean } = {}) {
   const pages: { id: number; slug: string; parent: number; status: string; title: string; content: string; meta: any }[] = [
-    { id: 4, slug: 'growth', parent: 0, status: 'private', title: '성장·성조숙증', content: '', meta: {} },
+    { id: 4, slug: 'implant', parent: 0, status: 'private', title: '임플란트', content: '', meta: {} },
   ];
   const calls: { url: string; method: string; auth: string | null }[] = [];
   const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -69,15 +69,15 @@ function io(cwd: string, fetchImpl: typeof fetch) {
 }
 
 describe('pnpm seed-pages — 로컬 실행', () => {
-  it('--only growth/seed-sample → 초안 1개, 두 번째 실행은 차이만(만들기 0)', async () => {
+  it('--only implant/seed-sample → 초안 1개, 두 번째 실행은 차이만(만들기 0)', async () => {
     const dir = workspace(LOCAL_ENV);
     const wp = fakeFetch();
     const a = io(dir, wp.impl);
-    expect(await main(['--only', 'growth/seed-sample'], a.io), a.err.join('\n')).toBe(0);
-    expect(a.out.join('\n')).toMatch(/만듦.*growth\/seed-sample.*draft/);
+    expect(await main(['--only', 'implant/seed-sample'], a.io), a.err.join('\n')).toBe(0);
+    expect(a.out.join('\n')).toMatch(/만듦.*implant\/seed-sample.*draft/);
     const b = io(dir, wp.impl);
-    expect(await main(['--only', 'growth/seed-sample'], b.io), b.err.join('\n')).toBe(0);
-    expect(b.out.join('\n')).toMatch(/있음.*growth\/seed-sample/);
+    expect(await main(['--only', 'implant/seed-sample'], b.io), b.err.join('\n')).toBe(0);
+    expect(b.out.join('\n')).toMatch(/있음.*implant\/seed-sample/);
     expect(wp.pages.filter((p) => p.slug === 'seed-sample')).toHaveLength(1);
     expect(wp.calls.filter((c) => c.method === 'POST')).toHaveLength(1);
     // 인증 = Basic seedbot:응용 프로그램 비밀번호. 출력에 비밀번호 없음.
@@ -89,7 +89,7 @@ describe('pnpm seed-pages — 로컬 실행', () => {
     const dir = workspace(LOCAL_ENV);
     const wp = fakeFetch({ canPublish: true });
     const a = io(dir, wp.impl);
-    expect(await main(['--only', 'growth/seed-sample'], a.io)).toBe(1);
+    expect(await main(['--only', 'implant/seed-sample'], a.io)).toBe(1);
     expect(a.err.join('\n')).toMatch(/게시 권한/);
     expect(wp.calls.filter((c) => c.method === 'POST')).toHaveLength(0);
   });
@@ -98,7 +98,7 @@ describe('pnpm seed-pages — 로컬 실행', () => {
     const dir = workspace(LOCAL_ENV);
     const wp = fakeFetch();
     const a = io(dir, wp.impl);
-    expect(await main(['--only', 'growth/nothing'], a.io)).toBe(1);
+    expect(await main(['--only', 'implant/nothing'], a.io)).toBe(1);
     expect(a.err.join('\n')).toMatch(/원고 없음|없다/);
   });
 });
@@ -108,7 +108,7 @@ describe('local_only — WP_URL 이 127.0.0.1 이 아니면 거부', () => {
     const dir = workspace(`WP_URL=https://seoulkplant.kr\nSEED_WP_USER=seedbot\nSEED_WP_APP_PASSWORD="${SECRET}"\n`);
     const wp = fakeFetch();
     const a = io(dir, wp.impl);
-    expect(await main(['--only', 'growth/seed-sample'], a.io)).toBe(1);
+    expect(await main(['--only', 'implant/seed-sample'], a.io)).toBe(1);
     expect(a.err.join('\n')).toMatch(/로컬 전용/);
     expect(wp.calls).toHaveLength(0);
   });
@@ -118,7 +118,7 @@ describe('local_only — WP_URL 이 127.0.0.1 이 아니면 거부', () => {
     const wp = fakeFetch();
     const a = io(dir, wp.impl);
     expect(await main([], a.io)).toBe(0);
-    expect(a.out.join('\n')).toMatch(/거부.*growth\/seed-sample.*로컬 전용/);
+    expect(a.out.join('\n')).toMatch(/거부.*implant\/seed-sample.*로컬 전용/);
     expect(wp.calls.filter((c) => c.method === 'POST')).toHaveLength(0);
   });
 });
@@ -130,7 +130,7 @@ describe('WP_URL — http(s):// 절대 주소만, .env 를 parseEnv 로만', () 
       const dir = workspace(`WP_URL=${url}\nSEED_WP_USER=seedbot\nSEED_WP_APP_PASSWORD="${SECRET}"\n`);
       const wp = fakeFetch();
       const a = io(dir, wp.impl);
-      expect(await main(['--only', 'growth/seed-sample'], a.io)).toBe(1);
+      expect(await main(['--only', 'implant/seed-sample'], a.io)).toBe(1);
       expect(wp.calls).toHaveLength(0);
     },
   );
@@ -141,7 +141,7 @@ describe('WP_URL — http(s):// 절대 주소만, .env 를 parseEnv 로만', () 
     const a = io(dir, wp.impl);
     vi.stubEnv('WP_URL', 'http://127.0.0.1:9412');
     try {
-      expect(await main(['--only', 'growth/seed-sample'], a.io)).toBe(1);
+      expect(await main(['--only', 'implant/seed-sample'], a.io)).toBe(1);
     } finally {
       vi.unstubAllEnvs();
     }
@@ -153,7 +153,7 @@ describe('WP_URL — http(s):// 절대 주소만, .env 를 parseEnv 로만', () 
     const dir = workspace('WP_URL=http://127.0.0.1:9412\n');
     const wp = fakeFetch();
     const a = io(dir, wp.impl);
-    expect(await main(['--only', 'growth/seed-sample'], a.io)).toBe(1);
+    expect(await main(['--only', 'implant/seed-sample'], a.io)).toBe(1);
     expect(a.err.join('\n')).toMatch(/SEED_WP_USER/);
     expect(wp.calls).toHaveLength(0);
   });
@@ -161,7 +161,7 @@ describe('WP_URL — http(s):// 절대 주소만, .env 를 parseEnv 로만', () 
   it('인자 형식 — --only <path> 외에는 오류', async () => {
     const dir = workspace(LOCAL_ENV);
     const wp = fakeFetch();
-    for (const argv of [['--only'], ['growth/seed-sample'], ['--publish'], ['--only', 'a', 'b']]) {
+    for (const argv of [['--only'], ['implant/seed-sample'], ['--publish'], ['--only', 'a', 'b']]) {
       const a = io(dir, wp.impl);
       expect(await main(argv, a.io), argv.join(' ')).toBe(1);
     }

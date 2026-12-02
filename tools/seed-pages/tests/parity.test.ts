@@ -24,7 +24,7 @@ const CASES: [name: string, url: URL][] = [
 
 const actual = CASES.map(([name, url]) => {
   const { src } = parseSource(readFileSync(url, 'utf8'), name);
-  if (name === '_entity-doctor.md') src.photo = { src: 'assets/img/doctor-01-director.webp', alt: '고시환 대표원장' };
+  if (name === '_entity-doctor.md') src.photo = { src: 'assets/img/doctors/kang-insik.webp', alt: '강인식 대표원장' };
   const themeUrl = 'http://127.0.0.1:9413/wp-content/themes/kplant';
   const { fn, input } = toMarkupInput(src, themeUrl);
   return { name, fn, input, html: renderPage(src, themeUrl) };

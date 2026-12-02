@@ -111,7 +111,7 @@ test('Review Focus 3 — 쿼리 붙은 옛 주소 /sub/sub01_04.html?ptype=view&
     ['/m/sub01_04.html?ptype=view&idx=5566', '/notices/'],
     ['/sub/sub01_04.html?ptype=view&idx=1', '/notices/'],
     ['/sub/sub01_04.html?page=2', '/notices/'],
-    ['/sub/sub04_00.html?utm_source=naver', '/growth/'],
+    ['/sub/sub04_00.html?utm_source=naver', '/implant/'],
   ];
   for (const [from, to] of cases) {
     const res = await raw(baseURL!, from);
@@ -126,7 +126,7 @@ test('실제 있는 페이지·글·목록은 건드리지 않음 · 표에 없�
   const posts = await restGet(admin, '/wp/v2/posts?status=publish&per_page=1&_fields=link');
   expect(posts.status).toBe(200);
   const post = new URL(posts.body[0].link).pathname;
-  for (const p of ['/', '/growth/', '/checkup/infant-checkup/', '/notices/', '/guide/hours/', post]) {
+  for (const p of ['/', '/implant/', '/ortho/infant-ortho/', '/notices/', '/guide/hours/', post]) {
     expect((await raw(baseURL!, p)).status, p).toBe(200);
   }
   expect((await raw(baseURL!, '/sub/sub99_99.html')).status).toBe(404);
@@ -134,7 +134,7 @@ test('실제 있는 페이지·글·목록은 건드리지 않음 · 표에 없�
 });
 
 test('공개 목적지 규칙(실제 응답) — 대상을 비공개로 바꾸면 301 이 1차 허브로, 되돌리면 대상으로', async ({ baseURL }) => {
-  const found = await restGet(admin, `/kplant/v1/pages/by-path?path=${encodeURIComponent('checkup/infant-checkup')}`);
+  const found = await restGet(admin, `/kplant/v1/pages/by-path?path=${encodeURIComponent('ortho/infant-checkup')}`);
   expect(found.status).toBe(200);
   const id = Number(found.body.id);
   expect(String(found.body.status)).toBe('publish');
@@ -146,11 +146,11 @@ test('공개 목적지 규칙(실제 응답) — 대상을 비공개로 바꾸�
   };
   try {
     expect((await restPost(admin, `/wp/v2/pages/${id}`, { status: 'private' })).status).toBe(200);
-    expect(await loc('/sub/sub03_01.html')).toBe('/checkup/');
-    expect(await loc('/m/sub/sub03_01.html')).toBe('/checkup/');
-    expect((await raw(baseURL!, '/checkup/')).status).toBe(200);
+    expect(await loc('/sub/sub03_01.html')).toBe('/ortho/');
+    expect(await loc('/m/sub/sub03_01.html')).toBe('/ortho/');
+    expect((await raw(baseURL!, '/ortho/')).status).toBe(200);
   } finally {
     expect((await restPost(admin, `/wp/v2/pages/${id}`, { status: 'publish' })).status).toBe(200);
   }
-  expect(await loc('/sub/sub03_01.html')).toBe('/checkup/infant-checkup/');
+  expect(await loc('/sub/sub03_01.html')).toBe('/ortho/infant-ortho/');
 });

@@ -1,0 +1,14 @@
+{
+  "_설명": "이 병원의 확정 외부 주소(기존 홈페이지 https://seoulkplant.kr/ 실측 2026-12-02). 소스에 이 목록 밖의 예약·채널·플레이스·블로그·인스타그램 주소가 있으면 시험이 실패한다(다른 병원 값이 남는 것을 막는다).",
+  "allowed": [
+    "https://booking.naver.com/booking/13/bizes/1627519",
+    "https://m.booking.naver.com/booking/13/bizes/1627519",
+    "https://pf.kakao.com/_qNyMX",
+    "https://m.place.naver.com/hospital/1150569460",
+    "https://place.map.kakao.com/932277660",
+    "https://blog.naver.com/seoulkdent",
+    "https://rss.blog.naver.com/seoulkdent.xml",
+    "https://www.instagram.com/seoulkplantdental"
+  ],
+  "telephone": "032-542-2879"
+}

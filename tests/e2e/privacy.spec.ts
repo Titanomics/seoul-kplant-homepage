@@ -1,5 +1,5 @@
 /**
- * 개인정보처리방침 페이지(대표 승인 2026-11-25 — 병원 명의·책임자 고시환 대표원장·위탁 "주식회사 읏차차").
+ * 개인정보처리방침 페이지(대표 승인 2026-11-25 — 병원 명의·책임자 강인식 대표원장·위탁 "주식회사 읏차차").
  * 로컬은 pnpm fixtures 가 저장소 원문(content/legal/privacy.md → tools/legal-page.ts)으로 /privacy/ 를 게시해 둔다(운영은 setup-site 가 초안으로만).
  * 바닥글 법적 링크 이름 = 정확히 "개인정보처리방침", 굵게(시행령 제31조 제2항 — 다른 링크와 구분). 부록(상담 동의)은 페이지에 없다.
  */
@@ -56,7 +56,7 @@ test('/privacy/ — H1 개인정보처리방침 · 시행일 자리표시 · 제
   expect(h2.slice(1).map((t) => /^제(\d+)조 /.exec(t)?.[1])).toEqual(Array.from({ length: 14 }, (_, i) => String(i + 1)));
   await expect(body).toContainText('주식회사 읏차차');
   await expect(body).toContainText('카페24 주식회사');
-  await expect(body.locator('table', { hasText: '성명' })).toContainText('고시환');
+  await expect(body.locator('table', { hasText: '성명' })).toContainText('강인식');
   for (const gone of ['부록', '초안', '게시 전 조건 1', '비밀 상담 게시판을 열 때']) await expect(body).not.toContainText(gone);
 
   const admin = await login(baseURL!, 'admin');

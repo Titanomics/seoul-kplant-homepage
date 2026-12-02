@@ -9,7 +9,7 @@
  *   글은 `notices`(공지사항) 카테고리만 공개, 진료시간 관리, 홈 팝업 바로 올리기·내리기(Popups — 2026-11-27), 상담 열람·답변.
  * - kplant_director(원장): 워드프레스 편집자 권한 + 상담 삭제 + 블록 잠금 해제(+ 직원의 kplant 권한).
  *   게시된 페이지를 고칠 수 있으므로 PublishPress Revisions 승인 판정(revisionary_main.php:1364, 원본 edit_post)을 통과한다.
- * - kplant_columnbot(칼럼 자동 등록): `columns`(원장 칼럼) 카테고리 글 생성·게시와 미디어 업로드만. 고정 페이지·다른 카테고리 불가.
+ * - kplant_columnbot(칼럼 자동 등록): `columns`(치아건강 칼럼) 카테고리 글 생성·게시와 미디어 업로드만. 고정 페이지·다른 카테고리 불가.
  * - seedbot 계정(Task 13)은 kplant_staff 역할을 쓴다(게시 불가) — 계정은 dev/blueprint.json(로컬)·운영 절차서(Task 14)에서 만든다.
  *
  * 글 카테고리 정책(워드프레스 기본 권한은 카테고리를 구분하지 못해 여기서 판정):
@@ -74,7 +74,7 @@ final class Roles {
 	/** 카테고리 slug → 이름(활성화 때 없으면 만든다). */
 	public const CATEGORIES = array(
 		self::NOTICES => '공지사항',
-		self::COLUMNS => '원장 칼럼',
+		self::COLUMNS => '치아건강 칼럼',
 	);
 
 	/** 글 범위: publish = 공개할 수 있는 카테고리, write = 다룰 수 있는 카테고리(null = 제한 없음). 표에 없는 역할은 제한 없음. */

@@ -78,10 +78,11 @@ describe('FAQ = Rank Math FAQ 블록', () => {
     ]);
   });
 
-  it('FAQ 0개 → 빈 FAQ 블록(속성 없음 — 패턴과 같음)', () => {
+  it('FAQ 0개 → FAQ 구역을 내지 않는다(빈 제목만 남지 않게 — 치과판)', () => {
     const text = SAMPLE.replace(/faq:\n(?: {2}.*\n)+/, 'faq: []\n');
     const html = renderPage(parseSource(text, '_sample.md').src);
-    expect(html).toContain('<!-- wp:rank-math/faq-block /-->');
+    expect(html).not.toContain('wp:rank-math/faq-block');
+    expect(html).not.toContain('kplant-sec-faq');
     expect(html).not.toContain('rank-math-faq-item');
   });
 });
@@ -99,34 +100,32 @@ describe('글자는 이스케이프 — 원고 글자가 블록·HTML 을 깨지
   });
 });
 
-describe('원장 이력 네 칸(대표 2026-11-26 "그림처럼 4칸")', () => {
+describe('원장 이력 — 이력 표 + 묶음 칸', () => {
   const page = (name: string) => readFileSync(new URL(`../../../content/pages/${name}`, import.meta.url), 'utf8');
   const doctor = fixture('entity-doctor.md');
 
-  it('고시환 대표원장 원고 → 이력 표(직함·전문의·학력) 아래 묶음 네 칸, 옛 홈페이지 순서·글자(前, 쉼표·마지막 마침표)', () => {
-    const html = renderPage(parseSource(page('about__doctors__go-sihwan.md'), 'about__doctors__go-sihwan.md').src, 'http://127.0.0.1:9412/wp-content/themes/kplant');
-    const career = html.slice(html.indexOf('kplant-sec-career'), html.indexOf('kplant-sec-philosophy'));
+  it('강인식 대표원장 원고 → 사진 + 이력 표(직함·전문의·학력) 아래 묶음 칸(학회·자문·경력 — 기존 홈페이지 표기 그대로)', () => {
+    const html = renderPage(parseSource(page('about__doctors__kang-insik.md'), 'about__doctors__kang-insik.md').src, 'http://127.0.0.1:9412/wp-content/themes/kplant');
+    const career = html.slice(html.indexOf('kplant-sec-career'));
+    expect(html).toContain('kplant-t5__photo');
     expect([...career.matchAll(/<th scope="row">(.*?)<\/th>/g)].map((m) => m[1])).toEqual(['직함', '전문의', '학력']);
-    expect([...career.matchAll(/<h3 class="wp-block-heading">(.*?)<\/h3>/g)].map((m) => m[1])).toEqual(['주요경력', '학술활동', '대외활동', '출간 저서']);
-    expect(career.match(/class="wp-block-group kplant-history__group"/g) ?? []).toHaveLength(4);
+    expect([...career.matchAll(/<h3 class="wp-block-heading">(.*?)<\/h3>/g)].map((m) => m[1])).toEqual(['학회', '자문', '경력']);
     expect(career.indexOf('</table>')).toBeLessThan(career.indexOf('kplant-history'));
-    expect(career).toContain('<li>前, 방배동 홍은소아과 대표원장</li>');
-    expect(career).toContain('<li>배달이유식 아기밥(닥터고 웰빙하우스) 창립</li>');
-    expect(career).toContain('<li>외 유아 및 소아청소년 건강을 위한 총저서 37권 출판.</li>');
-    expect(career).not.toContain('최초');
-    expect(career).not.toContain('삼당사');
+    expect(career).toContain('<li>오스템 임플란트 자문위원</li>');
+    expect(career).toContain('<li>전) 강남고운미소치과 대표원장</li>');
+    expect(career).toContain('연세대학교 치과대학 영상치의학 박사 과정수료');
+    expect(html).not.toContain('kplant-sec-philosophy');
   });
 
-  it('정헌종 원장 원고 → 사진 없이 이력 표 3줄(대표 문구 그대로), 묶음 칸·진료 철학 없음', () => {
-    const html = renderPage(parseSource(page('about__doctors__jeong-heonjong.md'), 'about__doctors__jeong-heonjong.md').src);
-    expect(html).not.toContain('kplant-t5__photo');
-    expect(html).not.toContain('kplant-history');
-    expect(html).not.toContain('kplant-sec-philosophy');
-    expect([...html.matchAll(/<tr><th scope="row">(.*?)<\/th><td>(.*?)<\/td><\/tr>/g)].map((m) => [m[1], m[2]])).toEqual([
-      ['직함', '원장'],
-      ['진료', '매주 일요일 진료(매월 마지막주 일요일 휴진)'],
-      ['경력', '중앙대학교, 서울대학교 소아과 전공의 수료'],
-    ]);
+  it('손지현·김혜린 원장 원고 → 수상·인증 묶음이 기존 홈페이지 표기 그대로(대표 결정 2026-12-02)', () => {
+    const theme = 'http://127.0.0.1:9412/wp-content/themes/kplant';
+    const son = renderPage(parseSource(page('about__doctors__son-jihyun.md'), 'about__doctors__son-jihyun.md').src, theme);
+    expect(son).toContain('<li>서울특별시 치과의사회 회장상 수상</li>');
+    expect(son).toContain('<li>대한치과근관치료학회 Excellence award</li>');
+    const kim = renderPage(parseSource(page('about__doctors__kim-hyerin.md'), 'about__doctors__kim-hyerin.md').src, theme);
+    expect(kim).toContain('<li>2022 대한치과교정학회 포스터 최우수상</li>');
+    expect(kim).toContain('<li>인비절라인(invisalign) 인증의</li>');
+    expect(kim).toContain('치과교정과 전문의');
   });
 
   it.each([

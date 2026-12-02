@@ -4,7 +4,7 @@
  * kplant/related·cta·sources 때문에 원장이 승인해도 검토 기록이 없었다(RED) → 코디네이터 결정: T2 본문은 FAQ 까지(kplant_t2_markup), 관련(같은 허브의
  * 게시된 하위 자동)·예약·전화·출처(페이지 메타)는 템플릿 page.html 이 본문 바로 뒤에 그린다(허용 목록은 그대로).
  *
- * - 로컬 시드의 T2 시험 페이지(growth/precocious-puberty-test)와 같은 본문 + 직원이 올린 첨부(이미지 블록)를 원장이 성장 허브 아래에 만들고 게시 →
+ * - 로컬 시드의 T2 시험 페이지(general/wisdom-tooth)와 같은 본문 + 직원이 올린 첨부(이미지 블록)를 원장이 성장 허브 아래에 만들고 게시 →
  *   공개 화면에 검토 배지·JSON-LD reviewedBy·lastReviewed 가 붙고, FAQ → 관련 → 예약·전화 → 출처 → 이전/다음 순서로 그려진다.
  * - 직원이 그 페이지가 쓰는 첨부의 대체 글을 바꾸려 하면 403 → 공개 화면·검토 그대로.
  * - 같은 본문에 core/query(다른 글 목록)를 더하면 원장이 게시해도 검토 표시가 없다(수정 8 결정 2 그대로).
@@ -50,7 +50,7 @@ function badge(html: string): string | null {
 async function t2Markup(): Promise<{ raw: string; parent: number }> {
   const r = await restGet(admin, '/wp/v2/pages?slug=precocious-puberty-test&context=edit&status=publish');
   expect(r.status, 'T2 시험 페이지 조회').toBe(200);
-  expect(r.body.length, 'T2 시험 페이지(dev 시드 growth/precocious-puberty-test)').toBe(1);
+  expect(r.body.length, 'T2 시험 페이지(dev 시드 general/wisdom-tooth)').toBe(1);
   const raw = r.body[0].content.raw as string;
   for (const block of ['wp:kplant/review-badge', 'wp:rank-math/faq-block']) {
     expect(raw, `T2 구조 — ${block}`).toContain(block);

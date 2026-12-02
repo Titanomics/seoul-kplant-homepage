@@ -10,6 +10,7 @@
  *    - 시험·시드 글의 병원 확인 대상 표시([미확인]·C##)는 공개 시험 콘텐츠에 넣지 않는다(Task 8 수정 1 F5 — T2 포함 시드 전체. 원천표 copy-sources.md 기록은 그대로).
  * ④ T3·T4·T5(병원·원장) 본문 마크업 함수마다 검토 배지 블록 1개(Task 8 수정 1 F1 — 원장 승인 화면 배지 = JSON-LD reviewedBy 와 같은 조건).
  */
+import { LEAK_TERMS, PLACEHOLDER_TERMS } from '../../tools/ad-rules/leak';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -43,7 +44,7 @@ const AD_BANNED: [RegExp, string][] = [
   [/전문(?!의)/, '"○○ 전문" 명칭(전문의 자격 표기는 허용)'],
   [/할인|이벤트|특가/, '할인·이벤트'],
 ];
-const GLOBAL_BANNED = ['000-0000', 'HS신경외과', '박희승', 'hs-spine', 'hsns', 'centralbone', 'Heal without Scalpel'];
+const GLOBAL_BANNED = [...PLACEHOLDER_TERMS, ...LEAK_TERMS];
 
 describe('Task 8 패턴 파일', () => {
   for (const p of PATTERNS) {

@@ -13,7 +13,7 @@ import { categoryId, login, paragraph, publicView, restDelete, restGet, restPost
 
 const RUN = Date.now().toString(36);
 const NOW = '2026-11-17T10:00:00+09:00';
-const CLINIC = '삼성아이웰소아청소년과';
+const CLINIC = '서울케이플란트치과';
 /** 4×2 PNG(회전하면 2×4). */
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAIAAADwyuo0AAAAE0lEQVR4nGMQta6CIwaG+Y/hCABfugkxG8xSQgAAAABJRU5ErkJggg==', 'base64');
 

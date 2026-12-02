@@ -4,7 +4,7 @@
  *
  * 하는 일: 날짜별 예외(임시 휴진 + 사유, 또는 임시 진료시간) 추가·삭제. 저장값 = 옵션 kplant_hours 의 `exceptions`
  * (그 밖의 키는 그대로 둔다). 요일별 진료시간은 이 화면에서 바꾸지 않는다(병원 확인값, config/hours.php) — 화면에는 표로만 보인다.
- * 일요일 진료 원장(옵션 `sundayDoctor`, action kplant_hours_sunday_doctor): 매주 일요일 같은 원장(대표 2026-11-26 — 기본값 config/hours.php '정헌종 원장').
+ * 일요일 진료 원장(옵션 `sundayDoctor`, action kplant_hours_sunday_doctor): 매주 일요일 같은 원장(대표 2026-11-26 — 기본값 config/hours.php '손지현 원장').
  * 원장이 바뀔 때 이 화면에서 바꾼다(처음 근거: 대표 결정 2026-11-25). 검사 = Store::sundayDoctor()(문자열·UTF-8, 제어문자 정리) + 30자 이내. 빈 값 = 표시 안 함.
  *
  * 저장 요청(admin-post.php, action kplant_hours_add·kplant_hours_delete) 검사 순서:
@@ -159,7 +159,7 @@ final class Admin {
 		echo '<input type="hidden" name="action" value="kplant_hours_sunday_doctor">';
 		wp_nonce_field( self::NONCE );
 		printf(
-			'<table class="form-table" role="presentation"><tbody><tr><th scope="row"><label for="kplant-hours-sunday-doctor">일요일 진료 원장</label></th><td><input type="text" id="kplant-hours-sunday-doctor" name="sunday_doctor" class="regular-text" maxlength="%d" value="%s"><p class="description">매주 일요일에 진료하는 원장을 적습니다. 예: 정헌종 원장 — 홈페이지 진료시간 표에 \'일요일 진료 | 매주 일요일 정헌종 원장 · 매월 마지막주 일요일 휴진\' 줄로 보입니다. 비우면 표시하지 않습니다.</p></td></tr></tbody></table>',
+			'<table class="form-table" role="presentation"><tbody><tr><th scope="row"><label for="kplant-hours-sunday-doctor">일요일 진료 원장</label></th><td><input type="text" id="kplant-hours-sunday-doctor" name="sunday_doctor" class="regular-text" maxlength="%d" value="%s"><p class="description">매주 일요일에 진료하는 원장을 적습니다. 예: 손지현 원장 — 홈페이지 진료시간 표에 \'일요일 진료 | 매주 일요일 손지현 원장 · 매월 마지막주 일요일 휴진\' 줄로 보입니다. 비우면 표시하지 않습니다.</p></td></tr></tbody></table>',
 			(int) self::DOCTOR_MAX,
 			esc_attr( (string) ( $config['sundayDoctor'] ?? '' ) )
 		);

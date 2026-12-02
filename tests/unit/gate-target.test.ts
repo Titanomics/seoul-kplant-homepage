@@ -72,7 +72,7 @@ describe('wp 허용 목록 — 허용 형태라도 WP_URL 조건이 안 맞으�
       `${LOCAL}/wp-json`,
       `${LOCAL}//`,
       'https://127.0.0.1:9412',
-      'http://127.0.0.1:9412',
+      'http://127.0.0.1:9411',
       'http://127.0.0.1',
       `${LOCAL}@prod.example`,
       'http://localhost:9412.prod.example',

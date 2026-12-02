@@ -52,10 +52,10 @@ function kplant_t7f2_faq_block( array $questions ): array {
 	);
 }
 
-test( 'A 정의 문장 — config/clinic.php 그대로: "삼성아이웰소아청소년과는 경기도 용인시 처인구 포곡읍에 있는 소아청소년과입니다."', function () {
+test( 'A 정의 문장 — config/clinic.php 그대로: "서울케이플란트치과는 인천광역시 계양구에 있는 치과입니다."', function () {
 	$info = Graph::clinicInfo();
-	assert_same( '삼성아이웰소아청소년과', $info['name'], '설정 이름' );
-	assert_same( '삼성아이웰소아청소년과는 경기도 용인시 처인구 포곡읍에 있는 소아청소년과입니다.', Graph::clinicSentence() );
+	assert_same( '서울케이플란트치과', $info['name'], '설정 이름' );
+	assert_same( '서울케이플란트치과는 인천광역시 계양구에 있는 치과입니다.', Graph::clinicSentence() );
 } );
 
 test( 'A 정의 문장 — 다른 병원 정보를 주면 문장도 그 값으로(이름 받침 → 은/는, 읍·면·동 없으면 시·군·구까지), 진료과 이름이 없으면 빈 문장', function () {
@@ -71,11 +71,11 @@ test( 'A 정의 문장 — 다른 병원 정보를 주면 문장도 그 값으�
 			),
 		)
 	);
-	assert_same( '가나다의원은 서울특별시 강남구 역삼동에 있는 소아청소년과입니다.', Graph::clinicSentence( $info ) );
+	assert_same( '가나다의원은 서울특별시 강남구 역삼동에 있는 치과입니다.', Graph::clinicSentence( $info ) );
 	$info['address']['street'] = '테헤란로 1, 3층';
-	assert_same( '가나다의원은 서울특별시 강남구에 있는 소아청소년과입니다.', Graph::clinicSentence( $info ), '읍·면·동 없음' );
-	$info['name'] = '아이웰소아과';
-	assert_same( '아이웰소아과는 서울특별시 강남구에 있는 소아청소년과입니다.', Graph::clinicSentence( $info ), '받침 없음 → 는' );
+	assert_same( '가나다의원은 서울특별시 강남구에 있는 치과입니다.', Graph::clinicSentence( $info ), '읍·면·동 없음' );
+	$info['name'] = '케이치과';
+	assert_same( '케이치과는 서울특별시 강남구에 있는 치과입니다.', Graph::clinicSentence( $info ), '받침 없음 → 는' );
 	$info['medicalSpecialty'] = 'Dermatology';
 	assert_same( '', Graph::clinicSentence( $info ), '진료과 이름 모름 → 빈 문장(지어내지 않음)' );
 } );
@@ -83,7 +83,7 @@ test( 'A 정의 문장 — 다른 병원 정보를 주면 문장도 그 값으�
 test( 'A 홈 meta description — 첫머리 = 정의 문장, Rank Math 홈 설명은 그 뒤, 160자를 넘으면 정의 문장만, 홈이 아니면 그대로', function () {
 	$sentence = Graph::clinicSentence();
 	assert_same( $sentence, Graph::homeDescription( '' ), '빈 설명' );
-	assert_same( $sentence . ' 부모의 마음으로 미래의 건강과 꿈을 키웁니다', Graph::homeDescription( '부모의 마음으로 미래의 건강과 꿈을 키웁니다' ), '설정 설명은 뒤에' );
+	assert_same( $sentence . ' 내 가족의 치료를 믿고 맡길 수 있는 치과가 되겠습니다', Graph::homeDescription( '내 가족의 치료를 믿고 맡길 수 있는 치과가 되겠습니다' ), '설정 설명은 뒤에' );
 	assert_same( $sentence . ' 이미 있음', Graph::homeDescription( $sentence . ' 이미 있음' ), '이미 첫머리면 그대로' );
 	$long = str_repeat( '가', 150 );
 	assert_same( $sentence, Graph::homeDescription( $long ), '합쳐 160자 초과 → 정의 문장만' );

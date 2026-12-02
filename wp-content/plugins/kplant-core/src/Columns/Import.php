@@ -303,7 +303,7 @@ final class Import {
 		}
 		$category = get_term_by( 'slug', Roles::COLUMNS, 'category' );
 		if ( ! $category ) {
-			return new WP_Error( 'kplant_columns_category', '원장 칼럼(columns) 카테고리가 없다 — kplant-core 활성화를 확인한다.', array( 'status' => 500 ) );
+			return new WP_Error( 'kplant_columns_category', '치아건강 칼럼(columns) 카테고리가 없다 — kplant-core 활성화를 확인한다.', array( 'status' => 500 ) );
 		}
 		$now  ??= new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) );
 		$kst    = new DateTimeZone( self::TIMEZONE );

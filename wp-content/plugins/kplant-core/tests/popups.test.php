@@ -150,7 +150,7 @@ test(
 		foreach ( array( '최고', '1위', '100%', '완치', '후기', '성장 전문' ) as $word ) {
 			assert_same( true, null !== Popups::bannedHit( "안내 $word" ), $word );
 		}
-		foreach ( array( '12월 진료일정 안내', '소아청소년과 전문의 진료', '아동발달전문지도사 1급', '성탄절 휴진 안내' ) as $text ) {
+		foreach ( array( '12월 진료일정 안내', '통합치의학과 전문의 진료', '아동발달전문지도사 1급', '성탄절 휴진 안내' ) as $text ) {
 			assert_same( null, Popups::bannedHit( $text ), $text );
 		}
 	}

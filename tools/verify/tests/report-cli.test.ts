@@ -2,6 +2,7 @@
  * Task 14 — verify 보고서 파일 이름(KST)·내용과 CLI 종료 코드.
  * `pnpm verify <baseUrl>` → reports/verify-YYYYMMDD-HHMM.{json,md}, 실패 0 이면 종료 0·있으면 1·잘못된 인자는 2(요청 0).
  */
+import { LEAK_SAMPLE, LEAK_TERMS, PLACEHOLDER_TERMS } from '../../ad-rules/leak';
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -27,10 +28,10 @@ describe('보고서', () => {
   });
 
   it('마크다운에 요약·실패 표(검사·주소·내용)', async () => {
-    const r = await runVerify(BASE, { fetchImpl: fakeFetch(buildSite({ pages: { '/growth/': { body: '<p>박희승</p>' } } })) });
+    const r = await runVerify(BASE, { fetchImpl: fakeFetch(buildSite({ pages: { '/implant/': { body: `<p>${LEAK_SAMPLE}</p>` } } })) });
     const md = toMarkdown(r);
     expect(md).toContain('실패 1');
-    expect(md).toMatch(/\| forbidden \| http:\/\/127\.0\.0\.1:9999\/growth\/ \|[^\n]*박희승/);
+    expect(md).toMatch(/\| forbidden \| http:\/\/127\.0\.0\.1:9999\/implant\/ \|[^\n]*/);
   });
 });
 
@@ -54,7 +55,7 @@ describe('CLI', () => {
 
   it('실패가 있으면 1', async () => {
     const cwd = tmp();
-    const t = io(cwd, [], buildSite({ pages: { '/growth/': { body: '<p><a href="/nope/">x</a></p>' } } }));
+    const t = io(cwd, [], buildSite({ pages: { '/implant/': { body: '<p><a href="/nope/">x</a></p>' } } }));
     expect(await main([BASE], t.io)).toBe(1);
     expect(t.out.join('\n')).toContain('실패 1');
   });

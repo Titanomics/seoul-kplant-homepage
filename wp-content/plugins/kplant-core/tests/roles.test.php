@@ -113,10 +113,10 @@ test(
 );
 
 test(
-	'카테고리 notices(공지사항)·columns(원장 칼럼)가 있다',
+	'카테고리 notices(공지사항)·columns(치아건강 칼럼)가 있다',
 	function () {
 		assert_same( '공지사항', get_term_by( 'slug', Roles::NOTICES, 'category' )->name );
-		assert_same( '원장 칼럼', get_term_by( 'slug', Roles::COLUMNS, 'category' )->name );
+		assert_same( '치아건강 칼럼', get_term_by( 'slug', Roles::COLUMNS, 'category' )->name );
 	}
 );
 

@@ -206,7 +206,7 @@ export async function setupSite(opts: {
     log('만듦  /consult/ (초안 — 상담·예약 안내: 바로가기 주소를 넣고 게시, runbook §3-6)');
   }
 
-  // 개인정보처리방침(대표 승인 2026-11-25 — 병원 명의·책임자 고시환 대표원장): 저장소 원문(content/legal/privacy.md)으로 **초안**만 만든다.
+  // 개인정보처리방침(대표 승인 2026-11-25 — 병원 명의·책임자 강인식 대표원장): 저장소 원문(content/legal/privacy.md)으로 **초안**만 만든다.
   // 게시는 runbook §7 게시 전 조건(Codex 재확인·카페24 접속기록 보관기간·02 초안 조건 5개)이 끝난 뒤 사람이 — 게시되면 바닥글 법적 링크가 생긴다.
   const privacy = await findPage(api, PRIVACY_PAGE.slug);
   if (privacy) {

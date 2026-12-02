@@ -19,6 +19,7 @@
  * YAML 부분: `키: 값`(따옴표 없는 값·"JSON 문자열"·'작은따옴표'), `키: []`, `키:` 아래 `  - 값` 또는 `  - 키: 값` + `    키: 값` 목록,
  * photo 한 단계 맵(인라인 또는 들여쓰기), true/false, 줄 첫머리 # 주석. 그 밖(여러 줄 값·중첩 맵 등)은 오류(줄 번호와 함께).
  */
+import { leakHits } from '../../ad-rules/leak';
 import { adHits, checkT2Source, SIDE_EFFECT_HEADING } from '../../ad-rules/rules';
 import { readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve } from 'node:path';
@@ -95,12 +96,6 @@ const THEME_ROOT = fileURLToPath(new URL('../../../wp-content/themes/kplant/', i
 const FORBIDDEN: [label: string, re: RegExp][] = [
   ['<br>', /<br\s*\/?>/i],
   ['000-0000', /000-0000/],
-  ['HS신경외과', /HS신경외과/],
-  ['삼성아이웰', /삼성아이웰|아이웰|고시환|정헌종|소아청소년과|진심스마트/],
-  ['박희승', /박희승/],
-  ['hs-spine', /hs-spine/i],
-  ['hsns', /hsns/i],
-  ['centralbone', /centralbone/i],
   ['Heal without Scalpel', /Heal without Scalpel/i],
   ['[미확인]', /\[미확인\]/],
   ['충돌 번호 C##', /(?<![A-Za-z0-9])C(?:[1-9]|[1-4][0-9]|50)(?![0-9])/],
@@ -442,6 +437,8 @@ export function parseSource(text: string, fileName: string): { src: PageSource; 
     if (problems.length > 0) fail(problems[0]);
   }
 
+  const leaked = leakHits(text);
+  if (leaked.length > 0) fail(`금지 문자열 ${leaked[0]} 이 있다(다른 병원 이름·값 — Global Constraints 검증 0건)`);
   for (const [label, re] of FORBIDDEN) {
     if (re.test(text)) fail(`금지 문자열 ${label} 이 있다(Global Constraints — 검증 0건)`);
   }

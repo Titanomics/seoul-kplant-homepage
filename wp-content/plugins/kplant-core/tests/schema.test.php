@@ -115,22 +115,22 @@ test(
 		assert_same( home_url( '/#clinic' ), $clinic['@id'] );
 		assert_same( Graph::clinicId(), $clinic['@id'] );
 		assert_same( home_url( '/' ), $clinic['url'] );
-		assert_same( '삼성아이웰소아청소년과', $clinic['name'] );
-		assert_same( '031-322-7799', $clinic['telephone'] );
-		assert_same( '031-322-7798', $clinic['faxNumber'] );
-		assert_same( 'Pediatric', $clinic['medicalSpecialty'] );
+		assert_same( '서울케이플란트치과', $clinic['name'] );
+		assert_same( '032-542-2879', $clinic['telephone'] );
+		assert_same( false, isset( $clinic['faxNumber'] ), '팩스 번호는 자료에 없어 내지 않는다' );
+		assert_same( 'Dentistry', $clinic['medicalSpecialty'] );
 		assert_same(
 			array(
 				'@type'           => 'PostalAddress',
-				'streetAddress'   => '포곡읍 포곡로 113, 2층(우상빌딩)',
-				'addressLocality' => '용인시 처인구',
-				'addressRegion'   => '경기도',
+				'streetAddress'   => '계양대로 32, 2~3층',
+				'addressLocality' => '계양구',
+				'addressRegion'   => '인천광역시',
 				'addressCountry'  => 'KR',
 			),
 			$clinic['address']
 		);
 		$info = Graph::clinicInfo();
-		assert_same( '경기도 용인시 처인구 포곡읍 포곡로 113, 2층(우상빌딩)', $info['addressText'], '화면용 주소 한 줄' );
+		assert_same( '인천광역시 계양구 계양대로 32, 2~3층', $info['addressText'], '화면용 주소 한 줄' );
 		assert_same( $clinic['name'], $info['name'] );
 		assert_same( $clinic['telephone'], $info['telephone'] );
 	}
@@ -2623,7 +2623,7 @@ test(
 		$physician = array(
 			'name'             => $director->display_name,
 			'jobTitle'         => '대표원장',
-			'medicalSpecialty' => 'Pediatric',
+			'medicalSpecialty' => 'Dentistry',
 			'alumniOf'         => array( '○○대학교 의과대학' ),
 			'sameAs'           => array( 'https://example.test/doctor' ),
 		);
@@ -2642,7 +2642,7 @@ test(
 						'name'             => $director->display_name,
 						'url'              => get_permalink( $doctor ),
 						'jobTitle'         => '대표원장',
-						'medicalSpecialty' => 'Pediatric',
+						'medicalSpecialty' => 'Dentistry',
 						'alumniOf'         => array( array( '@type' => 'EducationalOrganization', 'name' => '○○대학교 의과대학' ) ),
 						'sameAs'           => array( 'https://example.test/doctor' ),
 						'worksFor'         => array( '@id' => Graph::clinicId() ),

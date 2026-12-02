@@ -6,7 +6,7 @@ import { renderPage } from '../src/render';
 const doctor = readFileSync(new URL('./fixtures/entity-doctor.md', import.meta.url), 'utf8');
 const theme = 'http://127.0.0.1:9413/wp-content/themes/kplant';
 const team = doctor.replace(/## 이력[\s\S]*/, '## 의료진 안내\n\n아이와 온 가족을 진료합니다.\n\n몸과 마음을 함께 살핍니다.\n');
-const withPhoto = (src: string) => doctor.replace('kind: entity', `kind: entity\nphoto:\n  src: ${src}\n  alt: 고시환 대표원장`);
+const withPhoto = (src: string) => doctor.replace('kind: entity', `kind: entity\nphoto:\n  src: ${src}\n  alt: 강인식 대표원장`);
 
 describe('수정 2차 — 의료진 원고', () => {
   it('team: 제목·배지·의료진 안내만 같은 잠금 안에 출력', () => {
@@ -22,8 +22,8 @@ describe('수정 2차 — 의료진 원고', () => {
     expect(() => renderPage(parseSource(`${team}\n## ${section}\n\n문단\n`, '_team.md').src, theme)).toThrow(SourceError);
   });
   it('테마 파일 사진은 목적 사이트 절대 주소와 alt로 렌더', () => {
-    const html = renderPage(parseSource(withPhoto('assets/img/doctor-01-director.webp'), '_doctor.md').src, theme);
-    expect(html).toContain(`<figure class="wp-block-image size-full kplant-t5__photo"><img src="${theme}/assets/img/doctor-01-director.webp" alt="고시환 대표원장"/></figure>`);
+    const html = renderPage(parseSource(withPhoto('assets/img/doctors/kang-insik.webp'), '_doctor.md').src, theme);
+    expect(html).toContain(`<figure class="wp-block-image size-full kplant-t5__photo"><img src="${theme}/assets/img/doctors/kang-insik.webp" alt="강인식 대표원장"/></figure>`);
   });
   it.each(['assets/img/absent-doctor.webp', '../style.css', 'https://example.com/photo.webp'])('없는/테마 밖 사진 거부: %s', (src) => {
     expect(() => parseSource(withPhoto(src), '_doctor.md')).toThrow(/photo.*(파일|경로)/);
@@ -37,14 +37,14 @@ describe('수정 2차 — 의료진 원고', () => {
       expect(() => parseSource(withPhoto('assets/img/__p2-not-image.php'), '_doctor.md')).toThrow(/사진 파일/);
       expect(() => parseSource(withPhoto('assets/img/__p2-not-image.webp'), '_doctor.md')).toThrow(/사진 형식이 아니다/);
       expect(() => parseSource(withPhoto('assets/img/__p2-not-image.png'), '_doctor.md')).toThrow(/사진 형식이 아니다/);
-      expect(parseSource(withPhoto('assets/img/doctor-01-director.webp'), '_doctor.md').src.photo?.src).toBe('assets/img/doctor-01-director.webp');
-      expect(parseSource(withPhoto('assets/img/logo-horizontal.png'), '_doctor.md').src.photo?.src).toBe('assets/img/logo-horizontal.png');
+      expect(parseSource(withPhoto('assets/img/doctors/kang-insik.webp'), '_doctor.md').src.photo?.src).toBe('assets/img/doctors/kang-insik.webp');
+      expect(parseSource(withPhoto('assets/img/brand/og.png'), '_doctor.md').src.photo?.src).toBe('assets/img/brand/og.png');
     } finally {
       for (const n of names) rmSync(new URL(n, dir), { force: true });
     }
   });
   it('짧은 photo 맵도 받는다', () => {
-    const source = doctor.replace('kind: entity', 'kind: entity\nphoto: {src: assets/img/doctor-01-director.webp, alt: 고시환 대표원장}');
+    const source = doctor.replace('kind: entity', 'kind: entity\nphoto: {src: assets/img/doctors/kang-insik.webp, alt: 강인식 대표원장}');
     expect(renderPage(parseSource(source, '_doctor.md').src, theme)).toContain('kplant-t5__photo');
   });
   it('주소 없는 병원 제공 자료는 허용', () => {

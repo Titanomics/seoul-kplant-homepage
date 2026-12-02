@@ -47,13 +47,13 @@ export const SYNTHETIC_HTML = [
 export function buildGolden() {
   const rss: Record<string, ReturnType<typeof parseRss>> = {};
   const logNos: Record<string, string | null> = {};
-  for (const name of ['samsungkplant-rss.xml', 'gfph-rss.xml']) {
+  for (const name of ['seoulkdent-rss.xml']) {
     rss[name] = parseRss(readFileSync(resolve(FIXTURES, name), 'utf8'));
     for (const p of rss[name]) logNos[p.link] = extractLogNo(p.link);
   }
   const titleOf = (logNo: string) => Object.values(rss).flat().find((p) => extractLogNo(p.link) === logNo)?.title ?? '';
   const inputs: { name: string; title: string; html: string }[] = [
-    ...['224369864613', '224163680094'].map((n) => ({ name: `post-${n}.html`, title: titleOf(n), html: readFileSync(resolve(FIXTURES, `post-${n}.html`), 'utf8') })),
+    ...['224436940716', '224436939943'].map((n) => ({ name: `post-${n}.html`, title: titleOf(n), html: readFileSync(resolve(FIXTURES, `post-${n}.html`), 'utf8') })),
     { name: 'synthetic', title: '합성 글 제목', html: SYNTHETIC_HTML },
   ];
   const posts = inputs.map(({ name, title, html }) => {
@@ -68,7 +68,7 @@ export function buildGolden() {
       renderedNoMedia: parsed ? renderBlocks(title, parsed.blocks, new Map()) : null,
     };
   });
-  const extra = ['https://blog.naver.com/samsungkplant/224383290780?fromRss=true', 'https://m.blog.naver.com/PostView.naver?blogId=x&logNo=123', 'https://blog.naver.com/x/abc', 'not a url'];
+  const extra = ['https://blog.naver.com/seoulkdent/224383290780?fromRss=true', 'https://m.blog.naver.com/PostView.naver?blogId=x&logNo=123', 'https://blog.naver.com/x/abc', 'not a url'];
   for (const l of extra) logNos[l] = extractLogNo(l);
   return {
     note: 'pnpm column-sync:golden 이 만든다 — 손으로 고치지 않는다. TS(tools/column-sync)와 PHP(kplant-core Columns\\Source)가 같은 결과인지 대조용.',

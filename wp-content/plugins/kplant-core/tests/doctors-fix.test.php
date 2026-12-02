@@ -34,7 +34,7 @@ test( 'doctor-cards: 게시된 바로 아래 원장만 메뉴 순서·원문 사
 	$ids = array();
 	try {
 		$parent = $ids[] = kplant_doctors_test_page();
-		$content = kplant_t5_doctor_markup( array( 'title' => '본문 제목', 'photo' => array( 'src' => home_url( '/doctor.webp' ), 'alt' => '게시본 사진 & 설명' ), 'career' => array( array( '전문의', '소아청소년과 전문의' ), array( '학력', '대학 의학과 박사' ) ), 'philosophy' => array( '철학' ) ) );
+		$content = kplant_t5_doctor_markup( array( 'title' => '본문 제목', 'photo' => array( 'src' => home_url( '/doctor.webp' ), 'alt' => '게시본 사진 & 설명' ), 'career' => array( array( '전문의', '통합치의학과 전문의' ), array( '학력', '대학 의학과 박사' ) ), 'philosophy' => array( '철학' ) ) );
 		$second = $ids[] = kplant_doctors_test_page( array( 'post_parent' => $parent, 'post_title' => '두 번째 원장', 'menu_order' => 20, 'post_content' => $content ) );
 		$first = $ids[] = kplant_doctors_test_page( array( 'post_parent' => $parent, 'post_title' => '첫 번째 원장', 'menu_order' => 10, 'post_content' => $content ) );
 		foreach ( array( 'draft', 'private' ) as $status ) {
@@ -49,7 +49,7 @@ test( 'doctor-cards: 게시된 바로 아래 원장만 메뉴 순서·원문 사
 		foreach ( array( '숨긴 원장', '병원 페이지', '손자 원장', '본문 제목' ) as $excluded ) {
 			assert_same( false, str_contains( $html, $excluded ), $excluded );
 		}
-		foreach ( array( '소아청소년과 전문의', '대학 의학과 박사', 'alt="게시본 사진 &amp; 설명"', 'src="' . home_url( '/doctor.webp' ) . '"', 'href="' . get_permalink( $first ) . '"', '자세히 보기' ) as $expected ) {
+		foreach ( array( '통합치의학과 전문의', '대학 의학과 박사', 'alt="게시본 사진 &amp; 설명"', 'src="' . home_url( '/doctor.webp' ) . '"', 'href="' . get_permalink( $first ) . '"', '자세히 보기' ) as $expected ) {
 			assert_same( true, str_contains( $html, $expected ), $expected );
 		}
 	} finally { kplant_doctors_test_cleanup( ...array_reverse( $ids ) ); }
@@ -84,12 +84,12 @@ test( 'doctor-cards: 제목에 겹치는 직함 제외·다른 자격 유지', f
 	$ids = array();
 	try {
 		$parent = $ids[] = kplant_doctors_test_page();
-		$ids[] = kplant_doctors_test_page( array( 'post_parent' => $parent, 'post_title' => '고시환 대표원장', 'post_content' => kplant_t5_doctor_markup( array( 'title' => '고시환 대표원장', 'career' => array( array( '직함', '대표원장' ), array( '전문의', '소아청소년과 전문의' ), array( '학력', '순천향대학교 의학과 박사' ) ), 'philosophy' => array() ) ) ) );
+		$ids[] = kplant_doctors_test_page( array( 'post_parent' => $parent, 'post_title' => '강인식 대표원장', 'post_content' => kplant_t5_doctor_markup( array( 'title' => '강인식 대표원장', 'career' => array( array( '직함', '대표원장' ), array( '전문의', '통합치의학과 전문의' ), array( '학력', '연세대학교 치과대학 영상치의학 박사 과정수료' ) ), 'philosophy' => array() ) ) ) );
 		\Kplant\Core\Nav::flush();
 		$html = Kplant_Theme_Blocks::doctorCards( array(), (object) array( 'context' => array( 'postId' => $parent ) ) );
-		assert_same( true, str_contains( $html, '<h2 class="kplant-doctor__name">고시환 대표원장</h2>' ) );
+		assert_same( true, str_contains( $html, '<h2 class="kplant-doctor__name">강인식 대표원장</h2>' ) );
 		assert_same( false, str_contains( $html, '<li>대표원장</li>' ), '제목에 있는 직함은 자격 목록에서 제외' );
-		assert_same( true, str_contains( $html, '<ul class="kplant-doctor__creds"><li>소아청소년과 전문의</li><li>순천향대학교 의학과 박사</li></ul>' ), '다른 자격은 순서대로 유지' );
+		assert_same( true, str_contains( $html, '<ul class="kplant-doctor__creds"><li>통합치의학과 전문의</li><li>연세대학교 치과대학 영상치의학 박사 과정수료</li></ul>' ), '다른 자격은 순서대로 유지' );
 	} finally { kplant_doctors_test_cleanup( ...array_reverse( $ids ) ); }
 } );
 
@@ -110,7 +110,7 @@ test( 'doctor-cards: 사진 없는 원장도 글자·링크 표시, 대상 없�
 } );
 
 test( '병원 제공 자료: 화면은 링크 없는 글자, Graph citation은 빈 url 키 제외', function () {
-	$title = '삼성아이웰소아청소년과 병원 제공 자료(2026-10-22 받음)';
+	$title = '서울케이플란트치과 병원 제공 자료(2026-10-22 받음)';
 	$id = kplant_doctors_test_page( array(), array( 'kplant_data_asof' => '2026-10-22', 'kplant_sources' => array( array( 'title' => $title, 'accessed' => '2026-10-22' ) ) ) );
 	try {
 		$html = Kplant_Theme_Blocks::sources( array(), (object) array( 'context' => array( 'postId' => $id ) ) );
@@ -154,12 +154,12 @@ test( 'doctor-cards: 이력 표의 앞 3줄(요약)만 카드에 — 주요경�
 	$ids = array();
 	try {
 		$parent = $ids[] = kplant_doctors_test_page();
-		$career = array( array( '직함', '대표원장' ), array( '전문의', '소아청소년과 전문의' ), array( '학력', '순천향대학교 의학과 박사' ), array( '주요경력', 'LONG_CAREER_ROW' ), array( '출간 저서', 'LONG_BOOK_ROW' ) );
-		$ids[]  = kplant_doctors_test_page( array( 'post_parent' => $parent, 'post_title' => '고시환 대표원장', 'post_content' => kplant_t5_doctor_markup( array( 'title' => '고시환 대표원장', 'career' => $career, 'philosophy' => array() ) ) ) );
+		$career = array( array( '직함', '대표원장' ), array( '전문의', '통합치의학과 전문의' ), array( '학력', '연세대학교 치과대학 영상치의학 박사 과정수료' ), array( '주요경력', 'LONG_CAREER_ROW' ), array( '출간 저서', 'LONG_BOOK_ROW' ) );
+		$ids[]  = kplant_doctors_test_page( array( 'post_parent' => $parent, 'post_title' => '강인식 대표원장', 'post_content' => kplant_t5_doctor_markup( array( 'title' => '강인식 대표원장', 'career' => $career, 'philosophy' => array() ) ) ) );
 		\Kplant\Core\Nav::flush();
 		$html = Kplant_Theme_Blocks::doctorCards( array(), (object) array( 'context' => array( 'postId' => $parent ) ) );
 		assert_same( 3, Kplant_Theme_Blocks::CARD_CAREER_ROWS );
-		assert_same( true, str_contains( $html, '<ul class="kplant-doctor__creds"><li>소아청소년과 전문의</li><li>순천향대학교 의학과 박사</li></ul>' ), '요약 줄만: ' . $html );
+		assert_same( true, str_contains( $html, '<ul class="kplant-doctor__creds"><li>통합치의학과 전문의</li><li>연세대학교 치과대학 영상치의학 박사 과정수료</li></ul>' ), '요약 줄만: ' . $html );
 		foreach ( array( 'LONG_CAREER_ROW', 'LONG_BOOK_ROW' ) as $hidden ) {
 			assert_same( false, str_contains( $html, $hidden ), $hidden );
 		}

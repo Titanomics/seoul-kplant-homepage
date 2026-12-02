@@ -148,21 +148,21 @@ function kplant_task8_bodies(): array {
 					'head'    => array( '구분', '검사 항목', '검사 방식' ),
 					'rows'    => array( array( '혈액 검사', '혈구 검사 (CBC)', '자체 당일 검사' ) ),
 				),
-				'notes' => array( '진료문의 031-322-7799' ),
+				'notes' => array( '진료문의 032-542-2879' ),
 			)
 		),
 		'T5 병원' => kplant_t5_clinic_markup(
 			array(
-				'title' => '삼성아이웰소아청소년과',
-				'facts' => array( array( '상호', '삼성아이웰소아청소년과' ), array( '전화', '031-322-7799' ) ),
-				'intro' => array( '부모의 마음으로 미래의 건강과 꿈을 키웁니다' ),
+				'title' => '서울케이플란트치과',
+				'facts' => array( array( '상호', '서울케이플란트치과' ), array( '전화', '032-542-2879' ) ),
+				'intro' => array( '내 가족의 치료를 믿고 맡길 수 있는 치과가 되겠습니다' ),
 			)
 		),
 		'T5 원장' => kplant_t5_doctor_markup(
 			array(
-				'title'      => '고시환 대표원장',
-				'career'     => array( array( '전문의', '소아청소년과 전문의' ), array( '학력', '순천향대학교 의학과 박사' ) ),
-				'philosophy' => array( '부모의 마음으로 미래의 건강과 꿈을 키웁니다' ),
+				'title'      => '강인식 대표원장',
+				'career'     => array( array( '전문의', '통합치의학과 전문의' ), array( '학력', '연세대학교 치과대학 영상치의학 박사 과정수료' ) ),
+				'philosophy' => array( '내 가족의 치료를 믿고 맡길 수 있는 치과가 되겠습니다' ),
 			)
 		),
 	);
@@ -331,7 +331,7 @@ test(
 		try {
 			$urls = array( 'https://seoulkplant.kr/sub/sub01_02.html', 'https://example.org/task8-profile' );
 			$doc  = $made[] = kplant_t6_page(
-				array( 'post_content' => kplant_t5_doctor_markup( array( 'title' => '시험 원장', 'career' => array( array( '전문의', '소아청소년과 전문의' ) ), 'philosophy' => array() ) ) ),
+				array( 'post_content' => kplant_t5_doctor_markup( array( 'title' => '시험 원장', 'career' => array( array( '전문의', '통합치의학과 전문의' ) ), 'philosophy' => array() ) ) ),
 				array( 'kplant_physician' => array( 'name' => 'Task8 시험 원장 ' . wp_generate_password( 4, false ), 'sameAs' => $urls ) )
 			);
 			$out = kplant_task8_block( $doc, 'kplant/profile-links' );

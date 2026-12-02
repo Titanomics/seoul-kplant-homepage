@@ -6,7 +6,7 @@
  *   from_query 빈칸 = 쿼리 없을 때만 · `*` = 쿼리 무시(없어도·아무 쿼리) · 그 밖 = 정확 일치(키·값 같음, 순서 무관, 더 붙으면 아님).
  *   같은 경로에 여러 행이면 정확 일치 > 빈칸(쿼리 없음) > `*`, 같은 종류는 위 행이 먼저. 경로 비교는 대소문자·끝 / 무관.
  * match() = 표의 대상에 공개 목적지 규칙(계획 Global Constraints — Nav::publicUrl: 대상이 공개면 그 주소, 아니면 그 1차 허브(공개일 때), 아니면 홈)을
- *   씌운 홈 기준 경로('/growth/'). 게시판 대상(/notices/·/columns/)은 게시 글이 있을 때만 열림(Routes::boardOpen) — 닫히면 소속 허브 → 홈.
+ *   씌운 홈 기준 경로('/implant/'). 게시판 대상(/notices/·/columns/)은 게시 글이 있을 때만 열림(Routes::boardOpen) — 닫히면 소속 허브 → 홈.
  * redirect()(template_redirect 2 — Routes 옛 /category/ 301(0)·빈 게시판 404(1) 다음, redirect_canonical(10) 보다 먼저):
  *   **요청이 404 일 때만** 본다 → 실제 있는 페이지·글·목록(새 주소)은 건드리지 않는다. 옛 쿼리는 새 주소에 붙이지 않는다.
  */
@@ -92,7 +92,7 @@ final class Redirects {
 	}
 
 	/**
-	 * 옛 주소 → 보낼 새 경로(홈 기준, '/growth/' 꼴). 표에 없으면 null. 대상에는 공개 목적지 규칙을 씌운다(대상 → 1차 허브 → 홈).
+	 * 옛 주소 → 보낼 새 경로(홈 기준, '/implant/' 꼴). 표에 없으면 null. 대상에는 공개 목적지 규칙을 씌운다(대상 → 1차 허브 → 홈).
 	 *
 	 * @param string               $path  요청 경로(홈 기준, '/sub/sub04_00.html').
 	 * @param array<string, mixed> $query 요청 쿼리.

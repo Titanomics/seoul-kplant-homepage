@@ -1,764 +1,669 @@
 {
-  "note": "pnpm column-sync:golden 이 만든다 — 손으로 고치지 않는다. TS(tools/column-sync)와 PHP(iwell-core Columns\\Source)가 같은 결과인지 대조용.",
+  "note": "pnpm column-sync:golden 이 만든다 — 손으로 고치지 않는다. TS(tools/column-sync)와 PHP(kplant-core Columns\\Source)가 같은 결과인지 대조용.",
   "syntheticHtml": "<html><body><div class=\"se-viewer\"><div class=\"se-main-container\" id=\"x\"><div class=\"se-component se-documentTitle\"><div class=\"se-module\"><p class=\"se-text-paragraph\"><span>제목 되풀이</span></p></div></div><div class=\"se-component se-text\"><div class=\"se-module\"><p class=\"se-text-paragraph\"><span>합성 글 제목</span></p></div></div><div class=\"se-component se-sectionTitle\"><div><p><span>1. 첫 줄</span></p></div></div><div class=\"se-component se-sectionTitle\"><div><p><span>둘째 줄</span></p></div></div><div class=\"se-component se-text\"><div><p><span>A&amp;B &lt;태그&gt; &#x41;&#66; &quot;따옴표&quot; &apos;홑&apos; &nbsp;공백　전각 줄​바꿈﻿</span></p><p><span>   둘째   줄  </span><br>셋째 줄</p><p></p><p>&#8203;</p><p>새 문단 &unknown; &#0; &#x110000;</p></div></div><div class=\"se-component se-quotation se-l-quotation_line\"><div><p>선 모양 인용은 문단</p></div></div><div class=\"se-component se-quotation se-l-default\"><div><p>진짜 인용 1</p><p>진짜 인용 2</p></div></div><div class=\"se-component se-oglink\"><div><p>링크 카드는 빼기</p><img src=\"https://postfiles.pstatic.net/og/card.jpg?type=w1\"></div></div><div class=\"se-component se-image\"><div class=\"se-module\"><img src=\"https://mblogthumb-phinf.pstatic.net/A/B.JPG?type=w80_blur\" data-lazy-src=\"https://mblogthumb-phinf.pstatic.net/A/B.JPG?type=w80_blur\" alt=\"흐린 &amp; 사진\"><button type=\"button\"><span class=\"se-blind\">사진 확대</span></button><span class=\"se-blind\">숨은 안내</span><div class=\"se-caption\"><p>사진 설명</p></div></div></div><div class=\"se-component se-image\"><video class=\"_gifmp4\" data-gif-url=\"https://mblogthumb-phinf.pstatic.net/G/anim.gif?type=w800\" src=\"x.mp4\"></video><video src=\"https://mblogthumb-phinf.pstatic.net/V/movie.mp4\"></video></div><div class=\"se-component se-image\"><img src=\"https://mblogthumb-phinf.pstatic.net/D/dup.jpg?x=a+b&amp;type=w80_blur&amp;&amp;type=w966\" alt=\"type 두 번·빈 조각\"></div><div class=\"se-component se-imageStrip\"><img data-lazy-src=\"\" src=\"https://blogfiles.pstatic.net/S/strip.png?type=w2\" alt='홑따옴표 alt'><img src=\"http://postfiles.pstatic.net/plain-http.jpg\"><img src=\"https://evil.example/x.jpg\"><img src=\"/relative.jpg\"></div><div class=\"se-component se-placesMap\"><div><p>지도는 빼기</p></div></div><div class=\"se-component se-text\"><script>var x = \"<p>스크립트</p>\";</script><style>p{}</style><div><p>마지막 <b>굵게</b> 문단</p></div></div></div></div></body></html>",
   "rss": {
-    "samsungiwell-rss.xml": [
+    "seoulkdent-rss.xml": [
       {
-        "title": "기흥역소아과, 밤마다 긁는 아이 아토피는 생활 관리가 먼저입니다",
-        "link": "https://blog.naver.com/samsungiwell/224491545642",
-        "pubDate": "2026-11-25T11:10:00.000Z",
-        "category": "필독사항"
+        "title": "계양어린이치과 아이가 자기 전 간식을 먹고 양치를 건너뛰는 날이 많았다면 소아 충치가 생기기 쉬운 자리부터 살펴보세요",
+        "link": "https://blog.naver.com/seoulkdent/224436940716",
+        "pubDate": "2026-10-16T00:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "김량장동소아과, 병원만 가면 우는 아이를 진료하는 방법",
-        "link": "https://blog.naver.com/samsungiwell/224491544830",
-        "pubDate": "2026-11-25T09:10:00.000Z",
-        "category": "필독사항"
+        "title": "제라동치과 스케일링을 받고 나면 개운한데 몇 달 지나면 다시 누런 자국이 생긴다면 스케일링 주기를 정하는 방법",
+        "link": "https://blog.naver.com/seoulkdent/224436939943",
+        "pubDate": "2026-10-14T00:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "용인처인구소아과, 아침마다 배 아프다는 아이 꾀병일까요?",
-        "link": "https://blog.naver.com/samsungiwell/224491544423",
-        "pubDate": "2026-11-25T08:10:00.000Z",
-        "category": "필독사항"
+        "title": "작전역치과 견적서의 크라운 재료 이름이 낯설다면 금, 지르코니아, 레진 차이부터 비교해보세요",
+        "link": "https://blog.naver.com/seoulkdent/224436938924",
+        "pubDate": "2026-10-12T00:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "고림동소아과, 늦게 자는 아이 수면 습관 어떻게 잡아야 할까요?",
-        "link": "https://blog.naver.com/samsungiwell/224491543913",
-        "pubDate": "2026-11-25T06:10:00.000Z",
-        "category": "필독사항"
+        "title": "계양구치과 여러 번 시도한 홈케어에도 앞니 색이 그대로라 실망했다면 치아미백 방법을 다시 고를 때 볼 점",
+        "link": "https://blog.naver.com/seoulkdent/224431165126",
+        "pubDate": "2026-10-08T00:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "역북동소아과, 밥 안 먹는 아이 무엇부터 살펴봐야 할까요?",
-        "link": "https://blog.naver.com/samsungiwell/224491545187",
-        "pubDate": "2026-11-25T06:04:22.000Z",
-        "category": "필독사항"
+        "title": "계양치과 사랑니 발치 후 통증이 사흘째 다시 커진다면 의심해볼 수 있는 상태",
+        "link": "https://blog.naver.com/seoulkdent/224431163881",
+        "pubDate": "2026-10-07T00:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "용인성조숙증, 가슴 몽우리 하나에 마음이 철렁하셨다면",
-        "link": "https://blog.naver.com/samsungiwell/224481899586",
-        "pubDate": "2026-11-18T08:30:00.000Z",
-        "category": "필독사항"
+        "title": "작전치과 임플란트 뼈이식이 필요하다는 상담을 받고 자가골과 인공뼈 중 무엇을 골라야 할지 막막하다면",
+        "link": "https://blog.naver.com/seoulkdent/224431162855",
+        "pubDate": "2026-10-06T00:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "경기광주성장검사, 피 뽑는 거 무서워하는 아이, 걱정 덜어드립니다",
-        "link": "https://blog.naver.com/samsungiwell/224481899061",
-        "pubDate": "2026-11-18T06:30:00.000Z",
-        "category": "필독사항"
+        "title": "작전역치과 단 음식을 먹을 때만 유독 시큰거리는 어금니, 지금 충치 진행단계가 궁금하다면",
+        "link": "https://blog.naver.com/seoulkdent/224419132009",
+        "pubDate": "2026-09-25T00:00:00.000Z",
+        "category": "케이플란트 story"
       },
       {
-        "title": "안성성장검사, 남자아이는 늦게 큰다? 다 그렇진 않습니다",
-        "link": "https://blog.naver.com/samsungiwell/224481898465",
-        "pubDate": "2026-11-18T04:23:13.000Z",
-        "category": "필독사항"
+        "title": "작전동치과 스케일링을 받을 때마다 유독 피가 많이 난다면 잇몸 상태부터 짚어봐야 하는 이유",
+        "link": "https://blog.naver.com/seoulkdent/224419131486",
+        "pubDate": "2026-09-24T00:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "용인성장검사, 키보다 먼저 봐야 할 것은 '속도'입니다",
-        "link": "https://blog.naver.com/samsungiwell/224466849110",
-        "pubDate": "2026-11-06T00:40:37.000Z",
-        "category": "성장클리닉"
+        "title": "계산동치과 몇 년 전 씌운 크라운 색이 유독 변한 것 같다면 지금부터라도 챙겨야 할 크라운 관리법",
+        "link": "https://blog.naver.com/seoulkdent/224419130931",
+        "pubDate": "2026-09-23T00:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "여주성장검사, 키 성장 영양제만 먹이면 될까요?",
-        "link": "https://blog.naver.com/samsungiwell/224466295050",
-        "pubDate": "2026-11-05T11:00:00.000Z",
-        "category": "성장 발달 클리닉"
+        "title": "계양구치과 어금니와 앞니 임플란트 비용이 왜 이렇게 차이가 나는지 궁금하다면 부위별 기준을 확인해보세요",
+        "link": "https://blog.naver.com/seoulkdent/224419129994",
+        "pubDate": "2026-09-22T00:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "여주성조숙증, 혹시 내 탓일까 자책하는 부모님께 드리는 글",
-        "link": "https://blog.naver.com/samsungiwell/224466294766",
-        "pubDate": "2026-11-05T09:51:39.000Z",
-        "category": "필독사항"
+        "title": "계산동치과 사랑니가 앞쪽 어금니를 미는 방향으로 자라고 있다면 미루지 말아야 하는 이유",
+        "link": "https://blog.naver.com/seoulkdent/224419265364",
+        "pubDate": "2026-09-21T15:22:14.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "오산성장검사, 서울까지 안 가도 되는 이유 -30년차 소아내분비 의사",
-        "link": "https://blog.naver.com/samsungiwell/224465734710",
-        "pubDate": "2026-11-05T03:30:00.000Z",
-        "category": "필독사항"
+        "title": "계산역치과 신경치료 끝낸 지 한 달도 안 됐는데 다시 욱신거리기 시작했다면",
+        "link": "https://blog.naver.com/seoulkdent/224399123548",
+        "pubDate": "2026-09-21T00:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "용인소아내분비내과, 검사 결과 설명 못 듣고 나오셨나요?",
-        "link": "https://blog.naver.com/samsungiwell/224465734294",
-        "pubDate": "2026-11-05T02:21:31.000Z",
-        "category": "필독사항"
+        "title": "작전역치과 치석이 많이 낀 부위를 긁을 때마다 통증이 심하다면 미리 알아둘 관리법",
+        "link": "https://blog.naver.com/seoulkdent/224399122880",
+        "pubDate": "2026-09-18T00:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "여주성장검사, '나중에 크겠지' 3년 기다리다 생기는 일",
-        "link": "https://blog.naver.com/samsungiwell/224455756165",
-        "pubDate": "2026-10-27T14:30:00.000Z",
-        "category": "성장클리닉"
+        "title": "계양구치과 밥을 먹던 중 갑자기 크라운이 헐거워지더니 빠져버렸다면 임시로라도 해야 할 조치",
+        "link": "https://blog.naver.com/seoulkdent/224399122164",
+        "pubDate": "2026-09-17T00:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "여주성조숙증, 아들도 예외가 아닙니다",
-        "link": "https://blog.naver.com/samsungiwell/224455755633",
-        "pubDate": "2026-10-27T13:30:00.000Z",
-        "category": "성조숙증 클리닉"
+        "title": "효성동치과 앞니에 심은 임플란트가 최근 미세하게 흔들리는 느낌이 든다면",
+        "link": "https://blog.naver.com/seoulkdent/224399121462",
+        "pubDate": "2026-09-16T00:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "용인성조숙증, 수치만 보고 주사 결정하면 안 되는 이유",
-        "link": "https://blog.naver.com/samsungiwell/224455755293",
-        "pubDate": "2026-10-27T12:30:00.000Z",
-        "category": "필독사항"
+        "title": "작전동치과 몇 해 전 때운 자리 주변이 요즘 유독 민감하게 느껴진다면 다시 살펴봐야 할 신호",
+        "link": "https://blog.naver.com/seoulkdent/224399120621",
+        "pubDate": "2026-09-15T00:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "오산성조숙증, 가슴 몽우리가 보이면 딱 1가지부터 확인하세요",
-        "link": "https://blog.naver.com/samsungiwell/224455755025",
-        "pubDate": "2026-10-27T11:30:00.000Z",
-        "category": "성조숙증 클리닉"
+        "title": "작전임플란트치과 임플란트 정기검진 오래 사용하기 위한 검사 주기",
+        "link": "https://blog.naver.com/seoulkdent/224382494217",
+        "pubDate": "2026-08-24T06:30:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "처인구성장검사, 반에서 앞줄에 서는 아이가 마음에 걸리는 부모님께",
-        "link": "https://blog.naver.com/samsungiwell/224455754695",
-        "pubDate": "2026-10-27T10:22:42.000Z",
-        "category": "필독사항"
+        "title": "작전소아치과에서 알려주는 소아교정 하면 좋은 시기",
+        "link": "https://blog.naver.com/seoulkdent/224377907355",
+        "pubDate": "2026-08-24T01:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "성조숙증, 남자아이는 '갑자기 큰다'가 신호일 수 있습니다",
-        "link": "https://blog.naver.com/samsungiwell/224455383445",
-        "pubDate": "2026-10-27T05:12:13.000Z",
-        "category": "성조숙증 클리닉"
+        "title": "계양구치과 턱관절 치료 원인에 따른 치료 계획이 중요한 이유",
+        "link": "https://blog.naver.com/seoulkdent/224382492221",
+        "pubDate": "2026-08-21T06:30:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "용인성장검사, 부모 키가 작으면 아이도 작다? 꼭 그렇진 않습니다",
-        "link": "https://blog.naver.com/samsungiwell/224454458103",
-        "pubDate": "2026-10-26T09:43:30.000Z",
-        "category": "성장클리닉"
+        "title": "계양산업단지치과 신경치료 받기 전 알아두면 좋은 진행 과정",
+        "link": "https://blog.naver.com/seoulkdent/224377904845",
+        "pubDate": "2026-08-21T01:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "용인 감기, 항생제부터 찾으면 손해 봅니다",
-        "link": "https://blog.naver.com/samsungiwell/224443833901",
-        "pubDate": "2026-10-16T09:10:00.000Z",
-        "category": "필독사항"
+        "title": "계산동치과 치아미백 음식 색상 유지에 도움이 되는 식습관",
+        "link": "https://blog.naver.com/seoulkdent/224382489749",
+        "pubDate": "2026-08-20T06:30:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "처인구 감기 항생제, 필요한 경우는 따로 있습니다",
-        "link": "https://blog.naver.com/samsungiwell/224443832445",
-        "pubDate": "2026-10-16T08:10:00.000Z",
-        "category": "필독사항"
+        "title": "서운동치과 임플란트 골이식을 하는 이유는 무엇이며 그에 따른 대상 총정리",
+        "link": "https://blog.naver.com/seoulkdent/224377906072",
+        "pubDate": "2026-08-20T01:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "둔전 소아과 찾기 힘드셨죠? 이제 그만 찾으셔도 됩니다",
-        "link": "https://blog.naver.com/samsungiwell/224443831838",
-        "pubDate": "2026-10-16T07:01:57.000Z",
-        "category": "필독사항"
+        "title": "효성동치과 불소도포 충치 예방에 도움이 되는 이유와 적용 시기",
+        "link": "https://blog.naver.com/seoulkdent/224382487429",
+        "pubDate": "2026-08-19T06:30:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "용인 소아과 예방접종, 일정 놓치면 번거로워집니다",
-        "link": "https://blog.naver.com/samsungiwell/224433054139",
-        "pubDate": "2026-10-06T08:00:00.000Z",
-        "category": "필독사항"
+        "title": "작전동크라운치과 스케일링 주기는 잇몸 상태에 따라 달라져요",
+        "link": "https://blog.naver.com/seoulkdent/224377902999",
+        "pubDate": "2026-08-19T01:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "용인 성장검사, 미루다 시기를 놓칩니다",
-        "link": "https://blog.naver.com/samsungiwell/224433053268",
-        "pubDate": "2026-10-06T07:00:00.000Z",
-        "category": "성장클리닉"
+        "title": "작전역치과 틀니 적응기간 편안하게 사용하는 과정과 관리 방법",
+        "link": "https://blog.naver.com/seoulkdent/224382483448",
+        "pubDate": "2026-08-18T13:30:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "처인구 성장검사, 사춘기가 시작되면 달라집니다",
-        "link": "https://blog.naver.com/samsungiwell/224433052034",
-        "pubDate": "2026-10-06T06:40:57.000Z",
-        "category": "성장 발달 클리닉"
+        "title": "작전동치과 임플란트 유지관리 오래 사용하기 위한 핵심 관리 방법",
+        "link": "https://blog.naver.com/seoulkdent/224382480978",
+        "pubDate": "2026-08-18T09:50:13.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "용인 코로나와 독감 구분? 이 글로 정리해 드립니다",
-        "link": "https://blog.naver.com/samsungiwell/224425012837",
-        "pubDate": "2026-09-28T12:00:00.000Z",
-        "category": "필독사항"
+        "title": "효성역치과 크라운 재료마다 다른 특징을 비교해보세요",
+        "link": "https://blog.naver.com/seoulkdent/224377901927",
+        "pubDate": "2026-08-18T01:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "처인구 독감 예방접종, 지금 맞아도 될까요?",
-        "link": "https://blog.naver.com/samsungiwell/224425011971",
-        "pubDate": "2026-09-28T11:00:00.000Z",
-        "category": "필독사항"
+        "title": "계산역치과 다양한 임플란트 종류 중 나에게 맞는 선택 기준",
+        "link": "https://blog.naver.com/seoulkdent/224377900975",
+        "pubDate": "2026-08-14T01:00:00.000Z",
+        "category": "치아건강컬럼"
       },
       {
-        "title": "용인 구내염, 단순 입병이 아닐 수 있습니다",
-        "link": "https://blog.naver.com/samsungiwell/224425010266",
-        "pubDate": "2026-09-28T10:00:00.000Z",
-        "category": "필독사항"
+        "title": "인천 계양구 작전동 치과 \"서울케이플란트치과\" 4월 6일 GRAND OPEN! 임플란트·교정 이벤트 및 진료 안내",
+        "link": "https://blog.naver.com/seoulkdent/224239330362",
+        "pubDate": "2026-04-03T02:42:18.000Z",
+        "category": "진료공지"
       },
       {
-        "title": "용인 독감, 밤새 아이 옆을 지킨부모님께 드리는 글",
-        "link": "https://blog.naver.com/samsungiwell/224425009773",
-        "pubDate": "2026-09-28T08:35:08.000Z",
-        "category": "필독사항"
+        "title": "[서울케이플란트치과] 두 번째 진료 이야기 \"기초부터 바르게, 미소는 아름답게\"",
+        "link": "https://blog.naver.com/seoulkdent/224236903145",
+        "pubDate": "2026-04-01T04:15:38.000Z",
+        "category": "개원소식"
       },
       {
-        "title": "처인구 독감 예방접종, 지금 맞아도 될까요?",
-        "link": "https://blog.naver.com/samsungiwell/224418975293",
-        "pubDate": "2026-09-21T11:40:00.000Z",
-        "category": "필독사항"
+        "title": "[서울케이플란트치과] 임플란트부터 미백까지, 한 번에 끝내는 진료 가이드",
+        "link": "https://blog.naver.com/seoulkdent/224233975466",
+        "pubDate": "2026-03-30T00:08:44.000Z",
+        "category": "개원소식"
       },
       {
-        "title": "용인 감기, 항생제부터 찾으면 손해 봅니다",
-        "link": "https://blog.naver.com/samsungiwell/224418970982",
-        "pubDate": "2026-09-21T10:30:00.000Z",
-        "category": "필독사항"
+        "title": "작전동 '서울케이플란트치과'! 마지막 준비를 마치고 여러분을 찾아갑니다",
+        "link": "https://blog.naver.com/seoulkdent/224228753978",
+        "pubDate": "2026-03-25T01:07:26.000Z",
+        "category": "개원소식"
       },
       {
-        "title": "용인 구내염, 단순 입병이 아닐 수 있습니다",
-        "link": "https://blog.naver.com/samsungiwell/224418969419",
-        "pubDate": "2026-09-21T09:23:51.000Z",
-        "category": "필독사항"
-      },
-      {
-        "title": "기흥구 소아과, 잘 맞는 곳 고르는 기준 2가지",
-        "link": "https://blog.naver.com/samsungiwell/224404533387",
-        "pubDate": "2026-09-08T06:10:00.000Z",
-        "category": "필독사항"
-      },
-      {
-        "title": "둔전역 소아과, 30년 진료 의사가 부모님께 꼭 묻는 3가지",
-        "link": "https://blog.naver.com/samsungiwell/224404530571",
-        "pubDate": "2026-09-08T05:00:00.000Z",
-        "category": "필독사항"
-      },
-      {
-        "title": "기흥구 RSV주사. 딱 2가지만 확인하고 결정하세요",
-        "link": "https://blog.naver.com/samsungiwell/224404528049",
-        "pubDate": "2026-09-08T03:50:00.000Z",
-        "category": "필독사항"
-      },
-      {
-        "title": "용인 RSV 예방주사, 접종 기준 2가지로 정리해 드립니다",
-        "link": "https://blog.naver.com/samsungiwell/224404524540",
-        "pubDate": "2026-09-08T02:40:00.000Z",
-        "category": "필독사항"
-      },
-      {
-        "title": "둔전역 RSV 예방주사, 비용보다 '시기'가 중요합니다",
-        "link": "https://blog.naver.com/samsungiwell/224404514415",
-        "pubDate": "2026-09-08T01:21:21.000Z",
-        "category": "필독사항"
-      },
-      {
-        "title": "용인성장검사? 사춘기 시작 전과 후는 다릅니다",
-        "link": "https://blog.naver.com/samsungiwell/224383290780",
-        "pubDate": "2026-08-19T09:10:00.000Z",
-        "category": "성장 발달 클리닉"
-      },
-      {
-        "title": "오산성장검사, 부모님이 준비해야 할 3가지",
-        "link": "https://blog.naver.com/samsungiwell/224383289798",
-        "pubDate": "2026-08-19T08:10:00.000Z",
-        "category": "성장 발달 클리닉"
-      },
-      {
-        "title": "여주성조숙증, 주사부터 맞히자는 곳이라면 다시 보세요",
-        "link": "https://blog.naver.com/samsungiwell/224383288811",
-        "pubDate": "2026-08-19T07:10:00.000Z",
-        "category": "성장 발달 클리닉"
-      },
-      {
-        "title": "여주성장검사? 키 크는 데 늦은 때는 분명 있습니다",
-        "link": "https://blog.naver.com/samsungiwell/224383287887",
-        "pubDate": "2026-08-19T06:10:00.000Z",
-        "category": "성장클리닉"
-      },
-      {
-        "title": "용인소아내분비내과 언제 가야 하는지 2가지로 알려드립니다",
-        "link": "https://blog.naver.com/samsungiwell/224383287044",
-        "pubDate": "2026-08-19T05:06:33.000Z",
-        "category": "성장 발달 클리닉"
-      },
-      {
-        "title": "처인구성장검사, 딱 2가지 시기만 기억하세요",
-        "link": "https://blog.naver.com/samsungiwell/224369999779",
-        "pubDate": "2026-08-06T06:20:00.000Z",
-        "category": "성장 발달 클리닉"
-      },
-      {
-        "title": "오산성조숙증, 사춘기 시작 전이 마지막 기회일 수 있습니다",
-        "link": "https://blog.naver.com/samsungiwell/224369998656",
-        "pubDate": "2026-08-06T05:14:26.000Z",
-        "category": "성조숙증 클리닉"
-      },
-      {
-        "title": "용인소아과추천, 영유아검진 미루다 놓치는 것들",
-        "link": "https://blog.naver.com/samsungiwell/224359640951",
-        "pubDate": "2026-07-28T02:00:00.000Z",
-        "category": "필독사항"
-      },
-      {
-        "title": "용인성장검사, 가슴 멍울 만져진다면 미루지 마세요",
-        "link": "https://blog.naver.com/samsungiwell/224359639816",
-        "pubDate": "2026-07-28T01:00:00.000Z",
-        "category": "성장클리닉"
-      },
-      {
-        "title": "용인마운자로, 평생 다이어트에 지친 분들께 드리는 글",
-        "link": "https://blog.naver.com/samsungiwell/224359639017",
-        "pubDate": "2026-07-28T00:00:00.000Z",
-        "category": "성인진료"
-      },
-      {
-        "title": "역북동소아과? 찾을 때 지인 말만 믿으면 안 되는 이유",
-        "link": "https://blog.naver.com/samsungiwell/224359638157",
-        "pubDate": "2026-07-27T23:00:00.000Z",
-        "category": "필독사항"
-      },
-      {
-        "title": "용인성장판검사, 키 크는 주사 알아보기 전에 먼저 하세요",
-        "link": "https://blog.naver.com/samsungiwell/224359637413",
-        "pubDate": "2026-07-27T22:00:00.000Z",
-        "category": "성장클리닉"
-      }
-    ],
-    "gfph-rss.xml": [
-      {
-        "title": "이제 다시 시작하고 싶다",
-        "link": "https://blog.naver.com/gfph/224410527296",
-        "pubDate": "2026-09-13T13:58:28.000Z",
-        "category": "짐을 풀지 못한 사람"
-      },
-      {
-        "title": "완장과 권력 — 인간의 본능과 자기 기만",
-        "link": "https://blog.naver.com/gfph/224376079883",
-        "pubDate": "2026-08-12T02:37:35.000Z",
-        "category": "푸우's 에세이 ~~~ 길"
-      },
-      {
-        "title": "학교도 이사를 가는구나",
-        "link": "https://blog.naver.com/gfph/224374793796",
-        "pubDate": "2026-08-11T00:00:55.000Z",
-        "category": "짐을 풀지 못한 사람"
-      },
-      {
-        "title": "\"퇴근한 의사 대신 다른 의사가 진료\"… 소아과 원장이 제안한 '의원 타임셰어링'",
-        "link": "https://blog.naver.com/gfph/224369864613",
-        "pubDate": "2026-08-06T03:07:07.000Z",
-        "category": "의사로서의작은주장"
-      },
-      {
-        "title": "왜 의대를 보내려 하시나요",
-        "link": "https://blog.naver.com/gfph/224368933138",
-        "pubDate": "2026-08-05T06:11:32.000Z",
-        "category": "짐을 풀지 못한 사람"
-      },
-      {
-        "title": "성조숙증, 치료중에도 보이는 초경",
-        "link": "https://blog.naver.com/gfph/224368927550",
-        "pubDate": "2026-08-05T06:06:43.000Z",
-        "category": "About 성조숙증"
-      },
-      {
-        "title": "성장호르몬 언제 접종하는게 좋을까?",
-        "link": "https://blog.naver.com/gfph/224368926613",
-        "pubDate": "2026-08-05T06:05:57.000Z",
-        "category": "성장클리닉 10cm 더 키우기"
-      },
-      {
-        "title": "파커에서 몽블랑까지",
-        "link": "https://blog.naver.com/gfph/224364032964",
-        "pubDate": "2026-07-31T08:05:06.000Z",
-        "category": "짐을 풀지 못한 사람"
-      },
-      {
-        "title": "키가 작다? 크다의 의미는?",
-        "link": "https://blog.naver.com/gfph/224364030288",
-        "pubDate": "2026-07-31T08:02:40.000Z",
-        "category": "성장클리닉 10cm 더 키우기"
-      },
-      {
-        "title": "성조숙증과 음식의 관계",
-        "link": "https://blog.naver.com/gfph/224364029215",
-        "pubDate": "2026-07-31T08:01:43.000Z",
-        "category": "About 성조숙증"
-      },
-      {
-        "title": "조부세대, 부모님세대, 지금 아이들의 세대 사춘기 연령대의 변화가 있는걸까?",
-        "link": "https://blog.naver.com/gfph/224364028236",
-        "pubDate": "2026-07-31T08:00:49.000Z",
-        "category": "About 성조숙증"
-      },
-      {
-        "title": "과거 부모님 세대에는 성조숙증이 없었을까?",
-        "link": "https://blog.naver.com/gfph/224364026837",
-        "pubDate": "2026-07-31T07:59:36.000Z",
-        "category": "About 성조숙증"
-      },
-      {
-        "title": "중앙선에서 날아온 공",
-        "link": "https://blog.naver.com/gfph/224355344756",
-        "pubDate": "2026-07-23T03:48:00.000Z",
-        "category": "짐을 풀지 못한 사람"
-      },
-      {
-        "title": "마운자로와 위고비 그 효능만큼 많은 이야기들과 오해",
-        "link": "https://blog.naver.com/gfph/224355294826",
-        "pubDate": "2026-07-23T02:54:57.000Z",
-        "category": "닥터고's 영양, 건강, 운동"
-      },
-      {
-        "title": "마운자로 위고비는 요요가 없을까?",
-        "link": "https://blog.naver.com/gfph/224355293308",
-        "pubDate": "2026-07-23T02:53:28.000Z",
-        "category": "닥터고's 영양, 건강, 운동"
-      },
-      {
-        "title": "성조숙증 치료를 하면 불임의 위험이?",
-        "link": "https://blog.naver.com/gfph/224354367183",
-        "pubDate": "2026-07-22T05:56:25.000Z",
-        "category": "About 성조숙증"
-      },
-      {
-        "title": "소설속의 의사를 꿈꾸다",
-        "link": "https://blog.naver.com/gfph/224354365655",
-        "pubDate": "2026-07-22T05:55:06.000Z",
-        "category": "짐을 풀지 못한 사람"
-      },
-      {
-        "title": "수족구 격리는 언제까지?",
-        "link": "https://blog.naver.com/gfph/224354363212",
-        "pubDate": "2026-07-22T05:53:07.000Z",
-        "category": "About 우리 아이 건강"
-      },
-      {
-        "title": "수족구 치료에서 가장 중요한 것은?",
-        "link": "https://blog.naver.com/gfph/224354362041",
-        "pubDate": "2026-07-22T05:52:19.000Z",
-        "category": "About 우리 아이 건강"
-      },
-      {
-        "title": "동대문운동장, 그리고 나이듦에 대하여",
-        "link": "https://blog.naver.com/gfph/224351927731",
-        "pubDate": "2026-07-20T03:53:40.000Z",
-        "category": "짐을 풀지 못한 사람"
-      },
-      {
-        "title": "성조숙증 치료 중단후 생리는 언제부터?",
-        "link": "https://blog.naver.com/gfph/224348222000",
-        "pubDate": "2026-07-16T01:16:22.000Z",
-        "category": "About 성조숙증"
-      },
-      {
-        "title": "아이들에게 성조숙증 진단후 이해시키기",
-        "link": "https://blog.naver.com/gfph/224348214263",
-        "pubDate": "2026-07-16T01:08:58.000Z",
-        "category": "About 성조숙증"
-      },
-      {
-        "title": "라디오, 그리고 엽서 크기의 그림",
-        "link": "https://blog.naver.com/gfph/224348207061",
-        "pubDate": "2026-07-16T01:01:45.000Z",
-        "category": "짐을 풀지 못한 사람"
-      },
-      {
-        "title": "키가 작으면 성조숙증이 아닐까?",
-        "link": "https://blog.naver.com/gfph/224347227226",
-        "pubDate": "2026-07-15T02:34:50.000Z",
-        "category": "About 성조숙증"
-      },
-      {
-        "title": "우유마시면 키가 클까?",
-        "link": "https://blog.naver.com/gfph/224347224290",
-        "pubDate": "2026-07-15T02:32:09.000Z",
-        "category": "성장클리닉 10cm 더 키우기"
-      },
-      {
-        "title": "여름감기는 고열로 인한 탈수를 주의해야합니다.",
-        "link": "https://blog.naver.com/gfph/224347222037",
-        "pubDate": "2026-07-15T02:30:09.000Z",
-        "category": "About 아이들의 홈케어"
-      },
-      {
-        "title": "주전자 뚜껑의 먼지",
-        "link": "https://blog.naver.com/gfph/224347192044",
-        "pubDate": "2026-07-15T02:04:10.000Z",
-        "category": "짐을 풀지 못한 사람"
-      },
-      {
-        "title": "수돗가의 주먹, 영릉의 연필",
-        "link": "https://blog.naver.com/gfph/224346047380",
-        "pubDate": "2026-07-14T01:56:11.000Z",
-        "category": "짐을 풀지 못한 사람"
-      },
-      {
-        "title": "라면 한 그릇과 축구공 하나",
-        "link": "https://blog.naver.com/gfph/224345236245",
-        "pubDate": "2026-07-13T07:00:31.000Z",
-        "category": "짐을 풀지 못한 사람"
-      },
-      {
-        "title": "나의 살아온 이야기",
-        "link": "https://blog.naver.com/gfph/224344030261",
-        "pubDate": "2026-07-12T03:01:11.000Z",
-        "category": "짐을 풀지 못한 사람"
-      },
-      {
-        "title": "하나와 둘",
-        "link": "https://blog.naver.com/gfph/224163680094",
-        "pubDate": "2026-01-29T00:19:10.000Z",
-        "category": "열어 놓은 일기장"
-      },
-      {
-        "title": "실비보험여부가 진료, 치료의 기준이 되가는 슬픈 현실 ㅠㅠ",
-        "link": "https://blog.naver.com/gfph/224143875118",
-        "pubDate": "2026-01-12T08:49:44.000Z",
-        "category": "의사로서의작은주장"
-      },
-      {
-        "title": "성조숙증 진단후 부모님들의 당혹감에 대한...",
-        "link": "https://blog.naver.com/gfph/224143869249",
-        "pubDate": "2026-01-12T08:45:15.000Z",
-        "category": "About 성조숙증"
-      },
-      {
-        "title": "'그래야 해서'가 아닌 '그래야 하는 줄'",
-        "link": "https://blog.naver.com/gfph/224041765869",
-        "pubDate": "2025-10-15T01:22:40.000Z",
-        "category": "열어 놓은 일기장"
-      },
-      {
-        "title": "선물",
-        "link": "https://blog.naver.com/gfph/224021244288",
-        "pubDate": "2025-09-25T03:56:56.000Z",
-        "category": "열어 놓은 일기장"
-      },
-      {
-        "title": "유유상종이 삶의 답인 듯",
-        "link": "https://blog.naver.com/gfph/224011426428",
-        "pubDate": "2025-09-17T03:45:21.000Z",
-        "category": "열어 놓은 일기장"
-      },
-      {
-        "title": "관계",
-        "link": "https://blog.naver.com/gfph/224008333292",
-        "pubDate": "2025-09-15T00:22:35.000Z",
-        "category": "열어 놓은 일기장"
-      },
-      {
-        "title": "삶과 죽음에 대한 선택권은 누구에게 있는걸까?",
-        "link": "https://blog.naver.com/gfph/224004272472",
-        "pubDate": "2025-09-11T09:34:31.000Z",
-        "category": "푸우's 에세이 ~~~ 길"
-      },
-      {
-        "title": "때로는 다름도 틀림이 될 수 있다",
-        "link": "https://blog.naver.com/gfph/224003978252",
-        "pubDate": "2025-09-11T05:51:58.000Z",
-        "category": "푸우's 에세이 ~~~ 길"
-      },
-      {
-        "title": "shell shock에 빠졌나보다",
-        "link": "https://blog.naver.com/gfph/224003658818",
-        "pubDate": "2025-09-11T01:45:43.000Z",
-        "category": "열어 놓은 일기장"
-      },
-      {
-        "title": "맞다 나 기러기였었지",
-        "link": "https://blog.naver.com/gfph/224002948433",
-        "pubDate": "2025-09-10T09:44:09.000Z",
-        "category": "열어 놓은 일기장"
-      },
-      {
-        "title": "!!! $$$",
-        "link": "https://blog.naver.com/gfph/223855048897",
-        "pubDate": "2025-05-04T04:05:12.000Z",
-        "category": "푸우's 에세이 ~~~ 길"
-      },
-      {
-        "title": "!!!",
-        "link": "https://blog.naver.com/gfph/223854970528",
-        "pubDate": "2025-05-04T01:55:32.000Z",
-        "category": "열어 놓은 일기장"
-      },
-      {
-        "title": "노답",
-        "link": "https://blog.naver.com/gfph/223854300560",
-        "pubDate": "2025-05-03T05:44:38.000Z",
-        "category": "열어 놓은 일기장"
-      },
-      {
-        "title": "기억",
-        "link": "https://blog.naver.com/gfph/223837810140",
-        "pubDate": "2025-04-17T09:25:36.000Z",
-        "category": "열어 놓은 일기장"
-      },
-      {
-        "title": "샤덴프로이데",
-        "link": "https://blog.naver.com/gfph/223831391286",
-        "pubDate": "2025-04-13T01:10:22.000Z",
-        "category": "푸우's 에세이 ~~~ 길"
-      },
-      {
-        "title": "숙제를 안한자가 안해도 되는 편안함을 느끼는걸까?",
-        "link": "https://blog.naver.com/gfph/223831376119",
-        "pubDate": "2025-04-13T00:43:05.000Z",
-        "category": "의사로서의작은주장"
-      },
-      {
-        "title": "원본과 AI의 차이는?",
-        "link": "https://blog.naver.com/gfph/223828639187",
-        "pubDate": "2025-04-10T06:46:57.000Z",
-        "category": "열어 놓은 일기장"
-      },
-      {
-        "title": "싫은 사람을 대할 때는!!!",
-        "link": "https://blog.naver.com/gfph/223827625180",
-        "pubDate": "2025-04-09T08:50:05.000Z",
-        "category": "열어 놓은 일기장"
-      },
-      {
-        "title": "체력, 힘들다 ㅠㅠ",
-        "link": "https://blog.naver.com/gfph/223826211972",
-        "pubDate": "2025-04-08T05:55:25.000Z",
-        "category": "열어 놓은 일기장"
+        "title": "작전역 4번 출구, 믿음을 주는 '서울케이플란트치과'가 곧 찾아옵니다.",
+        "link": "https://blog.naver.com/seoulkdent/224223125880",
+        "pubDate": "2026-03-20T00:14:12.000Z",
+        "category": "개원소식"
       }
     ]
   },
   "logNos": {
-    "https://blog.naver.com/samsungiwell/224491545642": "224491545642",
-    "https://blog.naver.com/samsungiwell/224491544830": "224491544830",
-    "https://blog.naver.com/samsungiwell/224491544423": "224491544423",
-    "https://blog.naver.com/samsungiwell/224491543913": "224491543913",
-    "https://blog.naver.com/samsungiwell/224491545187": "224491545187",
-    "https://blog.naver.com/samsungiwell/224481899586": "224481899586",
-    "https://blog.naver.com/samsungiwell/224481899061": "224481899061",
-    "https://blog.naver.com/samsungiwell/224481898465": "224481898465",
-    "https://blog.naver.com/samsungiwell/224466849110": "224466849110",
-    "https://blog.naver.com/samsungiwell/224466295050": "224466295050",
-    "https://blog.naver.com/samsungiwell/224466294766": "224466294766",
-    "https://blog.naver.com/samsungiwell/224465734710": "224465734710",
-    "https://blog.naver.com/samsungiwell/224465734294": "224465734294",
-    "https://blog.naver.com/samsungiwell/224455756165": "224455756165",
-    "https://blog.naver.com/samsungiwell/224455755633": "224455755633",
-    "https://blog.naver.com/samsungiwell/224455755293": "224455755293",
-    "https://blog.naver.com/samsungiwell/224455755025": "224455755025",
-    "https://blog.naver.com/samsungiwell/224455754695": "224455754695",
-    "https://blog.naver.com/samsungiwell/224455383445": "224455383445",
-    "https://blog.naver.com/samsungiwell/224454458103": "224454458103",
-    "https://blog.naver.com/samsungiwell/224443833901": "224443833901",
-    "https://blog.naver.com/samsungiwell/224443832445": "224443832445",
-    "https://blog.naver.com/samsungiwell/224443831838": "224443831838",
-    "https://blog.naver.com/samsungiwell/224433054139": "224433054139",
-    "https://blog.naver.com/samsungiwell/224433053268": "224433053268",
-    "https://blog.naver.com/samsungiwell/224433052034": "224433052034",
-    "https://blog.naver.com/samsungiwell/224425012837": "224425012837",
-    "https://blog.naver.com/samsungiwell/224425011971": "224425011971",
-    "https://blog.naver.com/samsungiwell/224425010266": "224425010266",
-    "https://blog.naver.com/samsungiwell/224425009773": "224425009773",
-    "https://blog.naver.com/samsungiwell/224418975293": "224418975293",
-    "https://blog.naver.com/samsungiwell/224418970982": "224418970982",
-    "https://blog.naver.com/samsungiwell/224418969419": "224418969419",
-    "https://blog.naver.com/samsungiwell/224404533387": "224404533387",
-    "https://blog.naver.com/samsungiwell/224404530571": "224404530571",
-    "https://blog.naver.com/samsungiwell/224404528049": "224404528049",
-    "https://blog.naver.com/samsungiwell/224404524540": "224404524540",
-    "https://blog.naver.com/samsungiwell/224404514415": "224404514415",
-    "https://blog.naver.com/samsungiwell/224383290780": "224383290780",
-    "https://blog.naver.com/samsungiwell/224383289798": "224383289798",
-    "https://blog.naver.com/samsungiwell/224383288811": "224383288811",
-    "https://blog.naver.com/samsungiwell/224383287887": "224383287887",
-    "https://blog.naver.com/samsungiwell/224383287044": "224383287044",
-    "https://blog.naver.com/samsungiwell/224369999779": "224369999779",
-    "https://blog.naver.com/samsungiwell/224369998656": "224369998656",
-    "https://blog.naver.com/samsungiwell/224359640951": "224359640951",
-    "https://blog.naver.com/samsungiwell/224359639816": "224359639816",
-    "https://blog.naver.com/samsungiwell/224359639017": "224359639017",
-    "https://blog.naver.com/samsungiwell/224359638157": "224359638157",
-    "https://blog.naver.com/samsungiwell/224359637413": "224359637413",
-    "https://blog.naver.com/gfph/224410527296": "224410527296",
-    "https://blog.naver.com/gfph/224376079883": "224376079883",
-    "https://blog.naver.com/gfph/224374793796": "224374793796",
-    "https://blog.naver.com/gfph/224369864613": "224369864613",
-    "https://blog.naver.com/gfph/224368933138": "224368933138",
-    "https://blog.naver.com/gfph/224368927550": "224368927550",
-    "https://blog.naver.com/gfph/224368926613": "224368926613",
-    "https://blog.naver.com/gfph/224364032964": "224364032964",
-    "https://blog.naver.com/gfph/224364030288": "224364030288",
-    "https://blog.naver.com/gfph/224364029215": "224364029215",
-    "https://blog.naver.com/gfph/224364028236": "224364028236",
-    "https://blog.naver.com/gfph/224364026837": "224364026837",
-    "https://blog.naver.com/gfph/224355344756": "224355344756",
-    "https://blog.naver.com/gfph/224355294826": "224355294826",
-    "https://blog.naver.com/gfph/224355293308": "224355293308",
-    "https://blog.naver.com/gfph/224354367183": "224354367183",
-    "https://blog.naver.com/gfph/224354365655": "224354365655",
-    "https://blog.naver.com/gfph/224354363212": "224354363212",
-    "https://blog.naver.com/gfph/224354362041": "224354362041",
-    "https://blog.naver.com/gfph/224351927731": "224351927731",
-    "https://blog.naver.com/gfph/224348222000": "224348222000",
-    "https://blog.naver.com/gfph/224348214263": "224348214263",
-    "https://blog.naver.com/gfph/224348207061": "224348207061",
-    "https://blog.naver.com/gfph/224347227226": "224347227226",
-    "https://blog.naver.com/gfph/224347224290": "224347224290",
-    "https://blog.naver.com/gfph/224347222037": "224347222037",
-    "https://blog.naver.com/gfph/224347192044": "224347192044",
-    "https://blog.naver.com/gfph/224346047380": "224346047380",
-    "https://blog.naver.com/gfph/224345236245": "224345236245",
-    "https://blog.naver.com/gfph/224344030261": "224344030261",
-    "https://blog.naver.com/gfph/224163680094": "224163680094",
-    "https://blog.naver.com/gfph/224143875118": "224143875118",
-    "https://blog.naver.com/gfph/224143869249": "224143869249",
-    "https://blog.naver.com/gfph/224041765869": "224041765869",
-    "https://blog.naver.com/gfph/224021244288": "224021244288",
-    "https://blog.naver.com/gfph/224011426428": "224011426428",
-    "https://blog.naver.com/gfph/224008333292": "224008333292",
-    "https://blog.naver.com/gfph/224004272472": "224004272472",
-    "https://blog.naver.com/gfph/224003978252": "224003978252",
-    "https://blog.naver.com/gfph/224003658818": "224003658818",
-    "https://blog.naver.com/gfph/224002948433": "224002948433",
-    "https://blog.naver.com/gfph/223855048897": "223855048897",
-    "https://blog.naver.com/gfph/223854970528": "223854970528",
-    "https://blog.naver.com/gfph/223854300560": "223854300560",
-    "https://blog.naver.com/gfph/223837810140": "223837810140",
-    "https://blog.naver.com/gfph/223831391286": "223831391286",
-    "https://blog.naver.com/gfph/223831376119": "223831376119",
-    "https://blog.naver.com/gfph/223828639187": "223828639187",
-    "https://blog.naver.com/gfph/223827625180": "223827625180",
-    "https://blog.naver.com/gfph/223826211972": "223826211972",
-    "https://blog.naver.com/samsungiwell/224383290780?fromRss=true": "224383290780",
+    "https://blog.naver.com/seoulkdent/224436940716": "224436940716",
+    "https://blog.naver.com/seoulkdent/224436939943": "224436939943",
+    "https://blog.naver.com/seoulkdent/224436938924": "224436938924",
+    "https://blog.naver.com/seoulkdent/224431165126": "224431165126",
+    "https://blog.naver.com/seoulkdent/224431163881": "224431163881",
+    "https://blog.naver.com/seoulkdent/224431162855": "224431162855",
+    "https://blog.naver.com/seoulkdent/224419132009": "224419132009",
+    "https://blog.naver.com/seoulkdent/224419131486": "224419131486",
+    "https://blog.naver.com/seoulkdent/224419130931": "224419130931",
+    "https://blog.naver.com/seoulkdent/224419129994": "224419129994",
+    "https://blog.naver.com/seoulkdent/224419265364": "224419265364",
+    "https://blog.naver.com/seoulkdent/224399123548": "224399123548",
+    "https://blog.naver.com/seoulkdent/224399122880": "224399122880",
+    "https://blog.naver.com/seoulkdent/224399122164": "224399122164",
+    "https://blog.naver.com/seoulkdent/224399121462": "224399121462",
+    "https://blog.naver.com/seoulkdent/224399120621": "224399120621",
+    "https://blog.naver.com/seoulkdent/224382494217": "224382494217",
+    "https://blog.naver.com/seoulkdent/224377907355": "224377907355",
+    "https://blog.naver.com/seoulkdent/224382492221": "224382492221",
+    "https://blog.naver.com/seoulkdent/224377904845": "224377904845",
+    "https://blog.naver.com/seoulkdent/224382489749": "224382489749",
+    "https://blog.naver.com/seoulkdent/224377906072": "224377906072",
+    "https://blog.naver.com/seoulkdent/224382487429": "224382487429",
+    "https://blog.naver.com/seoulkdent/224377902999": "224377902999",
+    "https://blog.naver.com/seoulkdent/224382483448": "224382483448",
+    "https://blog.naver.com/seoulkdent/224382480978": "224382480978",
+    "https://blog.naver.com/seoulkdent/224377901927": "224377901927",
+    "https://blog.naver.com/seoulkdent/224377900975": "224377900975",
+    "https://blog.naver.com/seoulkdent/224239330362": "224239330362",
+    "https://blog.naver.com/seoulkdent/224236903145": "224236903145",
+    "https://blog.naver.com/seoulkdent/224233975466": "224233975466",
+    "https://blog.naver.com/seoulkdent/224228753978": "224228753978",
+    "https://blog.naver.com/seoulkdent/224223125880": "224223125880",
+    "https://blog.naver.com/seoulkdent/224383290780?fromRss=true": "224383290780",
     "https://m.blog.naver.com/PostView.naver?blogId=x&logNo=123": "123",
     "https://blog.naver.com/x/abc": null,
     "not a url": null
   },
   "posts": [
     {
-      "name": "post-224369864613.html",
-      "title": "\"퇴근한 의사 대신 다른 의사가 진료\"… 소아과 원장이 제안한 '의원 타임셰어링'",
-      "parsed": {
-        "blocks": [
-          {
-            "type": "p",
-            "text": "\"퇴근한 의사 대신 다른 의사가 진료\"… 소아과 원장이 제안한 '의원 타임셰어링'"
-          },
-          {
-            "type": "p",
-            "text": "(뉴스메이커=이영수 기자) 강남 대치동에서 오랫동안 소아청소년과를 운영한 뒤 현재 용인에서 삼성아이웰소아청소년과를 운영 중인 고시환 소아청소년과 전문의가 평소에 의료체계의 모순점이나 환자, 국민들에게 혜택이 돌아가는 방법에 관해 고민하던 차에 진료실의 유휴 시간을 활용해 다른 의사가 별도 의원을 운영하는 '의원 시간분할 개설(타임셰어링)' 제도를 제안했다.\n고 원장은 최근 발표한 에세이 '가운을 벗지 못하는 자, 아직 입지 못한 자의 제안'에서 의료 현장의 현실과 제도 개선 방향을 담담하게 풀어냈다.\n그는 60대 개원의가 은퇴하지 못하는 현실과 젊은 의사들이 높은 개원 비용 때문에 병원을 열지 못하는 현실을 동시에 지적했다.\n고 원장은 \"나는 가운을 벗지 못해 갇혀 있고, 젊은 의사들은 가운을 아직 입지 못해 멈춰 있다\"며 \"서로 다른 위치에 있지만 결국 같은 구조적 문제에 막혀 있다\"고 진단했다.\n그가 제시한 해법은 병원의 빈 시간을 활용하는 '시간분할 개설'이다.\n현재 대부분 의원은 오전 9시부터 오후 6시까지 운영한 뒤 야간과 주말에는 진료실이 비어 있다. 고 원장은 이 시간대에 다른 의사가 자신의 명의와 책임 아래 별도의 의원을 개설해 진료할 수 있도록 하면 의료자원의 활용도를 높이고 의료 접근성을 개선할 수 있다고 주장했다.\n그는 \"수억 원을 들여 마련한 의료시설이 하루 절반 이상 사용되지 않고 있다\"며 \"야간이나 주말에 젊은 의사가 같은 공간에서 진료를 시작할 수 있다면 초기 개원 비용을 크게 줄이면서도 국민은 더 긴 시간 의료서비스를 받을 수 있다\"고 설명했다.\n또 이 제도가 신규 병원 건립이나 대규모 재정 투입 없이 의료 공급을 확대하는 방안이 될 수 있다고 강조했다.\n고 원장은 현행 의료법이 동일 장소에서 두 개 이상의 의료기관 개설을 명시적으로 금지하고 있는 것은 아니라고도 지적했다.\n그는 \"현재 제한은 법률이 아니라 행정해석과 관행에서 비롯된 것\"이라며 \"보건복지부의 유권해석 변경이나 시행규칙 개정만으로도 제도 개선이 가능할 수 있다\"고 주장했다.\n이어 \"1인 1개소 원칙을 훼손하지 않으면서 의료자원의 낭비를 줄일 수 있는 방안\"이라며 \"내가 불을 끄고 나간 진료실에서 다른 의사의 야간 진료가 시작될 수 있다면 환자와 젊은 의사, 기존 개원의 모두에게 도움이 되는 해법이 될 것\"이라고 제안했다.\n고 원장은 에세이 말미에서 \"후배 의사들이 포기한 것은 꿈이 아니라 제도가 만든 벽 앞에서 잠시 멈춘 것\"이라며 \"의료현장의 갈등을 줄이고 국민에게 더 나은 의료서비스를 제공할 수 있는 현실적인 대안을 함께 고민해야 할 때\"라고 강조했다."
-          }
-        ],
-        "text": "\"퇴근한 의사 대신 다른 의사가 진료\"… 소아과 원장이 제안한 '의원 타임셰어링'\n\n(뉴스메이커=이영수 기자) 강남 대치동에서 오랫동안 소아청소년과를 운영한 뒤 현재 용인에서 삼성아이웰소아청소년과를 운영 중인 고시환 소아청소년과 전문의가 평소에 의료체계의 모순점이나 환자, 국민들에게 혜택이 돌아가는 방법에 관해 고민하던 차에 진료실의 유휴 시간을 활용해 다른 의사가 별도 의원을 운영하는 '의원 시간분할 개설(타임셰어링)' 제도를 제안했다.\n\n고 원장은 최근 발표한 에세이 '가운을 벗지 못하는 자, 아직 입지 못한 자의 제안'에서 의료 현장의 현실과 제도 개선 방향을 담담하게 풀어냈다.\n\n그는 60대 개원의가 은퇴하지 못하는 현실과 젊은 의사들이 높은 개원 비용 때문에 병원을 열지 못하는 현실을 동시에 지적했다.\n\n고 원장은 \"나는 가운을 벗지 못해 갇혀 있고, 젊은 의사들은 가운을 아직 입지 못해 멈춰 있다\"며 \"서로 다른 위치에 있지만 결국 같은 구조적 문제에 막혀 있다\"고 진단했다.\n\n그가 제시한 해법은 병원의 빈 시간을 활용하는 '시간분할 개설'이다.\n\n현재 대부분 의원은 오전 9시부터 오후 6시까지 운영한 뒤 야간과 주말에는 진료실이 비어 있다. 고 원장은 이 시간대에 다른 의사가 자신의 명의와 책임 아래 별도의 의원을 개설해 진료할 수 있도록 하면 의료자원의 활용도를 높이고 의료 접근성을 개선할 수 있다고 주장했다.\n\n그는 \"수억 원을 들여 마련한 의료시설이 하루 절반 이상 사용되지 않고 있다\"며 \"야간이나 주말에 젊은 의사가 같은 공간에서 진료를 시작할 수 있다면 초기 개원 비용을 크게 줄이면서도 국민은 더 긴 시간 의료서비스를 받을 수 있다\"고 설명했다.\n\n또 이 제도가 신규 병원 건립이나 대규모 재정 투입 없이 의료 공급을 확대하는 방안이 될 수 있다고 강조했다.\n\n고 원장은 현행 의료법이 동일 장소에서 두 개 이상의 의료기관 개설을 명시적으로 금지하고 있는 것은 아니라고도 지적했다.\n\n그는 \"현재 제한은 법률이 아니라 행정해석과 관행에서 비롯된 것\"이라며 \"보건복지부의 유권해석 변경이나 시행규칙 개정만으로도 제도 개선이 가능할 수 있다\"고 주장했다.\n\n이어 \"1인 1개소 원칙을 훼손하지 않으면서 의료자원의 낭비를 줄일 수 있는 방안\"이라며 \"내가 불을 끄고 나간 진료실에서 다른 의사의 야간 진료가 시작될 수 있다면 환자와 젊은 의사, 기존 개원의 모두에게 도움이 되는 해법이 될 것\"이라고 제안했다.\n\n고 원장은 에세이 말미에서 \"후배 의사들이 포기한 것은 꿈이 아니라 제도가 만든 벽 앞에서 잠시 멈춘 것\"이라며 \"의료현장의 갈등을 줄이고 국민에게 더 나은 의료서비스를 제공할 수 있는 현실적인 대안을 함께 고민해야 할 때\"라고 강조했다."
-      },
-      "media": {},
-      "rendered": "<!-- wp:paragraph -->\n<p>(뉴스메이커=이영수 기자) 강남 대치동에서 오랫동안 소아청소년과를 운영한 뒤 현재 용인에서 삼성아이웰소아청소년과를 운영 중인 고시환 소아청소년과 전문의가 평소에 의료체계의 모순점이나 환자, 국민들에게 혜택이 돌아가는 방법에 관해 고민하던 차에 진료실의 유휴 시간을 활용해 다른 의사가 별도 의원을 운영하는 &#039;의원 시간분할 개설(타임셰어링)&#039; 제도를 제안했다.<br>고 원장은 최근 발표한 에세이 &#039;가운을 벗지 못하는 자, 아직 입지 못한 자의 제안&#039;에서 의료 현장의 현실과 제도 개선 방향을 담담하게 풀어냈다.<br>그는 60대 개원의가 은퇴하지 못하는 현실과 젊은 의사들이 높은 개원 비용 때문에 병원을 열지 못하는 현실을 동시에 지적했다.<br>고 원장은 &quot;나는 가운을 벗지 못해 갇혀 있고, 젊은 의사들은 가운을 아직 입지 못해 멈춰 있다&quot;며 &quot;서로 다른 위치에 있지만 결국 같은 구조적 문제에 막혀 있다&quot;고 진단했다.<br>그가 제시한 해법은 병원의 빈 시간을 활용하는 &#039;시간분할 개설&#039;이다.<br>현재 대부분 의원은 오전 9시부터 오후 6시까지 운영한 뒤 야간과 주말에는 진료실이 비어 있다. 고 원장은 이 시간대에 다른 의사가 자신의 명의와 책임 아래 별도의 의원을 개설해 진료할 수 있도록 하면 의료자원의 활용도를 높이고 의료 접근성을 개선할 수 있다고 주장했다.<br>그는 &quot;수억 원을 들여 마련한 의료시설이 하루 절반 이상 사용되지 않고 있다&quot;며 &quot;야간이나 주말에 젊은 의사가 같은 공간에서 진료를 시작할 수 있다면 초기 개원 비용을 크게 줄이면서도 국민은 더 긴 시간 의료서비스를 받을 수 있다&quot;고 설명했다.<br>또 이 제도가 신규 병원 건립이나 대규모 재정 투입 없이 의료 공급을 확대하는 방안이 될 수 있다고 강조했다.<br>고 원장은 현행 의료법이 동일 장소에서 두 개 이상의 의료기관 개설을 명시적으로 금지하고 있는 것은 아니라고도 지적했다.<br>그는 &quot;현재 제한은 법률이 아니라 행정해석과 관행에서 비롯된 것&quot;이라며 &quot;보건복지부의 유권해석 변경이나 시행규칙 개정만으로도 제도 개선이 가능할 수 있다&quot;고 주장했다.<br>이어 &quot;1인 1개소 원칙을 훼손하지 않으면서 의료자원의 낭비를 줄일 수 있는 방안&quot;이라며 &quot;내가 불을 끄고 나간 진료실에서 다른 의사의 야간 진료가 시작될 수 있다면 환자와 젊은 의사, 기존 개원의 모두에게 도움이 되는 해법이 될 것&quot;이라고 제안했다.<br>고 원장은 에세이 말미에서 &quot;후배 의사들이 포기한 것은 꿈이 아니라 제도가 만든 벽 앞에서 잠시 멈춘 것&quot;이라며 &quot;의료현장의 갈등을 줄이고 국민에게 더 나은 의료서비스를 제공할 수 있는 현실적인 대안을 함께 고민해야 할 때&quot;라고 강조했다.</p>\n<!-- /wp:paragraph -->",
-      "renderedNoMedia": "<!-- wp:paragraph -->\n<p>(뉴스메이커=이영수 기자) 강남 대치동에서 오랫동안 소아청소년과를 운영한 뒤 현재 용인에서 삼성아이웰소아청소년과를 운영 중인 고시환 소아청소년과 전문의가 평소에 의료체계의 모순점이나 환자, 국민들에게 혜택이 돌아가는 방법에 관해 고민하던 차에 진료실의 유휴 시간을 활용해 다른 의사가 별도 의원을 운영하는 &#039;의원 시간분할 개설(타임셰어링)&#039; 제도를 제안했다.<br>고 원장은 최근 발표한 에세이 &#039;가운을 벗지 못하는 자, 아직 입지 못한 자의 제안&#039;에서 의료 현장의 현실과 제도 개선 방향을 담담하게 풀어냈다.<br>그는 60대 개원의가 은퇴하지 못하는 현실과 젊은 의사들이 높은 개원 비용 때문에 병원을 열지 못하는 현실을 동시에 지적했다.<br>고 원장은 &quot;나는 가운을 벗지 못해 갇혀 있고, 젊은 의사들은 가운을 아직 입지 못해 멈춰 있다&quot;며 &quot;서로 다른 위치에 있지만 결국 같은 구조적 문제에 막혀 있다&quot;고 진단했다.<br>그가 제시한 해법은 병원의 빈 시간을 활용하는 &#039;시간분할 개설&#039;이다.<br>현재 대부분 의원은 오전 9시부터 오후 6시까지 운영한 뒤 야간과 주말에는 진료실이 비어 있다. 고 원장은 이 시간대에 다른 의사가 자신의 명의와 책임 아래 별도의 의원을 개설해 진료할 수 있도록 하면 의료자원의 활용도를 높이고 의료 접근성을 개선할 수 있다고 주장했다.<br>그는 &quot;수억 원을 들여 마련한 의료시설이 하루 절반 이상 사용되지 않고 있다&quot;며 &quot;야간이나 주말에 젊은 의사가 같은 공간에서 진료를 시작할 수 있다면 초기 개원 비용을 크게 줄이면서도 국민은 더 긴 시간 의료서비스를 받을 수 있다&quot;고 설명했다.<br>또 이 제도가 신규 병원 건립이나 대규모 재정 투입 없이 의료 공급을 확대하는 방안이 될 수 있다고 강조했다.<br>고 원장은 현행 의료법이 동일 장소에서 두 개 이상의 의료기관 개설을 명시적으로 금지하고 있는 것은 아니라고도 지적했다.<br>그는 &quot;현재 제한은 법률이 아니라 행정해석과 관행에서 비롯된 것&quot;이라며 &quot;보건복지부의 유권해석 변경이나 시행규칙 개정만으로도 제도 개선이 가능할 수 있다&quot;고 주장했다.<br>이어 &quot;1인 1개소 원칙을 훼손하지 않으면서 의료자원의 낭비를 줄일 수 있는 방안&quot;이라며 &quot;내가 불을 끄고 나간 진료실에서 다른 의사의 야간 진료가 시작될 수 있다면 환자와 젊은 의사, 기존 개원의 모두에게 도움이 되는 해법이 될 것&quot;이라고 제안했다.<br>고 원장은 에세이 말미에서 &quot;후배 의사들이 포기한 것은 꿈이 아니라 제도가 만든 벽 앞에서 잠시 멈춘 것&quot;이라며 &quot;의료현장의 갈등을 줄이고 국민에게 더 나은 의료서비스를 제공할 수 있는 현실적인 대안을 함께 고민해야 할 때&quot;라고 강조했다.</p>\n<!-- /wp:paragraph -->"
-    },
-    {
-      "name": "post-224163680094.html",
-      "title": "하나와 둘",
+      "name": "post-224436940716.html",
+      "title": "계양어린이치과 아이가 자기 전 간식을 먹고 양치를 건너뛰는 날이 많았다면 소아 충치가 생기기 쉬운 자리부터 살펴보세요",
       "parsed": {
         "blocks": [
           {
             "type": "img",
-            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMjlfNzMg/MDAxNzY5NjQ1OTE0Njk3.HpJK0-FSK02POIe6ze4sMDSYSTX2cj12alUpMdyFYcog.t3Cn1oJosV0BoBCkf23PXsh1DvTUr666Apyp1PKmaHsg.JPEG/L1000430.JPG?type=w800",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTBfMTcy/MDAxNzkxNTk2MjY4MTg1.y-5fATD703R_4TWViWsgNBTXxaNI6B1sVRHlHLvDltUg.sVrIoGWGiCaj1kkpM2BpPNUZ83xksKe409NE9lLyFsog.PNG/001.png?type=w800",
             "alt": ""
           },
           {
             "type": "p",
-            "text": "翩翩黃鳥 / 펄펄 나는 저 꾀꼬리\n雌雄相依 / 암수 서로 정답구나\n念我之獨 / 외롭구나 이내 몸은\n誰其與歸 / 뉘와 함께 돌아갈꼬"
+            "text": "아이 치아에서\n충치가 생기기 쉬운 자리가 따로 있나요?\n같은 습관이어도\n아이마다 충치가 생기는 속도가 다른가요?\n충치가 이미 시작됐는지, 아직 괜찮은지\n어떻게 구분할 수 있나요?"
+          },
+          {
+            "type": "p",
+            "text": "안녕하세요.\n계양어린이치과 서울케이플란트치과입니다. :)"
+          },
+          {
+            "type": "p",
+            "text": "밤에 양치를 빠뜨리는 것이\n낮보다 더 문제가 되는 데에는 이유가 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "잠자는 동안에는 침 분비가 크게 줄어듭니다.\n침은 입안의 산성 환경을 중화하고\n세균의 활동을 억제하는 역할을 하는데,\n이 보호막이 약해진 상태에서 음식물 찌꺼기가 남아 있으면\n세균이 산을 만드는 시간이 그대로 길어집니다."
+          },
+          {
+            "type": "p",
+            "text": "여기에 유치는 영구치보다 법랑질이 얇아\n같은 조건에서도\n손상이 더 빠르게 진행될 수 있습니다."
+          },
+          {
+            "type": "quote",
+            "text": "남은 당분은 칫솔이 닿기 어려운 자리에 가장 오래 머뭅니다"
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTBfMTU3/MDAxNzkxNTk2MjcxODMy.u1AqQ2hqoprm3cmuFSQUjVheIiAc_BeaIt68cZuux1Eg.7p8WqJcdwxhSreErxzX7wR_tjqU-LYRvxy998Zm6fpog.PNG/002.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "치아 표면 중에서도\n충치가 시작되기 쉬운 자리는\n구조적으로 정해져 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "대표적인 곳은 어금니 씹는 면의 홈입니다."
+          },
+          {
+            "type": "p",
+            "text": "이 홈은 음식물을 잘게 부수기 위해\n좁고 깊게 파여 있어\n칫솔모가 끝까지 닿기 어렵고,\n세균이 자리 잡기 좋은 구조입니다."
+          },
+          {
+            "type": "p",
+            "text": "아이 입안에 어금니가 처음 올라오는 시기부터\n이 홈을 중심으로 살펴봐 두면 좋습니다."
+          },
+          {
+            "type": "p",
+            "text": "앞니 사이 면도 놓치기 쉬운 자리입니다."
+          },
+          {
+            "type": "p",
+            "text": "특히 과자나 빵처럼 입자가 작고 끈적한 간식은\n치아 사이에 잘 끼는데,\n이곳은 눈으로 보기 어렵고\n칫솔만으로는 닿기가 쉽지 않습니다."
+          },
+          {
+            "type": "p",
+            "text": "치아 목 부분,\n즉 잇몸과 맞닿는 경계도 마찬가지입니다.\n칫솔질 방향이 일정하지 않은 아이일수록\n이 부위를 빠뜨리기 쉽습니다."
+          },
+          {
+            "type": "p",
+            "text": "이런 자리를 알고 있다면\n양치 방향과 순서만 조정해도\n세균이 머무는 시간을 줄일 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "다만 같은 자리라도\n충치가 진행되는 속도는 아이마다 다르게 나타납니다."
+          },
+          {
+            "type": "quote",
+            "text": "충치가 진행되는 속도는 간식의 형태와 입안 환경에서 갈립니다"
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTBfMjEy/MDAxNzkxNTk2Mjc1OTc1.XekJhi8AfP7FBbL7-demzw8jlFnprYOJ202UsRUqDz4g.BHeBnwTHapmdR8S6UI6s5OMM87w2nbplL-pkwyKQ_TAg.PNG/003.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "유치의 충치는\n영구치보다 진행이 빠른 편입니다."
+          },
+          {
+            "type": "p",
+            "text": "법랑질이 얇고,\n그 아래 상아질도 영구치보다 성긴 구조라\n충치균이 표면을 통과한 뒤부터는\n더 빠르게 진행될 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "속도에 영향을 주는 요소 중 하나는\n간식의 종류와 먹는 횟수입니다."
+          },
+          {
+            "type": "p",
+            "text": "당이 높은 음식 자체보다\n치아 표면에 오래 붙어 있는 형태의 음식이\n더 직접적인 영향을 줍니다."
+          },
+          {
+            "type": "p",
+            "text": "젤리나 캐러멜처럼 끈적한 간식,\n주스처럼 자주 마시는 음료는\n세균이 산을 만드는 시간을 늘립니다."
+          },
+          {
+            "type": "p",
+            "text": "침의 양과 산을 중화하는 능력도 변수입니다."
+          },
+          {
+            "type": "p",
+            "text": "입으로 숨을 쉬는 아이는 입안이 쉽게 말라\n세균을 억제하는 기능이\n상대적으로 약해질 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "또한 충치균은 가족 간에 옮겨지기도 해,\n가족 전체의 구강 위생 상태가\n영향을 주기도 합니다."
+          },
+          {
+            "type": "p",
+            "text": "이런 조건이 겹칠수록\n같은 식습관이라도 충치가 생길 가능성은 높아집니다."
+          },
+          {
+            "type": "p",
+            "text": "문제는 겉으로 보이는 모습만으로는\n충치가 어디까지 진행됐는지 알기 어렵다는 점입니다."
+          },
+          {
+            "type": "quote",
+            "text": "충치는 색과 표면의 변화로 먼저 신호를 보냅니다"
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTBfMTc5/MDAxNzkxNTk2MjgxNTY3.4yqX3-_f6NufdN3-gjxw1XOfoUugJMIRSy5lq6H0zJAg.-WTXFEoaXypNuqwfp8OA7QkqVaIMKsbWdFcdjjLmZPcg.PNG/004.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "초기 충치는\n치아 표면이 하얗게 탁해 보이거나,\n특정 부위가 광택 없이 분필처럼 보이는 변화로\n나타날 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "이는 법랑질 안에서 탈회가 진행된 상태이지만\n아직 구멍이 뚫린 것은 아닙니다."
+          },
+          {
+            "type": "p",
+            "text": "이 시기라면 불소 도포 등으로\n재광화를 돕는 방향으로 접근할 수 있고,\n치아를 깎는 범위를 최소화하는 데 도움이 됩니다."
+          },
+          {
+            "type": "p",
+            "text": "반면 갈색이나 검은색으로 변한 자리,\n표면이 거칠거나 패인 느낌이 있는 자리,\n단 음식을 먹을 때 아이가 불편해하는 모습이 보인다면\n법랑질을 지나 상아질까지 진행되었을 가능성이 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "이 단계에서는 통증이 아직 없더라도\n안쪽 상태는 겉과 다르게 진행되고 있을 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "유치라는 이유로 치료를 미루기도 하지만,\n유치의 충치가 진행되면\n아래에서 자라는 영구치의 위치나\n잇몸 상태에 영향을 줄 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "유치의 상태가 이후 치열 발달과 무관하지 않은 만큼,\n언제 발견되느냐가\n치료 범위를 정하는 중요한 요소가 됩니다."
+          },
+          {
+            "type": "p",
+            "text": "소아 충치에서 중요한 것은\n어느 자리에서 시작되는지,\n어떤 조건이 진행을 앞당기는지를 아는 것입니다."
+          },
+          {
+            "type": "p",
+            "text": "어금니 홈, 치아 사이, 잇몸 경계는\n양치만으로 관리하기 어렵고,\n유치의 구조적 특성상\n진행 속도도 빠를 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "통증이 없다는 것이\n안쪽이 괜찮다는 뜻은 아니기 때문에,\n색이나 표면의 변화가 먼저 보이는 시기를 알아 두는 것이\n치료 범위를 줄이는 현실적인 기준이 됩니다."
+          },
+          {
+            "type": "p",
+            "text": "양치를 건너뛴 날의 간식보다\n그 간식이 어느 자리에 남아 있었는지를 떠올려 보면,\n아이 치아에서 먼저 살펴볼 곳이\n한결 분명해질 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "긴 글 읽어주셔서 감사합니다."
+          },
+          {
+            "type": "p",
+            "text": "본원은 의료법을 준수합니다"
+          },
+          {
+            "type": "p",
+            "text": "본 글은 의료법 제56조 1항에 준수하여 정보제공을 위해 본원에서 직접 작성했습니다\n(의료 광고 준수 고지)"
+          },
+          {
+            "type": "p",
+            "text": "개인에 따라 의료 방법이 다르게 적용될 수 있고, 효과와 부작용이 다르게 나타날 수 있습니다.\n치료에 대한 내용은 담당 의료진과 충분한 상담을 통해 진행하시고 주의 사항을 꼭 확인하시기 바랍니다 (부작용 및 주의 사항 고지)"
           }
         ],
-        "text": "翩翩黃鳥 / 펄펄 나는 저 꾀꼬리\n\n雌雄相依 / 암수 서로 정답구나\n\n念我之獨 / 외롭구나 이내 몸은\n\n誰其與歸 / 뉘와 함께 돌아갈꼬"
+        "text": "아이 치아에서\n\n충치가 생기기 쉬운 자리가 따로 있나요?\n\n같은 습관이어도\n\n아이마다 충치가 생기는 속도가 다른가요?\n\n충치가 이미 시작됐는지, 아직 괜찮은지\n\n어떻게 구분할 수 있나요?\n\n안녕하세요.\n\n계양어린이치과 서울케이플란트치과입니다. :)\n\n밤에 양치를 빠뜨리는 것이\n\n낮보다 더 문제가 되는 데에는 이유가 있습니다.\n\n잠자는 동안에는 침 분비가 크게 줄어듭니다.\n\n침은 입안의 산성 환경을 중화하고\n\n세균의 활동을 억제하는 역할을 하는데,\n\n이 보호막이 약해진 상태에서 음식물 찌꺼기가 남아 있으면\n\n세균이 산을 만드는 시간이 그대로 길어집니다.\n\n여기에 유치는 영구치보다 법랑질이 얇아\n\n같은 조건에서도\n\n손상이 더 빠르게 진행될 수 있습니다.\n\n남은 당분은 칫솔이 닿기 어려운 자리에 가장 오래 머뭅니다\n\n치아 표면 중에서도\n\n충치가 시작되기 쉬운 자리는\n\n구조적으로 정해져 있습니다.\n\n대표적인 곳은 어금니 씹는 면의 홈입니다.\n\n이 홈은 음식물을 잘게 부수기 위해\n\n좁고 깊게 파여 있어\n\n칫솔모가 끝까지 닿기 어렵고,\n\n세균이 자리 잡기 좋은 구조입니다.\n\n아이 입안에 어금니가 처음 올라오는 시기부터\n\n이 홈을 중심으로 살펴봐 두면 좋습니다.\n\n앞니 사이 면도 놓치기 쉬운 자리입니다.\n\n특히 과자나 빵처럼 입자가 작고 끈적한 간식은\n\n치아 사이에 잘 끼는데,\n\n이곳은 눈으로 보기 어렵고\n\n칫솔만으로는 닿기가 쉽지 않습니다.\n\n치아 목 부분,\n\n즉 잇몸과 맞닿는 경계도 마찬가지입니다.\n\n칫솔질 방향이 일정하지 않은 아이일수록\n\n이 부위를 빠뜨리기 쉽습니다.\n\n이런 자리를 알고 있다면\n\n양치 방향과 순서만 조정해도\n\n세균이 머무는 시간을 줄일 수 있습니다.\n\n다만 같은 자리라도\n\n충치가 진행되는 속도는 아이마다 다르게 나타납니다.\n\n충치가 진행되는 속도는 간식의 형태와 입안 환경에서 갈립니다\n\n유치의 충치는\n\n영구치보다 진행이 빠른 편입니다.\n\n법랑질이 얇고,\n\n그 아래 상아질도 영구치보다 성긴 구조라\n\n충치균이 표면을 통과한 뒤부터는\n\n더 빠르게 진행될 수 있습니다.\n\n속도에 영향을 주는 요소 중 하나는\n\n간식의 종류와 먹는 횟수입니다.\n\n당이 높은 음식 자체보다\n\n치아 표면에 오래 붙어 있는 형태의 음식이\n\n더 직접적인 영향을 줍니다.\n\n젤리나 캐러멜처럼 끈적한 간식,\n\n주스처럼 자주 마시는 음료는\n\n세균이 산을 만드는 시간을 늘립니다.\n\n침의 양과 산을 중화하는 능력도 변수입니다.\n\n입으로 숨을 쉬는 아이는 입안이 쉽게 말라\n\n세균을 억제하는 기능이\n\n상대적으로 약해질 수 있습니다.\n\n또한 충치균은 가족 간에 옮겨지기도 해,\n\n가족 전체의 구강 위생 상태가\n\n영향을 주기도 합니다.\n\n이런 조건이 겹칠수록\n\n같은 식습관이라도 충치가 생길 가능성은 높아집니다.\n\n문제는 겉으로 보이는 모습만으로는\n\n충치가 어디까지 진행됐는지 알기 어렵다는 점입니다.\n\n충치는 색과 표면의 변화로 먼저 신호를 보냅니다\n\n초기 충치는\n\n치아 표면이 하얗게 탁해 보이거나,\n\n특정 부위가 광택 없이 분필처럼 보이는 변화로\n\n나타날 수 있습니다.\n\n이는 법랑질 안에서 탈회가 진행된 상태이지만\n\n아직 구멍이 뚫린 것은 아닙니다.\n\n이 시기라면 불소 도포 등으로\n\n재광화를 돕는 방향으로 접근할 수 있고,\n\n치아를 깎는 범위를 최소화하는 데 도움이 됩니다.\n\n반면 갈색이나 검은색으로 변한 자리,\n\n표면이 거칠거나 패인 느낌이 있는 자리,\n\n단 음식을 먹을 때 아이가 불편해하는 모습이 보인다면\n\n법랑질을 지나 상아질까지 진행되었을 가능성이 있습니다.\n\n이 단계에서는 통증이 아직 없더라도\n\n안쪽 상태는 겉과 다르게 진행되고 있을 수 있습니다.\n\n유치라는 이유로 치료를 미루기도 하지만,\n\n유치의 충치가 진행되면\n\n아래에서 자라는 영구치의 위치나\n\n잇몸 상태에 영향을 줄 수 있습니다.\n\n유치의 상태가 이후 치열 발달과 무관하지 않은 만큼,\n\n언제 발견되느냐가\n\n치료 범위를 정하는 중요한 요소가 됩니다.\n\n소아 충치에서 중요한 것은\n\n어느 자리에서 시작되는지,\n\n어떤 조건이 진행을 앞당기는지를 아는 것입니다.\n\n어금니 홈, 치아 사이, 잇몸 경계는\n\n양치만으로 관리하기 어렵고,\n\n유치의 구조적 특성상\n\n진행 속도도 빠를 수 있습니다.\n\n통증이 없다는 것이\n\n안쪽이 괜찮다는 뜻은 아니기 때문에,\n\n색이나 표면의 변화가 먼저 보이는 시기를 알아 두는 것이\n\n치료 범위를 줄이는 현실적인 기준이 됩니다.\n\n양치를 건너뛴 날의 간식보다\n\n그 간식이 어느 자리에 남아 있었는지를 떠올려 보면,\n\n아이 치아에서 먼저 살펴볼 곳이\n\n한결 분명해질 수 있습니다.\n\n긴 글 읽어주셔서 감사합니다.\n\n서울케이플란트치과의원\n인천광역시 계양구 계양대로 32 제라동 201호, 202호, 302호 (작전동)\n\n본원은 의료법을 준수합니다\n\n본 글은 의료법 제56조 1항에 준수하여 정보제공을 위해 본원에서 직접 작성했습니다\n\n(의료 광고 준수 고지)\n\n개인에 따라 의료 방법이 다르게 적용될 수 있고, 효과와 부작용이 다르게 나타날 수 있습니다.\n\n치료에 대한 내용은 담당 의료진과 충분한 상담을 통해 진행하시고 주의 사항을 꼭 확인하시기 바랍니다 (부작용 및 주의 사항 고지)"
       },
       "media": {
-        "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMjlfNzMg/MDAxNzY5NjQ1OTE0Njk3.HpJK0-FSK02POIe6ze4sMDSYSTX2cj12alUpMdyFYcog.t3Cn1oJosV0BoBCkf23PXsh1DvTUr666Apyp1PKmaHsg.JPEG/L1000430.JPG?type=w800": {
+        "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTBfMTcy/MDAxNzkxNTk2MjY4MTg1.y-5fATD703R_4TWViWsgNBTXxaNI6B1sVRHlHLvDltUg.sVrIoGWGiCaj1kkpM2BpPNUZ83xksKe409NE9lLyFsog.PNG/001.png?type=w800": {
           "id": 1001,
           "url": "https://example.test/wp-content/uploads/m1001.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTBfMTU3/MDAxNzkxNTk2MjcxODMy.u1AqQ2hqoprm3cmuFSQUjVheIiAc_BeaIt68cZuux1Eg.7p8WqJcdwxhSreErxzX7wR_tjqU-LYRvxy998Zm6fpog.PNG/002.png?type=w800": {
+          "id": 1002,
+          "url": "https://example.test/wp-content/uploads/m1002.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTBfMjEy/MDAxNzkxNTk2Mjc1OTc1.XekJhi8AfP7FBbL7-demzw8jlFnprYOJ202UsRUqDz4g.BHeBnwTHapmdR8S6UI6s5OMM87w2nbplL-pkwyKQ_TAg.PNG/003.png?type=w800": {
+          "id": 1003,
+          "url": "https://example.test/wp-content/uploads/m1003.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTBfMTc5/MDAxNzkxNTk2MjgxNTY3.4yqX3-_f6NufdN3-gjxw1XOfoUugJMIRSy5lq6H0zJAg.-WTXFEoaXypNuqwfp8OA7QkqVaIMKsbWdFcdjjLmZPcg.PNG/004.png?type=w800": {
+          "id": 1004,
+          "url": "https://example.test/wp-content/uploads/m1004.jpg"
         }
       },
-      "rendered": "<!-- wp:image {\"id\":1001,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1001.jpg\" alt=\"\" class=\"wp-image-1001\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>翩翩黃鳥 / 펄펄 나는 저 꾀꼬리<br>雌雄相依 / 암수 서로 정답구나<br>念我之獨 / 외롭구나 이내 몸은<br>誰其與歸 / 뉘와 함께 돌아갈꼬</p>\n<!-- /wp:paragraph -->",
-      "renderedNoMedia": "<!-- wp:paragraph -->\n<p>翩翩黃鳥 / 펄펄 나는 저 꾀꼬리<br>雌雄相依 / 암수 서로 정답구나<br>念我之獨 / 외롭구나 이내 몸은<br>誰其與歸 / 뉘와 함께 돌아갈꼬</p>\n<!-- /wp:paragraph -->"
+      "rendered": "<!-- wp:image {\"id\":1001,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1001.jpg\" alt=\"\" class=\"wp-image-1001\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>아이 치아에서<br>충치가 생기기 쉬운 자리가 따로 있나요?<br>같은 습관이어도<br>아이마다 충치가 생기는 속도가 다른가요?<br>충치가 이미 시작됐는지, 아직 괜찮은지<br>어떻게 구분할 수 있나요?</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>안녕하세요.<br>계양어린이치과 서울케이플란트치과입니다. :)</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>밤에 양치를 빠뜨리는 것이<br>낮보다 더 문제가 되는 데에는 이유가 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>잠자는 동안에는 침 분비가 크게 줄어듭니다.<br>침은 입안의 산성 환경을 중화하고<br>세균의 활동을 억제하는 역할을 하는데,<br>이 보호막이 약해진 상태에서 음식물 찌꺼기가 남아 있으면<br>세균이 산을 만드는 시간이 그대로 길어집니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>여기에 유치는 영구치보다 법랑질이 얇아<br>같은 조건에서도<br>손상이 더 빠르게 진행될 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>남은 당분은 칫솔이 닿기 어려운 자리에 가장 오래 머뭅니다</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:image {\"id\":1002,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1002.jpg\" alt=\"\" class=\"wp-image-1002\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>치아 표면 중에서도<br>충치가 시작되기 쉬운 자리는<br>구조적으로 정해져 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>대표적인 곳은 어금니 씹는 면의 홈입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이 홈은 음식물을 잘게 부수기 위해<br>좁고 깊게 파여 있어<br>칫솔모가 끝까지 닿기 어렵고,<br>세균이 자리 잡기 좋은 구조입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>아이 입안에 어금니가 처음 올라오는 시기부터<br>이 홈을 중심으로 살펴봐 두면 좋습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>앞니 사이 면도 놓치기 쉬운 자리입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>특히 과자나 빵처럼 입자가 작고 끈적한 간식은<br>치아 사이에 잘 끼는데,<br>이곳은 눈으로 보기 어렵고<br>칫솔만으로는 닿기가 쉽지 않습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>치아 목 부분,<br>즉 잇몸과 맞닿는 경계도 마찬가지입니다.<br>칫솔질 방향이 일정하지 않은 아이일수록<br>이 부위를 빠뜨리기 쉽습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이런 자리를 알고 있다면<br>양치 방향과 순서만 조정해도<br>세균이 머무는 시간을 줄일 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>다만 같은 자리라도<br>충치가 진행되는 속도는 아이마다 다르게 나타납니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>충치가 진행되는 속도는 간식의 형태와 입안 환경에서 갈립니다</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:image {\"id\":1003,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1003.jpg\" alt=\"\" class=\"wp-image-1003\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>유치의 충치는<br>영구치보다 진행이 빠른 편입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>법랑질이 얇고,<br>그 아래 상아질도 영구치보다 성긴 구조라<br>충치균이 표면을 통과한 뒤부터는<br>더 빠르게 진행될 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>속도에 영향을 주는 요소 중 하나는<br>간식의 종류와 먹는 횟수입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>당이 높은 음식 자체보다<br>치아 표면에 오래 붙어 있는 형태의 음식이<br>더 직접적인 영향을 줍니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>젤리나 캐러멜처럼 끈적한 간식,<br>주스처럼 자주 마시는 음료는<br>세균이 산을 만드는 시간을 늘립니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>침의 양과 산을 중화하는 능력도 변수입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>입으로 숨을 쉬는 아이는 입안이 쉽게 말라<br>세균을 억제하는 기능이<br>상대적으로 약해질 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>또한 충치균은 가족 간에 옮겨지기도 해,<br>가족 전체의 구강 위생 상태가<br>영향을 주기도 합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이런 조건이 겹칠수록<br>같은 식습관이라도 충치가 생길 가능성은 높아집니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>문제는 겉으로 보이는 모습만으로는<br>충치가 어디까지 진행됐는지 알기 어렵다는 점입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>충치는 색과 표면의 변화로 먼저 신호를 보냅니다</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:image {\"id\":1004,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1004.jpg\" alt=\"\" class=\"wp-image-1004\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>초기 충치는<br>치아 표면이 하얗게 탁해 보이거나,<br>특정 부위가 광택 없이 분필처럼 보이는 변화로<br>나타날 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이는 법랑질 안에서 탈회가 진행된 상태이지만<br>아직 구멍이 뚫린 것은 아닙니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이 시기라면 불소 도포 등으로<br>재광화를 돕는 방향으로 접근할 수 있고,<br>치아를 깎는 범위를 최소화하는 데 도움이 됩니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>반면 갈색이나 검은색으로 변한 자리,<br>표면이 거칠거나 패인 느낌이 있는 자리,<br>단 음식을 먹을 때 아이가 불편해하는 모습이 보인다면<br>법랑질을 지나 상아질까지 진행되었을 가능성이 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이 단계에서는 통증이 아직 없더라도<br>안쪽 상태는 겉과 다르게 진행되고 있을 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>유치라는 이유로 치료를 미루기도 하지만,<br>유치의 충치가 진행되면<br>아래에서 자라는 영구치의 위치나<br>잇몸 상태에 영향을 줄 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>유치의 상태가 이후 치열 발달과 무관하지 않은 만큼,<br>언제 발견되느냐가<br>치료 범위를 정하는 중요한 요소가 됩니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>소아 충치에서 중요한 것은<br>어느 자리에서 시작되는지,<br>어떤 조건이 진행을 앞당기는지를 아는 것입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>어금니 홈, 치아 사이, 잇몸 경계는<br>양치만으로 관리하기 어렵고,<br>유치의 구조적 특성상<br>진행 속도도 빠를 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>통증이 없다는 것이<br>안쪽이 괜찮다는 뜻은 아니기 때문에,<br>색이나 표면의 변화가 먼저 보이는 시기를 알아 두는 것이<br>치료 범위를 줄이는 현실적인 기준이 됩니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>양치를 건너뛴 날의 간식보다<br>그 간식이 어느 자리에 남아 있었는지를 떠올려 보면,<br>아이 치아에서 먼저 살펴볼 곳이<br>한결 분명해질 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>긴 글 읽어주셔서 감사합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>본원은 의료법을 준수합니다</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>본 글은 의료법 제56조 1항에 준수하여 정보제공을 위해 본원에서 직접 작성했습니다<br>(의료 광고 준수 고지)</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>개인에 따라 의료 방법이 다르게 적용될 수 있고, 효과와 부작용이 다르게 나타날 수 있습니다.<br>치료에 대한 내용은 담당 의료진과 충분한 상담을 통해 진행하시고 주의 사항을 꼭 확인하시기 바랍니다 (부작용 및 주의 사항 고지)</p>\n<!-- /wp:paragraph -->",
+      "renderedNoMedia": "<!-- wp:paragraph -->\n<p>아이 치아에서<br>충치가 생기기 쉬운 자리가 따로 있나요?<br>같은 습관이어도<br>아이마다 충치가 생기는 속도가 다른가요?<br>충치가 이미 시작됐는지, 아직 괜찮은지<br>어떻게 구분할 수 있나요?</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>안녕하세요.<br>계양어린이치과 서울케이플란트치과입니다. :)</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>밤에 양치를 빠뜨리는 것이<br>낮보다 더 문제가 되는 데에는 이유가 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>잠자는 동안에는 침 분비가 크게 줄어듭니다.<br>침은 입안의 산성 환경을 중화하고<br>세균의 활동을 억제하는 역할을 하는데,<br>이 보호막이 약해진 상태에서 음식물 찌꺼기가 남아 있으면<br>세균이 산을 만드는 시간이 그대로 길어집니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>여기에 유치는 영구치보다 법랑질이 얇아<br>같은 조건에서도<br>손상이 더 빠르게 진행될 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>남은 당분은 칫솔이 닿기 어려운 자리에 가장 오래 머뭅니다</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>치아 표면 중에서도<br>충치가 시작되기 쉬운 자리는<br>구조적으로 정해져 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>대표적인 곳은 어금니 씹는 면의 홈입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이 홈은 음식물을 잘게 부수기 위해<br>좁고 깊게 파여 있어<br>칫솔모가 끝까지 닿기 어렵고,<br>세균이 자리 잡기 좋은 구조입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>아이 입안에 어금니가 처음 올라오는 시기부터<br>이 홈을 중심으로 살펴봐 두면 좋습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>앞니 사이 면도 놓치기 쉬운 자리입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>특히 과자나 빵처럼 입자가 작고 끈적한 간식은<br>치아 사이에 잘 끼는데,<br>이곳은 눈으로 보기 어렵고<br>칫솔만으로는 닿기가 쉽지 않습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>치아 목 부분,<br>즉 잇몸과 맞닿는 경계도 마찬가지입니다.<br>칫솔질 방향이 일정하지 않은 아이일수록<br>이 부위를 빠뜨리기 쉽습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이런 자리를 알고 있다면<br>양치 방향과 순서만 조정해도<br>세균이 머무는 시간을 줄일 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>다만 같은 자리라도<br>충치가 진행되는 속도는 아이마다 다르게 나타납니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>충치가 진행되는 속도는 간식의 형태와 입안 환경에서 갈립니다</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>유치의 충치는<br>영구치보다 진행이 빠른 편입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>법랑질이 얇고,<br>그 아래 상아질도 영구치보다 성긴 구조라<br>충치균이 표면을 통과한 뒤부터는<br>더 빠르게 진행될 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>속도에 영향을 주는 요소 중 하나는<br>간식의 종류와 먹는 횟수입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>당이 높은 음식 자체보다<br>치아 표면에 오래 붙어 있는 형태의 음식이<br>더 직접적인 영향을 줍니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>젤리나 캐러멜처럼 끈적한 간식,<br>주스처럼 자주 마시는 음료는<br>세균이 산을 만드는 시간을 늘립니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>침의 양과 산을 중화하는 능력도 변수입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>입으로 숨을 쉬는 아이는 입안이 쉽게 말라<br>세균을 억제하는 기능이<br>상대적으로 약해질 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>또한 충치균은 가족 간에 옮겨지기도 해,<br>가족 전체의 구강 위생 상태가<br>영향을 주기도 합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이런 조건이 겹칠수록<br>같은 식습관이라도 충치가 생길 가능성은 높아집니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>문제는 겉으로 보이는 모습만으로는<br>충치가 어디까지 진행됐는지 알기 어렵다는 점입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>충치는 색과 표면의 변화로 먼저 신호를 보냅니다</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>초기 충치는<br>치아 표면이 하얗게 탁해 보이거나,<br>특정 부위가 광택 없이 분필처럼 보이는 변화로<br>나타날 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이는 법랑질 안에서 탈회가 진행된 상태이지만<br>아직 구멍이 뚫린 것은 아닙니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이 시기라면 불소 도포 등으로<br>재광화를 돕는 방향으로 접근할 수 있고,<br>치아를 깎는 범위를 최소화하는 데 도움이 됩니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>반면 갈색이나 검은색으로 변한 자리,<br>표면이 거칠거나 패인 느낌이 있는 자리,<br>단 음식을 먹을 때 아이가 불편해하는 모습이 보인다면<br>법랑질을 지나 상아질까지 진행되었을 가능성이 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>이 단계에서는 통증이 아직 없더라도<br>안쪽 상태는 겉과 다르게 진행되고 있을 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>유치라는 이유로 치료를 미루기도 하지만,<br>유치의 충치가 진행되면<br>아래에서 자라는 영구치의 위치나<br>잇몸 상태에 영향을 줄 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>유치의 상태가 이후 치열 발달과 무관하지 않은 만큼,<br>언제 발견되느냐가<br>치료 범위를 정하는 중요한 요소가 됩니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>소아 충치에서 중요한 것은<br>어느 자리에서 시작되는지,<br>어떤 조건이 진행을 앞당기는지를 아는 것입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>어금니 홈, 치아 사이, 잇몸 경계는<br>양치만으로 관리하기 어렵고,<br>유치의 구조적 특성상<br>진행 속도도 빠를 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>통증이 없다는 것이<br>안쪽이 괜찮다는 뜻은 아니기 때문에,<br>색이나 표면의 변화가 먼저 보이는 시기를 알아 두는 것이<br>치료 범위를 줄이는 현실적인 기준이 됩니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>양치를 건너뛴 날의 간식보다<br>그 간식이 어느 자리에 남아 있었는지를 떠올려 보면,<br>아이 치아에서 먼저 살펴볼 곳이<br>한결 분명해질 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>긴 글 읽어주셔서 감사합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>본원은 의료법을 준수합니다</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>본 글은 의료법 제56조 1항에 준수하여 정보제공을 위해 본원에서 직접 작성했습니다<br>(의료 광고 준수 고지)</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>개인에 따라 의료 방법이 다르게 적용될 수 있고, 효과와 부작용이 다르게 나타날 수 있습니다.<br>치료에 대한 내용은 담당 의료진과 충분한 상담을 통해 진행하시고 주의 사항을 꼭 확인하시기 바랍니다 (부작용 및 주의 사항 고지)</p>\n<!-- /wp:paragraph -->"
+    },
+    {
+      "name": "post-224436939943.html",
+      "title": "제라동치과 스케일링을 받고 나면 개운한데 몇 달 지나면 다시 누런 자국이 생긴다면 스케일링 주기를 정하는 방법",
+      "parsed": {
+        "blocks": [
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTBfNzMg/MDAxNzkxNTk2MjQyMTg5.Wcep1BsYzLXXrbwFOpzsnDC0efVpq_twY2xyhG6B1qUg.e-TlRfnOkbbeQktAApP86tHjbox21TnhqalUM-8weUYg.PNG/001.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "스케일링 후 깨끗해졌던 치아에 누런 자국이 돌아온다면,\n치석이 다시 쌓인 것일까요, 단순한 착색일까요?\n몇 달마다 같은 부위가 거칠어지거나 잇몸에서 피가 난다면,\n현재 스케일링 간격이 맞지 않는 걸까요?\n관리 간격을 조정해도 같은 자리에 치석이 반복된다면,\n평소 칫솔질에서 무엇을 바꿔야 할까요?"
+          },
+          {
+            "type": "p",
+            "text": "안녕하세요.\n제라동치과 서울케이플란트치과입니다. :)"
+          },
+          {
+            "type": "p",
+            "text": "스케일링 간격은 모든 사람에게 같지 않습니다.\n치석이 쌓이는 위치와 양, 잇몸 상태,\n치주 치료 이력과 일상적인 관리 정도를\n함께 반영해 정합니다."
+          },
+          {
+            "type": "p",
+            "text": "따라서 몇 달 뒤 누런 자국이 보였다는 사실만으로\n현재 주기가 잘못됐다고 판단하지는 않습니다.\n먼저 표면 착색인지 단단하게 붙은 치석인지,\n잇몸 염증이 함께 있는지를 구분해야 합니다."
+          },
+          {
+            "type": "quote",
+            "text": "같은 자리에 돌아오는 누런 자국부터 구분합니다"
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTBfMjM1/MDAxNzkxNTk2MjQ2MTg5.nt6xyLGmXH9V0I1wwCwIRuDTQD-qShX7NyweNTjNWQYg.h1d7Ex_k9n3-_xCfPUDEMkvQYcB9LjSr1EiCber-sCcg.PNG/002.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "착색은 커피와 차, 담배 등의 색소가\n치아 표면에 남아 색을 바꾸는 현상입니다."
+          },
+          {
+            "type": "p",
+            "text": "반면 치석은 치태에 침 속 무기질이 침착해\n단단하게 굳은 것입니다."
+          },
+          {
+            "type": "p",
+            "text": "치석에도 색소가 붙을 수 있어 겉모습은 비슷하지만,\n착색이 시간이 지나면 반드시 치석으로\n바뀌는 것은 아닙니다."
+          },
+          {
+            "type": "p",
+            "text": "누런색의 진하기만으로 두 상태를 구분하기는 어렵습니다."
+          },
+          {
+            "type": "p",
+            "text": "같은 부위에 반복되는 이유도 여러 가지입니다.\n칫솔이 잘 닿지 않거나 치아가 겹쳐 있는 부위,\n음식물이 자주 끼는 접촉면에는\n치태와 착색이 남기 쉬울 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "아래 앞니 안쪽처럼 침샘의 출구와 가까운 부위는\n침 속 무기질의 영향을 받아\n치석이 잘 쌓이는 위치이기도 합니다.\n반복된다고 무조건 칫솔질을 소홀히 했다는 뜻은 아닙니다."
+          },
+          {
+            "type": "p",
+            "text": "침의 성분과 흐름, 치태가 남는 정도도\n치석 형성에 영향을 줍니다.\n입안의 산도가 낮다거나 침이 끈적하다는 이유만으로\n치석 생성 속도를 단정하지는 않습니다."
+          },
+          {
+            "type": "p",
+            "text": "표면 착색만 있다면 착색 관리가 중심이 될 수 있고,\n치석과 염증이 함께 있다면 치주 관리가 중요해집니다.\n색이 돌아온 시점은 참고 정보지만,\n그 날짜가 곧 다음 스케일링 날짜는 아닙니다."
+          },
+          {
+            "type": "quote",
+            "text": "관리 간격은 잇몸 상태와 위험 요인을 함께 반영합니다"
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTBfMTQ4/MDAxNzkxNTk2MjUwNjEy.aU02gIOu5_ahLNELwRw1YA5wQU1bD8f2n7UPS8U-d64g.r-XZyWWERSUNzS8AC7f0a3hyaG4q-_FXFn_GMNI-OWQg.PNG/003.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "6개월이라는 간격을 익숙하게 알고 있어도\n누구에게나 적합한 고정 기준은 아닙니다."
+          },
+          {
+            "type": "p",
+            "text": "치석 축적이 적고 잇몸이 안정적인 경우와\n염증이 반복되는 경우는 관리 계획이 달라집니다."
+          },
+          {
+            "type": "p",
+            "text": "치주염 치료를 받은 이력이 있다면\n치아를 지지하는 조직의 상태와 재발 위험을 반영해\n유지 관리 간격을 정합니다.\n이때는 단순한 표면 치석제거 외의 처치도 고려합니다."
+          },
+          {
+            "type": "p",
+            "text": "관리 간격을 비교적 짧게 잡는 경우도 있지만,\n치주 치료 경험이 있다고 모두\n3개월 주기를 적용하는 것은 아닙니다.\n이후 잇몸 상태와 관리 정도에 따라 조정할 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "흡연과 당뇨 조절 상태도 판단에 영향을 줍니다.\n흡연자는 염증이 있어도 출혈이 적을 수 있고,\n조절되지 않는 당뇨는 치주 건강과 회복에\n불리하게 작용할 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "임신 중에는 호르몬 변화로 치태에 대한\n잇몸의 염증 반응이 커질 수 있습니다.\n다만 임신했다는 사실만으로\n스케일링 횟수를 일률적으로 늘리지는 않습니다."
+          },
+          {
+            "type": "p",
+            "text": "실제 간격을 정할 때는 치석의 양과 위치,\n잇몸 출혈과 치주낭 깊이,\n치아를 지지하는 조직의 상태를 함께 봅니다.\n증상이 없다는 사실 하나로 관리 계획을 정하지는 않습니다."
+          },
+          {
+            "type": "quote",
+            "text": "주기를 조정해도 매일의 치태 관리는 이어져야 합니다"
+          },
+          {
+            "type": "img",
+            "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTBfMjQy/MDAxNzkxNTk2MjU1NDM1.YQlShDLQ-O1u5nR2DwDTQVEzVrsw3BBlCYu2_ZgqMQgg.FxNp5T1q7-44s0V78lZsFKuuRc4dwqzizmOSO1TPhIwg.PNG/004.png?type=w800",
+            "alt": ""
+          },
+          {
+            "type": "p",
+            "text": "스케일링은 이미 단단하게 붙은 치석을 제거합니다."
+          },
+          {
+            "type": "p",
+            "text": "반면 매일의 칫솔질과 치아 사이 관리는\n치태가 쌓이는 것을 줄이는 역할을 합니다.\n두 관리는 서로 대신할 수 없습니다."
+          },
+          {
+            "type": "p",
+            "text": "치태는 제거한 뒤에도 다시 형성되며,\n일부는 시간이 지나면서 석회화될 수 있습니다.\n일정 시간까지 기다렸다 닦는 방식보다\n매일 꾸준히 제거하는 습관이 중요합니다."
+          },
+          {
+            "type": "p",
+            "text": "같은 자리에 치석이 반복된다면\n그 면에 칫솔모가 실제로 닿는지부터 생각해 봅니다.\n어금니의 혀 쪽 면과 마지막 치아의 뒤쪽은\n칫솔 방향에 따라 빠뜨리기 쉽습니다."
+          },
+          {
+            "type": "p",
+            "text": "치아 사이에는 치실이나 공간에 맞는 치간칫솔을 사용합니다.\n좁은 곳에 큰 치간칫솔을 억지로 넣거나,\n치실로 잇몸을 세게 누르지는 않습니다.\n도구의 종류보다 해당 공간에 맞게 쓰는 것이 중요합니다."
+          },
+          {
+            "type": "p",
+            "text": "커피와 차를 마신 뒤에는 물로 입안을 가볍게 헹구고,\n불소치약으로 부드럽게 닦는 관리를 이어갑니다.\n착색을 지우려고 강하게 문지르거나\n날카로운 도구로 긁어내는 행동은 피합니다."
+          },
+          {
+            "type": "p",
+            "text": "설탕이나 시럽이 든 음료를 오래 나눠 마시는 습관은\n치아가 당에 노출되는 빈도를 높입니다.\n착색 관리와 별개로 충치 위험에도 관련되므로,\n마시는 방식까지 함께 고려할 수 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "스케일링 후 같은 자리가 다시 거칠어지는지,\n칫솔질 중 출혈이나 음식물 끼임이 반복되는지는\n관리 계획에 참고하는 정보입니다.\n손이나 도구로 잇몸을 자극해 확인하지는 않습니다."
+          },
+          {
+            "type": "p",
+            "text": "몇 달 뒤 돌아온 누런 자국은 착색일 수도 있고,\n치석에 색소가 붙은 모습일 수도 있습니다."
+          },
+          {
+            "type": "p",
+            "text": "색이 보인다는 사실만으로 관리 간격을 줄이기보다,\n잇몸 상태와 실제 침착물의 종류를 구분합니다."
+          },
+          {
+            "type": "p",
+            "text": "스케일링 주기는 색이 돌아오는 날짜보다,\n치석의 축적과 잇몸 상태의 변화에 맞춰 정합니다."
+          },
+          {
+            "type": "p",
+            "text": "같은 부위가 반복된다면 칫솔이 닿는 방향과\n치아 사이 관리 방법도 함께 달라져야 합니다."
+          },
+          {
+            "type": "p",
+            "text": "제거 간격을 조정하는 일과 매일 치태를 줄이는 일은\n각각의 역할을 가지고 이어집니다."
+          },
+          {
+            "type": "p",
+            "text": "긴 글 읽어주셔서 감사합니다."
+          },
+          {
+            "type": "p",
+            "text": "본원은 의료법을 준수합니다"
+          },
+          {
+            "type": "p",
+            "text": "본 글은 의료법 제56조 1항에 준수하여 정보제공을 위해 본원에서 직접 작성했습니다\n(의료 광고 준수 고지)"
+          },
+          {
+            "type": "p",
+            "text": "개인에 따라 의료 방법이 다르게 적용될 수 있고, 효과와 부작용이 다르게 나타날 수 있습니다.\n치료에 대한 내용은 담당 의료진과 충분한 상담을 통해 진행하시고 주의 사항을 꼭 확인하시기 바랍니다 (부작용 및 주의 사항 고지)"
+          }
+        ],
+        "text": "스케일링 후 깨끗해졌던 치아에 누런 자국이 돌아온다면,\n\n치석이 다시 쌓인 것일까요, 단순한 착색일까요?\n\n몇 달마다 같은 부위가 거칠어지거나 잇몸에서 피가 난다면,\n\n현재 스케일링 간격이 맞지 않는 걸까요?\n\n관리 간격을 조정해도 같은 자리에 치석이 반복된다면,\n\n평소 칫솔질에서 무엇을 바꿔야 할까요?\n\n안녕하세요.\n\n제라동치과 서울케이플란트치과입니다. :)\n\n스케일링 간격은 모든 사람에게 같지 않습니다.\n\n치석이 쌓이는 위치와 양, 잇몸 상태,\n\n치주 치료 이력과 일상적인 관리 정도를\n\n함께 반영해 정합니다.\n\n따라서 몇 달 뒤 누런 자국이 보였다는 사실만으로\n\n현재 주기가 잘못됐다고 판단하지는 않습니다.\n\n먼저 표면 착색인지 단단하게 붙은 치석인지,\n\n잇몸 염증이 함께 있는지를 구분해야 합니다.\n\n같은 자리에 돌아오는 누런 자국부터 구분합니다\n\n착색은 커피와 차, 담배 등의 색소가\n\n치아 표면에 남아 색을 바꾸는 현상입니다.\n\n반면 치석은 치태에 침 속 무기질이 침착해\n\n단단하게 굳은 것입니다.\n\n치석에도 색소가 붙을 수 있어 겉모습은 비슷하지만,\n\n착색이 시간이 지나면 반드시 치석으로\n\n바뀌는 것은 아닙니다.\n\n누런색의 진하기만으로 두 상태를 구분하기는 어렵습니다.\n\n같은 부위에 반복되는 이유도 여러 가지입니다.\n\n칫솔이 잘 닿지 않거나 치아가 겹쳐 있는 부위,\n\n음식물이 자주 끼는 접촉면에는\n\n치태와 착색이 남기 쉬울 수 있습니다.\n\n아래 앞니 안쪽처럼 침샘의 출구와 가까운 부위는\n\n침 속 무기질의 영향을 받아\n\n치석이 잘 쌓이는 위치이기도 합니다.\n\n반복된다고 무조건 칫솔질을 소홀히 했다는 뜻은 아닙니다.\n\n침의 성분과 흐름, 치태가 남는 정도도\n\n치석 형성에 영향을 줍니다.\n\n입안의 산도가 낮다거나 침이 끈적하다는 이유만으로\n\n치석 생성 속도를 단정하지는 않습니다.\n\n표면 착색만 있다면 착색 관리가 중심이 될 수 있고,\n\n치석과 염증이 함께 있다면 치주 관리가 중요해집니다.\n\n색이 돌아온 시점은 참고 정보지만,\n\n그 날짜가 곧 다음 스케일링 날짜는 아닙니다.\n\n관리 간격은 잇몸 상태와 위험 요인을 함께 반영합니다\n\n6개월이라는 간격을 익숙하게 알고 있어도\n\n누구에게나 적합한 고정 기준은 아닙니다.\n\n치석 축적이 적고 잇몸이 안정적인 경우와\n\n염증이 반복되는 경우는 관리 계획이 달라집니다.\n\n치주염 치료를 받은 이력이 있다면\n\n치아를 지지하는 조직의 상태와 재발 위험을 반영해\n\n유지 관리 간격을 정합니다.\n\n이때는 단순한 표면 치석제거 외의 처치도 고려합니다.\n\n관리 간격을 비교적 짧게 잡는 경우도 있지만,\n\n치주 치료 경험이 있다고 모두\n\n3개월 주기를 적용하는 것은 아닙니다.\n\n이후 잇몸 상태와 관리 정도에 따라 조정할 수 있습니다.\n\n흡연과 당뇨 조절 상태도 판단에 영향을 줍니다.\n\n흡연자는 염증이 있어도 출혈이 적을 수 있고,\n\n조절되지 않는 당뇨는 치주 건강과 회복에\n\n불리하게 작용할 수 있습니다.\n\n임신 중에는 호르몬 변화로 치태에 대한\n\n잇몸의 염증 반응이 커질 수 있습니다.\n\n다만 임신했다는 사실만으로\n\n스케일링 횟수를 일률적으로 늘리지는 않습니다.\n\n실제 간격을 정할 때는 치석의 양과 위치,\n\n잇몸 출혈과 치주낭 깊이,\n\n치아를 지지하는 조직의 상태를 함께 봅니다.\n\n증상이 없다는 사실 하나로 관리 계획을 정하지는 않습니다.\n\n주기를 조정해도 매일의 치태 관리는 이어져야 합니다\n\n스케일링은 이미 단단하게 붙은 치석을 제거합니다.\n\n반면 매일의 칫솔질과 치아 사이 관리는\n\n치태가 쌓이는 것을 줄이는 역할을 합니다.\n\n두 관리는 서로 대신할 수 없습니다.\n\n치태는 제거한 뒤에도 다시 형성되며,\n\n일부는 시간이 지나면서 석회화될 수 있습니다.\n\n일정 시간까지 기다렸다 닦는 방식보다\n\n매일 꾸준히 제거하는 습관이 중요합니다.\n\n같은 자리에 치석이 반복된다면\n\n그 면에 칫솔모가 실제로 닿는지부터 생각해 봅니다.\n\n어금니의 혀 쪽 면과 마지막 치아의 뒤쪽은\n\n칫솔 방향에 따라 빠뜨리기 쉽습니다.\n\n치아 사이에는 치실이나 공간에 맞는 치간칫솔을 사용합니다.\n\n좁은 곳에 큰 치간칫솔을 억지로 넣거나,\n\n치실로 잇몸을 세게 누르지는 않습니다.\n\n도구의 종류보다 해당 공간에 맞게 쓰는 것이 중요합니다.\n\n커피와 차를 마신 뒤에는 물로 입안을 가볍게 헹구고,\n\n불소치약으로 부드럽게 닦는 관리를 이어갑니다.\n\n착색을 지우려고 강하게 문지르거나\n\n날카로운 도구로 긁어내는 행동은 피합니다.\n\n설탕이나 시럽이 든 음료를 오래 나눠 마시는 습관은\n\n치아가 당에 노출되는 빈도를 높입니다.\n\n착색 관리와 별개로 충치 위험에도 관련되므로,\n\n마시는 방식까지 함께 고려할 수 있습니다.\n\n스케일링 후 같은 자리가 다시 거칠어지는지,\n\n칫솔질 중 출혈이나 음식물 끼임이 반복되는지는\n\n관리 계획에 참고하는 정보입니다.\n\n손이나 도구로 잇몸을 자극해 확인하지는 않습니다.\n\n몇 달 뒤 돌아온 누런 자국은 착색일 수도 있고,\n\n치석에 색소가 붙은 모습일 수도 있습니다.\n\n색이 보인다는 사실만으로 관리 간격을 줄이기보다,\n\n잇몸 상태와 실제 침착물의 종류를 구분합니다.\n\n스케일링 주기는 색이 돌아오는 날짜보다,\n\n치석의 축적과 잇몸 상태의 변화에 맞춰 정합니다.\n\n같은 부위가 반복된다면 칫솔이 닿는 방향과\n\n치아 사이 관리 방법도 함께 달라져야 합니다.\n\n제거 간격을 조정하는 일과 매일 치태를 줄이는 일은\n\n각각의 역할을 가지고 이어집니다.\n\n긴 글 읽어주셔서 감사합니다.\n\n서울케이플란트치과의원\n인천광역시 계양구 계양대로 32 제라동 201호, 202호, 302호 (작전동)\n\n본원은 의료법을 준수합니다\n\n본 글은 의료법 제56조 1항에 준수하여 정보제공을 위해 본원에서 직접 작성했습니다\n\n(의료 광고 준수 고지)\n\n개인에 따라 의료 방법이 다르게 적용될 수 있고, 효과와 부작용이 다르게 나타날 수 있습니다.\n\n치료에 대한 내용은 담당 의료진과 충분한 상담을 통해 진행하시고 주의 사항을 꼭 확인하시기 바랍니다 (부작용 및 주의 사항 고지)"
+      },
+      "media": {
+        "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTBfNzMg/MDAxNzkxNTk2MjQyMTg5.Wcep1BsYzLXXrbwFOpzsnDC0efVpq_twY2xyhG6B1qUg.e-TlRfnOkbbeQktAApP86tHjbox21TnhqalUM-8weUYg.PNG/001.png?type=w800": {
+          "id": 1001,
+          "url": "https://example.test/wp-content/uploads/m1001.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTBfMjM1/MDAxNzkxNTk2MjQ2MTg5.nt6xyLGmXH9V0I1wwCwIRuDTQD-qShX7NyweNTjNWQYg.h1d7Ex_k9n3-_xCfPUDEMkvQYcB9LjSr1EiCber-sCcg.PNG/002.png?type=w800": {
+          "id": 1002,
+          "url": "https://example.test/wp-content/uploads/m1002.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTBfMTQ4/MDAxNzkxNTk2MjUwNjEy.aU02gIOu5_ahLNELwRw1YA5wQU1bD8f2n7UPS8U-d64g.r-XZyWWERSUNzS8AC7f0a3hyaG4q-_FXFn_GMNI-OWQg.PNG/003.png?type=w800": {
+          "id": 1003,
+          "url": "https://example.test/wp-content/uploads/m1003.jpg"
+        },
+        "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTBfMjQy/MDAxNzkxNTk2MjU1NDM1.YQlShDLQ-O1u5nR2DwDTQVEzVrsw3BBlCYu2_ZgqMQgg.FxNp5T1q7-44s0V78lZsFKuuRc4dwqzizmOSO1TPhIwg.PNG/004.png?type=w800": {
+          "id": 1004,
+          "url": "https://example.test/wp-content/uploads/m1004.jpg"
+        }
+      },
+      "rendered": "<!-- wp:image {\"id\":1001,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1001.jpg\" alt=\"\" class=\"wp-image-1001\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>스케일링 후 깨끗해졌던 치아에 누런 자국이 돌아온다면,<br>치석이 다시 쌓인 것일까요, 단순한 착색일까요?<br>몇 달마다 같은 부위가 거칠어지거나 잇몸에서 피가 난다면,<br>현재 스케일링 간격이 맞지 않는 걸까요?<br>관리 간격을 조정해도 같은 자리에 치석이 반복된다면,<br>평소 칫솔질에서 무엇을 바꿔야 할까요?</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>안녕하세요.<br>제라동치과 서울케이플란트치과입니다. :)</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>스케일링 간격은 모든 사람에게 같지 않습니다.<br>치석이 쌓이는 위치와 양, 잇몸 상태,<br>치주 치료 이력과 일상적인 관리 정도를<br>함께 반영해 정합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>따라서 몇 달 뒤 누런 자국이 보였다는 사실만으로<br>현재 주기가 잘못됐다고 판단하지는 않습니다.<br>먼저 표면 착색인지 단단하게 붙은 치석인지,<br>잇몸 염증이 함께 있는지를 구분해야 합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>같은 자리에 돌아오는 누런 자국부터 구분합니다</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:image {\"id\":1002,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1002.jpg\" alt=\"\" class=\"wp-image-1002\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>착색은 커피와 차, 담배 등의 색소가<br>치아 표면에 남아 색을 바꾸는 현상입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>반면 치석은 치태에 침 속 무기질이 침착해<br>단단하게 굳은 것입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>치석에도 색소가 붙을 수 있어 겉모습은 비슷하지만,<br>착색이 시간이 지나면 반드시 치석으로<br>바뀌는 것은 아닙니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>누런색의 진하기만으로 두 상태를 구분하기는 어렵습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>같은 부위에 반복되는 이유도 여러 가지입니다.<br>칫솔이 잘 닿지 않거나 치아가 겹쳐 있는 부위,<br>음식물이 자주 끼는 접촉면에는<br>치태와 착색이 남기 쉬울 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>아래 앞니 안쪽처럼 침샘의 출구와 가까운 부위는<br>침 속 무기질의 영향을 받아<br>치석이 잘 쌓이는 위치이기도 합니다.<br>반복된다고 무조건 칫솔질을 소홀히 했다는 뜻은 아닙니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>침의 성분과 흐름, 치태가 남는 정도도<br>치석 형성에 영향을 줍니다.<br>입안의 산도가 낮다거나 침이 끈적하다는 이유만으로<br>치석 생성 속도를 단정하지는 않습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>표면 착색만 있다면 착색 관리가 중심이 될 수 있고,<br>치석과 염증이 함께 있다면 치주 관리가 중요해집니다.<br>색이 돌아온 시점은 참고 정보지만,<br>그 날짜가 곧 다음 스케일링 날짜는 아닙니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>관리 간격은 잇몸 상태와 위험 요인을 함께 반영합니다</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:image {\"id\":1003,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1003.jpg\" alt=\"\" class=\"wp-image-1003\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>6개월이라는 간격을 익숙하게 알고 있어도<br>누구에게나 적합한 고정 기준은 아닙니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>치석 축적이 적고 잇몸이 안정적인 경우와<br>염증이 반복되는 경우는 관리 계획이 달라집니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>치주염 치료를 받은 이력이 있다면<br>치아를 지지하는 조직의 상태와 재발 위험을 반영해<br>유지 관리 간격을 정합니다.<br>이때는 단순한 표면 치석제거 외의 처치도 고려합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>관리 간격을 비교적 짧게 잡는 경우도 있지만,<br>치주 치료 경험이 있다고 모두<br>3개월 주기를 적용하는 것은 아닙니다.<br>이후 잇몸 상태와 관리 정도에 따라 조정할 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>흡연과 당뇨 조절 상태도 판단에 영향을 줍니다.<br>흡연자는 염증이 있어도 출혈이 적을 수 있고,<br>조절되지 않는 당뇨는 치주 건강과 회복에<br>불리하게 작용할 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>임신 중에는 호르몬 변화로 치태에 대한<br>잇몸의 염증 반응이 커질 수 있습니다.<br>다만 임신했다는 사실만으로<br>스케일링 횟수를 일률적으로 늘리지는 않습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>실제 간격을 정할 때는 치석의 양과 위치,<br>잇몸 출혈과 치주낭 깊이,<br>치아를 지지하는 조직의 상태를 함께 봅니다.<br>증상이 없다는 사실 하나로 관리 계획을 정하지는 않습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>주기를 조정해도 매일의 치태 관리는 이어져야 합니다</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:image {\"id\":1004,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://example.test/wp-content/uploads/m1004.jpg\" alt=\"\" class=\"wp-image-1004\"/></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>스케일링은 이미 단단하게 붙은 치석을 제거합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>반면 매일의 칫솔질과 치아 사이 관리는<br>치태가 쌓이는 것을 줄이는 역할을 합니다.<br>두 관리는 서로 대신할 수 없습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>치태는 제거한 뒤에도 다시 형성되며,<br>일부는 시간이 지나면서 석회화될 수 있습니다.<br>일정 시간까지 기다렸다 닦는 방식보다<br>매일 꾸준히 제거하는 습관이 중요합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>같은 자리에 치석이 반복된다면<br>그 면에 칫솔모가 실제로 닿는지부터 생각해 봅니다.<br>어금니의 혀 쪽 면과 마지막 치아의 뒤쪽은<br>칫솔 방향에 따라 빠뜨리기 쉽습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>치아 사이에는 치실이나 공간에 맞는 치간칫솔을 사용합니다.<br>좁은 곳에 큰 치간칫솔을 억지로 넣거나,<br>치실로 잇몸을 세게 누르지는 않습니다.<br>도구의 종류보다 해당 공간에 맞게 쓰는 것이 중요합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>커피와 차를 마신 뒤에는 물로 입안을 가볍게 헹구고,<br>불소치약으로 부드럽게 닦는 관리를 이어갑니다.<br>착색을 지우려고 강하게 문지르거나<br>날카로운 도구로 긁어내는 행동은 피합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>설탕이나 시럽이 든 음료를 오래 나눠 마시는 습관은<br>치아가 당에 노출되는 빈도를 높입니다.<br>착색 관리와 별개로 충치 위험에도 관련되므로,<br>마시는 방식까지 함께 고려할 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>스케일링 후 같은 자리가 다시 거칠어지는지,<br>칫솔질 중 출혈이나 음식물 끼임이 반복되는지는<br>관리 계획에 참고하는 정보입니다.<br>손이나 도구로 잇몸을 자극해 확인하지는 않습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>몇 달 뒤 돌아온 누런 자국은 착색일 수도 있고,<br>치석에 색소가 붙은 모습일 수도 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>색이 보인다는 사실만으로 관리 간격을 줄이기보다,<br>잇몸 상태와 실제 침착물의 종류를 구분합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>스케일링 주기는 색이 돌아오는 날짜보다,<br>치석의 축적과 잇몸 상태의 변화에 맞춰 정합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>같은 부위가 반복된다면 칫솔이 닿는 방향과<br>치아 사이 관리 방법도 함께 달라져야 합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>제거 간격을 조정하는 일과 매일 치태를 줄이는 일은<br>각각의 역할을 가지고 이어집니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>긴 글 읽어주셔서 감사합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>본원은 의료법을 준수합니다</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>본 글은 의료법 제56조 1항에 준수하여 정보제공을 위해 본원에서 직접 작성했습니다<br>(의료 광고 준수 고지)</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>개인에 따라 의료 방법이 다르게 적용될 수 있고, 효과와 부작용이 다르게 나타날 수 있습니다.<br>치료에 대한 내용은 담당 의료진과 충분한 상담을 통해 진행하시고 주의 사항을 꼭 확인하시기 바랍니다 (부작용 및 주의 사항 고지)</p>\n<!-- /wp:paragraph -->",
+      "renderedNoMedia": "<!-- wp:paragraph -->\n<p>스케일링 후 깨끗해졌던 치아에 누런 자국이 돌아온다면,<br>치석이 다시 쌓인 것일까요, 단순한 착색일까요?<br>몇 달마다 같은 부위가 거칠어지거나 잇몸에서 피가 난다면,<br>현재 스케일링 간격이 맞지 않는 걸까요?<br>관리 간격을 조정해도 같은 자리에 치석이 반복된다면,<br>평소 칫솔질에서 무엇을 바꿔야 할까요?</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>안녕하세요.<br>제라동치과 서울케이플란트치과입니다. :)</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>스케일링 간격은 모든 사람에게 같지 않습니다.<br>치석이 쌓이는 위치와 양, 잇몸 상태,<br>치주 치료 이력과 일상적인 관리 정도를<br>함께 반영해 정합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>따라서 몇 달 뒤 누런 자국이 보였다는 사실만으로<br>현재 주기가 잘못됐다고 판단하지는 않습니다.<br>먼저 표면 착색인지 단단하게 붙은 치석인지,<br>잇몸 염증이 함께 있는지를 구분해야 합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>같은 자리에 돌아오는 누런 자국부터 구분합니다</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>착색은 커피와 차, 담배 등의 색소가<br>치아 표면에 남아 색을 바꾸는 현상입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>반면 치석은 치태에 침 속 무기질이 침착해<br>단단하게 굳은 것입니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>치석에도 색소가 붙을 수 있어 겉모습은 비슷하지만,<br>착색이 시간이 지나면 반드시 치석으로<br>바뀌는 것은 아닙니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>누런색의 진하기만으로 두 상태를 구분하기는 어렵습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>같은 부위에 반복되는 이유도 여러 가지입니다.<br>칫솔이 잘 닿지 않거나 치아가 겹쳐 있는 부위,<br>음식물이 자주 끼는 접촉면에는<br>치태와 착색이 남기 쉬울 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>아래 앞니 안쪽처럼 침샘의 출구와 가까운 부위는<br>침 속 무기질의 영향을 받아<br>치석이 잘 쌓이는 위치이기도 합니다.<br>반복된다고 무조건 칫솔질을 소홀히 했다는 뜻은 아닙니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>침의 성분과 흐름, 치태가 남는 정도도<br>치석 형성에 영향을 줍니다.<br>입안의 산도가 낮다거나 침이 끈적하다는 이유만으로<br>치석 생성 속도를 단정하지는 않습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>표면 착색만 있다면 착색 관리가 중심이 될 수 있고,<br>치석과 염증이 함께 있다면 치주 관리가 중요해집니다.<br>색이 돌아온 시점은 참고 정보지만,<br>그 날짜가 곧 다음 스케일링 날짜는 아닙니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>관리 간격은 잇몸 상태와 위험 요인을 함께 반영합니다</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>6개월이라는 간격을 익숙하게 알고 있어도<br>누구에게나 적합한 고정 기준은 아닙니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>치석 축적이 적고 잇몸이 안정적인 경우와<br>염증이 반복되는 경우는 관리 계획이 달라집니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>치주염 치료를 받은 이력이 있다면<br>치아를 지지하는 조직의 상태와 재발 위험을 반영해<br>유지 관리 간격을 정합니다.<br>이때는 단순한 표면 치석제거 외의 처치도 고려합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>관리 간격을 비교적 짧게 잡는 경우도 있지만,<br>치주 치료 경험이 있다고 모두<br>3개월 주기를 적용하는 것은 아닙니다.<br>이후 잇몸 상태와 관리 정도에 따라 조정할 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>흡연과 당뇨 조절 상태도 판단에 영향을 줍니다.<br>흡연자는 염증이 있어도 출혈이 적을 수 있고,<br>조절되지 않는 당뇨는 치주 건강과 회복에<br>불리하게 작용할 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>임신 중에는 호르몬 변화로 치태에 대한<br>잇몸의 염증 반응이 커질 수 있습니다.<br>다만 임신했다는 사실만으로<br>스케일링 횟수를 일률적으로 늘리지는 않습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>실제 간격을 정할 때는 치석의 양과 위치,<br>잇몸 출혈과 치주낭 깊이,<br>치아를 지지하는 조직의 상태를 함께 봅니다.<br>증상이 없다는 사실 하나로 관리 계획을 정하지는 않습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>주기를 조정해도 매일의 치태 관리는 이어져야 합니다</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>스케일링은 이미 단단하게 붙은 치석을 제거합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>반면 매일의 칫솔질과 치아 사이 관리는<br>치태가 쌓이는 것을 줄이는 역할을 합니다.<br>두 관리는 서로 대신할 수 없습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>치태는 제거한 뒤에도 다시 형성되며,<br>일부는 시간이 지나면서 석회화될 수 있습니다.<br>일정 시간까지 기다렸다 닦는 방식보다<br>매일 꾸준히 제거하는 습관이 중요합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>같은 자리에 치석이 반복된다면<br>그 면에 칫솔모가 실제로 닿는지부터 생각해 봅니다.<br>어금니의 혀 쪽 면과 마지막 치아의 뒤쪽은<br>칫솔 방향에 따라 빠뜨리기 쉽습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>치아 사이에는 치실이나 공간에 맞는 치간칫솔을 사용합니다.<br>좁은 곳에 큰 치간칫솔을 억지로 넣거나,<br>치실로 잇몸을 세게 누르지는 않습니다.<br>도구의 종류보다 해당 공간에 맞게 쓰는 것이 중요합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>커피와 차를 마신 뒤에는 물로 입안을 가볍게 헹구고,<br>불소치약으로 부드럽게 닦는 관리를 이어갑니다.<br>착색을 지우려고 강하게 문지르거나<br>날카로운 도구로 긁어내는 행동은 피합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>설탕이나 시럽이 든 음료를 오래 나눠 마시는 습관은<br>치아가 당에 노출되는 빈도를 높입니다.<br>착색 관리와 별개로 충치 위험에도 관련되므로,<br>마시는 방식까지 함께 고려할 수 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>스케일링 후 같은 자리가 다시 거칠어지는지,<br>칫솔질 중 출혈이나 음식물 끼임이 반복되는지는<br>관리 계획에 참고하는 정보입니다.<br>손이나 도구로 잇몸을 자극해 확인하지는 않습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>몇 달 뒤 돌아온 누런 자국은 착색일 수도 있고,<br>치석에 색소가 붙은 모습일 수도 있습니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>색이 보인다는 사실만으로 관리 간격을 줄이기보다,<br>잇몸 상태와 실제 침착물의 종류를 구분합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>스케일링 주기는 색이 돌아오는 날짜보다,<br>치석의 축적과 잇몸 상태의 변화에 맞춰 정합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>같은 부위가 반복된다면 칫솔이 닿는 방향과<br>치아 사이 관리 방법도 함께 달라져야 합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>제거 간격을 조정하는 일과 매일 치태를 줄이는 일은<br>각각의 역할을 가지고 이어집니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>긴 글 읽어주셔서 감사합니다.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>본원은 의료법을 준수합니다</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>본 글은 의료법 제56조 1항에 준수하여 정보제공을 위해 본원에서 직접 작성했습니다<br>(의료 광고 준수 고지)</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>개인에 따라 의료 방법이 다르게 적용될 수 있고, 효과와 부작용이 다르게 나타날 수 있습니다.<br>치료에 대한 내용은 담당 의료진과 충분한 상담을 통해 진행하시고 주의 사항을 꼭 확인하시기 바랍니다 (부작용 및 주의 사항 고지)</p>\n<!-- /wp:paragraph -->"
     },
     {
       "name": "synthetic",

@@ -228,7 +228,7 @@ final class Graph {
 		return $data;
 	}
 
-	/** 글(post)의 게시판 — 'columns'(원장 칼럼) | 'notices'(공지) | null(게시판 밖 글·글이 아님). post() 와 같은 순서(칼럼 먼저). */
+	/** 글(post)의 게시판 — 'columns'(치아건강 칼럼) | 'notices'(공지) | null(게시판 밖 글·글이 아님). post() 와 같은 순서(칼럼 먼저). */
 	private static function board( ?WP_Post $post ): ?string {
 		if ( null === $post || 'post' !== $post->post_type ) {
 			return null;
@@ -720,7 +720,7 @@ final class Graph {
 	}
 
 	/**
-	 * 원장 칼럼 작성자(Task 8 — 칼럼 = 원장 본인 글, 계획 Task 8 "칼럼 = 원장 이름"): config/clinic.php columnAuthor·columnAuthorTitle(이름이 없으면 대표자 이름).
+	 * 치아건강 칼럼 작성자(Task 8 — 칼럼 = 원장 본인 글, 계획 Task 8 "칼럼 = 원장 이름"): config/clinic.php columnAuthor·columnAuthorTitle(이름이 없으면 대표자 이름).
 	 * physician = 같은 이름(kplant_physician.name)의 게시된 의료진 노드(physicians() 순서의 첫째) — 화면 작성자 링크·JSON-LD author @id. 없으면 null.
 	 *
 	 * @param array|null $info 병원 정보(기본 = clinicInfo()).

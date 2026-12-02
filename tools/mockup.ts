@@ -32,10 +32,10 @@ async function getJson(url: string): Promise<any> {
 async function task8Targets(base: string): Promise<{ name: string; path: string }[]> {
   const pathOf = (link: string) => new URL(link).pathname;
   const targets = [
-    { name: 't3', path: '/checkup/vaccination-precautions/' },
+    { name: 't3', path: '/kids/dental-trauma/' },
     { name: 't4', path: '/guide/tests/' },
     { name: 't5-clinic', path: '/about/' },
-    { name: 't5-doctor', path: '/about/doctors/go-sihwan/' },
+    { name: 't5-doctor', path: '/about/doctors/kang-insik/' },
   ];
   const notice = (await getJson(`${base}/wp-json/wp/v2/posts?slug=hours-change-2026-01-19`)) as { link: string }[];
   if (notice[0]) targets.push({ name: 't6-notice', path: pathOf(notice[0].link) });
@@ -58,7 +58,7 @@ async function main() {
       ? await task8Targets(base)
       : [
           { name: 'home', path: '/' },
-          { name: 't2', path: '/growth/precocious-puberty-test/' },
+          { name: 't2', path: '/general/wisdom-tooth/' },
         ];
   const out = join(ROOT, 'reports');
   mkdirSync(out, { recursive: true });

@@ -8,10 +8,9 @@ describe('golden.json — TS 파서 결과 고정(PHP 대조 기준)', () => {
   it('지금 TS 결과와 같다', () => {
     expect(readFileSync(GOLDEN_PATH, 'utf8')).toBe(goldenText());
   });
-  it('입력이 실제로 덮는 것 — 사본 RSS 50+50건·글 2편 사진·합성 글(인용·흐린 사진 w800·GIF·소제목 잇기·링크 카드 제외)', () => {
+  it('입력이 실제로 덮는 것 — 사본 RSS 33건(병원 블로그 seoulkdent, 2026-12-02)·글 2편 사진·합성 글(인용·흐린 사진 w800·GIF·소제목 잇기·링크 카드 제외)', () => {
     const g = buildGolden();
-    expect(g.rss['samsungkplant-rss.xml']).toHaveLength(50);
-    expect(g.rss['gfph-rss.xml']).toHaveLength(50);
+    expect(g.rss['seoulkdent-rss.xml']).toHaveLength(33);
     const syn = g.posts.find((p) => p.name === 'synthetic')!;
     const types = syn.parsed!.blocks.map((b) => b.type);
     expect(types).toContain('quote');

@@ -29,7 +29,7 @@ export interface PageSpec {
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const NAV = ['/', '/growth/', '/growth/height/', '/notices/'];
+const NAV = ['/', '/implant/', '/implant/height/', '/notices/'];
 
 export function renderPage(p: PageSpec): string {
   const url = BASE + p.path;
@@ -65,7 +65,7 @@ ${ld.map((s) => `<script type="application/ld+json" class="rank-math-schema">${s
 <script>var x = "<br />"; /* 스크립트 안 태그 문자열은 화면 텍스트가 아니다 */</script>
 <style>.a::after { content: "<br>"; }</style>
 </head><body>
-<header><nav>${NAV.map((n) => `<a href="${n}">메뉴 ${n}</a>`).join(' ')} <a href="tel:0313227799">전화</a> <a href="https://map.naver.com/x">지도</a></nav>${imgs}</header>
+<header><nav>${NAV.map((n) => `<a href="${n}">메뉴 ${n}</a>`).join(' ')} <a href="tel:0325422879">전화</a> <a href="https://map.naver.com/x">지도</a></nav>${imgs}</header>
 <main>${h1s.map((h) => `<h1>${esc(h)}</h1>`).join('')}
 ${p.body ?? '<p>본문 문장입니다.</p>'}
 ${faq}
@@ -114,9 +114,9 @@ export function buildSite(o: SiteOptions = {}): Map<string, Resp> {
   const site = new Map<string, Resp>();
   const html = (body: string): Resp => ({ status: 200, type: 'text/html; charset=UTF-8', body });
   const specs: PageSpec[] = [
-    { path: '/', body: '<p>홈 본문 <a href="/growth/height/">키 성장 안내</a></p>' },
-    { path: '/growth/' },
-    { path: '/growth/height/', faqScreen: FAQ, faqSchema: FAQ },
+    { path: '/', body: '<p>홈 본문 <a href="/implant/height/">키 성장 안내</a></p>' },
+    { path: '/implant/' },
+    { path: '/implant/height/', faqScreen: FAQ, faqSchema: FAQ },
     { path: '/notices/' },
   ];
   for (const s of specs) site.set(s.path, html(renderPage({ ...s, ...(o.pages?.[s.path] ?? {}) })));
@@ -124,7 +124,7 @@ export function buildSite(o: SiteOptions = {}): Map<string, Resp> {
   site.set('/llms.txt', {
     status: o.llmsStatus ?? 200,
     type: 'text/plain; charset=utf-8',
-    body: `# 시험 병원\n\n- [홈](${BASE}/)\n- [성장](${BASE}/growth/)\n`,
+    body: `# 시험 병원\n\n- [홈](${BASE}/)\n- [성장](${BASE}/implant/)\n`,
   });
   site.set('/sitemap_index.xml', {
     status: 200,

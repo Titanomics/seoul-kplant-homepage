@@ -25,7 +25,7 @@ interface FakePage {
 }
 
 /** 워드프레스 REST 흉내 — seedbot(직원 역할)처럼 게시(publish) 요청은 403. by-path 는 모든 상태. */
-function fakeWp(baseUrl = 'http://127.0.0.1:9412', seed: { path: string; status?: string }[] = [{ path: 'growth', status: 'private' }]) {
+function fakeWp(baseUrl = 'http://127.0.0.1:9412', seed: { path: string; status?: string }[] = [{ path: 'implant', status: 'private' }]) {
   const pages: FakePage[] = [];
   const calls: { method: string; path: string; body?: any }[] = [];
   let next = 100;
@@ -82,13 +82,13 @@ describe('두 번 실행해도 1페이지 — 이미 있으면 만들지 않고 
     const text = readFileSync(new URL('./fixtures/entity-doctor.md', import.meta.url), 'utf8');
     const src = parseSource(text, '_doctor.md').src;
     await createDraft(src, wp.client);
-    src.photo = { src: 'assets/img/doctor-01-director.webp', alt: '고시환 대표원장' };
+    src.photo = { src: 'assets/img/doctors/kang-insik.webp', alt: '강인식 대표원장' };
     const result = await createDraft(src, wp.client);
     expect(result.diff.join('\n')).toMatch(/본문: 다름/);
     expect(wp.calls.filter((c) => c.method === 'POST')).toHaveLength(1);
     const fresh = fakeWp('https://preview.example.test', [{ path: 'about' }, { path: 'about/doctors' }]);
     await createDraft({ ...src, local_only: false }, fresh.client);
-    expect(fresh.calls.find((c) => c.method === 'POST')!.body.content).toContain('https://preview.example.test/wp-content/themes/kplant/assets/img/doctor-01-director.webp');
+    expect(fresh.calls.find((c) => c.method === 'POST')!.body.content).toContain('https://preview.example.test/wp-content/themes/kplant/assets/img/doctors/kang-insik.webp');
   });
   it('첫 실행 = 초안 1개, 두 번째 = 만들기 요청 0·차이 없음', async () => {
     const wp = fakeWp();
@@ -142,10 +142,10 @@ describe('초안(draft)만 — seedbot 은 게시할 수 없다', () => {
     const r = await createDraft(sample(), wp.client);
     expect(r.status).toBe('draft');
     const post = wp.calls.find((c) => c.method === 'POST')!;
-    const growth = wp.pages.find((p) => p.slug === 'growth')!;
+    const implant = wp.pages.find((p) => p.slug === 'implant')!;
     expect(post.body.status).toBe('draft');
     expect(post.body.slug).toBe('seed-sample');
-    expect(post.body.parent).toBe(growth.id);
+    expect(post.body.parent).toBe(implant.id);
     expect(post.body.title).toBe('원고 시드 형식 시험 페이지');
     expect(post.body.content).toBe(renderPage(sample()));
     expect(Object.keys(post.body.meta).sort()).toEqual(['kplant_data_asof', 'kplant_sources', 'rank_math_description', 'rank_math_title']);
@@ -168,7 +168,7 @@ describe('초안(draft)만 — seedbot 은 게시할 수 없다', () => {
 describe('부모', () => {
   it('부모 경로가 없으면 오류(만들지 않음)', async () => {
     const wp = fakeWp('http://127.0.0.1:9412', []);
-    await expect(createDraft(sample(), wp.client)).rejects.toThrow(/부모.*growth/);
+    await expect(createDraft(sample(), wp.client)).rejects.toThrow(/부모.*implant/);
     expect(wp.calls.filter((c) => c.method === 'POST')).toHaveLength(0);
   });
 });

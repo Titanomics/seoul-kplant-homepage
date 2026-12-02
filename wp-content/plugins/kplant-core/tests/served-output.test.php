@@ -2963,11 +2963,11 @@ test(
 			$t2    = kplant_t2_markup( kplant_dev_seed_t2() );
 			$seeds = array(
 				'T2'         => array( $t2, '', 0, array( 'featured_media' => $feat ) ),
-				'T3'         => array_merge( kplant_t16_seed( 'checkup/vaccination-precautions' ), array( 0, array() ) ),
+				'T3'         => array_merge( kplant_t16_seed( 'kids/dental-trauma' ), array( 0, array() ) ),
 				'T4'         => array_merge( kplant_t16_seed( 'guide/tests' ), array( 0, array() ) ),
 				'T5 병원'    => array_merge( kplant_t16_seed( 'about' ), array( 0, array() ) ),
-				'T5 원장'    => array_merge( kplant_t16_seed( 'about/doctors/go-sihwan' ), array( 0, array() ) ),
-				'허브 성장'  => array_merge( kplant_t16_seed( 'growth' ), array( 0, array() ) ),
+				'T5 원장'    => array_merge( kplant_t16_seed( 'about/doctors/kang-insik' ), array( 0, array() ) ),
+				'허브 성장'  => array_merge( kplant_t16_seed( 'implant' ), array( 0, array() ) ),
 				'미디어 5장' => array( str_repeat( kplant_t10_image_block( $att ), 5 ), '', 0, array() ),
 			);
 			foreach ( $seeds as $label => list( $content, $template, $unused, $extra ) ) {

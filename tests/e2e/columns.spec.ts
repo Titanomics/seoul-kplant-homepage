@@ -5,7 +5,7 @@
  * - 등록한 칼럼: /columns/ 목록·상세 200, JS 없는 HTML(요청 API — 브라우저 아님)에 본문 첫 문단 · 네이버 사진 주소 0
  *   · kplant_imported_at = 가져온 날(KST) · existing 재호출에 그대로 · JSON-LD BlogPosting datePublished = 원문 pubDate(KST)·dateModified = 정리일
  * 사진 내려받기는 로컬 전용 dev/mu-plugins/kplant-column-fixtures.php 가 네트워크 없이 답한다(쿼리 kplant_slow 로 늦춰 두 요청을 겹친다).
- * 본문은 도구(tools/column-sync)의 parsePost·renderBlocks 로 실제 블로그 글 사본(post-224369864613.html)에서 만든다.
+ * 본문은 도구(tools/column-sync)의 parsePost·renderBlocks 로 실제 블로그 글 사본(post-224436940716.html)에서 만든다.
  */
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
@@ -72,7 +72,7 @@ test('columns/import 같은 logNo 동시 2번(Promise.all) → 글 1개·같은 
 
 test('실제 블로그 글 사본 → 등록 → /columns/ 목록·상세 200, JS 없는 HTML 에 본문 첫 문단 · 정리일(KST)·existing 재호출 그대로 · JSON-LD 날짜', async ({ baseURL }) => {
   const [bot, admin] = await Promise.all([login(baseURL!, 'columnbot'), login(baseURL!, 'admin')]);
-  const html = readFileSync('tools/column-sync/tests/fixtures/post-224369864613.html', 'utf8');
+  const html = readFileSync('tools/column-sync/tests/fixtures/post-224436940716.html', 'utf8');
   const parsed = parsePost(html)!;
   const title = `"퇴근한 의사 대신 다른 의사가 진료"… 소아과 원장이 제안한 '의원 타임셰어링'`;
   const contentHtml = renderBlocks(title, parsed.blocks, new Map());

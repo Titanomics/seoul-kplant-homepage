@@ -253,11 +253,11 @@ test('메타 있는 페이지 — application/ld+json 1개, @graph 에 Dentist·
   expect(one(v.graph, 'WebSite').publisher).toEqual({ '@id': clinic['@id'] });
 
   expect(clinic).toMatchObject({
-    name: '삼성아이웰소아청소년과',
-    telephone: '031-322-7799',
-    faxNumber: '031-322-7798',
-    medicalSpecialty: 'Pediatric',
-    address: { '@type': 'PostalAddress', streetAddress: '포곡읍 포곡로 113, 2층(우상빌딩)', addressLocality: '용인시 처인구', addressRegion: '경기도', addressCountry: 'KR' },
+    name: '서울케이플란트치과',
+    telephone: '032-542-2879',
+
+    medicalSpecialty: 'Dentistry',
+    address: { '@type': 'PostalAddress', streetAddress: '계양대로 32, 2~3층', addressLocality: '계양구', addressRegion: '인천광역시', addressCountry: 'KR' },
   });
   // kplant_now 2026-11-17: 11-29(마지막주 일요일) 휴진 = opens·closes 00:00, 주간 명세에 월요일 없음.
   const nov29 = (clinic.specialOpeningHoursSpecification as Node[]).filter((s) => s.validFrom === '2026-11-29');
@@ -1291,7 +1291,7 @@ test('수정 6 ① — staff1·seedbot 이 자기 프로필(이름·소개·웹�
     const k = await ldView(baseURL!, column.body.link as string);
     expect(k.html.includes('UNREVIEWED'), '칼럼 · 공개 HTML 에 바뀐 프로필 값 없음').toBe(false);
     expect(k.html, '칼럼 · 작성 계정 Open Graph 작성자 태그 없음').not.toMatch(/name="twitter:creator"|property="article:author"/);
-    expect(k.html, '칼럼 · Written by = 원장 이름').toMatch(/name="twitter:label1" content="Written by" \/>\s*<meta name="twitter:data1" content="고시환"/);
+    expect(k.html, '칼럼 · Written by = 원장 이름').toMatch(/name="twitter:label1" content="Written by" \/>\s*<meta name="twitter:data1" content="강인식"/);
 
     for (const x of pages) {
       const v1 = await ldView(baseURL!, x.link);
