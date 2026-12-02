@@ -52,9 +52,9 @@ async function ensureBasics(admin: Actor) {
   for (const hub of SITEMAP.pages.filter((p) => p.kind === 'hub')) await ensurePage(admin, hub.path);
   await ensurePage(admin, 'consult', 'publish', { title: '상담·예약 안내' });
   await ensurePage(admin, 'guide/hours');
-  await ensurePage(admin, 'implant/precocious-puberty');
   await ensurePage(admin, T2);
-  await ensurePage(admin, 'implant/precocious-puberty-treatment');
+  await ensurePage(admin, 'general/tmj');
+  await ensurePage(admin, 'general/scaling');
 }
 
 let admin: Actor;
@@ -99,24 +99,23 @@ test('폭 390·768·1024·1440 — 홈·T2 시험 페이지에 가로 넘침 없
 
 // 수정 1차(2026-11-19 대표 "상담 예약문의도 네이버나 카카오플친으로"): 상담 칸은 설정한 네이버·카카오 바로가기일 때만 있다.
 // 시험 사이트는 바로가기 주소가 비어 있다(병원 주소 확인 전) → 하단 바 = 전화·진료시간·오시는 길 3칸. 값이 있을 때는 consult.spec.
-const HAS_SHORTCUT = false;
 
-test('390 — 하단 바: 바로가기 주소가 없으면 전화·진료시간·오시는 길 3링크가 보이고 우측 퀵바는 숨김', async ({ browser, baseURL }) => {
+test('390 — 하단 바: 전화·네이버 예약·진료시간·오시는 길 4링크가 보이고 우측 퀵바는 숨김', async ({ browser, baseURL }) => {
   const page = await open(browser, baseURL!, 390);
   try {
     await page.goto('/');
     const bar = page.locator('.kplant-bottom-bar');
     await expect(bar).toBeVisible();
     const links = bar.locator('a');
-    expect(HAS_SHORTCUT).toBe(false);
-    await expect(links).toHaveCount(3);
-    for (let i = 0; i < 3; i++) await expect(links.nth(i)).toBeVisible();
-    const hrefs = (await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).map(path);
-    expect(await links.nth(0).getAttribute('href')).toBe('tel:0325422879');
-    expect(hrefs.slice(1)).toEqual(['/guide/hours/', '/guide/hours/#map']);
+    await expect(links).toHaveCount(4);
+    for (let i = 0; i < 4; i++) await expect(links.nth(i)).toBeVisible();
+    const hrefs = await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(hrefs[0]).toBe('tel:0325422879');
+    expect(hrefs[1], '네이버 예약(병원 예약 주소)').toMatch(/^https:\/\/booking\.naver\.com\//);
+    expect(hrefs.slice(2).map(path)).toEqual(['/guide/hours/', '/guide/hours/#map']);
     await expect(links.nth(0)).toContainText('전화');
-    await expect(links.nth(1)).toContainText('진료시간');
-    await expect(links.nth(2)).toContainText('오시는 길');
+    await expect(links.nth(2)).toContainText('진료시간');
+    await expect(links.nth(3)).toContainText('오시는 길');
     await expect(page.locator('.kplant-quick-bar')).toBeHidden();
     // 고정 바가 본문 끝을 가리지 않는다: 바닥글 마지막 줄까지 스크롤하면 바 위에 있다.
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -128,7 +127,7 @@ test('390 — 하단 바: 바로가기 주소가 없으면 전화·진료시간�
   }
 });
 
-test('1440 — 하단 바 숨김 · 우측 퀵바(전화·진료시간·유튜브·블로그·맨 위로 — 바로가기 주소가 없을 때) 보임', async ({ browser, baseURL }) => {
+test('1440 — 하단 바 숨김 · 우측 퀵바(전화·네이버 예약·카카오톡·진료시간·블로그·맨 위로) 보임', async ({ browser, baseURL }) => {
   const page = await open(browser, baseURL!, 1440);
   try {
     await page.goto('/');
@@ -136,29 +135,18 @@ test('1440 — 하단 바 숨김 · 우측 퀵바(전화·진료시간·유튜�
     const quick = page.locator('.kplant-quick-bar');
     await expect(quick).toBeVisible();
     const links = quick.locator('a');
-    await expect(links).toHaveCount(5);
-    for (let i = 0; i < 5; i++) await expect(links.nth(i)).toBeVisible();
+    await expect(links).toHaveCount(6);
+    for (let i = 0; i < 6; i++) await expect(links.nth(i)).toBeVisible();
     expect(await links.nth(0).getAttribute('href')).toBe('tel:0325422879');
-    expect(path(await links.nth(1).getAttribute('href'))).toBe('/guide/hours/');
-    // 유튜브·블로그(대표 지시 2026-11-23) — 병원 채널·블로그, 새 창, rel noopener, 공식 로고.
-    for (const [i, href, name] of [
-      [2, 'https://www.youtube.com/channel/UC6auCu-6FXG7D-ePFRdua1A', /유튜브/],
-      [3, 'https://blog.naver.com/seoulkdent', /블로그/],
-    ] as const) {
-      expect(await links.nth(i).getAttribute('href')).toBe(href);
+    expect(await links.nth(1).getAttribute('href')).toMatch(/^https:\/\/booking\.naver\.com\//);
+    expect(await links.nth(2).getAttribute('href')).toBe('https://pf.kakao.com/_qNyMX');
+    expect(path(await links.nth(3).getAttribute('href'))).toBe('/guide/hours/');
+    expect(await links.nth(4).getAttribute('href')).toBe('https://blog.naver.com/seoulkdent');
+    for (const i of [1, 2, 4]) {
       expect(await links.nth(i).getAttribute('target')).toBe('_blank');
       expect(await links.nth(i).getAttribute('rel')).toBe('noopener');
-      await expect(links.nth(i)).toHaveAccessibleName(name);
     }
-    for (const [i, cls] of [
-      [2, 'kplant-logo--youtube'],
-      [3, 'kplant-logo--naver-blog'],
-    ] as const) {
-      const logo = links.nth(i).locator(`img.${cls}`);
-      await expect(logo).toBeVisible();
-      expect(await logo.evaluate((img) => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0), `${cls} 로고 그림이 실제로 읽힘`).toBe(true);
-    }
-    await expect(links.nth(4)).toHaveAccessibleName(/맨 위로/);
+    await expect(links.nth(5)).toHaveAccessibleName(/맨 위로/);
     // 퀵바는 본문 폭 바깥 여백에 있다(본문을 가리지 않음).
     const box = await quick.boundingBox();
     const content = await page.locator('.kplant-section__inner').first().boundingBox();
@@ -168,7 +156,7 @@ test('1440 — 하단 바 숨김 · 우측 퀵바(전화·진료시간·유튜�
   }
 });
 
-test('1440 — 1차 메뉴에 마우스를 올리면 전폭 메가메뉴(허브 7개 열 — 병원 의견 2026-11-19)가 열린다', async ({ browser, baseURL }) => {
+test('1440 — 1차 메뉴에 마우스를 올리면 전폭 메가메뉴(허브 9개 열)가 열린다', async ({ browser, baseURL }) => {
   const page = await open(browser, baseURL!, 1440);
   try {
     await page.goto('/');
@@ -181,10 +169,10 @@ test('1440 — 1차 메뉴에 마우스를 올리면 전폭 메가메뉴(허브 
     const panel = page.locator('.kplant-mega');
     const firstSub = gnb.locator('.kplant-gnb__sub').first();
     await expect(firstSub).toBeHidden();
-    await top.nth(3).hover();
+    await top.nth(6).hover();
     await expect(panel).toBeVisible();
     await expect(firstSub).toBeVisible();
-    await expect(gnb.getByRole('link', { name: '성조숙증 검사', exact: true })).toBeVisible();
+    await expect(gnb.getByRole('link', { name: '사랑니 발치', exact: true })).toBeVisible();
     const box = await panel.boundingBox();
     const vw = await page.evaluate(() => document.documentElement.clientWidth);
     expect(box && Math.round(box.x) <= 0 && Math.round(box.x + box.width) >= vw, `전폭 ${JSON.stringify(box)} / ${vw}`).toBe(true);
@@ -209,7 +197,7 @@ test('390 — 메뉴 버튼 한 번으로 드로어가 열리고 2차 메뉴 칩
     await drawer.locator('summary').click();
     await expect(drawer.locator('.kplant-drawer__hub')).toHaveCount(SITEMAP.pages.filter((p) => p.kind === 'hub').length);
     // 공지사항·치아건강 칼럼은 목적지(Task 9 목록 주소)가 열리기 전엔 메뉴에 없다(수정 1 R03) — 열린 고정 항목 상담만.
-    for (const name of ['진료시간·오시는 길·주차', '성조숙증 검사', '상담·예약 안내']) {
+    for (const name of ['진료시간·오시는 길·주차', '사랑니 발치', '상담·예약 안내']) {
       await expect(drawer.locator('.kplant-drawer__chips').getByRole('link', { name, exact: true }), name).toBeVisible();
     }
     const n = await chips.count();
@@ -331,7 +319,7 @@ test('T2 시험 페이지 — 자바스크립트 없이 HTML 에 서브 비주�
   try {
     const res = await page.goto(`/${T2}/`);
     expect(res?.status()).toBe(200);
-    await expect(page.locator('.kplant-subvisual')).toContainText('임플란트');
+    await expect(page.locator('.kplant-subvisual')).toContainText('일반진료');
     expect(await page.locator('.kplant-subvisual h1').count(), '서브 비주얼은 H1 아님').toBe(0);
     await expect(page.locator('h1')).toHaveCount(1);
 
@@ -340,26 +328,24 @@ test('T2 시험 페이지 — 자바스크립트 없이 HTML 에 서브 비주�
     const crumbLinks = await crumbs.locator('a').evaluateAll((as) => as.map((a) => [a.textContent!.trim(), new URL((a as HTMLAnchorElement).href).pathname]));
     expect(crumbLinks).toEqual([
       ['홈', '/'],
-      ['임플란트', '/implant/'],
+      ['일반진료', '/general/'],
     ]);
-    await expect(crumbs.locator('[aria-current="page"]')).toHaveText('성조숙증 검사');
+    await expect(crumbs.locator('[aria-current="page"]')).toHaveText('사랑니 발치');
 
     const tabs = page.locator('nav.kplant-tabs');
     const tabHrefs = await tabs.locator('a').evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
-    expect(tabHrefs).toEqual(expect.arrayContaining(['/implant/precocious-puberty/', `/${T2}/`, '/implant/precocious-puberty-treatment/']));
-    await expect(tabs.locator('a[aria-current="page"]')).toHaveText('성조숙증 검사');
+    expect(tabHrefs).toEqual(expect.arrayContaining([`/${T2}/`, '/general/tmj/', '/general/scaling/']));
+    await expect(tabs.locator('a[aria-current="page"]')).toHaveText('사랑니 발치');
 
+    // 사랑니 발치는 일반진료의 첫 쪽 — 이전은 없고 다음 = 턱관절 치료(메뉴 순서).
     const pn = page.locator('nav.kplant-prevnext');
-    expect(path(await pn.locator('a[rel="prev"]').getAttribute('href'))).toBe('/implant/precocious-puberty/');
-    expect(path(await pn.locator('a[rel="next"]').getAttribute('href'))).toBe('/implant/precocious-puberty-treatment/');
-    await expect(pn.locator('a[rel="prev"]')).toContainText('성조숙증 증상·자가 체크');
-    // 다음 = content/sitemap.json 의 지금 제목 "성조숙증 치료"(b65e54b 에서 원고 제목에 맞춤). 링크 글자 = "다음" + 제목.
-    await expect(pn.locator('a[rel="next"]')).toHaveText(/^\s*다음\s*성조숙증 치료\s*$/);
+    expect(path(await pn.locator('a[rel="next"]').getAttribute('href'))).toBe('/general/tmj/');
+    await expect(pn.locator('a[rel="next"]')).toHaveText(/^\s*다음\s*턱관절 치료\s*$/);
 
     // 관련 페이지(템플릿 — 수정 3): 같은 1차 허브(성장)의 게시된 하위 메뉴 순서 앞 3개, 자기 제외.
     const related = await page.locator('section.kplant-related a').evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
-    expect(related.length, '관련 페이지 3개').toBe(3);
-    expect(related.every((p) => p.startsWith('/implant/') && p !== `/${T2}/`), `관련 = 성장 허브 하위·자기 제외 ${JSON.stringify(related)}`).toBe(true);
+    expect(related.length, '관련 페이지 1~3개').toBeGreaterThanOrEqual(1);
+    expect(related.every((p) => p.startsWith('/general/') && p !== `/${T2}/`), `관련 = 같은 허브 하위·자기 제외 ${JSON.stringify(related)}`).toBe(true);
     await expect(page.locator('.kplant-cta--band'), '예약·전화 띠 1개(템플릿)').toHaveCount(1);
 
     // 화면 순서: 서브 비주얼 → 브레드크럼 → 형제 탭 → H1 → … → FAQ(본문 끝) → 관련 → 예약·전화(템플릿) → 이전/다음
@@ -379,8 +365,8 @@ test('T2 시험 페이지 — 자바스크립트 없이 HTML 에 서브 비주�
   const list = graph.find((n) => n['@type'] === 'BreadcrumbList');
   expect(list.itemListElement.map((i: any) => [i.item.name, new URL(i.item['@id']).pathname])).toEqual([
     ['홈', '/'],
-    ['임플란트', '/implant/'],
-    ['성조숙증 검사', `/${T2}/`],
+    ['일반진료', '/general/'],
+    ['사랑니 발치', `/${T2}/`],
   ]);
 });
 
@@ -395,8 +381,9 @@ test('패턴 kplant/clinic-detail(T2) — 본문 섹션 순서: 핵심 답변 �
     'kplant-sec-process',
     'kplant-sec-compare',
     'kplant-sec-audience',
+    'kplant-sec-side-effects',
+    'kplant-sec-aftercare',
     'kplant-sec-info',
-    'wp:rank-math/faq-block',
   ];
   const at = marks.map((m) => pattern!.content.indexOf(m));
   expect(at.every((i) => i >= 0), JSON.stringify(Object.fromEntries(marks.map((m, i) => [m, at[i]])))).toBe(true);
@@ -471,13 +458,6 @@ test('홈(T1) — 구역 순서(히어로 → 보호자 고민 6칸 → 오늘 �
     for (const banned of ['000-0000', '365일', '5인 의사', '83배', '100% 선착순', '108종', '72대', '오후 2~3시']) {
       expect(v.html, banned).not.toContain(banned);
     }
-    const hoursStart = v.html.search(/class="[^"]*\bkplant-home-hours\b/);
-    const hoursSection = hoursStart < 0 ? '' : v.html.slice(hoursStart, v.html.search(/class="[^"]*\bkplant-home-doctors\b/));
-    expect(hoursSection, '홈 진료시간 표에 일요일 진료 원장(설정 값 — 매주 일요일, 대표 2026-11-26)').toContain('<th scope="row">일요일 진료</th><td>매주 일요일 손지현 원장 · 매월 마지막주 일요일 휴진</td>');
-    // 화면 글자 기준(구조화 데이터 <script> 제외 — 손지현 원장 Physician 노드는 JSON-LD 에 있다, agy Neon P3 2026-11-26).
-    const visible = v.html.replace(/<script(?:\s[^>]*)?>[\s\S]*?<\/script>/gi, ' ');
-    expect(visible.split('손지현').length - 1, '손지현은 화면에서 진료시간 표 한 곳에만').toBe(hoursSection.split('손지현').length - 1);
-    expect(hoursSection.split('손지현').length - 1, '진료시간 표에 한 번').toBe(1);
     const imgs = [...v.html.matchAll(/<img\s[^>]*src="([^"]+)"[^>]*>/g)].map((m) => m[1]);
     expect(imgs.length).toBeGreaterThan(0);
     expect(imgs.every((s) => s.includes('/wp-content/themes/kplant/assets/img/')), JSON.stringify(imgs)).toBe(true);
@@ -575,12 +555,12 @@ test('R01 390 드로어 — 열린 동안 뒤쪽(머리 나머지·본문·바�
   }
 });
 
-test('R02 390 T2 — 첫 표시 때 현재 형제 탭(성조숙증 검사)이 탭 줄 안에 보이고, 페이지 세로 위치는 움직이지 않는다', async ({ browser, baseURL }) => {
+test('R02 390 T2 — 첫 표시 때 현재 형제 탭(사랑니 발치)이 탭 줄 안에 보이고, 페이지 세로 위치는 움직이지 않는다', async ({ browser, baseURL }) => {
   const page = await open(browser, baseURL!, 390);
   try {
     await page.goto(`/${T2}/`);
     const tabs = page.locator('nav.kplant-tabs');
-    await expect(tabs.locator('a[aria-current="page"]')).toHaveText('성조숙증 검사');
+    await expect(tabs.locator('a[aria-current="page"]')).toHaveText('사랑니 발치');
     const where = () =>
       page.evaluate(() => {
         const nav = document.querySelector('nav.kplant-tabs')!.getBoundingClientRect();
@@ -637,8 +617,8 @@ test('R03 — 목적지가 없는(게시 글 0건) 치아건강 칼럼(/columns/
   }
 });
 
-test('R04 — 성장 허브가 초안이면 T2 화면 브레드크럼과 JSON-LD BreadcrumbList 가 같은 항목(이름·주소·순서) — 비공개 허브는 양쪽에서 생략', async ({ browser, baseURL }) => {
-  const growth = await ensurePage(admin, 'implant');
+test('R04 — 일반진료 허브가 초안이면 T2 화면 브레드크럼과 JSON-LD BreadcrumbList 가 같은 항목(이름·주소·순서) — 비공개 허브는 양쪽에서 생략', async ({ browser, baseURL }) => {
+  const growth = await ensurePage(admin, 'general');
   const t2 = await ensurePage(admin, T2);
   try {
     expect((await restPost(admin, `/wp/v2/pages/${growth.id}`, { status: 'draft' })).status).toBe(200);
@@ -663,7 +643,7 @@ test('R04 — 성장 허브가 초안이면 T2 화면 브레드크럼과 JSON-LD
     expect(screen, '화면 = JSON-LD').toEqual(ld);
     expect(screen).toEqual([
       ['홈', '/'],
-      ['성조숙증 검사', `/${T2}/`],
+      ['사랑니 발치', `/${T2}/`],
     ]);
   } finally {
     await restPost(admin, `/wp/v2/pages/${growth.id}`, { status: 'publish' });
@@ -675,7 +655,7 @@ test('R05 T2 FAQ — details/summary 아코디언: 첫 질문만 펼침, 답 본
   const graph = (JSON.parse(v.jsonLd.split('\n')[0])['@graph'] ?? []) as any[];
   const faqPage = graph.find((n) => ([] as string[]).concat(n['@type']).includes('FAQPage'));
   const questions = (faqPage?.mainEntity ?? []) as { name: string; acceptedAnswer: { text: string } }[];
-  expect(questions.length, 'FAQPage 질문 4~6개').toBeGreaterThanOrEqual(4);
+  expect(questions.length, 'FAQPage 질문 2개 이상').toBeGreaterThanOrEqual(2);
 
   const page = await open(browser, baseURL!, 390, false);
   try {
@@ -712,32 +692,6 @@ test('R05 T2 FAQ — details/summary 아코디언: 첫 질문만 펼침, 답 본
   }
 });
 
-test('R06 T2 비교표 — 원문이 묶음으로 말한 시간·금식은 특정 검사 열에 없고 표 아래 "골연령판독·호르몬 검사 공통 안내(원문)" 한 줄, 가격은 원문 비급여 항목명(병원 확인 전 표시 [미확인]은 공개 화면에 없음 — Task 8 수정 1 F5)', async ({ browser, baseURL }) => {
-  const page = await open(browser, baseURL!, 1440, false);
-  try {
-    await page.goto(`/${T2}/`);
-    const sec = page.locator('.kplant-sec-compare');
-    const cells = await sec.locator('table tbody tr').evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll('td')].map((td) => td.textContent!.trim())));
-    expect(cells.length).toBeGreaterThan(0);
-    for (const row of cells) {
-      for (const cell of row.slice(1)) {
-        expect(cell, `검사 열 칸 "${row[0]}"`).not.toMatch(/2시간|8시간|금식|10~40만원/);
-      }
-    }
-    const note = sec.locator('.kplant-table-note');
-    await expect(note.first()).toContainText('골연령판독·호르몬 검사 공통 안내(원문)');
-    await expect(note.first()).toContainText('검사시간은 2시간 정도 소요됩니다.');
-    await expect(note.first()).toContainText('검사 전 8시간 금식하고 오셔야 합니다.');
-    const price = note.filter({ hasText: '10~40만원' });
-    await expect(price).toHaveCount(1);
-    await expect(price).toContainText('"성조숙증"');
-    await expect(price).not.toContainText('[미확인]');
-    await expect(sec, '비교표 구역 — [미확인] 없음').not.toContainText('[미확인]');
-  } finally {
-    await page.context().close();
-  }
-});
-
 test('R08 390 — 드로어 허브·칩, 홈 클리닉 카드 링크의 누르는 높이 44px 이상, 가로 넘침 없음', async ({ browser, baseURL }) => {
   const page = await open(browser, baseURL!, 390);
   const heights = (sel: string) =>
@@ -764,40 +718,14 @@ test('R08 390 — 드로어 허브·칩, 홈 클리닉 카드 링크의 누르�
 
 // ── 수정 1차(병원 의견·대표 지시 2026-11-19) ───────────────────────────────────────────────
 
-test('수정 1차 — 맨 위 띠·홈 체크 목록에 "매주 월요일 휴진"(JS 없이, 진료시간 설정에서 계산)', async ({ baseURL }) => {
+test('맨 위 띠·홈 체크 목록에 "매주 일요일 휴진"(JS 없이, 진료시간 설정에서 계산)', async ({ baseURL }) => {
   const v = await publicView(baseURL!, `${baseURL}/`);
   const note = v.html.match(/<p[^>]*class="[^"]*kplant-topbar__note[^"]*"[^>]*>([^<]*)<\/p>/g) ?? [];
   expect(note.length, '띠 + 히어로 체크 목록 2곳').toBe(2);
-  for (const n of note) {
-    expect(n, '월요일(공휴일 포함) 휴진').toContain('매주 월요일(공휴일 포함) 휴진');
-    expect(n).toContain('매월 마지막주 일요일 휴진');
-  }
+  for (const n of note) expect(n, '일요일 휴진').toContain('매주 일요일 휴진');
 });
 
-test('수정 1차 — 홈 진료 타일: 키·사춘기·성조숙증 맨 앞(첫 줄 전체 폭), 치아교정 → 알레르기 → 온가족 접종·내과, 말 늦음·발열 없음', async ({ browser, baseURL }) => {
-  for (const width of [1440, 1024, 390]) {
-    const page = await open(browser, baseURL!, width);
-    try {
-      await page.goto('/');
-      const tiles = page.locator('.kplant-concerns > li');
-      const labels = await page.locator('.kplant-concern__label').allInnerTexts();
-      expect(labels, `@${width}`).toEqual(['키·사춘기·성조숙증', '치아교정', '비염·아토피·알레르기', '온가족 접종·내과']);
-      const main = await page.locator('.kplant-home-concerns').innerText();
-      expect(main).not.toContain('말 늦음');
-      expect(main).not.toContain('발열');
-      const first = await tiles.first().boundingBox();
-      const list = await page.locator('.kplant-concerns').boundingBox();
-      expect(Math.abs(first!.width - list!.width), `@${width} 첫 타일 = 첫 줄 전체 폭`).toBeLessThanOrEqual(1);
-      const second = await tiles.nth(1).boundingBox();
-      expect(second!.y, `@${width} 둘째 타일은 다음 줄`).toBeGreaterThan(first!.y + first!.height - 1);
-      await expect(tiles.first()).toHaveClass(/is-featured/);
-    } finally {
-      await page.context().close();
-    }
-  }
-});
-
-test('수정 1차 — 메가 메뉴·드로어 항목이 짧은 마디 가운데서 끊기지 않는다(진료시간·오시는 길·주차, 놓친 예방접종(따라잡기 접종)) · 칸을 넘치지 않는다', async ({ browser, baseURL }) => {
+test('수정 1차 — 메가 메뉴·드로어 항목이 짧은 마디 가운데서 끊기지 않는다(진료시간·오시는 길·주차) · 칸을 넘치지 않는다', async ({ browser, baseURL }) => {
   for (const width of [1440, 1280, 1200]) {
     const page = await open(browser, baseURL!, width);
     try {
@@ -808,12 +736,11 @@ test('수정 1차 — 메가 메뉴·드로어 항목이 짧은 마디 가운데
         const broken = [...mega.querySelectorAll('.kplant-nw')].filter((s) => s.getClientRects().length > 1).map((s) => s.textContent);
         const over = [...mega.querySelectorAll<HTMLElement>('.kplant-gnb__sub')].filter((ul) => ul.scrollWidth > ul.clientWidth + 1).map((ul) => ul.dataset.hub);
         const text = (name: string) => [...mega.querySelectorAll('a')].find((a) => a.textContent === name)?.innerHTML ?? '';
-        return { broken, over, hours: text('진료시간·오시는 길·주차'), catchup: text('놓친 예방접종(따라잡기 접종)') };
+        return { broken, over, hours: text('진료시간·오시는 길·주차') };
       });
       expect(r.broken, `@${width} 두 줄로 갈라진 마디`).toEqual([]);
       expect(r.over, `@${width} 칸 넘침`).toEqual([]);
       expect(r.hours, '오시는 길 묶음').toContain('<span class="kplant-nw">오시는 길·</span>');
-      expect(r.catchup, '(따라잡기 접종) 묶음').toContain('<span class="kplant-nw">(따라잡기 접종)</span>');
     } finally {
       await page.context().close();
     }

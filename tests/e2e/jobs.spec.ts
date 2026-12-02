@@ -13,7 +13,6 @@ import { login, publicView, restDelete, restGet, restPost, type Actor } from './
 test.describe.configure({ mode: 'serial' });
 
 const COLUMNS = 'kplant_column_sync';
-const RETENTION = 'kplant_consult_retention';
 const BLOG = { blogId: 'seoulkdent', rss: 'https://rss.blog.naver.com/seoulkdent.xml', allowCategories: ['치아건강컬럼'], excludeLogNos: [] };
 const kst = (ts: number) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ts * 1000));
 
@@ -78,17 +77,15 @@ test.afterAll(async () => {
   await setup({ reset: true, config: null, publish: false, fail: null, reschedule: true });
 });
 
-test('예약 2개 — 상담 daily 03:40 KST · 칼럼 twicedaily 10:10/22:10 KST · 관리 화면 표에 두 줄(다음 예정)', async ({ browser }) => {
+test('예약 1개 — 칼럼 twicedaily 10:10/22:10 KST · 관리 화면 표에 한 줄(다음 예정)', async ({ browser }) => {
   const j = await jobs();
-  expect(j.schedule).toEqual({ [RETENTION]: 'daily', [COLUMNS]: 'twicedaily' });
-  expect(kst(j.next[RETENTION] as number)).toBe('03:40');
+  expect(j.schedule).toEqual({ [COLUMNS]: 'twicedaily' });
   expect(['10:10', '22:10']).toContain(kst(j.next[COLUMNS] as number));
   expect(j.cronDisabled, '로컬은 WP-Cron 켜짐').toBe(false);
   const ctx = await browserLogin(browser, 'admin');
   const page = await ctx.newPage();
   await page.goto('/wp-admin/options-general.php?page=kplant-core-settings');
-  await expect(page.locator('#kplant-jobs-table tbody tr')).toHaveCount(2);
-  await expect(page.locator('#kplant-jobs-table tr[data-job="retention"]')).toContainText('03:40');
+  await expect(page.locator('#kplant-jobs-table tbody tr')).toHaveCount(1);
   await expect(page.locator('#kplant-jobs-table tr[data-job="columns"]')).toContainText('칼럼 자동 등록');
   await expect(page.locator('#kplant-column-publish')).not.toBeChecked();
   await ctx.close();
@@ -112,7 +109,7 @@ test('WP-Cron 경로 — 예약을 지금으로 당기고 /wp-cron.php → 사�
   expect(first.summary, first.summary).toContain('새로 올림 1');
   expect(first.summary).toContain('실패 2');
   expect(first.state, '실패한 글이 있으면 결과 = 실패(화면에 빨리 보이게)').toBe('fail');
-  const posts = await restGet(admin, `/wp/v2/posts?search=${encodeURIComponent('타임셰어링')}&context=edit&status=publish,draft,pending`);
+  const posts = await restGet(admin, `/wp/v2/posts?per_page=100&context=edit&status=publish,draft,pending`);
   const made = (posts.body as any[]).filter((p) => p.meta?.kplant_naver_log_no === '224436940716');
   expect(made, '원문 번호 224436940716 글 1개').toHaveLength(1);
   try {
@@ -120,13 +117,12 @@ test('WP-Cron 경로 — 예약을 지금으로 당기고 /wp-cron.php → 사�
     expect(list.html).toContain(new URL(made[0].link).pathname);
     const detail = await publicView(baseURL!, made[0].link);
     expect(detail.status).toBe(200);
-    expect(detail.html).toContain('(뉴스메이커=이영수 기자)');
     expect(detail.html, '네이버 사진 주소 직접 연결 0').not.toMatch(/pstatic\.net/);
 
     const second = await runByCron(baseURL!, COLUMNS);
     expect(second.summary, second.summary).toContain('새로 올림 0');
     expect(second.state, '실패 글은 24시간 안 다시 묻지 않음 → 이번엔 실패 0').toBe('ok');
-    const again = await restGet(admin, `/wp/v2/posts?search=${encodeURIComponent('타임셰어링')}&context=edit&status=publish,draft,pending`);
+    const again = await restGet(admin, `/wp/v2/posts?per_page=100&context=edit&status=publish,draft,pending`);
     expect((again.body as any[]).filter((p) => p.meta?.kplant_naver_log_no === '224436940716')).toHaveLength(1);
     const next = (await jobs()).next[COLUMNS] as number;
     expect(next, '돈 뒤 다음 예약은 미래(12시간 뒤)').toBeGreaterThan(Date.now() / 1000);
@@ -145,7 +141,7 @@ test('수집 판정 — RSS 빈 응답·500 이면 [지금 실행] 결과 "실�
   await setup({ fail: null });
 });
 
-test('칼럼 자동 게시 켜기·끄기(관리 화면 체크 → 저장) · 상담 [지금 실행]은 결과 줄을 남김', async ({ browser }) => {
+test('칼럼 자동 게시 켜기·끄기(관리 화면 체크 → 저장)', async ({ browser }) => {
   const ctx = await browserLogin(browser, 'admin');
   try {
     const page = await ctx.newPage();
@@ -161,11 +157,6 @@ test('칼럼 자동 게시 켜기·끄기(관리 화면 체크 → 저장) · �
   } finally {
     await ctx.close();
   }
-  const notice = await runNow(browser, 'retention');
-  expect(notice).toMatch(/^(성공|실패|건너뜀) — /);
-  const s = (await jobs()).status[RETENTION];
-  expect(s.via).toBe('manual');
-  expect(['ok', 'fail', 'skip']).toContain(s.state);
 });
 
 test('직원 알림판 위젯 "자동 작업" — 두 작업의 마지막 실행·다음 예정이 보이고 [지금 실행]은 없음 · 설정 화면은 403', async ({ browser }) => {
@@ -174,8 +165,7 @@ test('직원 알림판 위젯 "자동 작업" — 두 작업의 마지막 실행
     const page = await ctx.newPage();
     await page.goto('/wp-admin/index.php');
     const widget = page.locator('#kplant-jobs-widget');
-    await expect(widget.locator('li')).toHaveCount(2);
-    await expect(widget).toContainText('상담 글 자동 삭제');
+    await expect(widget.locator('li')).toHaveCount(1);
     await expect(widget).toContainText('칼럼 자동 등록');
     await expect(widget).toContainText('다음');
     // 상자 본문(.inside)에 단추·양식 없음(머리의 옮기기·접기 단추는 워드프레스 알림판 기본)

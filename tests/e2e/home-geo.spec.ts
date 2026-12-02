@@ -197,7 +197,7 @@ test('B 홈 본문 — §4 쓰지 않는 문구·C## 근거 확인 문구 0건, 
       expect(main, `홈 본문 "${banned}"`).not.toContain(banned);
     }
     // 손지현 원장은 대표 지시(2026-11-26)로 확정(매주 일요일 진료) — 병원 확인 대상에서 빠졌다. 홈에서는 진료시간 표 한 곳(layout.spec).
-    for (const banned of ['예약', '오후 2~3시', '임시공휴일', '임시 공휴일']) {
+    for (const banned of ['오후 2~3시', '임시공휴일', '임시 공휴일']) {
       expect(faqText, `홈 FAQ "${banned}"`).not.toContain(banned);
     }
   } finally {
@@ -227,7 +227,7 @@ test('B 홈 FAQ 답 링크 — 모두 200 공개 페이지(홈 대체 아님), �
   }
 
   // 목적지 하나를 초안으로 → 그 답의 링크만 사라진다(답 글자는 그대로). 끝나면 되돌린다.
-  const target = 'ortho/catch-up-vaccination';
+  const target = new URL(links[0]).pathname.replace(/^\/|\/$/g, '');
   const hidden = await ensurePage(admin, target, 'draft');
   try {
     const after = await read();
