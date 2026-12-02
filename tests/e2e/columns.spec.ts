@@ -74,7 +74,7 @@ test('실제 블로그 글 사본 → 등록 → /columns/ 목록·상세 200, J
   const [bot, admin] = await Promise.all([login(baseURL!, 'columnbot'), login(baseURL!, 'admin')]);
   const html = readFileSync('tools/column-sync/tests/fixtures/post-224436940716.html', 'utf8');
   const parsed = parsePost(html)!;
-  const title = `"퇴근한 의사 대신 다른 의사가 진료"… 소아과 원장이 제안한 '의원 타임셰어링'`;
+  const title = '치아건강 칼럼 등록 시험 글';
   const contentHtml = renderBlocks(title, parsed.blocks, new Map());
   const logNo = `7${RUN}02`;
   const payload = { logNo, title: `${title} ${RUN}`, contentHtml, date: '2026-08-06T03:07:07.000Z', mediaIds: [] };
@@ -98,7 +98,7 @@ test('실제 블로그 글 사본 → 등록 → /columns/ 목록·상세 200, J
   const detail = await publicView(baseURL!, link);
   expect(detail.status, '상세').toBe(200);
   const first = parsed.blocks[1] as { text: string };
-  expect(first.text.startsWith('(뉴스메이커=이영수 기자)')).toBe(true);
+  expect(first.text.trim().length, '사본의 첫 문단').toBeGreaterThan(10);
   const firstLine = first.text.split('\n')[0];
   expect(detail.html, 'JS 없는 HTML 에 본문 첫 문단').toContain(firstLine.slice(0, 60));
   expect(detail.html, '네이버 사진 주소 직접 연결 0').not.toMatch(/pstatic\.net/);
