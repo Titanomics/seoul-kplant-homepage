@@ -281,7 +281,9 @@ export function analyzePage(url: string, html: string, origin: string): { info: 
 
   // 의료광고 금지 표현(설계서 §6A — 정본 config/ad-rules.json) — 본문(main)의 보이는 글자 + title + description.
   const mainHtml = /<main\b[\s\S]*?<\/main\s*>/i.exec(doc)?.[0] ?? '';
-  const adText = [title ?? '', description ?? '', textOf(mainHtml)].join('\n');
+  // 태그 자리를 공백으로 본 글자와, 글자 안 태그(굵게·링크 등)를 붙여 읽은 글자 둘 다 본다("통<b>증</b> 없이"도 잡히게 — 서버 검사와 같은 눈).
+  const joined = squash(decodeEntities(mainHtml.replace(/<\/?(?:b|strong|em|i|u|s|span|a|mark|sup|sub|small|font)\b[^>]*>/gi, '').replace(/<[^>]*>/g, ' ')));
+  const adText = [title ?? '', description ?? '', textOf(mainHtml), joined].join('\n');
   const ad = [...new Set(adHits(adText).map((h) => h.match))];
   if (ad.length) add('fail', 'ad-rules', `의료광고 금지 표현: ${ad.slice(0, 5).join(', ')}`);
 

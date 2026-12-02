@@ -54,7 +54,7 @@ final class PublishGuard {
 		add_filter( 'update_post_metadata', array( self::class, 'guardSeoMeta' ), 10, 4 );
 		add_filter( 'add_post_metadata', array( self::class, 'guardSeoMeta' ), 10, 4 );
 		add_filter( 'update_post_metadata', array( self::class, 'guardKindMeta' ), 10, 4 );
-		add_filter( 'delete_post_metadata', array( self::class, 'guardKindMeta' ), 10, 4 );
+		add_filter( 'delete_post_metadata', array( self::class, 'guardKindDelete' ), 10, 3 );
 		add_action( 'admin_notices', array( self::class, 'notice' ) );
 		add_action( 'init', array( self::class, 'registerMeta' ) );
 	}
@@ -316,15 +316,27 @@ final class PublishGuard {
 		return array() === AdRules::hits( implode( "\n", $parts ) ) ? $check : false;
 	}
 
-	/** 진료 상세 표시(kplant_kind = clinic)는 관리자만 바꾸거나 지운다 — 표시를 지워 부작용 구역 검사를 피하지 못하게. */
+	/** 진료 상세 표시(kplant_kind = clinic)는 관리자만 바꾼다 — 표시를 바꿔 부작용 구역 검사를 피하지 못하게. */
 	public static function guardKindMeta( $check, $object_id, $meta_key, $meta_value = null ) {
 		if ( self::KIND_META !== $meta_key || ! self::isClinicPost( (int) $object_id ) ) {
 			return $check;
 		}
-		if ( 'clinic' === $meta_value || current_user_can( 'manage_options' ) || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+		if ( 'clinic' === $meta_value || self::mayChangeKind() ) {
 			return $check;
 		}
 		return false;
+	}
+
+	/** 진료 상세 표시 지우기 — 값을 지정해 지워도(delete_post_meta( id, key, 'clinic' )) 관리자만. */
+	public static function guardKindDelete( $check, $object_id, $meta_key ) {
+		if ( self::KIND_META !== $meta_key || ! self::isClinicPost( (int) $object_id ) || self::mayChangeKind() ) {
+			return $check;
+		}
+		return false;
+	}
+
+	private static function mayChangeKind(): bool {
+		return current_user_can( 'manage_options' ) || ( defined( 'WP_CLI' ) && WP_CLI );
 	}
 
 	/** 편집 화면 알림 — 마지막으로 막힌 사유. */

@@ -103,7 +103,8 @@ test('칼럼 미리보기(운영 설정 seoulkdent · 게시 꺼짐) — [지금
 
 test('WP-Cron 경로 — 예약을 지금으로 당기고 /wp-cron.php → 사본 있는 글 게시(사본 없는 글은 실패 기록) · 다시 돌리면 새 글 0 · /columns/ 에 보임', async ({ baseURL }) => {
   test.setTimeout(400_000);
-  await setup({ reset: true, config: BLOG, publish: true });
+  // 사본이 있는 글 2편은 RSS 의 최신 글 — 한 번에 다 보도록 한도를 늘린다(운영 기본 10건).
+  await setup({ reset: true, config: { ...BLOG, runLimit: 40, runPauseMs: 0 }, publish: true });
   const first = await runByCron(baseURL!, COLUMNS);
   expect(first.via).toBe('cron');
   // 사본이 있는 글만 올라가고(1편 이상) 사본 없는 글은 실패로 기록된다.

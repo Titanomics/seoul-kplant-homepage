@@ -116,3 +116,35 @@ test(
 		wp_set_current_user( 0 );
 	}
 );
+
+test(
+	'PublishGuard — 진료 상세 표시(kplant_kind)는 직원이 바꾸거나 지우지 못한다(값을 지정해 지워도)',
+	function () {
+		wp_set_current_user( get_user_by( 'login', 'admin' )->ID );
+		$id = wp_insert_post(
+			array(
+				'post_type'    => 'page',
+				'post_status'  => 'draft',
+				'post_title'   => '표시 메타 시험',
+				'post_content' => '<!-- wp:paragraph --><p>본문</p><!-- /wp:paragraph -->',
+			)
+		);
+		update_post_meta( $id, PublishGuard::KIND_META, 'clinic' );
+		wp_set_current_user( get_user_by( 'login', 'staff1' )->ID );
+		delete_post_meta( $id, PublishGuard::KIND_META );
+		delete_post_meta( $id, PublishGuard::KIND_META, 'clinic' );
+		update_post_meta( $id, PublishGuard::KIND_META, 'info' );
+		assert_same( 'clinic', get_post_meta( $id, PublishGuard::KIND_META, true ) );
+		// 표시가 있으면 본문에 클래스가 없어도 부작용 구역을 요구한다.
+		wp_set_current_user( get_user_by( 'login', 'admin' )->ID );
+		wp_update_post(
+			array(
+				'ID'          => $id,
+				'post_status' => 'publish',
+			)
+		);
+		assert_same( 'draft', get_post_status( $id ) );
+		wp_delete_post( $id, true );
+		wp_set_current_user( 0 );
+	}
+);
