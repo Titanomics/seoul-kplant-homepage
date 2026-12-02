@@ -1,0 +1,104 @@
+[
+ {
+  "file": "interior-01.webp",
+  "floor": "2F 임플란트센터",
+  "place": "데스크",
+  "source": "https://seoulkplant.kr/data/slide/202604/slide_1775187909_9885.png"
+ },
+ {
+  "file": "interior-02.webp",
+  "floor": "2F 통합진료센터",
+  "place": "상담실",
+  "source": "https://seoulkplant.kr/data/slide/202604/slide_1775188031_2403.png"
+ },
+ {
+  "file": "interior-03.webp",
+  "floor": "3F 치아교정센터",
+  "place": "복도",
+  "source": "https://seoulkplant.kr/data/slide/202604/slide_1775188099_4384.png"
+ },
+ {
+  "file": "interior-04.webp",
+  "floor": "2F 임플란트센터",
+  "place": "상담실",
+  "source": "https://seoulkplant.kr/data/slide/202604/slide_1775187909_4231.png"
+ },
+ {
+  "file": "interior-05.webp",
+  "floor": "2F 임플란트센터",
+  "place": "대기실",
+  "source": "https://seoulkplant.kr/data/slide/202604/slide_1775187910_1312.png"
+ },
+ {
+  "file": "interior-06.webp",
+  "floor": "2F 통합진료센터",
+  "place": "진료실",
+  "source": "https://seoulkplant.kr/data/slide/202604/slide_1775188031_4604.png"
+ },
+ {
+  "file": "interior-07.webp",
+  "floor": "3F 치아교정센터",
+  "place": "진료실",
+  "source": "https://seoulkplant.kr/data/slide/202604/slide_1775188099_6166.png"
+ },
+ {
+  "file": "interior-08.webp",
+  "floor": "2F 임플란트센터",
+  "place": "복도",
+  "source": "https://seoulkplant.kr/data/slide/202604/slide_1775187909_5202.png"
+ },
+ {
+  "file": "interior-09.webp",
+  "floor": "2F 통합진료센터",
+  "place": "대기실",
+  "source": "https://seoulkplant.kr/data/slide/202604/slide_1775188031_1573.png"
+ },
+ {
+  "file": "interior-10.webp",
+  "floor": "3F 치아교정센터",
+  "place": "상담실",
+  "source": "https://seoulkplant.kr/data/slide/202604/slide_1775188099_9384.png"
+ },
+ {
+  "file": "interior-11.webp",
+  "floor": "2F 임플란트센터",
+  "place": "파우더룸",
+  "source": "https://seoulkplant.kr/data/slide/202604/slide_1775187909_4313.png"
+ },
+ {
+  "file": "interior-12.webp",
+  "floor": "2F 통합진료센터",
+  "place": "파우더룸",
+  "source": "https://seoulkplant.kr/data/slide/202604/slide_1775188031_9594.png"
+ },
+ {
+  "file": "interior-13.webp",
+  "floor": "3F 치아교정센터",
+  "place": "대기실",
+  "source": "https://seoulkplant.kr/data/slide/202604/slide_1775188099_6899.png"
+ },
+ {
+  "file": "interior-14.webp",
+  "floor": "2F 임플란트센터",
+  "place": "수술실",
+  "source": "https://seoulkplant.kr/data/slide/202604/slide_1775187910_5240.png"
+ },
+ {
+  "file": "interior-15.webp",
+  "floor": "3F 치아교정센터",
+  "place": "진료실",
+  "source": "https://seoulkplant.kr/data/slide/202604/slide_1775188099_6834.png"
+ },
+ {
+  "file": "interior-16.webp",
+  "floor": "2F 임플란트센터",
+  "place": "진료실",
+  "source": "https://seoulkplant.kr/data/slide/202604/slide_1775187910_5887.png"
+ },
+ {
+  "file": "interior-17.webp",
+  "floor": "2F 임플란트센터",
+  "place": "턱관절치료실",
+  "source": "https://seoulkplant.kr/data/slide/202604/slide_1775187910_3209.png"
+ }
+]

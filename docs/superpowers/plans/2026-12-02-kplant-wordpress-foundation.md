@@ -14,7 +14,8 @@
 
 ## Global Constraints
 
-- **시작 조건**: 설계서 §11 의 1·2·3번 대표 결정이 난 뒤 Task 1 을 시작한다. Task 0 은 결정 없이 할 수 있다.
+- **시작 조건**: 충족 — 대표 승인 2026-12-02(설계서 §3). 운영 배포·카페24·외부 게시·결제는 이 계획 범위 밖.
+- **대표 결정 2026-12-02 반영(아래 Task 본문보다 이 줄이 우선)**: ① 원장 4명(강인식·김한영 대표원장, 손지현·김혜린 원장 — 기존 사이트 기준) ② 원장 이력에 수상·자문위원·인증의 **넣는다**(사이트·원고 표기 그대로, 의료진 페이지 이력 표에만 + 출처 줄) ③ 비급여표 = 관리 화면(`kplant_fees` 옵션·권한 `kplant_manage_fees`·블록 `kplant/fees-table`), 직원 저장 즉시 반영 ④ 칼럼 = 블로그 `seoulkdent` 허용 분류 `치아건강컬럼` **바로 게시**(검토 대기 아님), 금지어 걸린 글만 건너뛰고 기록 ⑤ 사진 = `materials/web/site/`(사이트 게시본)와 장비 8장, 허용 목록 `materials/web/approved.json` ⑥ 색 = 남색 `#002063`·글자 `#3E3A39`(로고 SVG).
 - 본보기 저장소 `Titanomics/samsung-iwell-homepage` 는 **읽기만**(커밋 `d9a53ad` 고정). 그 저장소에 push·PR 하지 않는다.
 - 이 저장소: 로컬 커밋만. 깃허브 원격 만들기·push·외부 게시·배포는 대표 허락 뒤.
 - 이름: 테마 폴더 `kplant`, 플러그인 폴더 `kplant-core`, PHP 네임스페이스 `Kplant\Core`, 옵션·메타·훅 접두사 `kplant_`, 블록 네임스페이스 `kplant/`, 역할 `kplant_staff`·`kplant_director`·`kplant_columnbot`, 배포 zip `dist/kplant-theme.zip`·`dist/kplant-core.zip`, 로컬 주소 `http://127.0.0.1:9412`(삼성아이웰 9411 과 겹치지 않게).
@@ -27,7 +28,7 @@
 - **의료광고 규칙 정본**: `wp-content/plugins/kplant-core/config/ad-rules.json`(언어 중립 — 금지 낱말·앞뒤 예외·부정 꼬리 목록만, 정규식 고급 기능 없음). TypeScript(`tools/ad-rules/rules.ts`)와 PHP(`Kplant\Core\AdRules`)가 **이 파일을 읽어** 같은 순서로 판정한다. 플러그인 zip 에 들어간다.
 - 메타 길이: title 50~60자, description 150~160자 — 범위 밖은 경고.
 - 팀 규칙: 키·토큰 평문 금지(`.env` 는 git 밖) · API 키는 매번 대표 승인 · 운영 쓰기는 관문 통과 후 · 완료는 명령 결과로만 보고하고 Codex 교차 검증을 거친다.
-- 사진: `materials/web/` 사본만 쓴다. 검수 미통과(사진 §4 ①~⑥) 파일은 테마 `assets/img/` 에 넣지 않는다 — 지금 쓸 수 있는 것은 `interior-02.webp`·`interior-03.webp`·`kim-hyerin-01.jpg`·`kim-hyerin-02.jpg` **4장뿐**이다(나머지 19장은 병원 확인 뒤). 허용 목록의 정본은 `materials/web/approved.json`(`[{ file, sha256, approved_on, basis }]`) — Task 1 에서 만든다.
+- 사진: `materials/web/approved.json` 에 있는 파일만 테마 `assets/img/` 에 넣는다 — 기존 사이트 게시본(원장 4·원내 13·로고)과 장비 8장. 모니터에 방사선 영상이 보이는 원내 02·04·15·16 과 zip 으로 받은 휘장 있는 원장 사진은 목록에 없다.
 
 ## Review Focus
 
@@ -39,7 +40,7 @@
 6. **쿼리 붙은 옛 주소** — `/sub/column.php?id=1`·`/sub/column_list.php?cat=17`·`?tag=…` 도 301 → Task 8.
 7. **승인 우회** — 직원이 게시된 의학 페이지를 고쳐도 원장 승인 전 공개 화면·메타는 그대로(가져온 시험이 그대로 통과) → Task 1·5.
 8. **금지 표현이 든 글의 게시** — 원장이 승인해도 서버가 거부하고 공개본은 그대로 → Task 9A.
-9. **칼럼 사진** — 게시 스위치를 켜도 가져온 글은 검토 대기, 원장 게시 전 비공개 → Task 10.
+9. **칼럼** — 허용 분류 글은 바로 게시, 금지어 걸린 글은 생성 0·기록 1 → Task 10.
 10. **다른 병원 외부 ID** — 같은 호스트의 다른 병원 경로(예약 번호·채널 ID)가 남지 않는다 → Task 1·11.
 
 ---
@@ -175,9 +176,9 @@ seoul-kplant-homepage/
 **Files:** Modify `patterns/clinic-detail.php`·`guide-question.php`·`info-table-page.php`·`entity-clinic.php`·`entity-doctor.php`, `inc/t2-markup.php`·`page-markup.php`, `templates/page-consult.html`, `src/Consult/Links.php`, `src/Settings.php` · Create `patterns/equipment-page.php` · Test `tests/templates.test.php`·`theme-blocks.test.php`, `tests/e2e/templates.spec.ts`·`t2-review.spec.ts`·`editor-blocks.spec.ts`
 
 **Interfaces:**
-- Produces: 패턴 `kplant/clinic-detail` 구역 순서 — 핵심 답변 → `어떤 치료인가요` → `치료 과정` → `다른 방법과 비교` → `이런 분께` → **`부작용과 주의사항`** → **`치료 후 관리`** → `진료 정보`(표: 마취·소요시간·건강보험 적용 여부·비급여 진료비 링크 `/guide/fees/`) → `담당 의료진` → FAQ → 관련 → 예약 → 출처 → 이전/다음 · 패턴 `kplant/equipment-page`(기준일 → 장비 표(이름·용도) → 감염관리 절차 목록) · T3 상자 제목 `이럴 땐 바로 치과에 연락하세요` · T5 원장: 표 행 `전문의 과목`·`학력`·`경력`·`학회` (수상·자문·인증 행 없음) · `Consult\Links` 허용 호스트: `booking.naver.com`·`m.booking.naver.com`·`talk.naver.com`·`pf.kakao.com`(https 만) · `/consult/` 문구에 `증상이나 주민등록번호 같은 개인정보는 채팅·예약 메모에 자세히 쓰지 마세요`
+- Produces: 패턴 `kplant/clinic-detail` 구역 순서 — 핵심 답변 → `어떤 치료인가요` → `치료 과정` → `다른 방법과 비교` → `이런 분께` → **`부작용과 주의사항`** → **`치료 후 관리`** → `진료 정보`(표: 마취·소요시간·건강보험 적용 여부·비급여 진료비 링크 `/guide/fees/`) → `담당 의료진` → FAQ → 관련 → 예약 → 출처 → 이전/다음 · 패턴 `kplant/equipment-page`(기준일 → 장비 표(이름·용도) → 감염관리 절차 목록) · T3 상자 제목 `이럴 땐 바로 치과에 연락하세요` · T5 원장: 표 행 `전문의 과목`·`학력`·`경력`·`학회`·`수상·자문·인증`(메타 `kplant_dentist.honors[]`) · `Consult\Links` 허용 호스트: `booking.naver.com`·`m.booking.naver.com`·`talk.naver.com`·`pf.kakao.com`(https 만) · `/consult/` 문구에 `증상이나 주민등록번호 같은 개인정보는 채팅·예약 메모에 자세히 쓰지 마세요`
 
-- [ ] **Step 1: 실패하는 시험:** T2 시험 페이지 JS 끈 HTML 의 H2 순서가 위와 같고 `부작용과 주의사항` 이 `이런 분께` 뒤·`치료 후 관리` 앞 / 모든 패턴의 기본 문구 `adHits` 0 / T5 원장 패턴에 `수상`·`자문위원`·`인증의` 글자 없음 / 상담 바로가기에 `https://m.booking.naver.com/booking/13/bizes/1627519` 저장 성공, `http://…`·`https://evil.example/…` 는 세 칸 모두 저장 안 됨 / 값 없으면 전화 단추만 / 직원 편집기에서 T2 그룹 `templateLock === "contentOnly"`·FAQ 블록 삭제 불가(가져온 시험)
+- [ ] **Step 1: 실패하는 시험:** T2 시험 페이지 JS 끈 HTML 의 H2 순서가 위와 같고 `부작용과 주의사항` 이 `이런 분께` 뒤·`치료 후 관리` 앞 / 모든 패턴의 기본 문구 `adHits` 0 / T5 원장 패턴에 `수상·자문·인증` 행이 있고(값 없으면 행 숨김) 표 아래 출처 줄 / 상담 바로가기에 `https://m.booking.naver.com/booking/13/bizes/1627519` 저장 성공, `http://…`·`https://evil.example/…` 는 세 칸 모두 저장 안 됨 / 값 없으면 전화 단추만 / 직원 편집기에서 T2 그룹 `templateLock === "contentOnly"`·FAQ 블록 삭제 불가(가져온 시험)
 - [ ] **Step 2:** FAIL
 - [ ] **Step 3:** 구현
 - [ ] **Step 4:** PASS → `pnpm mockup` T2 390·1440 캡처 → 대표 시안 승인(T2).
@@ -198,15 +199,15 @@ seoul-kplant-homepage/
 
 ### Task 9: 원고 시드 도구·사실 쪽 초안
 
-**Files:** Modify `tools/seed-pages/src/{source,render,create,cli}.ts`·`tests/*` · Create `content/pages/about.md`·`about__doctors.md`·`about__doctors__{kang-insik,son-jihyun,kim-hyerin}.md`·`about__equipment.md`·`about__tour.md`·`guide__hours.md`·`guide__fees.md`·`content/backlog.md`
+**Files:** Modify `tools/seed-pages/src/{source,render,create,cli}.ts`·`tests/*` · Create `content/pages/about.md`·`about__doctors.md`·`about__doctors__{kang-insik,kim-hanyoung,son-jihyun,kim-hyerin}.md`·`about__equipment.md`·`about__tour.md`·`guide__hours.md`·`guide__fees.md`·`content/backlog.md`
 
 **Interfaces:**
 - Consumes: Task 2 `adHits`·`checkT2Source`, Task 7 패턴
-- Produces: 원고 frontmatter `{ path, title, kind, question, answer, data_asof, sources[], faq[], seo_title, seo_description, dentist?: { slug, name, jobTitle, specialty, alumniOf[], memberOf[] }(의료진 쪽만 — 메타 `kplant_dentist`), reviewer_slug?: string(검토를 맡을 원장의 `dentist.slug` — 메타 `kplant_reviewer_hint`, 편집 패널에 "검토 담당" 으로만 보이고 실제 `reviewedBy` 는 승인자), medlaw_review?: { date, ok, issues[] }, fees?: [{ group, item, amount: number, unit, vat: "포함"|"별도", note }](비급여 쪽만), local_only? }` + kind 별 본문 구역(clinic = Task 7 의 T2 구역 이름 그대로) · `parseSource()` 가 **`adHits` 1건 이상이면 오류**(문구·줄 번호), kind `clinic` 에서 `checkT2Source` 오류면 거부 · `createDraft()` = 없을 때만 초안 생성(가져온 동작)
+- Produces: 원고 frontmatter `{ path, title, kind, question, answer, data_asof, sources[], faq[], seo_title, seo_description, dentist?: { slug, name, jobTitle, specialty, alumniOf[], memberOf[], honors[] }(의료진 쪽만 — 메타 `kplant_dentist`), reviewer_slug?: string(검토를 맡을 원장의 `dentist.slug` — 메타 `kplant_reviewer_hint`, 편집 패널에 "검토 담당" 으로만 보이고 실제 `reviewedBy` 는 승인자), medlaw_review?: { date, ok, issues[] }, fees?: [{ group, item, amount: number, unit, vat: "포함"|"별도", note }](비급여 쪽만), local_only? }` + kind 별 본문 구역(clinic = Task 7 의 T2 구역 이름 그대로) · `parseSource()` 가 **`adHits` 1건 이상이면 오류**(문구·줄 번호), kind `clinic` 에서 `checkT2Source` 오류면 거부 · `createDraft()` = 없을 때만 초안 생성(가져온 동작)
 
-- [ ] **Step 1: 실패하는 시험:** 본문에 `무통마취기` 가 든 원고 → 오류 `의료광고 금지 표현: 무통 (줄 N)` / clinic 원고에 `## 부작용과 주의사항` 없음 → 오류 `부작용 구역 없음` / `sources` 비면 `출처 없음` / `content/pages/*.md` 전부 `parseSource` 통과(실제 원고 검사) / `guide__hours.md` 렌더 결과에 `kplant/hours-table` 블록(시간을 글자로 다시 쓰지 않음) / `about__doctors__*.md` 에 `수상`·`자문위원`·`인증의` 없음 / `guide__fees.md` 는 `local_only: true`(병원 확인 §12-3 전 운영 생성 금지), 렌더 결과 표의 머리글이 `분류·항목·금액(원)·단위·부가세·비고` 이고 표 위에 `기준일`, `fees` 행에 `vat` 가 없거나 `amount` 가 숫자가 아니면 오류 `비급여 행 형식`, 원고의 "+ VAT 10%" 4행(라미네이트 4전치 이상·미백 1 cycle·미백 3 cycle 등)은 `vat: "별도"` / `about__doctors__kim-hyerin.md` 를 시드한 초안의 메타 `kplant_dentist.specialty` = `치과교정과 전문의` / 강인식 원장 학력은 `박사과정 수료`(“박사”만 단독으로 쓰지 않음)
+- [ ] **Step 1: 실패하는 시험:** 본문에 `무통마취기` 가 든 원고 → 오류 `의료광고 금지 표현: 무통 (줄 N)` / clinic 원고에 `## 부작용과 주의사항` 없음 → 오류 `부작용 구역 없음` / `sources` 비면 `출처 없음` / `content/pages/*.md` 전부 `parseSource` 통과(실제 원고 검사) / `guide__hours.md` 렌더 결과에 `kplant/hours-table` 블록(시간을 글자로 다시 쓰지 않음) / `about__doctors__*.md` 4개(kang-insik·kim-hanyoung·son-jihyun·kim-hyerin)의 `dentist.honors` 가 기존 사이트 약력의 수상·자문위원·인증의 줄과 글자 그대로 같다 / `guide__fees.md` 는 `local_only: true`(병원 확인 §12-3 전 운영 생성 금지), 렌더 결과 표의 머리글이 `분류·항목·금액(원)·단위·부가세·비고` 이고 표 위에 `기준일`, `fees` 행에 `vat` 가 없거나 `amount` 가 숫자가 아니면 오류 `비급여 행 형식`, 원고의 "+ VAT 10%" 4행(라미네이트 4전치 이상·미백 1 cycle·미백 3 cycle 등)은 `vat: "별도"` / `about__doctors__kim-hyerin.md` 를 시드한 초안의 메타 `kplant_dentist.specialty` = `치과교정과 전문의` / 강인식 원장 학력은 `박사과정 수료`(“박사”만 단독으로 쓰지 않음)
 - [ ] **Step 2:** FAIL
-- [ ] **Step 3:** 구현 + 사실 쪽 원고 작성. 값은 조사 §1·§3·§4 와 원고에서만 가져오고 출처 줄을 `sources` 에 적는다. 오시는 길(버스 노선·작전역 4번 출구 도보 5분·카리스호텔 주차장)은 `guide__hours.md` 에 글자로. 장비 8종은 이름·용도만(효능 문구 없음, `무통마취기`→`전동 마취 주입기`). 의료진은 전문의 과목·학력·경력·학회 정회원만.
+- [ ] **Step 3:** 구현 + 사실 쪽 원고 작성. 값은 조사 §1·§3·§4 와 원고에서만 가져오고 출처 줄을 `sources` 에 적는다. 오시는 길(버스 노선·작전역 4번 출구 도보 5분·카리스호텔 주차장)은 `guide__hours.md` 에 글자로. 장비 8종은 이름·용도만(효능 문구 없음, `무통마취기`→`전동 마취 주입기`). 의료진은 전문의 과목·학력·경력·학회·수상·자문위원·인증의(사이트 표기 그대로). 비급여는 원고 파일이 아니라 `config/fees.php` 초기값(41항목)과 관리 화면 — `guide__fees.md` 는 표 위아래 안내문과 `kplant/fees-table` 블록만 담는다.
 - [ ] **Step 4:** PASS
 - [ ] **Step 5:** Commit `feat(seed): 의료광고·부작용 검사를 거는 시드 도구·사실 쪽 초안 9개`
 
@@ -224,16 +225,16 @@ seoul-kplant-homepage/
 - [ ] **Step 4:** PASS
 - [ ] **Step 5:** Commit `feat(guard): 게시·승인 때 의료광고·부작용 구역 서버 검사`
 
-### Task 10: 칼럼 예약 작업(미리보기 기본·의료광고 건너뛰기·검토 대기)
+### Task 10: 칼럼 예약 작업(블로그 연결·바로 게시·의료광고 글 건너뛰기) + 비급여 관리 화면
 
 **Files:** Modify `config/column-sync.json`, `src/Columns/{Source,Sync,Import,Meta}.php`, `src/Jobs.php`, `src/Settings.php`, `tests/columns-sync.test.php`·`columns-import.test.php`·`jobs.test.php`, `tests/e2e/columns.spec.ts`·`jobs.spec.ts` 
 
 **Interfaces:**
-- Produces: `column-sync.json` `{ blogId: "seoulkdent", rss: "https://rss.blog.naver.com/seoulkdent.xml", minChars: 300, runLimit: 10, runPauseMs: 1000, backfillLimit: 50, backfillPauseMs: 3000, retryAfterHours: 24, allowCategories: [], excludeLogNos: [] }`(허용 분류 빈 값 = 미리보기만) · 금지어 판정은 Task 2 `AdRules::hits` · `Sync::run()` 결과 `{ seen, created, skipped, skipped_ad: list<{logNo, title, hits}>, failed, preview }` · **가져온 글의 상태 = `pending`(검토 대기)**, 사진은 미디어로 올리되 글에 붙은 채 비공개 — `kplant_director` 가 편집 화면에서 게시해야 공개(게시 때 Task 9A 검사). 본보기의 "바로 공개" 경로는 지운다 · 예약 작업 `kplant_column_sync`(매일 10:10·22:10 KST) 하나만 · 관리 화면 자동 작업 표에 "의료광고 검사로 건너뜀 N건" 줄
+- Produces: `column-sync.json` `{ blogId: "seoulkdent", rss: "https://rss.blog.naver.com/seoulkdent.xml", minChars: 300, runLimit: 10, runPauseMs: 1000, backfillLimit: 50, backfillPauseMs: 3000, retryAfterHours: 24, allowCategories: [], excludeLogNos: [] }`(허용 분류 빈 값 = 미리보기만) · 금지어 판정은 Task 2 `AdRules::hits` · `Sync::run()` 결과 `{ seen, created, skipped, skipped_ad: list<{logNo, title, hits}>, failed, preview }` · 가져온 글의 상태 = `publish`(본보기와 같음 — 대표 결정 2026-12-02), `allowCategories: ["치아건강컬럼"]` · **비급여**: `config/fees.php`(초기 41항목)·`src/Fees/{Store,Admin,Render}.php`·블록 `kplant/fees-table`·권한 `kplant_manage_fees`(직원·원장), 저장 때 `AdRules::hits` 1건 이상이면 저장 거부 · 예약 작업 `kplant_column_sync`(매일 10:10·22:10 KST) 하나만 · 관리 화면 자동 작업 표에 "의료광고 검사로 건너뜀 N건" 줄
 
-- [ ] **Step 1: 실패하는 시험:** `allowCategories=[]` → `created 0`·`preview` 에 제목 / 허용 분류 글 본문에 `임플란트 이벤트` → `skipped_ad` 1·글 생성 0 / 깨끗한 글 + 스위치 켬 → 글 1개 생성·상태 `pending`·작성일 = 원문 날짜·**비로그인 `/columns/` 목록과 글 주소에 안 보임(404)·사이트맵·RSS·llms 에 없음** → `director1` 게시 → 보임 / `columnbot`·`staff1` 은 그 글을 게시 못 함 / 같은 글 두 번 → 글 1개 / `Jobs::JOBS` 에 작업 1개(`kplant_column_sync`) / 스위치 꺼짐이 기본
+- [ ] **Step 1: 실패하는 시험:** 스위치 꺼짐 → `created 0`·`preview` 에 제목 / 허용 분류 글 본문에 `임플란트 이벤트` → `skipped_ad` 1·글 생성 0 / 깨끗한 글 + 스위치 켬 → 글 1개 생성·상태 `publish`·작성일 = 원문 날짜·비로그인 `/columns/` 에 보임 / 허용 분류 밖 글(`개원소식`) → 생성 0 / **비급여**: `staff1` 이 관리 화면에서 금액을 바꿔 저장 → 승인 없이 비로그인 `/guide/fees/` 표에 새 금액·기준일 / 비고에 `할인` → 저장 거부·화면은 이전 값 / 표 머리글 `분류·항목·금액(원)·단위·부가세·비고` / 같은 글 두 번 → 글 1개 / `Jobs::JOBS` 에 작업 1개(`kplant_column_sync`) / 스위치 꺼짐이 기본
 - [ ] **Step 2:** FAIL
-- [ ] **Step 3:** 구현. AI 호출 없음. 사진은 서버가 내려받아 미디어로(가져온 동작). 관리 화면 스위치 이름을 "칼럼 자동 게시"에서 **"칼럼 자동 가져오기(검토 대기로)"** 로 바꾼다.
+- [ ] **Step 3:** 구현. AI 호출 없음. 사진은 서버가 내려받아 미디어로(가져온 동작). 
 - [ ] **Step 4:** PASS
 - [ ] **Step 5:** Commit `feat(columns): 병원 블로그 칼럼 예약 작업 — 미리보기 기본·의료광고 글 건너뜀`
 
