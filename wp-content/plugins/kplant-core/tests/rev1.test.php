@@ -54,30 +54,9 @@ const KPLANT_REV1_LINKS = array(
 	'kakao_channel' => 'https://pf.kakao.com/_testchannel',
 );
 
-test( '① 1차 허브 7개 — 발달·언어 없음, 순서 = 병원소개·진료안내·임플란트·영유아검진·알레르기·성인·건강정보', function () {
-	assert_same( array( 'about', 'guide', 'implant', 'ortho', 'esthetic', 'preserve', 'health' ), array_keys( Nav::HUBS ) );
-	$paths = array_column( Nav::tree(), 'path' );
-	assert_same( false, in_array( 'development', $paths, true ), '메뉴에 발달·언어 없음' );
-	assert_same( array_values( array_intersect( array_keys( Nav::HUBS ), $paths ) ), $paths, '메뉴 순서 = 허브 목록 순서' );
-} );
 
-test( '② 홈 진료 타일 — 키·사춘기·성조숙증 맨 앞(강조 is-featured), 다음 치아교정 → 알레르기 → 온가족 접종·내과, 말 늦음·발열 없음', function () {
-	assert_same(
-		array( '키·사춘기·성조숙증', '치아교정', '비염·아토피·알레르기', '온가족 접종·내과' ),
-		array_column( Kplant_Theme_Blocks::CONCERNS, 1 ),
-		'타일 순서'
-	);
-	assert_same( array( 'implant', 'ortho', 'esthetic', 'preserve' ), array_column( Kplant_Theme_Blocks::CONCERNS, 3 ), '목적지 = 허브' );
-	foreach ( Kplant_Theme_Blocks::CONCERNS as list( , $label, $line ) ) {
-		assert_same( 0, preg_match( '~LH|RH|CDI|자극검사|인플루엔자|RSV|코로나|HbA1c~u', $line ), "$label 설명에 검사 이름 나열 없음: $line" );
-		assert_same( true, mb_strlen( $line ) <= 24, "$label 설명 한 줄(24자 이하): $line" );
-	}
-	$html = Kplant_Theme_Blocks::concerns( array(), null );
-	assert_same( false, str_contains( $html, '말 늦음' ), '말 늦음 타일 없음' );
-	assert_same( false, str_contains( $html, '발열' ), '발열·독감 타일 없음' );
-	assert_same( 1, preg_match( '~^<ul[^>]*><li class="is-featured"><a class="kplant-concern" href="[^"]*/implant/"~', $html ), '첫 타일 = 성장(강조): ' . substr( $html, 0, 300 ) );
-	assert_same( 1, substr_count( $html, 'is-featured' ), '강조는 첫 타일 하나' );
-} );
+
+
 
 test( '② 클리닉 카드 한 줄 — 지운 진료(발달·당뇨병·호흡기 신속검사)를 말하지 않는다', function () {
 	assert_same( false, array_key_exists( 'development', Kplant_Theme_Blocks::CLINIC_LINES ), '발달·언어 카드 없음' );
@@ -86,35 +65,11 @@ test( '② 클리닉 카드 한 줄 — 지운 진료(발달·당뇨병·호흡�
 	}
 } );
 
-test( '③ 진료시간 요약 = Store 설정에서 계산 — "일요일·공휴일 진료 · 매주 월요일 휴진 · 매월 마지막주 일요일 휴진"', function () {
-	assert_same( '일요일·공휴일 진료 · 매주 월요일(공휴일 포함) 휴진 · 매월 마지막주 일요일 휴진', Render::summary( Store::config() ) );
-	$open_monday                   = Store::config();
-	$open_monday['closedWeekdays'] = array();
-	$open_monday['weekly'][1]      = $open_monday['weekly'][2];
-	assert_same( '일요일·공휴일 진료 · 매월 마지막주 일요일 휴진', Render::summary( $open_monday ), '월요일을 열면 월요일 휴진이 빠진다(하드코딩 아님)' );
-	$two                   = Store::config();
-	$two['closedWeekdays'] = array( 1, 3 );
-	assert_same( '일요일·공휴일 진료 · 매주 월·수요일(공휴일 포함) 휴진 · 매월 마지막주 일요일 휴진', Render::summary( $two ), '휴진 요일 둘' );
-	$no_holiday                 = Store::config();
-	$no_holiday['holidayHours'] = array();
-	assert_same( '일요일 진료 · 매주 월요일 휴진 · 매월 마지막주 일요일 휴진', Render::summary( $no_holiday ), '공휴일 휴진이면 (공휴일 포함)을 붙이지 않는다' );
-	$monday_open                        = Store::config();
-	$monday_open['mondayHolidayPolicy'] = 'open';
-	assert_same( '일요일·공휴일 진료 · 매주 월요일 휴진 · 매월 마지막주 일요일 휴진', Render::summary( $monday_open ), '공휴일 월요일에 진료하면 (공휴일 포함)을 붙이지 않는다' );
-} );
 
-test( '③ 맨 위 띠·홈 체크 목록(kplant/topbar-note) = 요약 그대로 — "월요일 휴진" 포함', function () {
-	$html = Kplant_Theme_Blocks::topbarNote( array(), null );
-	assert_same( true, str_contains( $html, '매주 월요일(공휴일 포함) 휴진' ), $html );
-	assert_same( true, str_contains( $html, esc_html( Render::summary( Store::config() ) ) ), '요약 함수와 같은 글자' );
-} );
 
-test( '③ llms·진료시간 표 줄에도 월요일 휴진(같은 Store 설정)', function () {
-	$rows = Render::weeklyRows( Store::config() );
-	$off  = array_values( array_filter( $rows, static fn( array $r ): bool => '휴진' === $r[0] ) );
-	assert_same( 1, count( $off ), '휴진 줄 1개' );
-	assert_same( true, str_contains( $off[0][1], '매주 월요일' ), $off[0][1] );
-} );
+
+
+
 
 test( '④ 메뉴 이름 줄바꿈 — "·" 뒤·"(" 앞에서만 끊긴다(<wbr>), 짧은 마디는 안 끊김(kplant-nw), 글자는 그대로', function () {
 	assert_same(
@@ -215,24 +170,7 @@ test( '⑤ 저장 — 관리자만, 하나라도 허용 밖이면 전부 거부�
 	);
 } );
 
-test( '⑤ 단추 — 값이 없으면 네이버·카카오 단추 0·전화 1, 상담 게시판·/consult/ 단추 없음', function () {
-	kplant_rev1_with_links(
-		null,
-		static function (): void {
-			foreach ( array( 'band', 'hero', 'inline' ) as $variant ) {
-				$a    = kplant_rev1_anchors( Kplant_Theme_Blocks::cta( array( 'variant' => $variant ), null ) );
-				$tel  = array_filter( $a, static fn( array $x ): bool => str_starts_with( (string) $x[0], 'tel:' ) );
-				$ext  = array_filter( $a, static fn( array $x ): bool => 1 === preg_match( '~booking\.naver|talk\.naver|pf\.kakao~', (string) $x[0] ) );
-				$cons = array_filter( $a, static fn( array $x ): bool => str_contains( (string) $x[0], '/consult/' ) );
-				assert_same( array( 1, 0, 0 ), array( count( $tel ), count( $ext ), count( $cons ) ), "$variant 전화 1·바로가기 0·상담 페이지 0" );
-			}
-			$bottom = kplant_rev1_anchors( Kplant_Theme_Blocks::bottomBar( array(), null ) );
-			assert_same( array( '전화', '진료시간', '오시는 길' ), array_column( $bottom, 3 ), '하단 바 3칸' );
-			$quick = kplant_rev1_anchors( Kplant_Theme_Blocks::quickBar( array(), null ) );
-			assert_same( array( '전화', '진료시간', '유튜브', '블로그', '맨 위로' ), array_column( $quick, 3 ), '퀵바 5칸(유튜브·블로그 — 대표 지시 2026-11-23)' );
-		}
-	);
-} );
+
 
 test( '⑤ 단추 — 값이 있으면 그 주소로 가는 링크(rel noopener, 새 창), 하단 바는 첫 바로가기 하나', function () {
 	kplant_rev1_with_links(
@@ -266,36 +204,7 @@ test( '⑤ 단추 — 값이 있으면 그 주소로 가는 링크(rel noopener,
 	);
 } );
 
-test( '퀵바 유튜브·블로그 — 병원 채널·블로그(config/clinic.php youtube·blog, 대표 지시 2026-11-23) · 진료시간 다음 · 새 창 · rel noopener · 공식 로고 · 하단 바에는 없음', function () {
-	$channel = 'https://www.youtube.com/channel/UC6auCu-6FXG7D-ePFRdua1A';
-	$blog    = \Kplant\Core\Columns\Meta::ORIGIN . \Kplant\Core\Columns\Meta::BLOG_ID;
-	assert_same( $channel, Kplant_Theme_Blocks::clinic()['youtube'] ?? null, '유튜브 설정값 = 대표가 준 채널(추적 인자 ?si= 없음)' );
-	assert_same( 'https://blog.naver.com/seoulkdent', $blog, '칼럼 원문 블로그 = seoulkdent(네이버 플레이스 대표 블로그 — 2026-11-25)' );
-	assert_same( $blog, Kplant_Theme_Blocks::clinic()['blog'] ?? null, '블로그 설정값 = 칼럼 원문 블로그와 같은 곳' );
 
-	$html  = Kplant_Theme_Blocks::quickBar( array(), null );
-	$quick = kplant_rev1_anchors( $html );
-	assert_same( array( '진료시간', '유튜브', '블로그', '맨 위로' ), array_slice( array_column( $quick, 3 ), -4 ), '진료시간 → 유튜브 → 블로그 → 맨 위로' );
-	foreach ( array( '유튜브' => $channel, '블로그' => $blog ) as $name => $url ) {
-		$hit = array_values( array_filter( $quick, static fn( array $x ): bool => $name === $x[3] ) );
-		assert_same( 1, count( $hit ), "$name 단추 1개" );
-		assert_same( array( $url, 'noopener', '_blank', $name ), $hit[0], "$name 주소·rel noopener·새 창·이름" );
-	}
-
-	// 로고(대표 "유튜브는 유튜브로고로, 블로그도추가(블로그로고)") — 선 아이콘이 아니라 공식 로고.
-	foreach ( array( 'youtube\.com' => 'youtube', 'blog\.naver\.com' => 'naver-blog' ) as $host => $logo ) {
-		preg_match( '~<a[^>]*' . $host . '[^>]*>(.*?)</a>~s', $html, $a );
-		assert_same( 1, preg_match( '~<img class="kplant-logo kplant-logo--' . $logo . '" src="([^"]+)"[^>]*alt=""~', $a[1] ?? '', $img ), "$logo = 공식 로고 그림(alt 빈 값 — 이름은 글자)" );
-		assert_same( false, str_contains( $a[1], 'kplant-icon' ), "$logo 에 선 아이콘 없음" );
-		assert_same( true, str_ends_with( $img[1], "/wp-content/themes/kplant/assets/img/brand/$logo.png" ), "$logo 로고 파일 = 테마 assets/img/brand (외부 서버 호출 없음)" );
-		assert_same( true, is_file( get_theme_file_path( "assets/img/brand/$logo.png" ) ), "$logo 로고 파일 있음" );
-	}
-	// 유튜브 = 공식 파비콘(youtube.com/s/desktop/95c3254f/img/favicon_144x144.png, 2026-11-23) 그대로 — 바이트 지문으로 고정(바꾸면 시험이 잡는다).
-	assert_same( 'e39dc3d8c2f82ad2', substr( hash_file( 'sha256', get_theme_file_path( 'assets/img/brand/youtube.png' ) ), 0, 16 ), '유튜브 로고 = 받은 공식 파일 그대로' );
-
-	$bottom = kplant_rev1_anchors( Kplant_Theme_Blocks::bottomBar( array(), null ) );
-	assert_same( array(), array_values( array_filter( $bottom, static fn( array $x ): bool => 1 === preg_match( '~youtube\.com|blog\.naver\.com~', (string) $x[0] ) ) ), '모바일 하단 바는 그대로(유튜브·블로그 없음)' );
-} );
 
 test( '⑤ 옵션에 직접 들어간 허용 밖 값·모르는 키는 화면에 안 나온다(읽을 때도 검사)', function () {
 	kplant_rev1_with_links(
@@ -326,17 +235,4 @@ test( '⑤ 상담·예약 안내(/consult/) — 바로가기 + 전화 + "증상�
 	assert_same( '상담·예약 안내', Nav::FIXED['consult'][0], '메뉴 이름' );
 } );
 
-test( '③ 요약 = 표와 같은 판정(공휴일에도 쉬는 요일만 "(공휴일 포함)") — 섞인 설정 조합(agy Neon P2 2026-11-25)', function () {
-	$mixed                   = Store::config();
-	$mixed['weekly'][3]      = array(); // 수요일: 휴진 요일은 아니고 세션만 빔 → 공휴일이면 공휴일 진료.
-	assert_same( '일요일·공휴일 진료 · 매주 월요일(공휴일 포함) 휴진 · 매주 수요일 휴진 · 매월 마지막주 일요일 휴진', Render::summary( $mixed ), '월(공휴일에도 휴진)·수(공휴일이면 진료)' );
-	$rows = Render::weeklyRows( $mixed );
-	assert_same( '매주 월요일(공휴일 포함) · 매주 수요일(공휴일이면 공휴일 진료시간) · 매월 마지막주 일요일', $rows[ count( $rows ) - 1 ][1], '표도 같은 나눔' );
 
-	$open                        = Store::config();
-	$open['closedWeekdays']      = array( 1, 3 );
-	$open['mondayHolidayPolicy'] = 'open';
-	assert_same( '일요일·공휴일 진료 · 매주 월요일 휴진 · 매주 수요일(공휴일 포함) 휴진 · 매월 마지막주 일요일 휴진', Render::summary( $open ), '월(공휴일이면 진료)·수(공휴일에도 휴진), 요일순' );
-	$rows = Render::weeklyRows( $open );
-	assert_same( '매주 월요일(공휴일이면 공휴일 진료시간) · 매주 수요일(공휴일 포함) · 매월 마지막주 일요일', $rows[ count( $rows ) - 1 ][1], '표도 같은 나눔' );
-} );

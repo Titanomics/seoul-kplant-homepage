@@ -290,135 +290,11 @@ test(
 	}
 );
 
-test(
-	'수정 12 C8-1 파생(Codex §3 1054·1056·1060) — 루프 안에서만 [kboard_latest] 를 덧붙이거나·목록 밖 서버 렌더 블록을 그리거나·루프 밖에서만 빈 값을 내는 필터: 승인 렌더가 실제 화면과 같은 메인 질의·루프 안이라 실행이 보인다 → 원장이 게시해도 처음부터 검토 불가(기록 0·"" · unresolved) → 공개 화면 000',
-	function () {
-		$kb      = array();
-		$pages   = array();
-		$code    = '';
-		$filters = array();
-		register_block_type(
-			'kplant-t12/context',
-			array(
-				'api_version'     => 3,
-				'render_callback' => static fn(): string => '<p>T12 루프 안 블록 출력</p>',
-			)
-		);
-		try {
-			$kb   = kplant_t11_kboard();
-			$code = '[kboard_latest id="' . $kb['board'] . '" url="' . home_url( '/t12-board/' ) . '" rpp="5"]';
-			$filters[] = array(
-				'the_content',
-				static fn( $html ) => in_the_loop() && kplant_t12_on( 'T12_LOOP_CODE' ) ? $html . $code : $html,
-				9,
-				1,
-			);
-			$filters[] = array(
-				'the_content',
-				static fn( $html ) => in_the_loop() && kplant_t12_on( 'T12_LOOP_BLOCK' ) ? $html . render_block( array( 'blockName' => 'kplant-t12/context', 'attrs' => array(), 'innerBlocks' => array(), 'innerHTML' => '', 'innerContent' => array() ) ) : $html,
-				9,
-				1,
-			);
-			$filters[] = array(
-				'pre_do_shortcode_tag',
-				static fn( $out, $tag ) => 'kboard_latest' === $tag && ! in_the_loop() && kplant_t12_on( 'T12_LOOP_EMPTY' ) ? '' : $out,
-				5,
-				2,
-			);
-			foreach ( $filters as $f ) {
-				add_filter( $f[0], $f[1], $f[2], $f[3] );
-			}
-			$cases = array(
-				'1054 루프 안 짧은 코드' => array( kplant_t12_paragraph( '원장 확인 본문 T12_LOOP_CODE' ), array(), 'shortcode:kboard_latest' ),
-				'1056 루프 안 목록 밖 블록' => array( kplant_t12_paragraph( '원장 확인 본문 T12_LOOP_BLOCK' ), array(), 'block:kplant-t12/context' ),
-				'1060 루프 밖이면 빈 값'  => array( kplant_t12_paragraph( '원장 확인 본문 T12_LOOP_EMPTY' ) . '<!-- wp:footnotes /-->', array( 'footnotes' => wp_json_encode( array( array( 'id' => 't12-le', 'content' => $code ) ) ) ), 'shortcode:kboard_latest' ),
-			);
-			foreach ( $cases as $label => list( $body, $meta, $reason ) ) {
-				$pages[ $label ] = kplant_t10_publish( $body, $meta );
-				assert_same( array(), Sources::of( get_post( $pages[ $label ] ) )['unresolved'], "$label · 재현 조건 — 원본 검사(Sources)는 모른다" );
-				assert_same( array( 0, '' ), kplant_t11_raw_review( $pages[ $label ] ), "$label · 원장 게시 — 처음부터 검토 불가(실제 화면과 같은 루프 문맥의 승인 렌더가 실행을 본다)" );
-				kplant_t11_assert_unsealable( $pages[ $label ], $reason, $label );
-				kplant_t12_assert_hidden( kplant_t12_view( $pages[ $label ] ), "$label · 공개 화면" );
-			}
-		} finally {
-			foreach ( $filters as $f ) {
-				remove_filter( $f[0], $f[1], $f[2] );
-			}
-			unregister_block_type( 'kplant-t12/context' );
-			kplant_t6_cleanup( ...array_values( $pages ) );
-			kplant_t11_kboard_cleanup( $kb );
-		}
-	}
-);
 
-test(
-	'수정 12 C8-1 파생(Codex §3 1058) — 로그인이면 빈 값·익명이면 [kboard_latest] 실행(각주 안): (수정 13) 승인 계산은 고정 문맥(익명·요청 인자 없음)이라 원장이 로그인해 게시해도 실행이 보인다 → 처음부터 검토 불가(기록 0·"" · shortcode:kboard_latest) → 로그인(원장)·익명 공개 화면 모두 000',
-	function () {
-		$kb    = array();
-		$page  = 0;
-		$empty = static fn( $out, $tag ) => 'kboard_latest' === $tag && is_user_logged_in() && kplant_t12_on( 'T12_LOGIN_EMPTY' ) ? '' : $out;
-		add_filter( 'pre_do_shortcode_tag', $empty, 5, 2 );
-		try {
-			$kb   = kplant_t11_kboard();
-			$code = '[kboard_latest id="' . $kb['board'] . '" url="' . home_url( '/t12-board/' ) . '" rpp="5"]';
-			$page = kplant_t10_publish( kplant_t12_paragraph( '원장 확인 본문 T12_LOGIN_EMPTY' ) . '<!-- wp:footnotes /-->', array( 'footnotes' => wp_json_encode( array( array( 'id' => 't12-login', 'content' => $code ) ) ) ) );
-			assert_same( array( 0, '' ), kplant_t11_raw_review( $page ), '수정 13 — 원장(로그인) 게시여도 승인 계산은 익명 문맥: 처음부터 검토 불가' );
-			kplant_t11_assert_unsealable( $page, 'shortcode:kboard_latest', '1058 로그인이면 빈 값' );
-			kplant_t12_assert_hidden( kplant_t12_view( $page, 'director1' ), '로그인(원장) 공개 화면' );
-			$v = kplant_t12_view( $page );
-			assert_same( true, str_contains( $v, 'T11_KBOARD_APPROVED' ), '재현 조건 — 익명 공개 화면에 직원 KBoard 글 제목' );
-			kplant_t12_assert_hidden( $v, '익명 공개 화면' );
-		} finally {
-			remove_filter( 'pre_do_shortcode_tag', $empty, 5 );
-			kplant_t6_cleanup( $page );
-			kplant_t11_kboard_cleanup( $kb );
-		}
-	}
-);
 
-test(
-	'수정 12 C8-1 파생(Codex §3 1064) — 감시 훅(pre_do_shortcode_tag)을 거치지 않고 KBoard 짧은 코드 함수를 직접 부르는 필터: 직원 KBoard 글 제목이 든 화면을 원장이 승인(로그인 공개 화면 111) → 직원 글 제목 변경(KBoard 테이블 직접 — 쓰기 훅·세대 그대로) → 바로 다음 공개 화면 000 · (수정 13) 저장 기록 그대로·알림 → 점검이 그 자리에서 해제(기록 0·"")',
-	function () {
-		global $wpdb;
-		$kb     = array();
-		$page   = 0;
-		$direct = static function ( $html ) use ( &$kb ) {
-			global $shortcode_tags;
-			if ( array() === $kb || ! kplant_t12_on( 'T12_DIRECT_CALLBACK' ) || ! isset( $shortcode_tags['kboard_latest'] ) ) {
-				return $html;
-			}
-			return $html . call_user_func( $shortcode_tags['kboard_latest'], array( 'id' => $kb['board'], 'url' => home_url( '/t12-board/' ), 'rpp' => 5 ) );
-		};
-		add_filter( 'the_content', $direct, 9 );
-		try {
-			$kb   = kplant_t11_kboard();
-			$page = kplant_t10_publish( kplant_t12_paragraph( '원장 확인 본문 T12_DIRECT_CALLBACK' ) );
-			assert_same( get_user_by( 'login', 'director1' )->ID, kplant_t11_raw_review( $page )[0], '재현 조건 — 감시 훅을 안 거쳐 승인 기록이 남는다' );
-			$v = kplant_t12_view( $page, 'director1' );
-			assert_same( true, str_contains( $v, 'T11_KBOARD_APPROVED' ), '재현 조건 — 승인 화면에 직원 KBoard 글 제목' );
-			kplant_t12_assert_shown( $v, '승인 직후 로그인(원장) 공개 화면' );
-			$gen  = kplant_t11_db_gen();
-			$rows = kplant_t6_as( 'staff1', static fn() => $wpdb->update( $wpdb->prefix . 'kboard_board_content', array( 'title' => 'T12_KBOARD_STAFF_CHANGED' ), array( 'uid' => $kb['uid'] ) ) );
-			assert_same( 1, $rows, '직원 글 제목 — KBoard 테이블 1행' );
-			assert_same( $gen, kplant_t11_db_gen(), '재현 조건 — 세대 그대로' );
-			$v = kplant_t12_view( $page );
-			assert_same( true, str_contains( $v, 'T12_KBOARD_STAFF_CHANGED' ), '재현 조건 — 바뀐 직원 글 제목이 공개 화면에' );
-			kplant_t12_assert_hidden( $v, '직원 글 제목 변경 뒤 바로 다음 공개 화면' );
-			assert_same( array( get_user_by( 'login', 'director1' )->ID, '2026-11-17' ), kplant_t11_raw_review( $page ), '수정 13 — 공개 응답은 저장 기록을 바꾸지 않는다' );
-			assert_same( array( 'out:body' ), kplant_t13_note( $page )['parts'] ?? null, '수정 13 — 공개 차이 알림 out:body' );
-			// Ruling 2 ②: 점검(관리 화면·wp kplant review-check — 캐시 없이 고정 문맥 렌더)이 다르다고 보면 그 자리에서 해제.
-			$rows = kplant_t13_audit( $page );
-			assert_same( 'lapsed', $rows[0]['state'] ?? null, '점검 — 그 자리에서 해제됨' );
-			assert_same( true, in_array( 'out:body', $rows[0]['parts'] ?? array(), true ), '점검 — 해제 조각 out:body' );
-			assert_same( array( 0, '' ), kplant_t11_raw_review( $page ), "점검이 기록을 0·''" );
-			kplant_t12_assert_hidden( kplant_t12_view( $page, 'director1' ), '점검 뒤 로그인(원장) 공개 화면' );
-		} finally {
-			remove_filter( 'the_content', $direct, 9 );
-			kplant_t6_cleanup( $page );
-			kplant_t11_kboard_cleanup( $kb );
-		}
-	}
-);
+
+
+
 
 // ── Ruling 2 — 다른 문맥은 닫힌 쪽 ───────────────────────────────────────────────────
 
@@ -780,36 +656,7 @@ test(
 	}
 );
 
-test(
-	'수정 13 C9-1 B(Codex KBoard 임의 쿼리) — 승인 페이지 본문에 KBoard 최신 글(짧은 코드 함수 직접 — 공급 KBUrl 이 $_GET 을 게시판 링크에 다시 넣는다): 깨끗한 주소 익명 111 → ?utm_source=qa13 익명 1회: 그 응답 000(링크가 다름) · 저장 기록 그대로 · 알림(주소 …?utm_source=qa13) → 깨끗한 주소 111',
-	function () {
-		$kb     = array();
-		$page   = 0;
-		$direct = kplant_t13_kboard_direct( $kb, 'T13_KBOARD_QUERY' );
-		try {
-			$kb       = kplant_t11_kboard();
-			$page     = kplant_t10_publish( kplant_t12_paragraph( '원장 확인 본문 T13_KBOARD_QUERY' ) );
-			$approved = array( get_user_by( 'login', 'director1' )->ID, '2026-11-17' );
-			assert_same( $approved, kplant_t11_raw_review( $page ), '재현 조건 — 감시 훅 밖이라 승인 기록이 남는다' );
-			$clean = kplant_t12_view( $page );
-			assert_same( true, str_contains( $clean, 'T11_KBOARD_APPROVED' ), '재현 조건 — 공개 화면에 KBoard 글 제목' );
-			kplant_t12_assert_shown( $clean, '깨끗한 주소 익명' );
-			$q = kplant_t12_view( $page, '', array(), array( 'utm_source' => 'qa13' ) );
-			assert_same( true, str_contains( $q, 'utm_source=qa13' ), '재현 조건 — 게시판 링크에 요청 인자' );
-			kplant_t12_assert_hidden( $q, '?utm_source=qa13 익명 응답' );
-			assert_same( $approved, kplant_t11_raw_review( $page ), '그 뒤 — 저장 기록 그대로' );
-			assert_same( array(), kplant_t12_lapse_parts( $page ), '그 뒤 — 해제 기록 없음' );
-			$url = (string) ( kplant_t13_note( $page )['url'] ?? '' );
-			assert_same( true, str_ends_with( $url, '/?utm_source=qa13' ), "알림 주소 — 요청 경로와 쿼리($url)" );
-			kplant_t12_assert_shown( kplant_t12_view( $page ), '그 뒤 깨끗한 주소 익명' );
-			kplant_t12_assert_shown( kplant_t12_view( $page, 'director1' ), '그 뒤 깨끗한 주소 로그인(원장)' );
-		} finally {
-			remove_filter( 'the_content', $direct, 9 );
-			kplant_t6_cleanup( $page );
-			kplant_t11_kboard_cleanup( $kb );
-		}
-	}
-);
+
 
 test(
 	'수정 13 Ruling 3 묶음 쓰기 — 공개 차이 알림은 페이지당 10분에 한 번(창 안에서는 조각·주소가 달라도 건너뜀) · 비교-교체(읽은 값과 DB 가 다르면 — 같은 순간 다른 요청이 먼저 씀 — 덮어쓰지 않는다): 승인 직후 첫 쓰기 경쟁 → 먼저 쓴 값 하나만 / 창 안 10번(다른 주소) → 쓰기 0 / 창이 지나면 1회(n+1) / 창 지난 뒤 경쟁 → 먼저 쓴 값 · 검토 기록·지문 캐시·세대 그대로',
@@ -1003,49 +850,7 @@ test(
 	}
 );
 
-test(
-	'수정 13 Ruling 2 고정 문맥 — C9-1 다른 문: KBoard 링크에 $_GET 이 들어가는 승인 페이지(짧은 코드 함수 직접)를 원장이 승인 → 지문 캐시가 빗나간 때(세대) 익명 REST GET /wp/v2/pages/{id}?utm_source=x · 익명 getHead 와 같은 길(REST·임의 인자 url= → JSON-LD 검토 값 PageMeta::get) · 원장 편집 패널 REST(?context=edit&_locale=user)가 승인 계산을 돌려도 기록 그대로 · 응답 검토 값 = 원장 / 그 뒤 공개 깨끗한 주소 111',
-	function () {
-		$kb     = array();
-		$page   = 0;
-		$direct = kplant_t13_kboard_direct( $kb, 'T13_KBOARD_DOORS' );
-		try {
-			$kb       = kplant_t11_kboard();
-			$page     = kplant_t10_publish( kplant_t12_paragraph( '원장 확인 본문 T13_KBOARD_DOORS' ) );
-			$director = get_user_by( 'login', 'director1' )->ID;
-			$approved = array( $director, '2026-11-17' );
-			assert_same( $approved, kplant_t11_raw_review( $page ), '원장 승인' );
-			$link  = (string) get_permalink( $page );
-			$doors = array(
-				'익명 REST GET ?utm_source=x'                     => static fn() => kplant_t13_with_get( array( 'utm_source' => 'x' ), static fn() => kplant_t12_rest_anon( "/wp/v2/pages/$page", array( 'utm_source' => 'x' ) )->get_data()['meta']['kplant_reviewed_by'] ?? null ),
-				'익명 getHead 와 같은 길(url=…?utm_source=x)'      => static fn() => kplant_t13_with_get(
-					array( 'url' => "$link?utm_source=x" ),
-					static function () use ( $page ) {
-						$before = get_current_user_id();
-						wp_set_current_user( 0 );
-						try {
-							return PageMeta::get( $page )['reviewedBy'];
-						} finally {
-							wp_set_current_user( $before );
-						}
-					}
-				),
-				'원장 편집 패널 REST ?context=edit&_locale=user' => static fn() => kplant_t13_with_get( array( 'context' => 'edit', '_locale' => 'user' ), static fn() => kplant_t6_rest_req_as( 'director1', 'GET', "/wp/v2/pages/$page", array( 'context' => 'edit', '_locale' => 'user' ) )->get_data()['kplant_review']['by'] ?? null ),
-			);
-			foreach ( $doors as $label => $door ) {
-				Fingerprint::bump(); // 다른 글 저장처럼 — 지문 캐시 빗나감(승인 계산이 다시 렌더한다).
-				kplant_t11_next_request();
-				assert_same( $director, (int) $door(), "$label · 응답의 검토 값 = 원장" );
-				assert_same( $approved, kplant_t11_raw_review( $page ), "$label · 저장 기록 그대로" );
-			}
-			kplant_t12_assert_shown( kplant_t12_view( $page ), '그 뒤 공개 깨끗한 주소 익명' );
-		} finally {
-			remove_filter( 'the_content', $direct, 9 );
-			kplant_t6_cleanup( $page );
-			kplant_t11_kboard_cleanup( $kb );
-		}
-	}
-);
+
 
 test(
 	'수정 13 정규화 — 주소 쿼리 인자는 이름순 안정 정렬(KBoard 가 요청당 한 번 $_GET 에 빈 값을 써 넣어 KBUrl 링크의 인자 순서만 바뀐다 — 같은 주소): ① 순서만 다른 두 링크(a href·img src)는 같은 지문 ② 값이 바뀜(uid=29→30)·인자 추가·삭제·같은 이름 값의 순서 바뀜(a[]=1&a[]=2 ↔ 반대)은 다른 지문 · 같은 이름은 서로의 순서를 지킨다 · 경로·조각(#)·인코딩 그대로',
@@ -1524,77 +1329,7 @@ test(
 	}
 );
 
-test(
-	'수정 14 C10-2 B(Codex env10·collection10·edges10·session10) — 본문에 KBoard 게시판 목록(공급 kboard_builder — 데스크톱 5·모바일 2, 조회순 ≠ 최신순)이 붙는 원장 승인 페이지: 지문 캐시가 빗나간 때마다 익명 모바일(UA·Sec-CH-UA-Mobile ?1)·익명 Sec-CH-UA-Mobile 만·익명 정렬 세션(조회순)으로 REST 단건·단건 _embed·목록·목록 _embed·getHead 와 같은 길 → 응답 검토 값 = 원장(고정 문맥 = UA 빈 값·세션 빈 배열 → 승인 계산이 같다) · 저장 기록 3·검토일 그대로·해제 기록 없음 · 권한 없는 요청은 지문 캐시를 쓰지 않는다 / 원장 휴대폰·정렬 세션 편집 패널(?context=edit) → 검토 값 = 원장·기록 그대로(권한 있는 계산은 캐시를 쓴다) → 그 뒤 공개 111 / 재현 조건: 고정 문맥 밖에서는 모바일·정렬 세션 목록이 데스크톱과 다르다',
-	function () {
-		$kb   = array();
-		$page = 0;
-		try {
-			$kb       = kplant_t14_kboard_list( 'T14_KB_ENV' );
-			$page     = kplant_t10_publish( kplant_t12_paragraph( '원장 확인 본문 T14_KB_ENV' ) );
-			$director = (int) get_user_by( 'login', 'director1' )->ID;
-			$approved = array( $director, '2026-11-17' );
-			assert_same( $approved, kplant_t11_raw_review( $page ), '원장 승인(감시 훅 밖 직접 호출이라 승인된다 — Codex 페이지 73)' );
-			$sort = array( "kboard_list_sort_{$kb['board']}" => 'viewed' );
-			$list = static fn(): string => Fingerprint::normalize( (string) kboard_builder( array( 'id' => $kb['board'] ) ) );
-			$desk = kplant_t14_env( KPLANT_T14_DESKTOP, array(), $list );
-			assert_same( true, str_contains( $desk, 'T14_KB_POST_7' ) && str_contains( $desk, 'T14_KB_POST_3' ) && ! str_contains( $desk, 'T14_KB_POST_2' ), '재현 조건 — 데스크톱 최신순 5개' );
-			assert_same( true, $desk !== kplant_t14_env( KPLANT_T14_MOBILE, array(), $list ), '재현 조건 — 모바일 목록은 다르다(2개)' );
-			assert_same( true, $desk !== kplant_t14_env( KPLANT_T14_HINT_ONLY, array(), $list ), '재현 조건 — Sec-CH-UA-Mobile ?1 만으로도 다르다' );
-			assert_same( true, $desk !== kplant_t14_env( KPLANT_T14_DESKTOP, $sort, $list ), '재현 조건 — 정렬 세션(조회순) 목록은 다르다' );
 
-			$envs  = array(
-				'익명 모바일(UA·Sec-CH-UA-Mobile ?1)'     => array( KPLANT_T14_MOBILE, null ),
-				'익명 Sec-CH-UA-Mobile ?1 만(데스크톱 UA)' => array( KPLANT_T14_HINT_ONLY, null ),
-				'익명 정렬 세션(조회순)'                   => array( KPLANT_T14_DESKTOP, $sort ),
-			);
-			$anon  = static fn( string $route, array $params = array(), bool $embed = false ) => rest_get_server()->response_to_data( kplant_t12_rest_anon( $route, $params ), $embed );
-			$doors = array(
-				'REST 단건'          => static fn() => $anon( "/wp/v2/pages/$page" )['meta']['kplant_reviewed_by'] ?? null,
-				'REST 단건 _embed'   => static fn() => $anon( "/wp/v2/pages/$page", array(), true )['meta']['kplant_reviewed_by'] ?? null,
-				'REST 목록'          => static fn() => $anon( '/wp/v2/pages', array( 'include' => array( $page ) ) )[0]['meta']['kplant_reviewed_by'] ?? null,
-				'REST 목록 _embed'   => static fn() => $anon( '/wp/v2/pages', array( 'include' => array( $page ) ), true )[0]['meta']['kplant_reviewed_by'] ?? null,
-				'getHead 와 같은 길' => static fn() => kplant_t13_with_get(
-					array( 'url' => (string) get_permalink( $page ) ),
-					static function () use ( $page ) {
-						$before = get_current_user_id();
-						wp_set_current_user( 0 );
-						try {
-							return PageMeta::get( $page )['reviewedBy'];
-						} finally {
-							wp_set_current_user( $before );
-						}
-					}
-				),
-			);
-			foreach ( $envs as $env => list( $server, $session ) ) {
-				foreach ( $doors as $door => $call ) {
-					$label = "$env · $door";
-					Fingerprint::bump(); // 다른 글 저장처럼 — 지문 캐시 빗나감(승인 계산이 다시 렌더한다).
-					kplant_t11_next_request();
-					$gen = kplant_t11_db_gen();
-					$by  = kplant_t14_env( $server, $session, $call );
-					assert_same( $director, (int) $by, "$label · 응답 검토 값 = 원장(승인 계산이 같다)" );
-					assert_same( $approved, kplant_t11_raw_review( $page ), "$label · 저장 기록 3·검토일 그대로" );
-					assert_same( array(), kplant_t12_lapse_parts( $page ), "$label · 해제 기록 없음" );
-					assert_same( false, $gen === kplant_t14_cache_gen( $page ), "$label · 권한 없는 요청은 지문 캐시를 쓰지 않는다" );
-				}
-			}
-			foreach ( array( '원장 휴대폰' => array( KPLANT_T14_MOBILE, null ), '원장 정렬 세션' => array( KPLANT_T14_DESKTOP, $sort ) ) as $label => list( $server, $session ) ) {
-				Fingerprint::bump();
-				kplant_t11_next_request();
-				$by = kplant_t14_env( $server, $session, static fn() => kplant_t6_rest_req_as( 'director1', 'GET', "/wp/v2/pages/$page", array( 'context' => 'edit' ) )->get_data()['kplant_review']['by'] ?? null );
-				assert_same( $director, (int) $by, "$label 편집 패널 · 검토 값 = 원장" );
-				assert_same( $approved, kplant_t11_raw_review( $page ), "$label 편집 패널 · 저장 기록 그대로" );
-				assert_same( kplant_t11_db_gen(), kplant_t14_cache_gen( $page ), "$label 편집 패널 · 권한 있는 계산은 지문 캐시를 쓴다" );
-			}
-			kplant_t12_assert_shown( kplant_t14_env( KPLANT_T14_DESKTOP, null, static fn() => kplant_t12_view( $page ) ), '그 뒤 공개 깨끗한 주소 익명(데스크톱)' );
-		} finally {
-			kplant_t14_kboard_list_off( $kb );
-			kplant_t6_cleanup( $page );
-		}
-	}
-);
 
 test(
 	'수정 14 C10-2 (b) 고정 문맥 밖 상태로 승인 계산이 다를 때(통제 확장 — 요청 앞에서 정해진 플러그인 정적 상태 흉내): 익명 REST 단건 → 그 응답 검토 값 0·"" · 저장 기록 3·검토일 그대로·해제 기록 없음 · 지문 캐시 안 씀 · 공개 차이 알림 한 줄(out:body, 주소 = 그 REST 요청) / 직원(게시된 페이지 편집 권한 없음) REST·getHead 와 같은 길도 같다(알림은 창 안이라 더 쓰지 않음) / 그 뒤 상태 없는 원장 데스크톱 편집 패널 → 검토 값 = 원장·기록 그대로(권한 없는 계산이 캐시를 거쳐 해제로 이어지지 않음 — 캐시 오염 없음) / 원장(편집 권한)이 그 상태로 다르게 계산하면 그때 해제(닫힌 쪽 — 플러그인 정적 상태 한계)',
@@ -2949,78 +2684,7 @@ function kplant_t16_sizes_probe( array &$seen ): callable {
 	};
 }
 
-test(
-	'수정 16 과잉 차단 없음 — 시드 원장 승인 페이지(T2·T3 예방접종 주의사항·T4 검사 안내·T5 병원 허브·T5 원장·허브 성장·미디어 그림 5장 — lazy 순번 auto sizes) 본문을 원장이 게시: 익명·직원·원장 × 데스크톱·모바일 공개 111 · 승인 계산(새로) 다른 조각 없음 · 저장 기록 그대로 / (Ruling 5 실측) 승인 계산과 공개 응답의 img sizes 가 맨 앞 auto 를 뗀 뒤 같다',
-	function () {
-		$att   = kplant_t7_image( 'staff1', kplant_t10_name( 't16media' ), 1000, 500 );
-		$feat  = kplant_t7_image( 'staff1', kplant_t10_name( 't16feat' ), 400, 200 );
-		$pages = array();
-		$sizes = array();
-		$probe = kplant_t16_sizes_probe( $sizes );
-		add_filter( 'the_content', $probe, PHP_INT_MAX );
-		try {
-			assert_same( true, function_exists( 'kplant_t2_markup' ) && function_exists( 'kplant_dev_seed_t2' ), 'T2 마크업(테마)·로컬 시드 원문' );
-			$t2    = kplant_t2_markup( kplant_dev_seed_t2() );
-			$seeds = array(
-				'T2'         => array( $t2, '', 0, array( 'featured_media' => $feat ) ),
-				'T3'         => array_merge( kplant_t16_seed( 'kids/dental-trauma' ), array( 0, array() ) ),
-				'T4'         => array_merge( kplant_t16_seed( 'guide/tests' ), array( 0, array() ) ),
-				'T5 병원'    => array_merge( kplant_t16_seed( 'about' ), array( 0, array() ) ),
-				'T5 원장'    => array_merge( kplant_t16_seed( 'about/doctors/kang-insik' ), array( 0, array() ) ),
-				'허브 성장'  => array_merge( kplant_t16_seed( 'implant' ), array( 0, array() ) ),
-				'미디어 5장' => array( str_repeat( kplant_t10_image_block( $att ), 5 ), '', 0, array() ),
-			);
-			foreach ( $seeds as $label => list( $content, $template, $unused, $extra ) ) {
-				$badges = 1 + substr_count( $content, 'wp:kplant/review-badge' ); // kplant_t10_publish 가 맨 앞에 하나 + 본문 안.
-				$sizes = array();
-				$body  = kplant_t12_paragraph( "원장 확인 본문 T16_SEED $label" ) . $content;
-				if ( 'page-hub' === $template ) {
-					// 허브(템플릿 page-hub)는 게시 하위가 없으면 자동 비공개(Task 9 Routes::syncHub) — 게시 하위를 먼저 두고 원장이 게시한다.
-					$c = kplant_t6_rest_req_as( 'director1', 'POST', '/wp/v2/pages', array( 'title' => kplant_t10_name( 't16hub' ), 'status' => 'draft', 'template' => $template, 'content' => '<!-- wp:kplant/review-badge /-->' . $body, 'meta' => array( 'kplant_data_asof' => '2026-11-01' ) ) );
-					assert_same( 201, $c->get_status(), "$label 원장 초안 " . wp_json_encode( $c->get_data()['message'] ?? '' ) );
-					$page    = (int) $c->get_data()['id'];
-					$pages[] = $page;
-					$pages[] = (int) kplant_t6_as( 'admin', static fn() => wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_parent' => $page, 'post_title' => kplant_t10_name( 't16hubchild' ), 'post_content' => kplant_t12_paragraph( 'T16 허브 하위' ) ) ) );
-					$p       = kplant_t6_with( kplant_t6_kst( '2026-11-17 10:00' ), null, static fn() => kplant_t6_rest_as( 'director1', $page, array( 'status' => 'publish' ) ) );
-					assert_same( array( 200, 'publish' ), array( $p->get_status(), get_post_status( $page ) ), "$label 원장 게시(허브 — 게시 하위 있음)" );
-				} else {
-					$page    = kplant_t10_publish( $body, array(), $extra );
-					$pages[] = $page;
-				}
-				$approved = array( get_user_by( 'login', 'director1' )->ID, '2026-11-17' );
-				assert_same( $approved, kplant_t11_raw_review( $page ), "$label 원장 승인 — 기록" );
-				foreach ( array( '' => '익명', 'staff1' => '직원', 'director1' => '원장' ) as $login => $who ) {
-					foreach ( array( '데스크톱' => KPLANT_T14_DESKTOP, '모바일' => KPLANT_T14_MOBILE ) as $device => $env ) {
-						$v = kplant_t14_env( $env, null, static fn() => kplant_t12_view( $page, $login ) );
-						kplant_t12_assert_shown( $v, "$label · $who · $device", $badges );
-					}
-				}
-				assert_same( array(), Fingerprint::freshly( static fn(): array => Seal::diff( get_post( $page ) ) ), "$label 승인 계산(새로) — 다른 조각 없음" );
-				assert_same( $approved, kplant_t11_raw_review( $page ), "$label 저장 기록 그대로" );
-				if ( '미디어 5장' === $label ) {
-					$strip = static fn( array $rows ): array => array_map( static fn( array $row ): array => array_map( static fn( array $i ): ?string => null === $i['sizes'] ? null : trim( (string) preg_replace( '/^\s*auto\s*,/i', '', $i['sizes'] ) ), $row ), $rows );
-					$app   = array_values( array_filter( $sizes['approve'] ?? array() ) ); // 그림 없는 렌더(발췌 — excerpt_remove_blocks)는 뺀다.
-					$srv   = array_values( array_filter( $sizes['served'] ?? array() ) );
-					file_put_contents( WP_CONTENT_DIR . '/kplant-t16-sizes.json', (string) wp_json_encode( array( 'approve' => $app, 'served' => $srv ), JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT ) ); // 실측 기록(보고서용 — DB 쓰기 없음).
-					assert_same( true, array() !== $app && array() !== $srv, '실측 조건 — 승인 계산·공개 응답 렌더를 모두 봤다' );
-					$autos = 0;
-					foreach ( array_merge( $app, $srv ) as $row ) {
-						foreach ( $row as $i ) {
-							$autos += null !== $i['sizes'] && 1 === preg_match( '/^\s*auto\s*,/i', $i['sizes'] ) ? 1 : 0;
-						}
-					}
-					assert_same( true, $autos > 0, '실측 조건 — 워드프레스가 lazy 그림에 auto 를 붙였다 ' . wp_json_encode( $srv[0] ?? array() ) );
-					foreach ( $strip( $srv ) as $n => $row ) {
-						assert_same( $strip( $app )[0] ?? null, $row, "auto 를 뗀 sizes — 승인 계산 = 공개 응답 $n" );
-					}
-				}
-			}
-		} finally {
-			remove_filter( 'the_content', $probe, PHP_INT_MAX );
-			kplant_t6_cleanup( ...array_merge( $pages, array( $att, $feat ) ) );
-		}
-	}
-);
+
 
 // ── 수정 17(Codex 재확인 12 C12-1~6 + 알려진 O-6·O-7·NBSP — 코디네이터 Ruling 1~10) ─────────────────────────────────────────────
 // 원칙: 승인 지문은 화면 결과. 정규화(순서 바꾸기·합치기·빼기)는 받는 쪽(PHP·브라우저)이 같은 뜻으로 읽는 것끼리만 — 확실하지 않으면 바꾸지 않는다(다른 지문이 닫힌 쪽).

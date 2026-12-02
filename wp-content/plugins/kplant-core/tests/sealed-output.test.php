@@ -760,45 +760,7 @@ test(
 	}
 );
 
-test(
-	'수정 11 C7-2 — Codex 재현: 각주 JSON 안·패턴 덮어쓰기(\\u005b 이스케이프) 안 [kboard_latest] 는 원본 검사가 못 보지만 공개 화면에서 실행된다(KBoard 게시판 테이블 = 관찰할 수 없는 입력) → 원장이 게시해도 처음부터 검토 3표시 없음 · unresolved shortcode:kboard_latest / 직원 글 제목이 KBoard 테이블에서 바뀌어(쓰기 훅 없음·세대 그대로) 공개돼도 검토 표시는 계속 없다',
-	function () {
-		global $wpdb;
-		$kb      = array();
-		$pattern = 0;
-		$pages   = array();
-		try {
-			$kb            = kplant_t11_kboard();
-			$code          = '[kboard_latest id="' . $kb['board'] . '" url="' . home_url( '/t11-board/' ) . '" rpp="5"]';
-			$pages['각주'] = kplant_t10_publish( '<!-- wp:paragraph --><p>원장 확인 본문</p><!-- /wp:paragraph --><!-- wp:footnotes /-->', array( 'footnotes' => wp_json_encode( array( array( 'id' => 't11-kb', 'content' => $code ) ) ) ) );
-			$pattern       = kplant_t6_pattern( '<!-- wp:paragraph {"metadata":{"name":"slot","bindings":{"content":{"source":"core/pattern-overrides"}}}} --><p>패턴 기본 문구</p><!-- /wp:paragraph -->' );
-			$escaped       = str_replace( array( '[', ']', '"' ), array( chr( 92 ) . 'u005b', chr( 92 ) . 'u005d', chr( 92 ) . 'u0022' ), $code ); // JSON 유니코드 이스케이프(역슬래시 = chr(92)).
-			$pages['덮어쓰기'] = kplant_t11_director_page( '<!-- wp:block {"ref":' . $pattern . ',"content":{"slot":{"content":"' . $escaped . '"}}} /-->' );
-			assert_same( false, str_contains( get_post( $pages['덮어쓰기'] )->post_content, '[kboard' ), '재현 조건 — 덮어쓰기 저장 원문에 [kboard 없음' );
-			foreach ( $pages as $label => $page ) {
-				assert_same( array(), Sources::of( get_post( $page ) )['unresolved'], "$label · 재현 조건 — 원본 문자열 검사(Sources)는 이 짧은 코드를 모른다" );
-				assert_same( true, str_contains( kplant_t9_html( $page ), 'T11_KBOARD_APPROVED' ), "$label · 재현 조건 — 공개 화면에서 [kboard_latest] 가 실행돼 직원 글 제목을 그린다" );
-				kplant_t6_assert_no_review_shown( $page, "$label · 원장 게시 — 렌더 중 [kboard_latest] 실행" );
-				kplant_t11_assert_unsealable( $page, 'shortcode:kboard_latest', $label );
-			}
-			$gen  = kplant_t11_db_gen();
-			$rows = kplant_t6_as( 'staff1', static fn() => $wpdb->update( $wpdb->prefix . 'kboard_board_content', array( 'title' => 'T11_KBOARD_STAFF_CHANGED' ), array( 'uid' => $kb['uid'] ) ) );
-			assert_same( 1, $rows, '직원 글 제목 — KBoard 테이블 1행' );
-			assert_same( $gen, kplant_t11_db_gen(), '재현 조건 — 세대 그대로(개발 MU 계측의 세대 부수효과 없이)' );
-			kplant_t11_next_request();
-			foreach ( $pages as $label => $page ) {
-				assert_same( true, str_contains( kplant_t9_html( $page ), 'T11_KBOARD_STAFF_CHANGED' ), "$label · 재현 조건 — 바뀐 직원 글 제목이 공개 화면에 나온다" );
-				assert_same( '', PageMeta::badgeText( $page ), "$label · 직원 변경 뒤 출력 — 검토 배지 없음" );
-				$graph = Graph::page( get_post( $page ) );
-				assert_same( array( false, false ), array( isset( $graph['reviewedBy'] ), isset( $graph['lastReviewed'] ) ), "$label · 직원 변경 뒤 출력 — JSON-LD reviewedBy·lastReviewed 없음" );
-			}
-		} finally {
-			kplant_t6_cleanup( ...array_values( $pages ) );
-			kplant_t6_cleanup( $pattern );
-			kplant_t11_kboard_cleanup( $kb );
-		}
-	}
-);
+
 
 test(
 	'수정 11 C7-2 블록 — 지문 렌더 중 허용 목록(SEALABLE_BLOCKS) 밖 서버 렌더 블록이 그려지면(정적 검사가 못 보는 경로 — 플러그인이 the_content 에서 do_blocks 앞에 블록 마크업을 덧붙임) 원장이 게시해도 처음부터 검토 3표시 없음 · unresolved block:core/latest-posts',

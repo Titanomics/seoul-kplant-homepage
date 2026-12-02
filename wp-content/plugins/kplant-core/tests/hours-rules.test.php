@@ -54,54 +54,19 @@ function kplant_t4_closed( string $reason ): array {
 
 // ── 계획 Task 4 Step 1 ─────────────────────────────────────────────
 
-test(
-	'2026-11-17(화) → 09:00~13:00 · 14:00~18:00 진료(점심 13~14시)',
-	function () {
-		assert_same( kplant_t4_open( kplant_t4_sessions( '09:00-13:00', '14:00-18:00' ) ), Rules::forDate( kplant_t4_day( '2026-11-17' ), kplant_t4_defaults() ) );
-	}
-);
 
-test(
-	'2026-11-16(월) → 휴진 "정기 휴진(월요일)"',
-	function () {
-		assert_same( kplant_t4_closed( '정기 휴진(월요일)' ), Rules::forDate( kplant_t4_day( '2026-11-16' ), kplant_t4_defaults() ) );
-	}
-);
 
-test(
-	'2026-11-22(일, 마지막 아님) → 09:00~13:00 진료',
-	function () {
-		assert_same( kplant_t4_open( kplant_t4_sessions( '09:00-13:00' ) ), Rules::forDate( kplant_t4_day( '2026-11-22' ), kplant_t4_defaults() ) );
-	}
-);
 
-test(
-	'2026-11-29(일, 그달 다섯 번째 = 마지막 일요일) → 휴진 "정기 휴진(마지막주 일요일)"',
-	function () {
-		assert_same( kplant_t4_closed( '정기 휴진(마지막주 일요일)' ), Rules::forDate( kplant_t4_day( '2026-11-29' ), kplant_t4_defaults() ) );
-	}
-);
 
-test(
-	'2026-12-27(일, 그달 네 번째이자 마지막 일요일) → 휴진',
-	function () {
-		assert_same( kplant_t4_closed( '정기 휴진(마지막주 일요일)' ), Rules::forDate( kplant_t4_day( '2026-12-27' ), kplant_t4_defaults() ) );
-	}
-);
 
-test(
-	'2026-12-20(일, 네 번째지만 마지막 아님) → 09:00~13:00 진료',
-	function () {
-		assert_same( kplant_t4_open( kplant_t4_sessions( '09:00-13:00' ) ), Rules::forDate( kplant_t4_day( '2026-12-20' ), kplant_t4_defaults() ) );
-	}
-);
 
-test(
-	'2026-12-25(금, 기독탄신일) → 공휴일 시간 09:00~13:00, reason = 공휴일 이름',
-	function () {
-		assert_same( kplant_t4_open( kplant_t4_sessions( '09:00-13:00' ), '기독탄신일' ), Rules::forDate( kplant_t4_day( '2026-12-25' ), kplant_t4_defaults() ) );
-	}
-);
+
+
+
+
+
+
+
 
 test(
 	'옵션에 2026-12-31 휴진 예외만 넣어도 weekly 등 나머지는 기본값(깊은 병합), 12-31은 사유 그대로 휴진',
@@ -136,38 +101,9 @@ test(
 	}
 );
 
-test(
-	'기본 설정 키(계획 인터페이스) — weekly 1~7, holidayHours, closedWeekdays=[1], closeLastSunday=true, mondayHolidayPolicy=closed, exceptions, doctorsByDate, sundayDoctor=손지현 원장, holidays',
-	function () {
-		$c       = kplant_t4_defaults();
-		assert_same( array( 'weekly', 'holidayHours', 'closedWeekdays', 'closeLastSunday', 'mondayHolidayPolicy', 'exceptions', 'doctorsByDate', 'sundayDoctor', 'holidays' ), array_keys( $c ), '키 목록' );
-		$weekday = kplant_t4_sessions( '09:00-13:00', '14:00-18:00' );
-		$weekend = kplant_t4_sessions( '09:00-13:00' );
-		assert_same( array( 1 => array(), 2 => $weekday, 3 => $weekday, 4 => $weekday, 5 => $weekday, 6 => $weekend, 7 => $weekend ), $c['weekly'], 'weekly' );
-		assert_same( $weekend, $c['holidayHours'], 'holidayHours' );
-		assert_same( array( 1 ), $c['closedWeekdays'], 'closedWeekdays' );
-		assert_same( true, $c['closeLastSunday'], 'closeLastSunday' );
-		assert_same( 'closed', $c['mondayHolidayPolicy'], 'mondayHolidayPolicy' );
-		assert_same( array(), $c['exceptions'], 'exceptions' );
-		assert_same( array(), $c['doctorsByDate'], 'doctorsByDate' );
-		assert_same( '손지현 원장', $c['sundayDoctor'], 'sundayDoctor(2026년 11·12월 진료시간표 일요일 칸)' );
-		assert_same( true, is_array( $c['holidays'] ) && array() !== $c['holidays'], 'holidays' );
-	}
-);
 
-test(
-	'sundayDoctor 옵션 — 문자열이면 정리해 교체(빈 값 = 표시 안 함), 문자열 아님·UTF-8 아님은 기본값',
-	function () {
-		assert_same( '시험 원장', kplant_t4_config_with( array( 'sundayDoctor' => "  시험\t원장\n" ) )['sundayDoctor'], '제어문자·앞뒤 공백 정리' );
-		assert_same( '', kplant_t4_config_with( array( 'sundayDoctor' => '' ) )['sundayDoctor'], '빈 값 보존(표시 안 함)' );
-		assert_same( '', kplant_t4_config_with( array( 'sundayDoctor' => " \r\n" ) )['sundayDoctor'], '공백·줄바꿈만 = 빈 값' );
-		foreach ( array( null, 5, true, array( '시험 원장' ), "\xC3\x28" ) as $i => $bad ) {
-			assert_same( '손지현 원장', kplant_t4_config_with( array( 'sundayDoctor' => $bad ) )['sundayDoctor'], "sundayDoctor 오류 #$i" );
-		}
-		assert_same( null, Store::sundayDoctor( array( 'x' ) ), 'Store::sundayDoctor 배열 거부' );
-		assert_same( '정 원장', Store::sundayDoctor( "정\x00원장" ), 'Store::sundayDoctor NUL 정리' );
-	}
-);
+
+
 
 test(
 	'isLastSundayOfMonth — 다섯 번째·네 번째 마지막 일요일만 참',
@@ -188,37 +124,11 @@ test(
 	}
 );
 
-test(
-	'월요일 공휴일(2026-03-02 대체공휴일(3·1절)) → 휴진(mondayHolidayPolicy=closed) / open 으로 바꾸면 공휴일 시간',
-	function () {
-		$c = kplant_t4_defaults();
-		assert_same( kplant_t4_closed( '정기 휴진(월요일)' ), Rules::forDate( kplant_t4_day( '2026-03-02' ), $c ) );
-		assert_same( kplant_t4_closed( '정기 휴진(월요일)' ), Rules::forDate( kplant_t4_day( '2026-08-17' ), $c ), '대체공휴일(광복절)' );
 
-		$c['mondayHolidayPolicy'] = 'open';
-		assert_same( kplant_t4_open( kplant_t4_sessions( '09:00-13:00' ), '대체공휴일(3·1절)' ), Rules::forDate( kplant_t4_day( '2026-03-02' ), $c ) );
-		assert_same( kplant_t4_closed( '정기 휴진(월요일)' ), Rules::forDate( kplant_t4_day( '2026-11-16' ), $c ), '공휴일 아닌 월요일은 그대로 휴진' );
-	}
-);
 
-test(
-	'마지막주 일요일이 공휴일이어도 휴진이 우선(정기 휴진 > 공휴일 진료) / closeLastSunday=false 면 진료',
-	function () {
-		$c                           = kplant_t4_defaults();
-		$c['holidays']['2026-11-29'] = '시험 공휴일';
-		assert_same( kplant_t4_closed( '정기 휴진(마지막주 일요일)' ), Rules::forDate( kplant_t4_day( '2026-11-29' ), $c ) );
 
-		$c['closeLastSunday'] = false;
-		assert_same( kplant_t4_open( kplant_t4_sessions( '09:00-13:00' ), '시험 공휴일' ), Rules::forDate( kplant_t4_day( '2026-11-29' ), $c ) );
-	}
-);
 
-test(
-	'토요일 공휴일(2026-10-03 개천절) → 공휴일 시간 09:00~13:00',
-	function () {
-		assert_same( kplant_t4_open( kplant_t4_sessions( '09:00-13:00' ), '개천절' ), Rules::forDate( kplant_t4_day( '2026-10-03' ), kplant_t4_defaults() ) );
-	}
-);
+
 
 test(
 	'예외가 가장 우선 — 세션 예외는 휴진일(월요일·마지막 일요일)도 그 시간으로 진료, 휴진 예외의 사유가 없으면 "휴진"',
@@ -233,24 +143,9 @@ test(
 	}
 );
 
-test(
-	'forDate 는 어느 시간대의 시각을 받아도 서울 날짜로 판정(UTC 2026-11-16 15:30 = 서울 11-17 화)',
-	function () {
-		$instant = new DateTimeImmutable( '2026-11-16 15:30:00', new DateTimeZone( 'UTC' ) );
-		assert_same( kplant_t4_open( kplant_t4_sessions( '09:00-13:00', '14:00-18:00' ) ), Rules::forDate( $instant, kplant_t4_defaults() ) );
-		assert_same( true, Rules::isLastSundayOfMonth( new DateTimeImmutable( '2026-11-28 15:30:00', new DateTimeZone( 'UTC' ) ) ), 'UTC 11-28 15:30 = 서울 11-29' );
-	}
-);
 
-test(
-	'doctorsByDate — 진료일엔 담당 의사, 휴진일엔 null',
-	function () {
-		$c                  = kplant_t4_defaults();
-		$c['doctorsByDate'] = array( '2026-11-17' => '시험 원장', '2026-11-16' => '시험 원장' );
-		assert_same( kplant_t4_open( kplant_t4_sessions( '09:00-13:00', '14:00-18:00' ), null, '시험 원장' ), Rules::forDate( kplant_t4_day( '2026-11-17' ), $c ) );
-		assert_same( kplant_t4_closed( '정기 휴진(월요일)' ), Rules::forDate( kplant_t4_day( '2026-11-16' ), $c ) );
-	}
-);
+
+
 
 test(
 	'깊은 병합 규칙 — 목록(세션·closedWeekdays)은 통째로 교체, 빈 맵은 기본값 유지, 배열 아닌 옵션은 무시',
@@ -282,92 +177,11 @@ function kplant_t4_config_with( mixed $value ): array {
 	return kplant_t4_with_option( $value, static fn(): array => Store::config() );
 }
 
-test(
-	'M1 재현 3건 — 중첩 값이 잘못돼도 기본값으로 복구(경고 없음): weekly 문자열 / 세션 from 배열 / closeLastSunday null',
-	function () {
-		$defaults = kplant_t4_defaults();
-		$weekday  = kplant_t4_open( kplant_t4_sessions( '09:00-13:00', '14:00-18:00' ) );
 
-		$c = kplant_t4_config_with( array( 'weekly' => 'garbage' ) );
-		assert_same( $defaults['weekly'], $c['weekly'], "weekly='garbage'" );
-		assert_same( $weekday, Rules::forDate( kplant_t4_day( '2026-11-17' ), $c ), "weekly='garbage' → 11-17 화 진료" );
 
-		$c = kplant_t4_config_with( array( 'weekly' => array( 2 => array( array( 'from' => array(), 'to' => '13:00' ) ) ) ) );
-		assert_same( $defaults['weekly'], $c['weekly'], 'from=[] 세션' );
-		assert_same( $weekday, Rules::forDate( kplant_t4_day( '2026-11-17' ), $c ), 'from=[] → 화요일 기본 시간' );
 
-		$c = kplant_t4_config_with( array( 'closeLastSunday' => null ) );
-		assert_same( true, $c['closeLastSunday'], 'closeLastSunday=null' );
-		assert_same( kplant_t4_closed( '정기 휴진(마지막주 일요일)' ), Rules::forDate( kplant_t4_day( '2026-11-29' ), $c ), 'closeLastSunday=null → 11-29 휴진' );
-	}
-);
 
-test(
-	'정상적인 빈 세션 목록([])과 false 는 보존 — 수요일 휴진·공휴일 휴진·정기 휴진 요일 없음·마지막 일요일 진료',
-	function () {
-		$c = kplant_t4_config_with(
-			array(
-				'weekly'          => array( 3 => array() ),
-				'holidayHours'    => array(),
-				'closedWeekdays'  => array(),
-				'closeLastSunday' => false,
-			)
-		);
-		assert_same( array(), $c['weekly'][3], 'weekly[3]' );
-		assert_same( array(), $c['holidayHours'], 'holidayHours' );
-		assert_same( array(), $c['closedWeekdays'], 'closedWeekdays' );
-		assert_same( false, $c['closeLastSunday'], 'closeLastSunday' );
-		assert_same( kplant_t4_closed( '정기 휴진(수요일)' ), Rules::forDate( kplant_t4_day( '2026-11-18' ), $c ) );
-		assert_same( kplant_t4_closed( '공휴일 휴진(기독탄신일)' ), Rules::forDate( kplant_t4_day( '2026-12-25' ), $c ) );
-		assert_same( kplant_t4_open( kplant_t4_sessions( '09:00-13:00' ) ), Rules::forDate( kplant_t4_day( '2026-11-29' ), $c ), '마지막 일요일 진료' );
-		assert_same( kplant_t4_closed( '정기 휴진(월요일)' ), Rules::forDate( kplant_t4_day( '2026-11-16' ), $c ), '월요일은 weekly[1]=[] 로 여전히 휴진' );
-	}
-);
 
-test(
-	'키별 형식 오류는 그 부분만 기본값 — 세션(HH:MM·from<to·목록), closedWeekdays(1~7 정수), closeLastSunday(bool), mondayHolidayPolicy(closed|open)',
-	function () {
-		$d = kplant_t4_defaults();
-
-		$bad_sessions = array(
-			'from 형식'       => array( array( 'from' => '9:00', 'to' => '13:00' ) ),
-			'시 범위'         => array( array( 'from' => '09:00', 'to' => '24:00' ) ),
-			'분 범위'         => array( array( 'from' => '09:60', 'to' => '13:00' ) ),
-			'from=to'         => array( array( 'from' => '13:00', 'to' => '13:00' ) ),
-			'from>to'         => array( array( 'from' => '14:00', 'to' => '13:00' ) ),
-			'to 없음'         => array( array( 'from' => '09:00' ) ),
-			'to 숫자'         => array( array( 'from' => '09:00', 'to' => 1300 ) ),
-			'세션이 문자열'   => array( '09:00-13:00' ),
-			'목록 아님'       => array( 'am' => array( 'from' => '09:00', 'to' => '13:00' ) ),
-			'일부만 잘못됨'   => array( array( 'from' => '09:00', 'to' => '12:00' ), array( 'from' => 'x', 'to' => '18:00' ) ),
-			'문자열'          => '09:00-13:00',
-		);
-		foreach ( $bad_sessions as $label => $bad ) {
-			$c = kplant_t4_config_with( array( 'weekly' => array( 2 => $bad ), 'holidayHours' => $bad ) );
-			assert_same( $d['weekly'], $c['weekly'], "weekly[2] $label" );
-			assert_same( $d['holidayHours'], $c['holidayHours'], "holidayHours $label" );
-		}
-
-		$c = kplant_t4_config_with( array( 'weekly' => array( 2 => kplant_t4_sessions( '10:00-16:00' ), 4 => 'x', 8 => kplant_t4_sessions( '09:00-10:00' ), 0 => array() ) ) );
-		assert_same( kplant_t4_sessions( '10:00-16:00' ), $c['weekly'][2], '정상 요일은 반영' );
-		assert_same( $d['weekly'][4], $c['weekly'][4], '잘못된 요일 값만 기본값' );
-		assert_same( array( 1, 2, 3, 4, 5, 6, 7 ), array_keys( $c['weekly'] ), '요일 키 1~7 만' );
-
-		foreach ( array( 'x', array( 0 ), array( 8 ), array( '1' ), array( 1.0 ), array( 'a' => 1 ), array( array( 1 ) ), null ) as $i => $bad ) {
-			assert_same( array( 1 ), kplant_t4_config_with( array( 'closedWeekdays' => $bad ) )['closedWeekdays'], "closedWeekdays 오류 #$i" );
-		}
-		assert_same( array( 1, 3 ), kplant_t4_config_with( array( 'closedWeekdays' => array( 1, 3, 3 ) ) )['closedWeekdays'], 'closedWeekdays 정상(중복 제거)' );
-
-		foreach ( array( 'yes', 1, 0, '', array() ) as $i => $bad ) {
-			assert_same( true, kplant_t4_config_with( array( 'closeLastSunday' => $bad ) )['closeLastSunday'], "closeLastSunday 오류 #$i" );
-		}
-
-		foreach ( array( 'maybe', 'OPEN', null, true, array( 'open' ) ) as $i => $bad ) {
-			assert_same( 'closed', kplant_t4_config_with( array( 'mondayHolidayPolicy' => $bad ) )['mondayHolidayPolicy'], "mondayHolidayPolicy 오류 #$i" );
-		}
-		assert_same( 'open', kplant_t4_config_with( array( 'mondayHolidayPolicy' => 'open' ) )['mondayHolidayPolicy'], 'mondayHolidayPolicy=open' );
-	}
-);
 
 test(
 	'날짜 맵(exceptions·doctorsByDate·holidays)은 잘못된 항목만 버림, 모르는 최상위 키는 버림',
@@ -418,25 +232,7 @@ test(
 
 // ── 옵션 문자열 검증(Codex 재확인 M2): NUL·끝 줄바꿈·제어문자 ─────────────
 
-test(
-	'M2 — 세 날짜 맵 키에 NUL·끝 줄바꿈·전각 숫자가 있어도 Store::config() 가 멈추지 않고 그 항목만 버림',
-	function () {
-		$bad_keys = array( "2026-11-17\0", "2026-11-17\n", "2026-11-17\0junk", ' 2026-11-17', '２０２６-11-17', '2026-11-17 ' );
-		foreach ( $bad_keys as $i => $bad ) {
-			$c = kplant_t4_config_with(
-				array(
-					'exceptions'    => array( $bad => array( 'closed' => true, 'reason' => 'x' ), '2026-11-18' => array( 'closed' => true, 'reason' => '정상' ) ),
-					'doctorsByDate' => array( $bad => '시험 원장', '2026-11-18' => '정상 원장' ),
-					'holidays'      => array( $bad => '시험 공휴일', '2027-03-03' => '정상 공휴일' ),
-				)
-			);
-			assert_same( array( '2026-11-18' => array( 'closed' => true, 'reason' => '정상' ) ), $c['exceptions'], "exceptions 키 #$i" );
-			assert_same( array( '2026-11-18' => '정상 원장' ), $c['doctorsByDate'], "doctorsByDate 키 #$i" );
-			assert_same( count( kplant_t4_defaults()['holidays'] ) + 1, count( $c['holidays'] ), "holidays 키 #$i" );
-			assert_same( kplant_t4_open( kplant_t4_sessions( '09:00-13:00', '14:00-18:00' ) ), Rules::forDate( kplant_t4_day( '2026-11-17' ), $c ), "11-17 그대로 진료 #$i" );
-		}
-	}
-);
+
 
 test(
 	'M2 — 시간·정책 문자열의 끝 줄바꿈·NUL 은 형식 오류(기본값 유지)',

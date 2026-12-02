@@ -21,7 +21,7 @@ function kplant_pg_t2( array $side, string $principle = '시험용 설명 문단
 	);
 }
 
-const KPLANT_PG_SIDE = '치료 뒤에는 출혈, 부기, 통증이 있을 수 있고 드물게 감염이 생길 수 있습니다. 증상의 정도와 회복 기간은 사람마다 다릅니다. 증상이 심해지면 병원에 연락해 주세요.';
+const KPLANT_PG_SIDE = '치료 뒤에는 출혈, 부기, 통증이 있을 수 있고 드물게 감염이 생길 수 있습니다. 증상의 정도와 회복 기간은 사람마다 다릅니다. 부기나 통증이 3일이 지나도 심해지거나 피가 멎지 않으면 병원에 연락해 주세요.';
 
 test(
 	'PublishGuard::problems — 금지 표현(본문·제목·SEO)',

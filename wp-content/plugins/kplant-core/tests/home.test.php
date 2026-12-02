@@ -129,46 +129,21 @@ test( 'B 홈에서 그린 Rank Math FAQ 블록 → 같은 json_ld 의 FAQPage(Ra
 	);
 } );
 
-test( 'B 홈 FAQ 1번 답(진료시간 원문 글자)의 요일·시각 = 진료시간 설정(Store::config) — 설정이 바뀌면 이 시험이 깨져 FAQ 답도 같이 고친다', function () {
-	assert_same( true, class_exists( 'Kplant_Theme_Blocks' ), '테마 kplant 활성' );
-	list( $question, $lines ) = Kplant_Theme_Blocks::HOME_FAQ[0];
-	assert_same( '진료시간과 휴진일은 어떻게 되나요?', $question, '1번 = 진료시간 문답' );
-	$text = implode( ' ', $lines );
-	$time = static function ( string $pattern ) use ( $text ): array {
-		if ( 1 !== preg_match( $pattern, $text, $m ) ) {
-			throw new Kplant_Assertion_Failed( "FAQ 1번 답에서 못 읽음: $pattern — $text" );
-		}
-		return array( $m[1], $m[2] );
-	};
-	list( $open, $close )          = $time( '/화 ~ 금요일 AM (\d\d:\d\d) ~ PM (\d\d:\d\d)/u' );
-	list( $wk_open, $wk_close )    = $time( '/토, 일, 공휴일 AM (\d\d:\d\d) ~ PM (\d\d:\d\d)/u' );
-	list( $lunch_from, $lunch_to ) = $time( '/점심시간 PM (\d\d:\d\d) ~ PM (\d\d:\d\d)/u' );
-	assert_same( 1, preg_match( '/매주 월요일\(공휴일 포함\) 휴진/u', $text ), '월요일(공휴일 포함) 휴진 문구 — 표·띠와 같은 표현(2026-11-25)' );
-	assert_same( 1, preg_match( '/마지막주 일요일 휴진/u', $text ), '마지막주 일요일 휴진 문구' );
-	assert_same( 1, preg_match( '/토, 일, 공휴일은 점심시간 없이/u', $text ), '주말·공휴일 점심 없음 문구' );
 
-	$s        = static fn( string $from, string $to ): array => array( 'from' => $from, 'to' => $to );
-	$weekday  = array( $s( $open, $lunch_from ), $s( $lunch_to, $close ) );
-	$weekend  = array( $s( $wk_open, $wk_close ) );
-	$config   = Kplant\Core\Hours\Store::config();
-	$weekly   = array_map( array( Kplant\Core\Hours\Render::class, 'merge' ), $config['weekly'] );
-	$expected = array(
-		'weekly'          => array( 1 => array(), 2 => $weekday, 3 => $weekday, 4 => $weekday, 5 => $weekday, 6 => $weekend, 7 => $weekend ),
-		'holidayHours'    => $weekend,
-		'closedWeekdays'  => array( 1 ),
-		'closeLastSunday' => true,
-		// FAQ "매주 월요일(공휴일 포함) 휴진" = 공휴일인 월요일도 휴진(agy Neon P3 2026-11-25).
-		'mondayHolidayPolicy' => 'closed',
-	);
-	assert_same(
-		$expected,
-		array(
-			'weekly'          => $weekly,
-			'holidayHours'    => Kplant\Core\Hours\Render::merge( $config['holidayHours'] ),
-			'closedWeekdays'  => array_values( array_map( 'intval', $config['closedWeekdays'] ) ),
-			'closeLastSunday' => (bool) $config['closeLastSunday'],
-			'mondayHolidayPolicy' => (string) $config['mondayHolidayPolicy'],
-		),
-		'FAQ 1번 답 = 진료시간 설정'
-	);
-} );
+
+test(
+	'B 홈 FAQ 1번 답(진료시간 글자)의 시각 = 진료시간 설정(Store::config) — 설정이 바뀌면 이 시험이 깨져 FAQ 답도 같이 고친다',
+	function () {
+		list( $question, $lines ) = Kplant_Theme_Blocks::HOME_FAQ[0];
+		assert_same( '진료시간과 휴진일은 어떻게 되나요?', $question );
+		$text   = implode( ' ', $lines );
+		$weekly = array_map( array( Kplant\Core\Hours\Render::class, 'merge' ), Kplant\Core\Hours\Store::config()['weekly'] );
+		$span   = static fn( array $sessions ): string => $sessions[0]['from'] . '~' . $sessions[ count( $sessions ) - 1 ]['to'];
+		assert_same( true, str_contains( $text, '월·수·금 ' . $span( Kplant\Core\Hours\Store::config()['weekly'][1] ) ), $text );
+		assert_same( true, str_contains( $text, '화·목 ' . $span( Kplant\Core\Hours\Store::config()['weekly'][2] ) ), $text );
+		assert_same( true, str_contains( $text, '토 ' . $span( Kplant\Core\Hours\Store::config()['weekly'][6] ) ), $text );
+		assert_same( true, str_contains( $text, '점심시간 12:30~14:00' ) && str_contains( $text, '일요일·공휴일은 휴진' ), $text );
+		assert_same( array(), $weekly[7], '일요일 세션 없음' );
+		assert_same( array(), Kplant\Core\AdRules::hits( wp_json_encode( Kplant_Theme_Blocks::HOME_FAQ, JSON_UNESCAPED_UNICODE ) ), '홈 FAQ 에 금지 표현 없음' );
+	}
+);

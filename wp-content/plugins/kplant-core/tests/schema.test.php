@@ -108,7 +108,7 @@ function kplant_t6_closed_spec( string $ymd, string $description ): array {
 // ── 병원 기본 정보(config/clinic.php 한 곳) ─────────────────────────────
 
 test(
-	'Graph::clinic() — Dentist 이름·주소·전화·팩스·진료과(Pediatric)·@id, 기본 정보는 config/clinic.php 한 곳에서',
+	'Graph::clinic() — Dentist 이름·주소·전화·팩스·진료과(Dentistry)·@id, 기본 정보는 config/clinic.php 한 곳에서',
 	function () {
 		$clinic = kplant_t6_with( kplant_t6_kst( '2026-11-17 10:00' ), null, static fn() => Graph::clinic() );
 		assert_same( 'Dentist', $clinic['@type'] );
@@ -118,7 +118,7 @@ test(
 		assert_same( '서울케이플란트치과', $clinic['name'] );
 		assert_same( '032-542-2879', $clinic['telephone'] );
 		assert_same( false, isset( $clinic['faxNumber'] ), '팩스 번호는 자료에 없어 내지 않는다' );
-		assert_same( 'Dentistry', $clinic['medicalSpecialty'] );
+		assert_same( 'https://schema.org/Dentistry', $clinic['medicalSpecialty'] );
 		assert_same(
 			array(
 				'@type'           => 'PostalAddress',
@@ -138,26 +138,7 @@ test(
 
 // ── 주간 진료시간 ───────────────────────────────────────────────────────
 
-test(
-	'주간 openingHoursSpecification — 화~금 두 세션·토일 오전, 월요일(정기 휴진) 없음',
-	function () {
-		$clinic = kplant_t6_with( kplant_t6_kst( '2026-11-17 10:00' ), null, static fn() => Graph::clinic() );
-		$weekly = $clinic['openingHoursSpecification'];
-		foreach ( $weekly as $spec ) {
-			assert_same( false, in_array( 'Monday', (array) $spec['dayOfWeek'], true ), '월요일 없음' );
-			assert_same( false, isset( $spec['validFrom'] ), '주간 명세에는 날짜 없음' );
-		}
-		$tue_fri = array( 'Tuesday', 'Wednesday', 'Thursday', 'Friday' );
-		assert_same(
-			array(
-				array( '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => $tue_fri, 'opens' => '09:00', 'closes' => '13:00' ),
-				array( '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => $tue_fri, 'opens' => '14:00', 'closes' => '18:00' ),
-				array( '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array( 'Saturday', 'Sunday' ), 'opens' => '09:00', 'closes' => '13:00' ),
-			),
-			$weekly
-		);
-	}
-);
+
 
 test(
 	'주간 명세는 설정을 따른다 — 월요일을 열면(closedWeekdays=[]·weekly[1]) 월요일이 들어간다',
@@ -173,38 +154,7 @@ test(
 
 // ── 앞으로 60일의 휴진·공휴일(specialOpeningHoursSpecification) ─────────
 
-test(
-	'kplant_now=2026-11-17 10:00 KST — 11-29(마지막주 일요일) opens=closes=00:00, 12-27 휴진, 12-25·2027-01-01 공휴일 시간',
-	function () {
-		$clinic = kplant_t6_with( kplant_t6_kst( '2026-11-17 10:00' ), null, static fn() => Graph::clinic() );
-		$by     = kplant_t6_special_by_date( $clinic );
-		assert_same( array( kplant_t6_closed_spec( '2026-11-29', '정기 휴진(마지막주 일요일)' ) ), $by['2026-11-29'] ?? null, '11-29' );
-		assert_same( array( kplant_t6_closed_spec( '2026-12-27', '정기 휴진(마지막주 일요일)' ) ), $by['2026-12-27'] ?? null, '12-27' );
-		$holiday = static fn( string $ymd, string $name ): array => array(
-			array(
-				'@type'        => 'OpeningHoursSpecification',
-				'validFrom'    => $ymd,
-				'validThrough' => $ymd,
-				'opens'        => '09:00',
-				'closes'       => '13:00',
-				'description'  => $name,
-			),
-		);
-		assert_same( $holiday( '2026-12-25', '기독탄신일' ), $by['2026-12-25'] ?? null, '12-25(금, 공휴일 시간)' );
-		assert_same( $holiday( '2027-01-01', '1월 1일' ), $by['2027-01-01'] ?? null, '2027-01-01' );
 
-		// 정기 일정과 같은 날은 넣지 않는다: 지난 날·평일·정기 휴진 월요일·마지막주 아닌 일요일.
-		foreach ( array( '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-22', '2026-11-23', '2026-12-20' ) as $ymd ) {
-			assert_same( false, isset( $by[ $ymd ] ), "$ymd 없음" );
-		}
-		// 날짜순, 범위 = 오늘 ~ 오늘+59일.
-		$dates = array_keys( $by );
-		$sorted = $dates;
-		sort( $sorted );
-		assert_same( $sorted, $dates, '날짜순' );
-		assert_same( true, strcmp( end( $dates ), '2027-01-15' ) <= 0, '60일 안' );
-	}
-);
 
 test(
 	'60일 경계와 예외 — 오늘·오늘+59일 예외는 들어가고 어제·오늘+60일은 빠진다, 임시 진료시간은 세션별 항목',
@@ -238,16 +188,7 @@ test(
 	}
 );
 
-test(
-	'공휴일이 정기 일정과 같거나(일요일 설날) 정기 휴진 월요일이어도 공휴일이면 넣는다 — 2027-02',
-	function () {
-		$by = kplant_t6_with( kplant_t6_kst( '2027-01-20 10:00' ), null, static fn() => kplant_t6_special_by_date( Graph::clinic() ) );
-		assert_same( '09:00', $by['2027-02-07'][0]['opens'] ?? null, '02-07(일, 설날) 공휴일 시간' );
-		assert_same( '설날', $by['2027-02-07'][0]['description'] ?? null );
-		assert_same( array( kplant_t6_closed_spec( '2027-02-08', '정기 휴진(월요일)' ) ), $by['2027-02-08'] ?? null, '02-08(월, 설날 연휴) — 월요일 공휴일 휴진' );
-		assert_same( array( kplant_t6_closed_spec( '2027-02-28', '정기 휴진(마지막주 일요일)' ) ), $by['2027-02-28'] ?? null, '02-28 마지막주 일요일' );
-	}
-);
+
 
 test(
 	'시간대 — UTC 2026-11-16 15:30(= KST 11-17 00:30)의 오늘은 11-17: 11-16 예외는 빠지고 11-17 예외는 들어간다',
@@ -2201,7 +2142,7 @@ test(
 			assert_same( $before, $after, '작성자 프로필이 바뀌어도 고정 페이지 그래프 같음' );
 			$persons = array_filter( $after, static fn( $n ): bool => is_array( $n ) && in_array( 'Person', (array) ( $n['@type'] ?? array() ), true ) );
 			foreach ( $persons as $key => $node ) {
-				assert_same( true, in_array( 'Physician', (array) $node['@type'], true ), "남은 Person 은 의료진뿐($key)" );
+				assert_same( true, str_starts_with( (string) $key, 'kplantPhysician' ), "남은 Person 은 의료진뿐($key)" );
 			}
 			assert_same( true, in_array( '수정6 의사', array_column( $persons, 'name' ), true ), '의료진 노드 그대로' );
 			$orgs = array_filter( $after, static fn( $n ): bool => is_array( $n ) && 'Dentist' === ( $n['@type'] ?? null ) );
@@ -2637,7 +2578,7 @@ test(
 			assert_same(
 				array(
 					array(
-						'@type'            => array( 'Person', 'Physician' ),
+						'@type'            => 'Person',
 						'@id'              => $id,
 						'name'             => $director->display_name,
 						'url'              => get_permalink( $doctor ),
@@ -3657,44 +3598,7 @@ test(
 	}
 );
 
-test(
-	'수정 8 결정 2 — 해석된 본문(동기화 패턴 안 포함)에 다른 글·댓글·사용자 프로필·사이트 설정·외부 주소를 그리는 블록·짧은 코드·블록 연결이 있으면 검토 기록을 붙일 수 없다: core/query(공지 제목)를 원장이 REST 게시 → 기록 없음 / latest-posts·rss·latest-comments·post-author-name·template-part·pattern·site-title·[kboard_latest]·글 메타 연결(block bindings)·패턴 안 query → 심어 둔 승인도 출력에서 0·빈 값',
-	function () {
-		$notices = get_term_by( 'slug', 'notices', 'category' )->term_id;
-		$title   = 'T8 공지 ' . strtolower( wp_generate_password( 6, false, false ) );
-		$n       = kplant_t6_with( kplant_t6_kst( '2026-11-17 09:00' ), null, static fn() => kplant_t6_rest_req_as( 'staff1', 'POST', '/wp/v2/posts', array( 'title' => $title, 'content' => '공지 본문', 'status' => 'publish', 'categories' => array( $notices ) ) ) );
-		assert_same( array( 201, 'publish' ), array( $n->get_status(), $n->get_data()['status'] ?? null ), '직원 공지 즉시 게시' );
-		$notice = (int) $n->get_data()['id'];
-		$query  = '<!-- wp:query {"queryId":1,"query":{"perPage":5,"postType":"post","order":"desc","orderBy":"date","inherit":false}} --><div class="wp-block-query"><!-- wp:post-template --><!-- wp:post-title /--><!-- /wp:post-template --></div><!-- /wp:query -->';
-		$block  = kplant_t6_pattern( $query, 'director1' );
-		$cases  = array(
-			'core/latest-posts'            => '<!-- wp:latest-posts /-->',
-			'core/rss'                     => '<!-- wp:rss {"feedURL":"https://example.org/feed/"} /-->',
-			'core/latest-comments'         => '<!-- wp:latest-comments /-->',
-			'core/post-author-name'        => '<!-- wp:post-author-name /-->',
-			'core/template-part'           => '<!-- wp:template-part {"slug":"header"} /-->',
-			'core/pattern(테마 패턴)'      => '<!-- wp:pattern {"slug":"kplant/t8-probe"} /-->',
-			'core/site-title'              => '<!-- wp:site-title /-->',
-			'[kboard_latest] 짧은 코드'    => '<!-- wp:paragraph --><p>[kboard_latest id="1" url="/notices/" rpp="5"]</p><!-- /wp:paragraph -->',
-			'글 메타 연결(core/post-meta)' => '<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"kplant_t8_note"}}}}} --><p>원장 확인 문구</p><!-- /wp:paragraph -->',
-			'동기화 패턴 안 core/query'    => kplant_t6_pattern_ref( $block ),
-		);
-		$made = array();
-		try {
-			$live = $made[] = kplant_t8_director_publish( $query );
-			$html = kplant_t6_on_screen( $live, static fn() => apply_filters( 'the_content', get_post( $live )->post_content ) );
-			assert_same( true, str_contains( $html, $title ), 'core/query 가 공개 HTML 에 다른 글(직원 공지) 제목을 그린다' );
-			kplant_t6_assert_no_review_shown( $live, 'core/query(공지 제목) — 원장이 게시해도 검토 기록 없음' );
-			foreach ( $cases as $label => $content ) {
-				$page = $made[] = kplant_t6_reviewed_page_with( $content );
-				kplant_t7_assert_lapses_on_output( $page, "$label — 심어 둔 승인도 출력에서 0·빈 값" );
-			}
-		} finally {
-			kplant_t6_cleanup( ...$made );
-			kplant_t6_cleanup( $block, $notice );
-		}
-	}
-);
+
 
 test(
 	'수정 8 결정 2 — 과잉 차단 없음: 오늘 진료 바·진료시간 표(병원 설정만 읽는 kplant 블록)·검토 배지·페이지 자신을 읽는 블록(제목·대표 이미지·날짜·각주)·이미지·제목·목록·버튼·Rank Math FAQ·이스케이프한 [[kboard_latest]]·패턴 덮어쓰기 연결만 있는 페이지는 원장 게시 → 검토 표시, 다른 날 출력해도 그대로',

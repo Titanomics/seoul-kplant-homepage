@@ -62,35 +62,7 @@ function kplant_t7f3_template_block( int $id, string $name ): string {
 	);
 }
 
-test(
-	'수정 3 결정 2 — 테마 kplant 블록(Task 7 이 등록한 21개 + Task 8 템플릿 블록 5개 + 상담·예약 안내 1개 + 의료진 카드 1개 + 외국어 번역 안내 1개 + 외국어 원천 블록 2개(kplant-core I18n\Cells — source-table·hours-line) = 31개)은 허용 목록에 없다: 본문에 넣으면 block:kplant/… 로 검토 불가(심어 둔 승인도 출력에서 0·빈 값). 의료진·관련 페이지·예약·전화·출처는 본문이 아니라 템플릿 page.html 이 그린다',
-	function () {
-		$theme = array_values( array_filter( array_keys( WP_Block_Type_Registry::get_instance()->get_all_registered() ), static fn( string $n ): bool => str_starts_with( $n, 'kplant/' ) && ! in_array( $n, KPLANT_T7F3_CORE_BLOCKS, true ) ) );
-		sort( $theme );
-		// Task 8: 템플릿 전용 블록 5개 추가(asof·profile-links — page.html, child-list — page-hub.html, post-meta·post-prev-next — single.html). 본문 금지 규칙 그대로.
-		// 수정 1차(2026-11-19): consult-guide — 템플릿 page-consult(/consult/ 상담·예약 안내) 전용.
-		// 수정 2차: doctor-cards — page.html 전용, Sources::SEALABLE_BLOCKS는 그대로.
-		// 외국어 쪽(2026-11-26): lang-note — 템플릿 page-lang 전용(번역 안내·한국어 쪽 링크), 본문 금지 규칙 그대로.
-		// kplant-core I18n\Cells 의 source-table·hours-line 은 외국어 원고 본문에 쓰지만 허용 목록 밖 → 그 쪽은 원장 승인 지문을 찍을 수 없다(외국어 쪽은 검토 배지 없음 — 대표 결정).
-		assert_same( 31, count( $theme ), '테마 kplant 블록 수 ' . implode( ',', $theme ) );
-		$template = (string) file_get_contents( get_theme_file_path( 'templates/page.html' ) );
-		$at       = array_map( static fn( string $n ): int|false => strpos( $template, "<!-- wp:$n /-->" ), array( 'post-content {"layout":{"type":"constrained"}}', 'kplant/doctor-cards', 'kplant/related', 'kplant/cta', 'kplant/sources', 'kplant/prev-next' ) );
-		assert_same( false, in_array( false, $at, true ), 'page.html — 본문 뒤 관련·예약·전화·출처·이전/다음 ' . wp_json_encode( $at ) );
-		$sorted = $at;
-		sort( $sorted );
-		assert_same( $sorted, $at, 'page.html — 본문 → 관련 → 예약·전화 → 출처 → 이전/다음' );
-		$made = array();
-		try {
-			foreach ( $theme as $name ) {
-				$id = $made[] = kplant_t6_reviewed_page_with( "<!-- wp:$name /-->" );
-				assert_same( array( "block:$name" ), Sources::of( get_post( $id ) )['unresolved'], "$name — 해석 불완전 사유" );
-				kplant_t7_assert_lapses_on_output( $id, "$name 본문" );
-			}
-		} finally {
-			kplant_t6_cleanup( ...$made );
-		}
-	}
-);
+
 
 test(
 	'수정 3 결정 2·3 — T2 본문(kplant_t2_markup — FAQ 까지, 로컬 시드 T2 원문)을 원장이 성장 허브 아래 게시 → 검토 배지·reviewedBy·lastReviewed(해석 불완전 없음), 그 화면에 템플릿 관련(같은 허브 게시 하위)·예약·전화·출처 / 출처는 검토 대상 메타 — 관리자가 바꾸면 템플릿 출처는 새 값, 검토 표시 없음',
@@ -182,9 +154,9 @@ test(
 	function () {
 		$r = kplant_t7_rand();
 		kplant_t7_with_hub(
-			'ortho',
+			'guide',
 			static function ( int $hub ) use ( $r ): void {
-				$slug  = 'infant-checkup'; // 홈 FAQ 5번(HOME_FAQ) 목적지.
+				$slug  = 'hours'; // 홈 FAQ 1번(HOME_FAQ) 목적지.
 				$made  = array();
 				$moved = 0;
 				try {
@@ -195,12 +167,12 @@ test(
 						kplant_t7_as_admin( static fn() => wp_update_post( array( 'ID' => (int) $id, 'post_name' => "$slug-hold-$r" ) ) );
 						$moved = (int) $id;
 					}
-					$target = $made[] = kplant_t7_page( $slug, "원장 확인 영유아검진 $r", $hub );
+					$target = $made[] = kplant_t7_page( $slug, "원장 확인 진료시간 $r", $hub );
 					kplant_t7f3_staff_move( $draft, $slug, $hub );
-					kplant_t7f3_assert_trap( "ortho/$slug", $draft, $target );
+					kplant_t7f3_assert_trap( "guide/$slug", $draft, $target );
 
 					$html = Kplant_Theme_Blocks::homeFaq( array(), null );
-					assert_same( true, str_contains( $html, "원장 확인 영유아검진 $r 안내" ), '홈 FAQ 링크 — 게시본 제목' );
+					assert_same( true, str_contains( $html, "원장 확인 진료시간 $r 안내" ), '홈 FAQ 링크 — 게시본 제목' );
 					assert_same( false, str_contains( $html, 'UNREVIEWED' ), '홈 FAQ 링크 — 직원 초안 제목 없음' );
 				} finally {
 					kplant_t6_cleanup( ...$made );

@@ -147,10 +147,10 @@ test(
 	function () {
 		assert_same( array( 'codes' => array( 'banned' ), 'hit' => '이벤트' ), Popups::problems( '연말 이벤트 안내', kplant_pop_ok() ) );
 		assert_same( array( 'codes' => array( 'banned' ), 'hit' => '할인' ), Popups::problems( '독감 접종 안내', kplant_pop_ok( array( 'text' => '12월 독감 접종 할인' ) ) ) );
-		foreach ( array( '최고', '1위', '100%', '완치', '후기', '성장 전문' ) as $word ) {
+		foreach ( array( '최고', '1위', '100%', '완치', '후기', '임플란트 전문', '이벤트', '보증' ) as $word ) {
 			assert_same( true, null !== Popups::bannedHit( "안내 $word" ), $word );
 		}
-		foreach ( array( '12월 진료일정 안내', '통합치의학과 전문의 진료', '아동발달전문지도사 1급', '성탄절 휴진 안내' ) as $text ) {
+		foreach ( array( '12월 진료일정 안내', '통합치의학과 전문의 진료', '화·목 야간진료 20:30까지', '성탄절 휴진 안내' ) as $text ) {
 			assert_same( null, Popups::bannedHit( $text ), $text );
 		}
 	}

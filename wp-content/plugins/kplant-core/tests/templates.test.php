@@ -669,7 +669,7 @@ test(
 
 		// 질문 없는 FAQ(패턴 kplant/clinic-detail) — save 가 null → 빈 블록 주석.
 		$empty = kplant_t2_markup( array( 'faq' => array() ) + $seed );
-		assert_same( true, str_contains( $empty, '<!-- wp:rank-math/faq-block /-->' ), '질문 없음 — 빈 블록' );
+		assert_same( false, str_contains( $empty, 'wp:rank-math/faq-block' ) || str_contains( $empty, 'kplant-sec-faq' ), '질문 없음 — FAQ 구역을 내지 않는다(치과판)' );
 
 		// 공개 화면: 서버 렌더(Rank Math render + 테마 아코디언)는 속성만 읽는다 — 저장 HTML 이 없던 때와 같은 출력.
 		$bare                 = $faq;

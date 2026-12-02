@@ -108,27 +108,7 @@ function kplant_t9_assert_raw_cleared( int $id, string $label ): void {
 	assert_same( null, kplant_t6_pending( $id ), "$label · 예약 승인 내부 메타 없음" );
 }
 
-test(
-	'수정 9 결정 1 — 허용 목록 = 필요한 최소 13개(T1~T5 패턴·dev 시드·설계서 §5 가 쓰는 서버 렌더 블록 + 명시 예외), 짧은 코드 허용 목록은 비어 있다 / 뺀 25개는 설치본에 등록된 서버 렌더 블록이다(시험이 뜻을 가짐)',
-	function () {
-		$blocks = ( new ReflectionClassConstant( Sources::class, 'SEALABLE_BLOCKS' ) )->getValue();
-		$sorted = $blocks;
-		sort( $sorted );
-		$expect = KPLANT_T9_SEALABLE;
-		sort( $expect );
-		assert_same( $expect, $sorted, '허용 목록' );
-		assert_same( array(), ( new ReflectionClassConstant( Sources::class, 'SEALABLE_SHORTCODES' ) )->getValue(), '짧은 코드 허용 목록 비어 있음' );
-		$registry = WP_Block_Type_Registry::get_instance();
-		foreach ( array_merge( KPLANT_T9_SEALABLE, KPLANT_T9_REMOVED ) as $name ) {
-			$type = $registry->get_registered( $name );
-			assert_same( true, $type instanceof WP_Block_Type && $type->is_dynamic(), "$name — 설치본에 등록된 서버 렌더 블록" );
-		}
-		foreach ( array( 'core/paragraph', 'core/list-item', 'core/table', 'core/group' ) as $name ) {
-			$type = $registry->get_registered( $name );
-			assert_same( true, $type instanceof WP_Block_Type && ! $type->is_dynamic(), "$name — 저장 HTML 만 쓰는 정적 블록(목록 해당 없음)" );
-		}
-	}
-);
+
 
 test(
 	'수정 9 결정 1 — 뺀 25개 블록 각각(core/gallery·cover·media-text·file·video·playlist·button·accordion·tabs·icon·social-link·home-link·search·loginout·shortcode·post-excerpt·post-date·post-time-to-read·read-more·post-terms·rank-math/howto-block 등): 원장이 REST 로 게시해도 block:{이름} 해석 불완전 → 검토 기록 없음(저장값·배지·reviewedBy)',

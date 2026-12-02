@@ -546,7 +546,7 @@ test( 'llms — 머리(이름·정의 문장·갱신·인용 안내)·병원 정
 		assert_same( '# 서울케이플란트치과', $l[0] );
 		assert_same( true, (bool) preg_match( '/^갱신 \d{4}-\d{2}-\d{2}$/m', $t ), '갱신 줄' );
 		assert_same( true, str_contains( $t, "\n인용할 때는 해당 페이지 주소를 함께 적어 주세요.\n" ), '인용 안내' );
-		assert_same( true, str_contains( $t, '- 화~금: 09:00~18:00 (점심 13:00~14:00)' ), '진료시간(Render::weeklyRows)' );
+		assert_same( true, str_contains( $t, '- 화·목: 09:30~20:30 (점심 12:30~14:00)' ), '진료시간(Render::weeklyRows)' );
 		assert_same( false, str_contains( $t, "t9-d-$rand" ), '초안 없음' );
 		if ( $hub ) {
 			assert_same( true, str_contains( $t, '[' . $hub->post_title . '](' . get_permalink( $hub ) . ')' ), '허브 링크' );
@@ -588,7 +588,7 @@ test( 'Rank Math 설정(로컬 블루프린트가 dev/rank-math-settings.json �
 	$sitemap = (array) get_option( 'rank-math-options-sitemap' );
 	assert_same( array( 'on', 'on', 'off' ), array( $sitemap['pt_page_sitemap'] ?? null, $sitemap['pt_post_sitemap'] ?? null, $sitemap['authors_sitemap'] ?? null ), '사이트맵 키' );
 	assert_same( true, count( (array) get_option( 'rank-math-options-titles' ) ) > 10, '다른 묶음(titles)은 병합으로 그대로' );
-	assert_same( '내 가족의 치료를 믿고 맡길 수 있는 치과가 되겠습니다 %sep% %sitename%', ( (array) get_option( 'rank-math-options-titles' ) )['homepage_title'] ?? null, '홈 제목 형식(2026-11-26)' );
+	assert_same( '내 가족의 치료를 믿고 맡길 수 있는 치과 %sep% %sitename%', ( (array) get_option( 'rank-math-options-titles' ) )['homepage_title'] ?? null, '홈 제목 형식(2026-11-26)' );
 } );
 
 test( '홈 쪽 나눔 없음(2026-11-26) — pagedHomeTarget: 홈 page/N·?paged=N → 홈, 게시판 쪽 나눔·다른 주소·1쪽은 그대로', function () {

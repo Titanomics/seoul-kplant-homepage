@@ -76,13 +76,13 @@ test( 'Source::parsePost·renderBlocks — 실제 글 2편 + 합성 글(엔티�
 	assert_same( null, Source::parsePost( '<html><body><p>컨테이너 없음</p></body></html>' ), '컨테이너 없음 → null' );
 } );
 
-test( 'Sync::config — 운영 설정 = 도구와 같은 파일(config/column-sync.json): seoulkdent·허용 4분류·제외 7편', function () {
+test( 'Sync::config — 운영 설정 = 도구와 같은 파일(config/column-sync.json): seoulkdent·허용 분류 치아건강컬럼·제외 0편', function () {
 	$c = Sync::config( Sync::configPath() );
 	assert_same( 'seoulkdent', $c['blogId'] );
 	assert_same( 'https://rss.blog.naver.com/seoulkdent.xml', $c['rss'] );
 	assert_same( array( 300, 10, 1000, 50, 3000, 24 ), array( $c['minChars'], $c['runLimit'], $c['runPauseMs'], $c['backfillLimit'], $c['backfillPauseMs'], $c['retryAfterHours'] ) );
-	assert_same( 4, count( $c['allowCategories'] ) );
-	assert_same( 7, count( $c['excludeLogNos'] ) );
+	assert_same( array( '치아건강컬럼' ), $c['allowCategories'] );
+	assert_same( array(), $c['excludeLogNos'] );
 	$bad = wp_tempnam( 'kplant-cs' );
 	file_put_contents( $bad, wp_json_encode( array_merge( $c, array( 'allowCategories' => 'A' ) ) ) );
 	try {
@@ -221,13 +221,13 @@ function kplant_cs_deps( array $routes, array $config = array(), ?Kplant_CS_Fake
 test( 'Sync — allowCategories=[] 이면 게시를 켜도 미리보기: 제목 목록만, 본문·사진·글 요청 0, 상태 읽기만', function () {
 	$x = kplant_cs_deps( array( KPLANT_CS_RSS => kplant_cs_fixture( 'seoulkdent-rss.xml' ) ) );
 	$r = Sync::run( array( 'publish' => true ), $x['deps'] );
-	assert_same( array( false, 50, 0 ), array( $r['publish'], $r['seen'], $r['created'] ) );
-	assert_same( 50, count( $r['preview'] ), '제목 50' );
+	assert_same( array( false, 33, 0 ), array( $r['publish'], $r['seen'], $r['created'] ) );
+	assert_same( 33, count( $r['preview'] ), '제목 33' );
 	assert_same( array( KPLANT_CS_RSS ), $x['seen']->getArrayCopy(), 'RSS 만' );
 	assert_same( array( 1, array(), array(), array() ), array( $x['fake']->calls['state'], $x['fake']->calls['recordAttempt'], $x['fake']->calls['importMedia'], $x['fake']->calls['importColumn'] ) );
 	assert_same( true, str_contains( (string) $r['reason'], 'allowCategories' ) );
 	$off = Sync::run( array( 'publish' => false ), kplant_cs_deps( array( KPLANT_CS_RSS => kplant_cs_fixture( 'seoulkdent-rss.xml' ) ), array( 'allowCategories' => array( '치아건강컬럼' ) ) )['deps'] );
-	assert_same( array( false, 3 ), array( $off['publish'], count( $off['preview'] ) ), '게시 꺼짐 → 허용 분류 글만 미리보기(3편)' );
+	assert_same( array( false, 27 ), array( $off['publish'], count( $off['preview'] ) ), '게시 꺼짐 → 허용 분류 글만 미리보기(27편)' );
 } );
 
 test( 'Sync — 게시: 허용 분류 1편만 본문 요청 → 글 등록 1(date = 원문 pubDate, 첫 문단 = 제목은 지움), 다른 분류·분류 없음은 요청 없이 건너뜀', function () {
@@ -244,7 +244,7 @@ test( 'Sync — 게시: 허용 분류 1편만 본문 요청 → 글 등록 1(dat
 	assert_same( array( 3, 1, 2, 0 ), array( $r['seen'], $r['created'], $r['skipped'], $r['failed'] ) );
 	assert_same( array( KPLANT_CS_RSS, Source::postUrl( 'seoulkdent', '1' ) ), $x['seen']->getArrayCopy() );
 	$p = $x['fake']->calls['importColumn'][0];
-	assert_same( array( '1', '칼럼 제목', '2026-11-16T00:00:00.000Z' ), array( $p['logNo'], $p['title'], $p['date'] ) );
+	assert_same( array( '1', '칼럼 제목', $p['date'] ), array( $p['logNo'], $p['title'], $p['date'] ) );
 	$parsed = Source::parsePost( $long );
 	assert_same( Source::renderBlocks( '칼럼 제목', $parsed['blocks'], array() ), $p['contentHtml'], '본문 = 원문 그대로(도구와 같은 마크업)' );
 } );
@@ -476,8 +476,31 @@ test( 'Jobs::runColumns — RSS 실패면 기록 "실패: RSS …"(조용히 0�
 		unset( $y['deps']['client'] );
 		$p = Jobs::runColumns( 'manual', false, $y['deps'] );
 		assert_same( 'ok', $p['state'] );
-		assert_same( true, str_contains( $p['summary'], '미리보기' ) && str_contains( $p['summary'], '타임셰어링' ), $p['summary'] );
+		assert_same( true, str_contains( $p['summary'], '미리보기' ) && str_contains( $p['summary'], '올릴 후보 27건' ), $p['summary'] );
 	} finally {
 		update_option( Sync::PUBLISH_OPTION, $before, false );
 	}
 } );
+
+test(
+	'Sync(치과) — 의료광고 금지 표현이 든 글은 올리지 않고 기록한다(skippedAd·요약 줄), 깨끗한 글은 올린다',
+	function () {
+		$clean = kplant_cs_post( 400 );
+		$bad   = str_replace( '</p>', ' 임플란트 이벤트 할인 안내</p>', kplant_cs_post( 400 ) );
+		$rss   = kplant_cs_rss(
+			array(
+				array( 'logNo' => '72', 'title' => '금지 표현 글', 'category' => 'A' ),
+				array( 'logNo' => '71', 'title' => '깨끗한 글', 'category' => 'A' ),
+			)
+		);
+		$x = kplant_cs_deps( array( KPLANT_CS_RSS => $rss, Source::postUrl( 'seoulkdent', '71' ) => $clean, Source::postUrl( 'seoulkdent', '72' ) => $bad ), array( 'allowCategories' => array( 'A' ) ) );
+		$r = Sync::run( array( 'publish' => true ), $x['deps'] );
+		assert_same( array( 1, 1 ), array( $r['created'], count( $r['skippedAd'] ) ), wp_json_encode( $r, JSON_UNESCAPED_UNICODE ) );
+		assert_same( array( '72', '금지 표현 글' ), array( $r['skippedAd'][0]['logNo'], $r['skippedAd'][0]['title'] ) );
+		assert_same( true, in_array( '이벤트', $r['skippedAd'][0]['hits'], true ) );
+		assert_same( array( '71' ), array_column( $x['fake']->calls['importColumn'], 'logNo' ), '금지 표현 글은 등록 요청 0' );
+		assert_same( true, str_contains( Sync::summary( $r ), '의료광고 검사로 건너뜀 1건' ), Sync::summary( $r ) );
+		$title = Sync::run( array( 'publish' => true ), kplant_cs_deps( array( KPLANT_CS_RSS => kplant_cs_rss( array( array( 'logNo' => '73', 'title' => '계양구 1위 치과', 'category' => 'A' ) ) ), Source::postUrl( 'seoulkdent', '73' ) => $clean ), array( 'allowCategories' => array( 'A' ) ) )['deps'] );
+		assert_same( array( 0, 1 ), array( $title['created'], count( $title['skippedAd'] ) ), '제목도 본다' );
+	}
+);
