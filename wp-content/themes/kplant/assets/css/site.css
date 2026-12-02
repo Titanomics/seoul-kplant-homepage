@@ -1,18 +1,18 @@
 /*
- * 삼성아이웰 자식 테마 화면 — Task 7 공통 틀·홈(T1)·진료 상세(T2).
- * 색 = 로고 원본 추출값(theme.json 팔레트, docs/design/colors.md). 스카이 #009FE3 는 흰 바탕 2.97:1 → 글자에 쓰지 않고 장식(띠·밑줄·점)에만.
+ * 서울케이플란트치과 자식 테마 화면 — Task 7 공통 틀·홈(T1)·진료 상세(T2).
+ * 색 = 로고 원본 추출값(theme.json 팔레트, docs/design/colors.md). 스카이 #6F9BD6 는 흰 바탕 2.97:1 → 글자에 쓰지 않고 장식(띠·밑줄·점)에만.
  * 폭: 고정 width·min-width 없음(max-width 만), 390~1440 에서 가로 넘침 없음(tests/e2e/layout.spec.ts).
  * 움직임: 스크롤에 따라 글이 흐려지는 효과 없음. 메뉴 전환만 짧게, prefers-reduced-motion 이면 끈다.
  * 구간: 모바일 하단 4분할 바 < 1280px ≤ PC 우측 퀵바 · 모바일 드로어 < 1200px ≤ PC 메가메뉴.
  */
 
 :root {
-	--kplant-navy: var(--wp--preset--color--navy, #153b7a);
+	--kplant-navy: var(--wp--preset--color--navy, #002063);
 	--kplant-navy-deep: #0f2d5e;
-	--kplant-sky: var(--wp--preset--color--sky, #009fe3);
-	--kplant-sky-ink: var(--wp--preset--color--sky-ink, #0074a6);
-	--kplant-tint: var(--wp--preset--color--sky-tint, #f0f9fd);
-	--kplant-ink: var(--wp--preset--color--ink, #1c1c1b);
+	--kplant-sky: var(--wp--preset--color--sky, #6F9BD6);
+	--kplant-sky-ink: var(--wp--preset--color--sky-ink, #2B5FA8);
+	--kplant-tint: var(--wp--preset--color--sky-tint, #F2F6FC);
+	--kplant-ink: var(--wp--preset--color--ink, #2A2726);
 	--kplant-muted: var(--wp--preset--color--muted, #6d6d6d);
 	--kplant-ivory: var(--wp--preset--color--ivory, #faf7f2);
 	--kplant-line: var(--wp--preset--color--line, #e5e0d6);

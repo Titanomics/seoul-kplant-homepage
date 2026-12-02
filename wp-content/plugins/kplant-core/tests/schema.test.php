@@ -108,10 +108,10 @@ function kplant_t6_closed_spec( string $ymd, string $description ): array {
 // ── 병원 기본 정보(config/clinic.php 한 곳) ─────────────────────────────
 
 test(
-	'Graph::clinic() — MedicalClinic 이름·주소·전화·팩스·진료과(Pediatric)·@id, 기본 정보는 config/clinic.php 한 곳에서',
+	'Graph::clinic() — Dentist 이름·주소·전화·팩스·진료과(Pediatric)·@id, 기본 정보는 config/clinic.php 한 곳에서',
 	function () {
 		$clinic = kplant_t6_with( kplant_t6_kst( '2026-11-17 10:00' ), null, static fn() => Graph::clinic() );
-		assert_same( 'MedicalClinic', $clinic['@type'] );
+		assert_same( 'Dentist', $clinic['@type'] );
 		assert_same( home_url( '/#clinic' ), $clinic['@id'] );
 		assert_same( Graph::clinicId(), $clinic['@id'] );
 		assert_same( home_url( '/' ), $clinic['url'] );
@@ -2025,7 +2025,7 @@ test(
 		);
 		try {
 			$data = array(
-				'publisher'   => array( '@type' => 'MedicalClinic' ),
+				'publisher'   => array( '@type' => 'Dentist' ),
 				'WebPage'     => array( '@type' => 'WebPage' ),
 				'faq'         => array(
 					'@type'      => 'FAQPage',
@@ -2204,7 +2204,7 @@ test(
 				assert_same( true, in_array( 'Physician', (array) $node['@type'], true ), "남은 Person 은 의료진뿐($key)" );
 			}
 			assert_same( true, in_array( '수정6 의사', array_column( $persons, 'name' ), true ), '의료진 노드 그대로' );
-			$orgs = array_filter( $after, static fn( $n ): bool => is_array( $n ) && 'MedicalClinic' === ( $n['@type'] ?? null ) );
+			$orgs = array_filter( $after, static fn( $n ): bool => is_array( $n ) && 'Dentist' === ( $n['@type'] ?? null ) );
 			assert_same( array( 'publisher' ), array_keys( $orgs ), '병원 노드 1개' );
 			assert_same( '2026-11-17', $after['WebPage']['lastReviewed'] ?? null, '검토 표시 그대로' );
 
@@ -2692,13 +2692,13 @@ test(
 // ── Rank Math 그래프 합치기(한 @graph, 병원 노드 하나) ─────────────────
 
 test(
-	'Rank Math json_ld — 우리 MedicalClinic 이 publisher 자리를 먼저 차지(우선순위 9), Local SEO 등 다른 publisher 는 마지막에 걷어내고 참조를 우리 @id 로',
+	'Rank Math json_ld — 우리 Dentist 이 publisher 자리를 먼저 차지(우선순위 9), Local SEO 등 다른 publisher 는 마지막에 걷어내고 참조를 우리 @id 로',
 	function () {
 		$director = get_user_by( 'login', 'director1' );
 		$page     = kplant_t6_page( array( 'post_title' => '그래프 시험' ), array( 'kplant_data_asof' => '2026-11-01', 'kplant_reviewed_by' => $director->ID, 'kplant_reviewed_at' => '2026-11-17' ) );
 		try {
 			$seeded = kplant_t6_with( kplant_t6_kst( '2026-11-17 10:00' ), null, static fn() => Graph::seedPublisher( array() ) );
-			assert_same( 'MedicalClinic', $seeded['publisher']['@type'], '우선순위 9: publisher = 병원' );
+			assert_same( 'Dentist', $seeded['publisher']['@type'], '우선순위 9: publisher = 병원' );
 
 			$link    = get_permalink( $page );
 			$foreign = home_url( '/#organization' );
@@ -2711,7 +2711,7 @@ test(
 			);
 			$out     = kplant_t6_with( kplant_t6_kst( '2026-11-17 10:00' ), null, static fn() => Graph::compose( $data, get_post( $page ) ) );
 
-			assert_same( 'MedicalClinic', $out['publisher']['@type'] );
+			assert_same( 'Dentist', $out['publisher']['@type'] );
 			assert_same( Graph::clinicId(), $out['publisher']['@id'] );
 			assert_same( false, isset( $out['place'] ), 'Local SEO Place 제거' );
 			assert_same( array( '@id' => Graph::clinicId() ), $out['WebSite']['publisher'] );
@@ -2722,7 +2722,7 @@ test(
 			assert_same( array( '@type' => 'Person', 'name' => $director->display_name ), $out['WebPage']['reviewedBy'] );
 
 			// 병원(조직) 노드는 하나뿐.
-			$org_types = array( 'Organization', 'LocalBusiness', 'MedicalBusiness', 'MedicalClinic', 'MedicalOrganization', 'Dentist' );
+			$org_types = array( 'Organization', 'LocalBusiness', 'MedicalBusiness', 'Dentist', 'MedicalOrganization', 'Dentist' );
 			$orgs      = array_filter( $out, static fn( $n ): bool => is_array( $n ) && array() !== array_intersect( (array) ( $n['@type'] ?? array() ), $org_types ) );
 			assert_same( array( 'publisher' ), array_keys( $orgs ) );
 			// 다른 publisher @id 가 어디에도 남지 않는다.
@@ -2745,7 +2745,7 @@ test(
 			$out  = kplant_t6_with( kplant_t6_kst( '2026-11-17 10:00' ), null, static fn() => Graph::compose( Graph::seedPublisher( $data ), get_post( $page ) ) );
 			assert_same( 'WebPage', $out['WebPage']['@type'] );
 			assert_same( false, isset( $out['WebPage']['reviewedBy'] ) );
-			assert_same( 'MedicalClinic', $out['publisher']['@type'] );
+			assert_same( 'Dentist', $out['publisher']['@type'] );
 		} finally {
 			kplant_t6_cleanup( $page );
 		}

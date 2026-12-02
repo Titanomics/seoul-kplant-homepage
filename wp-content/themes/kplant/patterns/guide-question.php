@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 echo kplant_t3_markup( // phpcs:ignore WordPress.Security.EscapeOutput -- 함수 안에서 글자마다 esc_html.
 	array(
-		'title'     => '[질문형 제목 — 보호자가 실제로 묻는 문장 하나]',
+		'title'     => '[질문형 제목 — 환자가 실제로 묻는 문장 하나]',
 		'answer'    => '[첫 문단 직답 — 40자 내외로 질문에 바로 답한다]',
 		'basis'     => array(
 			'caption' => '[근거 표 설명 — 출처는 페이지 아래 출처 목록]',

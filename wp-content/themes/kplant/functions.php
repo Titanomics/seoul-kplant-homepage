@@ -87,6 +87,6 @@ add_action(
 add_action(
 	'init',
 	static function (): void {
-		register_block_pattern_category( 'kplant', array( 'label' => '삼성아이웰' ) );
+		register_block_pattern_category( 'kplant', array( 'label' => '서울케이플란트치과' ) );
 	}
 );

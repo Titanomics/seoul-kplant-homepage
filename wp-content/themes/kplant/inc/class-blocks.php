@@ -38,74 +38,66 @@ final class Kplant_Theme_Blocks {
 	}
 
 	/**
-	 * 홈 "어떤 진료가 필요하세요?" 타일 — 수정 1차(병원 의견 2026-11-19): 키·사춘기·성조숙증을 맨 앞(첫 줄 전체 폭 강조 — concerns() 가 첫 칸에
-	 * is-featured), 다음 영유아검진·예방접종 → 알레르기 → 온가족 접종·내과. "말 늦음"(발달·언어 허브 삭제)·"발열·독감"(계절성 — 병원 의견 "너무
-	 * 계절성이라 이걸 굳이 앞에?")은 뺐다: 발열은 건강정보 → 발열·해열제·열성경련 페이지와 홈 FAQ 에서 찾는다(타일 대상이던 호흡기 신속검사 페이지도 삭제).
-	 * 한 줄 설명 = 병원 자료의 이름만 뽑은 짧은 말(검사 이름 나열 없음 — 근거 docs/design/copy-sources.md §2-2·§2-5, docx L25·L168·L178·L591·L510·L100).
+	 * 홈 "어떤 진료가 필요하세요?" 타일 — [아이콘, 이름, 한 줄 설명, 경로]. 첫 칸은 is-featured(임플란트).
+	 * 한 줄 설명 = 기존 홈페이지 메뉴의 진료 이름만 나열(효능·비교 문구 없음 — 설계서 §6A).
 	 */
 	public const CONCERNS = array(
-		array( 'height', '키·사춘기·성조숙증', '성장 클리닉 · 성조숙증 검사·치료', 'growth' ),
-		array( 'baby', '영유아검진·예방접종', '영유아 검진시기별 검진항목', 'checkup' ),
-		array( 'leaf', '비염·아토피·알레르기', '알레르기 검사 · 면역치료', 'allergy' ),
-		array( 'syringe', '온가족 접종·내과', '온가족 진료: 성인진료, 예방접종, 수액치료', 'adult' ),
+		array( 'stethoscope', '이가 빠졌거나 임플란트가 불편해요', '임플란트 · 재수술 · 뼈이식 · 상악동거상술', 'implant' ),
+		array( 'height', '치열이 고민이에요', '장치별 · 증상별 · 시기별 치아교정', 'ortho' ),
+		array( 'thermometer', '이가 시리고 아파요', '신경치료 · 충치치료 · 잇몸치료', 'preserve' ),
+		array( 'leaf', '앞니 모양·색이 신경 쓰여요', '라미네이트 · 레진 · 치아미백 · 틀니', 'esthetic' ),
+		array( 'info', '사랑니·턱이 불편해요', '사랑니 발치 · 턱관절 치료 · 스케일링', 'general' ),
+		array( 'baby', '우리 아이 첫 치과', '영유아 구강검진 · 불소도포 · 실란트', 'kids' ),
 	);
 
-	/**
-	 * 홈 클리닉 카드(허브) 한 줄 설명 = 병원 자료 원문·이름(copy-sources.md §2-5). 원문이 없는 허브는 설명 없음.
-	 * 수정 1차: 발달·언어 카드 없음, 지운 진료(당뇨병 HbA1c·호흡기 신속검사)를 말하지 않는다.
-	 */
+	/** 홈 클리닉 카드(허브) 한 줄 설명 = 기존 홈페이지 메뉴의 진료 이름. */
 	public const CLINIC_LINES = array(
-		'growth'  => '성장 클리닉에서는 저신장의 원인과 치료 및 키를 키우기 위한 여러 가지 방법에 대한 진료를 하게 됩니다.',
-		'checkup' => '영유아 검진시기별 검진항목 · 표준 예방접종 일정',
-		'allergy' => '알러지검사(MAST) · 알레르기 면역치료',
-		'adult'   => '고혈압 · 이상지질혈증 · 수액·영양주사',
-		'health'  => '',
+		'implant'  => '임플란트 재수술 · 상악동거상술 · 뼈이식 임플란트 · 전체 임플란트 · 임플란트 틀니 · 네비게이션 임플란트 · 발치 즉시 임플란트',
+		'ortho'    => '장치별 치아교정 · 증상별 치아교정 · 시기별 치아교정',
+		'esthetic' => '라미네이트 · 레진치료 · 잇몸성형 · 틀니치료 · 치아미백',
+		'preserve' => '신경치료 · 충치치료 · 잇몸치료',
+		'general'  => '사랑니 발치 · 턱관절 치료 · 스케일링',
+		'kids'     => '영유아 구강검진 · 불소도포·실란트 · 웃음가스 진정치료 · 유치 충치',
+		'health'   => '',
 	);
 
 	/**
-	 * 홈 FAQ(수정 2 Ruling B, 오시는 길 바로 앞) — [질문, 답 줄 목록, 링크 경로(#앵커 가능)].
-	 * 질문 = 보호자 실무 질문(새 의료 문장 없음). 답 = 병원 자료 원문 줄 그대로(띄어쓰기·오탈자만 정리). 링크 = 그 주제의 페이지 — 목적지가 공개일 때만.
-	 * 원문 위치·고른 이유·뺀 후보는 docs/design/copy-sources.md §2-9. 예약 방식·주차 대수·임시공휴일은 넣지 않는다(병원 확인 대상). 일요일 진료 원장(매주 일요일 — 대표 2026-11-26)은 진료시간 표(설정 값) 한 곳에 둔다.
-	 * 진료시간 답은 원문 글자라 진료시간 설정(Store)과 따로다 — 진료시간이 바뀌면 이 답도 같이 고친다.
+	 * 홈 FAQ — [질문, 답 줄 목록, 링크 경로(#앵커 가능)]. 답 = 기존 홈페이지·병원 원고의 사실(진료시간·오시는 길·주차·예약 창구).
+	 * 진료시간 답은 글자라 진료시간 설정(Store)과 따로다 — 진료시간이 바뀌면 이 답도 같이 고친다.
 	 */
 	public const HOME_FAQ = array(
 		array(
 			'진료시간과 휴진일은 어떻게 되나요?',
-			array( '화 ~ 금요일 AM 09:00 ~ PM 18:00 / 토, 일, 공휴일 AM 09:00 ~ PM 13:00 / 점심시간 PM 13:00 ~ PM 14:00', '※ 매주 월요일(공휴일 포함) 휴진, 마지막주 일요일 휴진 ※ 토, 일, 공휴일은 점심시간 없이 진료합니다.' ),
+			array( '월·수·금 09:30~18:30 / 화·목 09:30~20:30(야간진료) / 토 09:30~14:00', '평일 점심시간 12:30~14:00, 토요일은 점심시간 없이 진료합니다. 일요일·공휴일은 휴진합니다.' ),
 			'guide/hours',
 		),
 		array(
-			'주차할 수 있나요?',
-			array( '넓고 편리한 대형주차장: 건물 뒤편에 위치한 주차장이 구비되어 있습니다.' ),
+			'야간진료 때도 모든 진료를 받을 수 있나요?',
+			array( '화요일·목요일은 20:30까지 진료하며, 야간에도 모든 진료를 받으실 수 있습니다.' ),
+			'guide/hours',
+		),
+		array(
+			'지하철로는 어떻게 가나요?',
+			array( '인천1호선 작전역 4번 출구에서 걸어서 약 5분입니다.' ),
 			'guide/hours#map',
 		),
 		array(
-			'예방접종을 하러 갈 때 무엇을 챙겨야 하나요?',
-			array( '예방접종 수첩을 꼭 챙기시고, 수첩을 분실한 경우 이전 접종한 날짜를 확인하시고 오는 것이 좋습니다.' ),
-			'checkup/vaccination-precautions',
+			'주차할 수 있나요?',
+			array( self::PARKING ),
+			'guide/hours#map',
 		),
 		array(
-			'예방접종 시기를 놓쳤으면 어떻게 하나요?',
-			array( '만약, 표준 예방접종 일정에 따라 접종하지 못한 경우는 접종연령 등에 따라 일정이 달라질 수 있습니다.', '자세한 접종 스케줄은 삼성아이웰소아청소년과에서 상담하세요!' ),
-			'checkup/catch-up-vaccination',
-		),
-		array(
-			'영유아검진 때 구강검진도 받나요?',
-			array( '구강검진(구강사진 및 문진, 구강보건교육)은 치과병의원 검진 기관에서 실시' ),
-			'checkup/infant-checkup',
-		),
-		array(
-			'독감·코로나 검사도 받을 수 있나요?',
-			array( '호흡기 검체 검사(자체 당일 검사): 독감 인플루엔자(Influenza A, B), 코로나-19(COVID-19), 아데노바이러스(Adenovirus), 마이코플라즈마(Mycoplasma), 호흡기세포융합바이러스(RSV)' ),
-			'guide/tests', // 수정 1차: 호흡기 신속검사 페이지 삭제(병원 의견) → 검사 안내(T4 자체 당일 검사 표).
+			'예약은 어떻게 하나요?',
+			array( '네이버 예약, 카카오톡 채널, 전화(032-542-2879)로 예약하실 수 있습니다.' ),
+			'consult',
 		),
 	);
 
-	/** 진료과목 화면 표기(병원 자료 진료과목 "소아청소년과" — config/clinic.php medicalSpecialty Pediatric 과 같은 뜻). T5 병원 사실 표 기본값. */
-	public const SPECIALTY = '소아청소년과';
+	/** 진료과목 화면 표기(config/clinic.php medicalSpecialty Dentistry 와 같은 뜻). T5 병원 사실 표 기본값. */
+	public const SPECIALTY = '치과';
 
-	/** 주차 = 병원 자료 원문(docx L118, 대수 72대는 근거 확인 대상 C25 라 뺌). 오시는 길·T5 병원 사실 표가 같은 글을 쓴다. */
-	public const PARKING = '넓고 편리한 대형주차장: 건물 뒤편에 위치한 주차장이 구비되어 있습니다.';
+	/** 주차 = 기존 홈페이지 주차 안내 + 대표 답 2026-12-02("병원 이용시간만큼"). 오시는 길·T5 병원 사실 표·홈 FAQ 가 같은 글을 쓴다. */
+	public const PARKING = '건물 뒤 카리스호텔 주차장(인천 계양구 계양대로 28)을 이용하실 수 있으며, 병원 이용 시간만큼 주차를 지원합니다.';
 
 	/** T3 목차를 내는 최소 h2 수(대표 승인 2026-11-13 — 2개 이하면 내지 않음). */
 	public const TOC_MIN = 3;
@@ -196,7 +188,7 @@ final class Kplant_Theme_Blocks {
 			),
 			'related'      => array( '관련 페이지(같은 1차 허브의 게시된 하위 — 템플릿)', array() ),
 			'sources'      => array( '출처 목록(페이지 메타 — 템플릿)', array() ),
-			'concerns'     => array( '홈 — 보호자 고민 6칸', array() ),
+			'concerns'     => array( '홈 — 고민 6칸', array() ),
 			'clinic-cards' => array( '홈 — 클리닉 카드', array() ),
 			'latest-board' => array( '홈 — 최신 공지·칼럼', array() ),
 			'location'     => array( '오시는 길(주소·전화·주차·지도 앱 링크)', array() ),
@@ -348,9 +340,9 @@ final class Kplant_Theme_Blocks {
 			$chips .= '<li class="kplant-drawer__group">' . self::a( $item['url'], esc_html( $item['title'] ), 'kplant-drawer__hub' ) . '</li>';
 		}
 		$logo   = sprintf(
-			'<a class="kplant-header__logo" href="%s" rel="home"><img src="%s" alt="%s" width="1146" height="154" decoding="async"></a>',
+			'<a class="kplant-header__logo" href="%s" rel="home"><img src="%s" alt="%s" width="175" height="40" decoding="async"></a>',
 			esc_url( $home ),
-			esc_url( get_theme_file_uri( 'assets/img/logo-horizontal.png' ) ),
+			esc_url( get_theme_file_uri( 'assets/img/brand/logo.svg' ) ),
 			esc_attr( self::t( 'name' ) )
 		);
 		$gnb    = sprintf( '<nav class="kplant-gnb kplant-gnb--lang" aria-label="%s"><ul class="kplant-gnb__top">%s</ul></nav>', esc_attr( self::t( 'menu' ) ), $top );
@@ -495,9 +487,9 @@ final class Kplant_Theme_Blocks {
 		$tree   = self::tree();
 		$clinic = self::clinic();
 		$logo   = sprintf(
-			'<a class="kplant-header__logo" href="%s" rel="home"><img src="%s" alt="%s" width="1146" height="154" decoding="async"></a>',
+			'<a class="kplant-header__logo" href="%s" rel="home"><img src="%s" alt="%s" width="175" height="40" decoding="async"></a>',
 			esc_url( home_url( '/' ) ),
-			esc_url( get_theme_file_uri( 'assets/img/logo-horizontal.png' ) ),
+			esc_url( get_theme_file_uri( 'assets/img/brand/logo.svg' ) ),
 			esc_attr( $clinic['name'] )
 		);
 
@@ -1500,7 +1492,7 @@ final class Kplant_Theme_Blocks {
 		return self::wrap(
 			'section',
 			'kplant-section kplant-home-board is-tint',
-			'<div class="kplant-section__inner"><h2 class="wp-block-heading">삼성아이웰 소식</h2><p class="kplant-section__lead">공지사항, 병원소식, 정보 등 다양한 정보를 확인하세요.</p><div class="kplant-board">' . $columns . '</div></div>'
+			'<div class="kplant-section__inner"><h2 class="wp-block-heading">서울케이플란트치과 소식</h2><p class="kplant-section__lead">공지사항, 병원소식, 정보 등 다양한 정보를 확인하세요.</p><div class="kplant-board">' . $columns . '</div></div>'
 		);
 	}
 }

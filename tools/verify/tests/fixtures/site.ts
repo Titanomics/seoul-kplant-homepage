@@ -36,7 +36,7 @@ export function renderPage(p: PageSpec): string {
   const title = p.title ?? pad(`페이지 ${p.path}`, 55);
   const description = p.description === undefined ? pad(`설명 ${p.path}`, 155) : p.description;
   const canonical = p.canonical === undefined ? url : p.canonical;
-  const graph: Record<string, unknown>[] = [{ '@type': 'MedicalClinic', '@id': `${BASE}/#clinic`, name: '시험 병원' }];
+  const graph: Record<string, unknown>[] = [{ '@type': 'Dentist', '@id': `${BASE}/#clinic`, name: '시험 병원' }];
   if (p.faqSchema) {
     graph.push({
       '@type': ['MedicalWebPage', 'FAQPage'],

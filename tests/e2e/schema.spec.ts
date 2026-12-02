@@ -85,7 +85,7 @@ const one = (graph: Node[], type: string): Node => {
   expect(found.length, `@graph 의 ${type} 개수(${JSON.stringify(graph.map(types))})`).toBe(1);
   return found[0];
 };
-const ORG_TYPES = ['Organization', 'LocalBusiness', 'MedicalBusiness', 'MedicalClinic', 'MedicalOrganization', 'Dentist'];
+const ORG_TYPES = ['Organization', 'LocalBusiness', 'MedicalBusiness', 'Dentist', 'MedicalOrganization', 'Dentist'];
 
 /** 같은 계정의 요청에 X-Kplant-Now 를 붙인다(검토일 고정). */
 const at = (a: Actor, now: string): Actor => ({ ...a, headers: { ...a.headers, 'X-Kplant-Now': now } });
@@ -236,18 +236,18 @@ test.afterAll(async () => {
 // 한 @graph
 // ─────────────────────────────────────────────────────────────────────────────
 
-test('메타 있는 페이지 — application/ld+json 1개, @graph 에 MedicalClinic·MedicalWebPage·BreadcrumbList, 병원 노드 1개, 배지 = 스키마 값', async ({ baseURL }) => {
+test('메타 있는 페이지 — application/ld+json 1개, @graph 에 Dentist·MedicalWebPage·BreadcrumbList, 병원 노드 1개, 배지 = 스키마 값', async ({ baseURL }) => {
   const { link } = await medicalPage('graph', { kplant_data_asof: '2026-11-01', kplant_sources: sources('그래프') });
   const v = await ldView(baseURL!, link);
   expect(v.status).toBe(200);
   expect(v.scripts, 'application/ld+json 개수').toBe(1);
 
-  const clinic = one(v.graph, 'MedicalClinic');
+  const clinic = one(v.graph, 'Dentist');
   const page = one(v.graph, 'MedicalWebPage');
   const crumbs = one(v.graph, 'BreadcrumbList');
   expect(crumbs.itemListElement.length, '브레드크럼 항목').toBeGreaterThan(0);
 
-  // 병원(조직) 노드는 우리 MedicalClinic 하나 — Rank Math 의 publisher(Person/Organization)를 대신한다.
+  // 병원(조직) 노드는 우리 Dentist 하나 — Rank Math 의 publisher(Person/Organization)를 대신한다.
   const orgs = v.graph.filter((n) => types(n).some((t) => ORG_TYPES.includes(t)));
   expect(orgs.map((n) => n['@id'])).toEqual([clinic['@id']]);
   expect(one(v.graph, 'WebSite').publisher).toEqual({ '@id': clinic['@id'] });
@@ -1114,7 +1114,7 @@ test("수정 5 F2 ① ② — 동기화 패턴: staff1·seedbot·columnbot 은 �
   expect((await restGet(admin, `/wp/v2/pages/${x.id}?context=edit`)).body.status, '게시 그대로').toBe('publish');
 });
 
-test('수정 5 F3 — 관리자가 rankmath/v1/updateSchemas 로 사용자 정의 스키마(Article headline·FAQPage·VideoObject)를 넣어도 공개 ld+json 1개, 미검토 headline·질문·영상 없음(og:video 없음), MedicalClinic·MedicalWebPage(검토 표시)·BreadcrumbList 그대로', async ({ baseURL }) => {
+test('수정 5 F3 — 관리자가 rankmath/v1/updateSchemas 로 사용자 정의 스키마(Article headline·FAQPage·VideoObject)를 넣어도 공개 ld+json 1개, 미검토 headline·질문·영상 없음(og:video 없음), Dentist·MedicalWebPage(검토 표시)·BreadcrumbList 그대로', async ({ baseURL }) => {
   const x = await medicalPage('fix5-schema', { kplant_data_asof: '2026-11-01', kplant_sources: sources('수정5스키마') });
   const r = await restPost(admin, '/rankmath/v1/updateSchemas', {
     objectType: 'post',
@@ -1135,7 +1135,7 @@ test('수정 5 F3 — 관리자가 rankmath/v1/updateSchemas 로 사용자 정�
   expect(v.html.includes('UNREVIEWED'), '공개 HTML(JSON-LD·Open Graph)에 미검토 값 없음').toBe(false);
   expect(v.html, 'og:video 없음').not.toMatch(/property="og:video"/);
   expect(byType(v.graph, 'VideoObject'), 'VideoObject 노드 없음').toHaveLength(0);
-  one(v.graph, 'MedicalClinic');
+  one(v.graph, 'Dentist');
   one(v.graph, 'BreadcrumbList');
   const page = one(v.graph, 'MedicalWebPage');
   expect(types(page), 'FAQPage 합침 없음').not.toContain('FAQPage');
@@ -1280,13 +1280,13 @@ test('수정 6 ① — staff1·seedbot 이 자기 프로필(이름·소개·웹�
     const n = await ldView(baseURL!, notice.body.link as string);
     const authored = n.graph.filter((x) => x.author !== undefined);
     expect(authored.length, '공지 · 작성자가 있는 노드(글)').toBeGreaterThan(0);
-    expect(authored.map((x) => x.author), '공지 · 작성자 = 병원').toEqual(authored.map(() => ({ '@id': one(n.graph, 'MedicalClinic')['@id'] })));
+    expect(authored.map((x) => x.author), '공지 · 작성자 = 병원').toEqual(authored.map(() => ({ '@id': one(n.graph, 'Dentist')['@id'] })));
     expect(authorPersons(n.graph), '공지 · 작성자 Person 없음').toEqual([]);
     expect(JSON.stringify(n.graph).includes('UNREVIEWED'), '공지 · JSON-LD 에 바뀐 프로필 값 없음').toBe(false);
     // Task 8 수정 1 F2: 공지 Open Graph·Twitter 작성자 계열도 병원(사이트 설정 병원 값 — 이 사이트는 비어 있어 출력 안 함) · Written by = 병원 이름.
     expect(n.html.includes('UNREVIEWED'), '공지 · 공개 HTML 에 바뀐 프로필 값(이름·twitter·facebook) 없음').toBe(false);
     expect(n.html, '공지 · 작성 계정 Open Graph 작성자 태그 없음').not.toMatch(/name="twitter:creator"|property="article:author"/);
-    expect(n.html, '공지 · Written by = 병원 이름').toMatch(new RegExp(`name="twitter:label1" content="Written by" />\\s*<meta name="twitter:data1" content="${one(n.graph, 'MedicalClinic').name}"`));
+    expect(n.html, '공지 · Written by = 병원 이름').toMatch(new RegExp(`name="twitter:label1" content="Written by" />\\s*<meta name="twitter:data1" content="${one(n.graph, 'Dentist').name}"`));
     // 칼럼(원장 글 — 작성 계정이 staff1 이어도): 작성자 = 원장 이름(config columnAuthor), 작성 계정 프로필 없음.
     const k = await ldView(baseURL!, column.body.link as string);
     expect(k.html.includes('UNREVIEWED'), '칼럼 · 공개 HTML 에 바뀐 프로필 값 없음').toBe(false);
@@ -1298,7 +1298,7 @@ test('수정 6 ① — staff1·seedbot 이 자기 프로필(이름·소개·웹�
       expect(v1.scripts, `${x.who} · ld+json 1개`).toBe(1);
       expect(v1.html.includes('UNREVIEWED'), `${x.who} · 공개 HTML 에 바뀐 프로필 값 없음`).toBe(false);
       expect(v1.html, `${x.who} · 작성자 Open Graph 태그 없음`).not.toMatch(/name="twitter:creator"|property="article:author"/);
-      const clinic = one(v1.graph, 'MedicalClinic');
+      const clinic = one(v1.graph, 'Dentist');
       expect(one(v1.graph, 'Article').author, `${x.who} · Article.author = 병원`).toEqual({ '@id': clinic['@id'] });
       expect(authorPersons(v1.graph), `${x.who} · 작성자 Person 없음`).toEqual([]);
       expect(JSON.stringify(v1.graph), `${x.who} · 작성자 보관함 주소 없음`).not.toContain('/author/');
@@ -1408,7 +1408,7 @@ test('관리자 화면(staff1)에서 임시 휴진 저장 → specialOpeningHour
     await page.context().close();
   }
 
-  const special = (v: LdView) => (one(v.graph, 'MedicalClinic').specialOpeningHoursSpecification as Node[]).filter((s) => s.validFrom === '2026-12-30');
+  const special = (v: LdView) => (one(v.graph, 'Dentist').specialOpeningHoursSpecification as Node[]).filter((s) => s.validFrom === '2026-12-30');
   const ahead = await ldView(baseURL!, link, NOW);
   expect(special(ahead)).toEqual([{ '@type': 'OpeningHoursSpecification', validFrom: '2026-12-30', validThrough: '2026-12-30', opens: '00:00', closes: '00:00', description: reason }]);
 

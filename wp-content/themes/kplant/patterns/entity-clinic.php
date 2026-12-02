@@ -4,7 +4,7 @@
  * Slug: kplant/entity-clinic
  * Categories: kplant
  * Post Types: page
- * Description: 병원 엔티티 페이지. H1 → 사실 표(상호·대표원장·진료과목·전화·주소·주차) → 소개 문단. 사실 표의 상호·대표원장·전화·주소 기본값 = 병원 정보 설정(구조화 데이터 MedicalClinic 과 같은 원천) — 바뀌면 함께 고친다.
+ * Description: 병원 엔티티 페이지. H1 → 사실 표(상호·대표원장·진료과목·전화·주소·주차) → 소개 문단. 사실 표의 상호·대표원장·전화·주소 기본값 = 병원 정보 설정(구조화 데이터 Dentist 과 같은 원천) — 바뀌면 함께 고친다.
  */
 
 defined( 'ABSPATH' ) || exit;

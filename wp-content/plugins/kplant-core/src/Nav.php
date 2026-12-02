@@ -37,20 +37,22 @@ final class Nav {
 	 * 수정 1차(병원 의견 2026-11-19): "발달·언어"(development) 삭제, 성장·성조숙증을 영유아검진 앞으로("키, 사춘기? … 앞에 보여야할 듯"). 계획 Global Constraints 와 다름.
 	 */
 	public const HUBS = array(
-		'about'   => '병원소개',
-		'guide'   => '진료안내',
-		'growth'  => '성장·성조숙증',
-		'checkup' => '영유아검진·예방접종',
-		'allergy' => '알레르기·호흡기',
-		'adult'   => '성인 진료',
-		'health'  => '건강정보',
+		'about'    => '병원소개',
+		'guide'    => '진료안내',
+		'implant'  => '임플란트',
+		'ortho'    => '치아교정',
+		'esthetic' => '심미보철',
+		'preserve' => '자연치아',
+		'general'  => '일반진료',
+		'kids'     => '소아진료',
+		'health'   => '건강정보',
 	);
 
 	/** 고정 메뉴 항목 3개 — 주소 → [이름, 소속 허브]. 소속 허브 하위의 맨 끝에 이 순서로. */
 	public const FIXED = array(
 		'notices' => array( '공지사항', 'about' ),
 		'consult' => array( '상담·예약 안내', 'guide' ), // 수정 1차: 네이버·카카오·전화 바로가기 안내(비밀 상담 게시판 아님)
-		'columns' => array( '원장 칼럼', 'health' ),
+		'columns' => array( '치아건강 칼럼', 'health' ),
 	);
 
 	/** 페이지가 아닌 공개 목록 주소(카테고리 목록 — 재작성은 Task 9). */

@@ -5,7 +5,7 @@
  *   ① 빈 허브 비공개(Task 8 Codex F4) — 허브 생성 도구가 만든 허브·편집기에서 만든 허브 모두. 자동 게시는 사용자 0(검토 기록 없음)으로.
  *   ② /notices/·/columns/ 목록·쪽 나눔·옛 /category/… 301(Task 8 판단 ① 이전 — 목록 템플릿 시험은 templates.spec 이 새 주소로 본다).
  *   ③ 빈 게시판(글 0건) = 404·메뉴·llms 없음(코디네이터 2026-11-15 ③).
- *   ④ MedicalClinic @id 하나({home}/#clinic)가 모든 쪽에서 같다. 홈 WebPage @type = FAQPage(바꾸지 않음 — 보고서 근거).
+ *   ④ Dentist @id 하나({home}/#clinic)가 모든 쪽에서 같다. 홈 WebPage @type = FAQPage(바꾸지 않음 — 보고서 근거).
  * 시험이 만든 글·페이지·응용 프로그램 비밀번호는 끝에 지운다(이름에 RUN). 시드(dev/mu-plugins/kplant-dev-seed.php) 허브·하위는 상태만 읽는다.
  */
 import { expect, request as playwrightRequest, test } from '@playwright/test';
@@ -555,9 +555,9 @@ test('편집기에서 만든 허브(템플릿 page-hub) — 하위 없이 게시
   }
 });
 
-// ── ④ MedicalClinic @id ────────────────────────────────────────────
+// ── ④ Dentist @id ────────────────────────────────────────────
 
-test('MedicalClinic @id 하나 — 홈·허브·T2·원장·공지 목록·공지 글·칼럼 목록·칼럼 글 모두 {home}/#clinic 노드 1개, 다른 기관 노드 없음, 참조(publisher·worksFor·about)도 같은 @id, 홈 WebPage = FAQPage', async ({ baseURL }) => {
+test('Dentist @id 하나 — 홈·허브·T2·원장·공지 목록·공지 글·칼럼 목록·칼럼 글 모두 {home}/#clinic 노드 1개, 다른 기관 노드 없음, 참조(publisher·worksFor·about)도 같은 @id, 홈 WebPage = FAQPage', async ({ baseURL }) => {
   const notice = await post(admin, `t9-ld-notice-${RUN}`, 'notices');
   const column = await post(admin, `t9-ld-column-${RUN}`, 'columns');
   const clinicId = `${baseURL}/#clinic`;
@@ -566,8 +566,8 @@ test('MedicalClinic @id 하나 — 홈·허브·T2·원장·공지 목록·공�
       const r = await raw(baseURL!, p);
       expect(r.status, p).toBe(200);
       const g = graph(r.text);
-      const orgs = g.filter((n) => types(n).some((t) => /^(MedicalClinic|Organization|LocalBusiness|Place|MedicalOrganization|Hospital)$/.test(t)));
-      expect(orgs.map((n) => [types(n).join('+'), n['@id']]), `${p} 기관 노드`).toEqual([['MedicalClinic', clinicId]]);
+      const orgs = g.filter((n) => types(n).some((t) => /^(Dentist|Organization|LocalBusiness|Place|MedicalOrganization|Hospital)$/.test(t)));
+      expect(orgs.map((n) => [types(n).join('+'), n['@id']]), `${p} 기관 노드`).toEqual([['Dentist', clinicId]]);
       const refs = JSON.stringify(g).match(/"(publisher|worksFor|provider|sourceOrganization)":\{"@id":"[^"]+"\}/g) ?? [];
       expect(refs.length, `${p} 기관 참조 있음`).toBeGreaterThan(0);
       for (const ref of refs) expect(ref, `${p} ${ref}`).toContain(`"@id":"${clinicId}"`);

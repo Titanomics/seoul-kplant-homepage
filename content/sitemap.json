@@ -1,0 +1,485 @@
+{
+ "pages": [
+  {
+   "path": "about",
+   "title": "병원소개",
+   "parent": null,
+   "kind": "hub",
+   "menu_order": 1,
+   "phase": 1,
+   "legacy": [
+    "/sub/introduce.php"
+   ]
+  },
+  {
+   "path": "guide",
+   "title": "진료안내",
+   "parent": null,
+   "kind": "hub",
+   "menu_order": 2,
+   "phase": 1
+  },
+  {
+   "path": "implant",
+   "title": "임플란트",
+   "parent": null,
+   "kind": "hub",
+   "menu_order": 3,
+   "phase": 1
+  },
+  {
+   "path": "ortho",
+   "title": "치아교정",
+   "parent": null,
+   "kind": "hub",
+   "menu_order": 4,
+   "phase": 1
+  },
+  {
+   "path": "esthetic",
+   "title": "심미보철",
+   "parent": null,
+   "kind": "hub",
+   "menu_order": 5,
+   "phase": 1
+  },
+  {
+   "path": "preserve",
+   "title": "자연치아",
+   "parent": null,
+   "kind": "hub",
+   "menu_order": 6,
+   "phase": 1
+  },
+  {
+   "path": "general",
+   "title": "일반진료",
+   "parent": null,
+   "kind": "hub",
+   "menu_order": 7,
+   "phase": 1
+  },
+  {
+   "path": "kids",
+   "title": "소아진료",
+   "parent": null,
+   "kind": "hub",
+   "menu_order": 8,
+   "phase": 1,
+   "legacy": [
+    "/sub/children/children_01.php"
+   ]
+  },
+  {
+   "path": "health",
+   "title": "건강정보",
+   "parent": null,
+   "kind": "hub",
+   "menu_order": 9,
+   "phase": 1
+  },
+  {
+   "path": "about/doctors",
+   "title": "의료진 소개",
+   "parent": "about",
+   "kind": "entity",
+   "menu_order": 10,
+   "phase": 1,
+   "legacy": [
+    "/sub/doctors.php"
+   ]
+  },
+  {
+   "path": "about/doctors/kang-insik",
+   "title": "강인식 대표원장",
+   "parent": "about/doctors",
+   "kind": "entity",
+   "menu_order": 10,
+   "phase": 1
+  },
+  {
+   "path": "about/doctors/son-jihyun",
+   "title": "손지현 원장",
+   "parent": "about/doctors",
+   "kind": "entity",
+   "menu_order": 20,
+   "phase": 1
+  },
+  {
+   "path": "about/doctors/kim-hyerin",
+   "title": "김혜린 원장",
+   "parent": "about/doctors",
+   "kind": "entity",
+   "menu_order": 30,
+   "phase": 1
+  },
+  {
+   "path": "about/equipment",
+   "title": "장비·감염관리",
+   "parent": "about",
+   "kind": "info",
+   "menu_order": 20,
+   "phase": 1,
+   "legacy": [
+    "/sub/device.php"
+   ]
+  },
+  {
+   "path": "about/tour",
+   "title": "병원 둘러보기",
+   "parent": "about",
+   "kind": "info",
+   "menu_order": 30,
+   "phase": 1,
+   "legacy": [
+    "/sub/interior.php"
+   ]
+  },
+  {
+   "path": "guide/hours",
+   "title": "진료시간·오시는 길·주차",
+   "parent": "guide",
+   "kind": "info",
+   "menu_order": 10,
+   "phase": 1,
+   "legacy": [
+    "/sub/info.php"
+   ]
+  },
+  {
+   "path": "guide/fees",
+   "title": "비급여 진료비",
+   "parent": "guide",
+   "kind": "info",
+   "menu_order": 20,
+   "phase": 1
+  },
+  {
+   "path": "implant/revision",
+   "title": "임플란트 재수술",
+   "parent": "implant",
+   "kind": "clinic",
+   "menu_order": 10,
+   "phase": 1,
+   "legacy": [
+    "/sub/implant/hl_04.php"
+   ]
+  },
+  {
+   "path": "implant/sinus-lift",
+   "title": "상악동거상술",
+   "parent": "implant",
+   "kind": "clinic",
+   "menu_order": 20,
+   "phase": 1,
+   "legacy": [
+    "/sub/implant/hl_01.php"
+   ]
+  },
+  {
+   "path": "implant/bone-graft",
+   "title": "뼈이식 임플란트",
+   "parent": "implant",
+   "kind": "clinic",
+   "menu_order": 30,
+   "phase": 1,
+   "legacy": [
+    "/sub/implant/hl_02.php"
+   ]
+  },
+  {
+   "path": "implant/full-arch",
+   "title": "전체 임플란트",
+   "parent": "implant",
+   "kind": "clinic",
+   "menu_order": 40,
+   "phase": 1,
+   "legacy": [
+    "/sub/implant/hl_05.php"
+   ]
+  },
+  {
+   "path": "implant/overdenture",
+   "title": "임플란트 틀니",
+   "parent": "implant",
+   "kind": "clinic",
+   "menu_order": 50,
+   "phase": 1,
+   "legacy": [
+    "/sub/implant/hl_03.php"
+   ]
+  },
+  {
+   "path": "implant/guided",
+   "title": "네비게이션 임플란트",
+   "parent": "implant",
+   "kind": "clinic",
+   "menu_order": 60,
+   "phase": 1,
+   "legacy": [
+    "/sub/implant/navigation_implant.php"
+   ]
+  },
+  {
+   "path": "implant/immediate",
+   "title": "발치 즉시 임플란트",
+   "parent": "implant",
+   "kind": "clinic",
+   "menu_order": 70,
+   "phase": 1,
+   "legacy": [
+    "/sub/implant/extraction_implant.php"
+   ]
+  },
+  {
+   "path": "ortho/appliances",
+   "title": "장치별 치아교정",
+   "parent": "ortho",
+   "kind": "clinic",
+   "menu_order": 10,
+   "phase": 1,
+   "legacy": [
+    "/sub/orthodontics/orthodontics_01.php"
+   ]
+  },
+  {
+   "path": "ortho/by-condition",
+   "title": "증상별 치아교정",
+   "parent": "ortho",
+   "kind": "clinic",
+   "menu_order": 20,
+   "phase": 1,
+   "legacy": [
+    "/sub/orthodontics/orthodontics_02.php"
+   ]
+  },
+  {
+   "path": "ortho/by-age",
+   "title": "시기별 치아교정",
+   "parent": "ortho",
+   "kind": "clinic",
+   "menu_order": 30,
+   "phase": 1,
+   "legacy": [
+    "/sub/orthodontics/orthodontics_03.php"
+   ]
+  },
+  {
+   "path": "esthetic/laminate",
+   "title": "라미네이트",
+   "parent": "esthetic",
+   "kind": "clinic",
+   "menu_order": 10,
+   "phase": 1,
+   "legacy": [
+    "/sub/simmi/simmi_02.php"
+   ]
+  },
+  {
+   "path": "esthetic/resin",
+   "title": "레진치료",
+   "parent": "esthetic",
+   "kind": "clinic",
+   "menu_order": 20,
+   "phase": 1,
+   "legacy": [
+    "/sub/simmi/simmi_03.php"
+   ]
+  },
+  {
+   "path": "esthetic/gum-contouring",
+   "title": "잇몸성형",
+   "parent": "esthetic",
+   "kind": "clinic",
+   "menu_order": 30,
+   "phase": 1,
+   "legacy": [
+    "/sub/simmi/simmi_04.php"
+   ]
+  },
+  {
+   "path": "esthetic/denture",
+   "title": "틀니치료",
+   "parent": "esthetic",
+   "kind": "clinic",
+   "menu_order": 40,
+   "phase": 1,
+   "legacy": [
+    "/sub/simmi/simmi_05.php"
+   ]
+  },
+  {
+   "path": "esthetic/whitening",
+   "title": "치아미백",
+   "parent": "esthetic",
+   "kind": "clinic",
+   "menu_order": 50,
+   "phase": 1,
+   "legacy": [
+    "/sub/simmi/simmi_01.php"
+   ]
+  },
+  {
+   "path": "preserve/root-canal",
+   "title": "신경치료",
+   "parent": "preserve",
+   "kind": "clinic",
+   "menu_order": 10,
+   "phase": 1,
+   "legacy": [
+    "/sub/natural/natural_03.php"
+   ]
+  },
+  {
+   "path": "preserve/cavity",
+   "title": "충치치료",
+   "parent": "preserve",
+   "kind": "clinic",
+   "menu_order": 20,
+   "phase": 1,
+   "legacy": [
+    "/sub/natural/natural_01.php"
+   ]
+  },
+  {
+   "path": "preserve/gum",
+   "title": "잇몸치료",
+   "parent": "preserve",
+   "kind": "clinic",
+   "menu_order": 30,
+   "phase": 1,
+   "legacy": [
+    "/sub/natural/natural_02.php"
+   ]
+  },
+  {
+   "path": "general/wisdom-tooth",
+   "title": "사랑니 발치",
+   "parent": "general",
+   "kind": "clinic",
+   "menu_order": 10,
+   "phase": 1,
+   "legacy": [
+    "/sub/general/general_01.php"
+   ]
+  },
+  {
+   "path": "general/tmj",
+   "title": "턱관절 치료",
+   "parent": "general",
+   "kind": "clinic",
+   "menu_order": 20,
+   "phase": 1,
+   "legacy": [
+    "/sub/general/general_03.php"
+   ]
+  },
+  {
+   "path": "general/scaling",
+   "title": "스케일링",
+   "parent": "general",
+   "kind": "clinic",
+   "menu_order": 30,
+   "phase": 1,
+   "legacy": [
+    "/sub/general/general_02.php"
+   ]
+  },
+  {
+   "path": "kids/infant-oral-checkup",
+   "title": "영유아 구강검진",
+   "parent": "kids",
+   "kind": "clinic",
+   "menu_order": 10,
+   "phase": 1
+  },
+  {
+   "path": "kids/prevention",
+   "title": "불소도포·실란트",
+   "parent": "kids",
+   "kind": "clinic",
+   "menu_order": 20,
+   "phase": 1
+  },
+  {
+   "path": "kids/nitrous-sedation",
+   "title": "웃음가스 진정치료",
+   "parent": "kids",
+   "kind": "clinic",
+   "menu_order": 30,
+   "phase": 1
+  },
+  {
+   "path": "kids/baby-tooth-cavity",
+   "title": "유치 충치",
+   "parent": "kids",
+   "kind": "clinic",
+   "menu_order": 40,
+   "phase": 1
+  },
+  {
+   "path": "kids/dental-trauma",
+   "title": "아이 치아가 다쳤을 때",
+   "parent": "kids",
+   "kind": "guide",
+   "menu_order": 50,
+   "phase": 1
+  },
+  {
+   "path": "health/faq",
+   "title": "자주 묻는 질문",
+   "parent": "health",
+   "kind": "info",
+   "menu_order": 80,
+   "phase": 2
+  },
+  {
+   "path": "health/glossary",
+   "title": "치과 용어 사전",
+   "parent": "health",
+   "kind": "info",
+   "menu_order": 90,
+   "phase": 2
+  },
+  {
+   "path": "jakjeon-dental-night-hours",
+   "title": "작전동 치과 야간진료",
+   "parent": null,
+   "kind": "guide",
+   "menu_order": 901,
+   "phase": 2
+  },
+  {
+   "path": "jakjeon-station-dental-parking",
+   "title": "작전역 치과 오시는 길·주차",
+   "parent": null,
+   "kind": "guide",
+   "menu_order": 902,
+   "phase": 2
+  },
+  {
+   "path": "gyeyang-implant-revision",
+   "title": "계양구 임플란트 재수술",
+   "parent": null,
+   "kind": "guide",
+   "menu_order": 903,
+   "phase": 2
+  },
+  {
+   "path": "gyeyang-orthodontics",
+   "title": "계양구 치아교정",
+   "parent": null,
+   "kind": "guide",
+   "menu_order": 904,
+   "phase": 2
+  },
+  {
+   "path": "privacy",
+   "title": "개인정보처리방침",
+   "parent": null,
+   "kind": "info",
+   "menu_order": 911,
+   "phase": 1
+  }
+ ]
+}

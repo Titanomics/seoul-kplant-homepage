@@ -1,27 +1,19 @@
 <?php
 /**
  * Plugin Name: kplant 홈 예시 시드(로컬 전용)
- * Description: `pnpm dev` 하나로 홈·메뉴·T2 시험 페이지 예시가 보이게 하는 로컬 시드. 배포 대상(wp-content/) 아님 — dev/ 만 Playground 에 마운트된다.
+ * Description: `pnpm dev` 하나로 홈·메뉴·예시 페이지가 보이게 하는 로컬 시드. 배포 대상(wp-content/) 아님 — dev/ 만 Playground 에 마운트된다.
  *
- * dev/blueprint.json 마지막 단계(runPHP)가 kplant_dev_seed() 를 한 번 부른다(새 Playground 마다 1회). 요청마다 실행되는 코드는 없다.
+ * dev/blueprint.json 마지막 단계(runPHP)가 kplant_dev_seed() 를 한 번 부른다(새 Playground 마다 1회).
  * 원천: content/sitemap.json(Playground 에 /wordpress/wp-content/kplant-content 로 마운트 — dev/start.ts).
  *
- * 만드는 것(관리자 계정으로, 이미 있으면 건너뜀 — 여러 번 불러도 같은 결과):
- *  - sitemap.json 의 페이지 전부: 허브 7개는 템플릿 page-hub, 보류 1쪽(비만치료 — 코디네이터 Ruling ②. 발달·언어는 병원 의견 2026-11-19 로 삭제,
- *    정헌종 원장은 대표 지시 2026-11-26 으로 보류에서 빼 게시 — 일요일 진료 원장)은 초안(메뉴에 안 나옴),
- *    나머지는 게시. 글은 원고 전 자리 표시 한 줄(2단계 의학 원고 범위). 의학 문장을 새로 쓰지 않는다.
- *  - T2 시험 페이지 growth/precocious-puberty-test: 패턴 kplant/clinic-detail 과 같은 구조(kplant_t2_markup — 본문은 FAQ 까지, 관련·예약·전화·출처는
- *    템플릿 page.html)에 병원 자료 원문만
- *    (근거 docs/design/copy-sources.md §3). 병원 확인 대상(주말 "오후 2~3시 방문 권유")·근거 확인 대상(CRESCOM C11 등)은 넣지 않는다.
- *  - /consult/ 페이지 = 상담·예약 안내(테마 템플릿 page-consult — 네이버·카카오·전화 바로가기, 본문 비움). 수정 1차(대표 결정 2026-11-19): 비밀글 상담
- *    KBoard 게시판(Task 11)은 어디에도 연결하지 않는다 — 게시판은 consult.spec 시험 전용 페이지(kplant-consult-test.php)가 시험 동안만 건다,
- *    공지 1건(병원 공지 #37 원문).
- *  - Task 8 시험 페이지(병원 자료 docx 원문만 — 인용 위치는 각 함수 주석, docx L### = t7-prep/tools/out/kplant_docx.txt 줄):
- *    T3 checkup/vaccination-precautions(예방접종 후 주의사항·발열 Q&A) · T4 guide/tests(검사항목 — 자체 당일 검사) ·
- *    T5 병원 about(허브 본문 — 사실 표는 config/clinic.php 와 같은 값) · T5 원장 about/doctors/go-sihwan(확인된 자격 2줄 + 메타 kplant_physician)
- *    · T5 원장 about/doctors/jeong-heonjong(대표 지시 2026-11-26 문구 그대로 — content/pages/about__doctors__jeong-heonjong.md 와 같은 이력 표, 사진 없음 + 메타 kplant_physician).
- *    근거 확인 대상(C##)·병원 확인 대상([미확인])은 넣지 않는다 — 원장 경력·저서(C23)·민간 자격(C24)·주차 대수(C25)는 빠진다.
- * 운영 시드(Task 13 seed-pages)와 섞지 않는다 — 이 파일은 로컬 Playground 에만 있다.
+ * 만드는 것(관리자 계정으로, 이미 있으면 건너뜀):
+ *  - sitemap.json 의 페이지: phase 1 은 게시, phase 2(지역 안내·FAQ·용어 사전)는 초안. 허브 9개는 템플릿 page-hub.
+ *  - 사실만으로 되는 쪽은 실제 값으로: 병원 소개·의료진 3명·장비·둘러보기·진료시간·오시는 길·비급여 진료비.
+ *    출처 = 기존 홈페이지 https://seoulkplant.kr/ (2026-12-02 실측 — analysis/kplant/content/site-survey.md) · 병원 원고 · 대표 답 2026-12-02.
+ *  - 진료 상세는 원고 전 자리 표시 한 줄(의학 원고는 2단계 범위). 예시 2쪽만 병원 원고의 사실 문장으로 채운다:
+ *    T2 general/wisdom-tooth(사랑니 발치 — 원고 5-5) · T3 kids/dental-trauma(치아 외상 응급처치 — 원고 5-6).
+ *  - /consult/(상담·예약 안내 — 템플릿 page-consult) · 공지 1건.
+ * 운영 시드(seed-pages)와 섞지 않는다 — 이 파일은 로컬 Playground 에만 있다.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -30,16 +22,9 @@ if ( 'local' !== wp_get_environment_type() ) {
 	return;
 }
 
-/**
- * 보류 — 병원 확인 전 초안(코디네이터 Ruling ②). 발달·언어 2쪽은 병원 의견(2026-11-19)으로 사이트에서 뺐다.
- * 정헌종 원장('about/doctors/jeong-heonjong')은 대표 지시(2026-11-26 "매주 일요일 / 정헌종 원장님 / 중앙대학교, 서울대학교 소아과 전공의 수료 도 넣어주세요")로
- * 보류에서 빼 게시한다 — 의료진 목록 카드에 나온다.
- */
-const KPLANT_DEV_SEED_HOLD = array( 'adult/obesity' );
+/** 기존 홈페이지 실측일 — 사실 쪽의 기준일. */
+const KPLANT_DEV_SEED_SOURCE_DATE = '2026-12-02';
 
-/**
- * @return array{created: list<string>, skipped: list<string>}
- */
 function kplant_dev_seed( string $sitemap_path ): array {
 	if ( 'local' !== wp_get_environment_type() ) {
 		throw new RuntimeException( 'kplant_dev_seed: 로컬 전용' );
@@ -68,168 +53,35 @@ function kplant_dev_seed( string $sitemap_path ): array {
 			$path,
 			(string) $p['title'],
 			null === $p['parent'] ? 0 : (int) ( $ids[ trim( (string) $p['parent'], '/' ) ] ?? 0 ),
-			in_array( $path, KPLANT_DEV_SEED_HOLD, true ) ? 'draft' : 'publish',
+			2 === (int) ( $p['phase'] ?? 1 ) ? 'draft' : 'publish',
 			(int) $p['menu_order'],
 			'hub' === $p['kind'] ? 'page-hub' : '',
 			kplant_dev_seed_content( $path, (string) $p['kind'] ),
 			$result
 		);
 	}
-	// /consult/ = 상담·예약 안내(수정 1차 — 템플릿 page-consult 가 바로가기·전화·안내를 그린다, 본문 비움). 비밀 상담 KBoard 게시판은 만들어 두기만 하고
-	// (consult.spec 이 시험 전용 페이지에 건다) /consult/ 에 연결하지 않는다 — 대표 결정 2026-11-19, runbook §3-6 "만들지 않음".
-	kplant_dev_seed_consult_board( $result );
 	kplant_dev_seed_page( 'consult', '상담·예약 안내', 0, 'publish', 0, '', '', $result );
 	kplant_dev_seed_notice( $result );
-	kplant_dev_seed_i18n( dirname( $sitemap_path ) . '/i18n', $result );
-	// 워드프레스 설치 기본 예시 페이지(최상위 게시 → 바닥글 링크에 "Sample Page"가 나온다)는 로컬 예시에서 지운다.
+	// 상담 바로가기 초기값(기존 홈페이지 단추와 같은 주소 — 로컬 예시).
+	if ( class_exists( 'Kplant\Core\Consult\Links' ) && false === get_option( Kplant\Core\Consult\Links::OPTION, false ) ) {
+		update_option(
+			Kplant\Core\Consult\Links::OPTION,
+			array(
+				'naver_booking' => 'https://booking.naver.com/booking/13/bizes/1627519',
+				'naver_talk'    => '',
+				'kakao_channel' => 'https://pf.kakao.com/_qNyMX',
+			),
+			false
+		);
+	}
 	$sample = get_page_by_path( 'sample-page', OBJECT, 'page' );
-	if ( $sample instanceof WP_Post && ! in_array( 'sample-page', array_column( $data['pages'], 'path' ), true ) ) {
+	if ( $sample instanceof WP_Post ) {
 		wp_delete_post( $sample->ID, true );
 		$result['created'][] = '(sample-page 삭제)';
 	}
 	return $result;
 }
 
-/** 외국어 쪽 원천 표를 가진 한국어 쪽(로컬 시드가 원고 표를 옮긴다 — kplant_dev_seed_md_tables). */
-const KPLANT_DEV_SEED_TABLE_PAGES = array( 'guide/fees', 'guide/certificates', 'checkup/vaccination-schedule', 'checkup/infant-checkup' );
-
-/**
- * 원고(content/pages/{경로 __}.md)의 마크다운 표 → core/table 블록(seed-pages render.ts 의 table() 과 같은 모양: figure.wp-block-table.kplant-table > thead·tbody).
- * 표 앞 한 줄 글(있으면)을 문단으로. 로컬 전용 — 외국어 쪽 kplant/source-table 시안·시험용.
- */
-function kplant_dev_seed_md_tables( string $path ): string {
-	$file = '/wordpress/wp-content/kplant-content/pages/' . str_replace( '/', '__', $path ) . '.md';
-	$raw  = is_file( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
-	$body = (string) preg_replace( '/^---
-.*?
----
-/s', '', $raw );
-	$out  = array();
-	$rows = array();
-	$flush = static function () use ( &$rows, &$out ): void {
-		if ( count( $rows ) < 2 ) {
-			$rows = array();
-			return;
-		}
-		$cells = static fn( string $l ): array => array_map( 'trim', explode( '|', trim( trim( $l ), '|' ) ) );
-		$head  = $cells( $rows[0] );
-		$html  = '<!-- wp:table {"hasFixedLayout":false,"className":"kplant-table"} -->' . "
-" . '<figure class="wp-block-table kplant-table"><table><thead><tr>';
-		$html .= implode( '', array_map( static fn( string $c ): string => '<th>' . esc_html( $c ) . '</th>', $head ) ) . '</tr></thead><tbody>';
-		foreach ( array_slice( $rows, 2 ) as $line ) {
-			$html .= '<tr>' . implode( '', array_map( static fn( string $c ): string => '<td>' . esc_html( $c ) . '</td>', $cells( $line ) ) ) . '</tr>';
-		}
-		$out[] = $html . '</tbody></table></figure>' . "
-" . '<!-- /wp:table -->';
-		$rows  = array();
-	};
-	foreach ( explode( "
-", $body ) as $line ) {
-		if ( str_starts_with( trim( $line ), '|' ) ) {
-			$rows[] = $line;
-			continue;
-		}
-		$flush();
-	}
-	$flush();
-	return array() === $out ? '' : implode( "
-
-", $out );
-}
-
-/**
- * 외국어 쪽(대표 결정 2026-11-26 — 영어·베트남어·중국어 × 10쪽) — 목록 content/i18n/pages.json, 원고 content/i18n/{lang}/{file}.html({{THEME}} = 테마 주소).
- * 언어 홈 /{lang}/ 아래 9쪽. Rank Math 제목·설명은 pages.json 의 seo(사이트 이름이 한국어라 기본 형식이면 섞인다). 운영은 setup-site 가 같은 목록으로 만든다.
- */
-function kplant_dev_seed_i18n( string $dir, array &$result ): void {
-	$manifest = json_decode( (string) file_get_contents( "$dir/pages.json" ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-	if ( ! is_array( $manifest ) || ! isset( $manifest['langs'], $manifest['pages'] ) ) {
-		throw new RuntimeException( "kplant_dev_seed_i18n: $dir/pages.json 을 읽지 못함" );
-	}
-	$theme = untrailingslashit( get_theme_file_uri() );
-	foreach ( $manifest['langs'] as $lang ) {
-		$root = 0;
-		foreach ( $manifest['pages'] as $page ) {
-			$slug = (string) $page['slug'];
-			$path = '' === $slug ? $lang : "$lang/$slug";
-			$file = "$dir/$lang/{$page['file']}.html";
-			$raw  = is_file( $file ) ? file_get_contents( $file ) : false; // phpcs:ignore WordPress.WP.AlternativeFunctions
-			if ( false === $raw ) {
-				throw new RuntimeException( "kplant_dev_seed_i18n: $file 없음" );
-			}
-			$before = count( $result['created'] );
-			$id     = kplant_dev_seed_page( $path, (string) $manifest['titles'][ $lang ][ $slug ], '' === $slug ? 0 : $root, 'publish', (int) $page['menu_order'], '', str_replace( '{{THEME}}', $theme, $raw ), $result );
-			if ( '' === $slug ) {
-				$root = $id;
-			}
-			if ( count( $result['created'] ) > $before ) {
-				[ $seo_title, $seo_description ] = $manifest['seo'][ $lang ][ $slug ];
-				update_post_meta( $id, 'rank_math_title', $seo_title );
-				update_post_meta( $id, 'rank_math_description', $seo_description );
-			}
-		}
-	}
-}
-
-/**
- * 비밀글 상담 KBoard 게시판(Task 11) — 이름으로 찾아 있으면 그 번호. 관리 화면 "새 게시판"과 같은 열(KBAdminController::update).
- * 설정: 스킨 default · 목록 10개 · 댓글 켬(직원·원장 답변 = KBoard 댓글) · 편집기 없음(글 상자) · 읽기·쓰기 = 누구나(비밀글은 비밀번호로만 —
- * kplant-core Consult\Policy 가 비밀글을 강제) · 분류 없음. 비밀글 강제·동의·잠금·목록 가림·자동 삭제는 게시판 설정이 아니라 kplant-core 가 한다.
- */
-function kplant_dev_seed_consult_board( array &$result ): int {
-	global $wpdb;
-	if ( ! class_exists( 'KBoard' ) ) {
-		throw new RuntimeException( 'kplant_dev_seed: KBoard 가 켜져 있지 않음' );
-	}
-	$name  = '상담·예약 문의';
-	$table = $wpdb->prefix . 'kboard_board_setting';
-	$found = (int) $wpdb->get_var( $wpdb->prepare( "SELECT `uid` FROM `{$table}` WHERE `board_name` = %s", $name ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-	if ( $found > 0 ) {
-		$result['skipped'][] = 'consult-board';
-		kplant_dev_seed_consult_board_meta( $found );
-		return $found;
-	}
-	$ok = $wpdb->insert(
-		$table,
-		array(
-			'board_name'       => $name,
-			'skin'             => 'default',
-			'page_rpp'         => 10,
-			'use_comment'      => 'yes',
-			'use_editor'       => '',
-			'permission_read'  => 'all',
-			'permission_write' => 'all',
-			'admin_user'       => '',
-			'use_category'     => '',
-			'category1_list'   => '',
-			'category2_list'   => '',
-			'category3_list'   => '',
-			'category4_list'   => '',
-			'category5_list'   => '',
-			'created'          => wp_date( 'YmdHis' ),
-		),
-		array( '%s', '%s', '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' )
-	);
-	if ( ! $ok ) {
-		throw new RuntimeException( 'kplant_dev_seed: 상담 게시판 만들기 실패 — ' . $wpdb->last_error );
-	}
-	$result['created'][] = 'consult-board';
-	$id = (int) $wpdb->insert_id;
-	kplant_dev_seed_consult_board_meta( $id );
-	return $id;
-}
-
-/** 게시판 메타 — 댓글 스킨 default(관리 화면 기본값. 비어 있으면 KBoard 댓글 목록·양식이 그려지지 않는다 — 실측). 이미 있으면 그대로. */
-function kplant_dev_seed_consult_board_meta( int $board_id ): void {
-	global $wpdb;
-	$meta = $wpdb->prefix . 'kboard_board_meta';
-	$has  = $wpdb->get_var( $wpdb->prepare( "SELECT `value` FROM `{$meta}` WHERE `board_id` = %d AND `key` = 'comment_skin'", $board_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-	if ( null === $has || '' === $has ) {
-		$wpdb->replace( $meta, array( 'board_id' => $board_id, 'key' => 'comment_skin', 'value' => 'default' ), array( '%d', '%s', '%s' ) );
-	}
-}
-
-/** 페이지 하나(경로로 찾아 있으면 건너뜀). */
 function kplant_dev_seed_page( string $path, string $title, int $parent, string $status, int $menu_order, string $template, string $content, array &$result ): int {
 	$found = get_page_by_path( $path, OBJECT, 'page' );
 	if ( $found instanceof WP_Post ) {
@@ -237,8 +89,8 @@ function kplant_dev_seed_page( string $path, string $title, int $parent, string 
 		return (int) $found->ID;
 	}
 	$slug = basename( $path );
-	// wp_insert_post 는 받은 값을 wp_unslash 한다 → 블록 속성 JSON 의 < 같은 역슬래시가 지워지지 않게 wp_slash.
-	$id   = wp_insert_post(
+	// wp_insert_post 는 받은 값을 wp_unslash 한다 → 블록 속성 JSON 의 역슬래시가 지워지지 않게 wp_slash.
+	$id = wp_insert_post(
 		wp_slash(
 			array(
 				'post_type'     => 'page',
@@ -256,7 +108,7 @@ function kplant_dev_seed_page( string $path, string $title, int $parent, string 
 	if ( is_wp_error( $id ) ) {
 		throw new RuntimeException( "kplant_dev_seed: $path — " . $id->get_error_message() );
 	}
-	foreach ( kplant_dev_seed_task8_meta( $path ) as $key => $value ) {
+	foreach ( kplant_dev_seed_meta( $path ) as $key => $value ) {
 		update_post_meta( (int) $id, $key, $value );
 	}
 	$result['created'][] = $path;
@@ -270,122 +122,286 @@ function kplant_dev_seed_paragraphs( array $lines ): string {
 	);
 }
 
-/** 페이지 글 — 원문이 확인된 몇 쪽만 채우고 나머지는 자리 표시. */
-function kplant_dev_seed_content( string $path, string $kind ): string {
-	if ( 'growth/precocious-puberty-test' === $path && function_exists( 'kplant_t2_markup' ) ) {
-		return kplant_t2_markup( kplant_dev_seed_t2() );
-	}
-	$task8 = kplant_dev_seed_task8_content( $path );
-	if ( '' !== $task8 ) {
-		return $task8;
-	}
-	if ( 'hub' === $kind ) {
-		if ( class_exists( 'Kplant_Theme_Blocks' ) && '' !== ( Kplant_Theme_Blocks::CLINIC_LINES[ $path ] ?? '' ) ) {
-			return kplant_dev_seed_paragraphs( array( Kplant_Theme_Blocks::CLINIC_LINES[ $path ] ) );
-		}
-		return '';
-	}
-	if ( 'guide/hours' === $path ) {
-		return "<!-- wp:kplant/today-bar /-->\n\n<!-- wp:kplant/hours-table /-->\n\n"
-			. "<!-- wp:heading {\"anchor\":\"map\"} -->\n<h2 class=\"wp-block-heading\" id=\"map\">오시는 길</h2>\n<!-- /wp:heading -->\n\n<!-- wp:kplant/location /-->";
-	}
-	if ( 'about/tour' === $path ) {
-		$out = '';
-		foreach ( array(
-			'tour-03-reception-front.webp'          => '정면에서 본 접수 데스크와 병원 간판',
-			'tour-01-reception.webp'                => '삼성아이웰소아청소년과 접수 데스크와 기초검사실 입구',
-			'tour-02-reception-corridor.webp'       => '접수 데스크와 진료실 복도',
-			'tour-09-waiting-crop.webp'             => '넓은 대기실과 접수 데스크, 기초검사실',
-			'tour-04-waiting-crop.webp'             => '대기실 소파와 접수 데스크',
-			'tour-05-waiting-crop.webp'             => '대기실과 접수 데스크',
-			'tour-12-waiting-respiratory-crop.webp' => '대기실과 호흡기 치료실',
-			'tour-14-consult-space.webp'            => '진료 상담 공간',
-			'tour-15-respiratory-room.webp'         => '호흡기 치료실',
-			'tour-16-treatment-room.webp'           => '처치·주사실 침상',
-			'tour-17-exam-corridor.webp'            => '진료실 복도',
-			'tour-18-director-office.webp'          => '원장 진료실',
-			'tour-19-basic-exam-room.webp'          => '기초검사실',
-			'tour-20-respiratory-room.webp'         => '호흡기 치료실 좌석',
-		) as $file => $alt ) {
-			$out .= "<!-- wp:image {\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"" . esc_url( get_theme_file_uri( 'assets/img/' . $file ) ) . '" alt="' . esc_attr( $alt ) . "\"/></figure>\n<!-- /wp:image -->\n\n";
-		}
-		return $out;
-	}
-	// 외국어 쪽 원천 표(2026-11-26): 외국어 쪽 kplant/source-table 이 읽는 한국어 쪽 4개는 원고(content/pages/*.md)의 표를 그대로 옮긴다(로컬 시안 — 운영은 seed-pages 가 같은 모양의 표를 만든다).
-	if ( in_array( $path, KPLANT_DEV_SEED_TABLE_PAGES, true ) ) {
-		return kplant_dev_seed_md_tables( $path );
-	}
-	return kplant_dev_seed_paragraphs( array( '[원고 준비 중 — 로컬 시안용 자리 표시. 의학 원고는 2단계(병원 자료·공신력 출처 3곳 교차검증) 범위입니다.]' ) );
-}
-
-/**
- * T2 시험 페이지 글 — 병원 자료 docx 원문(copy-sources.md §3 인용 위치). 원문에 없는 칸·병원 확인 전 값(검사별 방법·비용, 비급여 금액 기준일, 준비물)은
- * 공개 시험 콘텐츠에 넣지 않는다 — 칸은 비우고 행은 뺀다(Task 8 수정 1 F5 — 코디네이터 결정: "병원 확인 중" 같은 새 문장 없이 생략). 그 기록([미확인])은
- * 원천표 docs/design/copy-sources.md 에 그대로 남는다.
- */
-function kplant_dev_seed_t2(): array {
+/** 의료진 3명(기존 홈페이지 의료진 소개 — 표기 그대로. 김한영 원장은 지금 진료하지 않아 뺀다: 대표 답 2026-12-02). */
+function kplant_dev_seed_doctors(): array {
 	return array(
-		'title'     => '성조숙증이 있는지 병원에서는 어떤 검사를 하나요?',
-		'answer'    => array(
-			'골연령(손 엑스레이), 성호르몬(LH, FSH), GnRH 자극검사 등을 시행합니다.',
-			'검사시간은 2시간 정도 소요됩니다.',
-			'검사 전 8시간 금식하고 오셔야 합니다.',
-		),
-		'headings'  => array(
-			'principle' => '성조숙증과 골연령',
-			'process'   => '검사 진행 순서',
-			'compare'   => '골연령 검사와 호르몬 자극검사',
-			'info'      => '검사 정보',
-		),
-		'principle' => array(
-			'사춘기의 시작을 알리는 2차 성장에 여아는 8세 미만, 남아는 9세 미만에 나타나는 현상을 말합니다.',
-			'2차성장의 예 : (여아) 유방발달, 초경 / (남아) 고환발달 등',
-			'골연령은 외손 손목의 수골을 중심으로 보게 되며, 신생아기에는 없던 수골들이 하나 둘 생성되고 그 크기가 커지면서 골화과정을 거치게 됩니다. 아이의 나이가 몇살이냐보다 이 수골에 의한 골연령이 아이의 생리적 신체연령에 해당하게 되기에 성조숙증등의 진단 기준이 됩니다.',
-		),
-		'process'   => array(
-			'검사 전 8시간 금식하고 오셔야 합니다.',
-			'골연령판독 검사 / 호르몬 검사 (LH/RH 호르몬 자극검사)',
-			'검사시간은 2시간 정도 소요됩니다.',
-		),
-		// 수정 1 R06: 원문(docx L572~575)은 시간·금식을 "골연령판독 검사 / 호르몬 검사" 묶음 아래에 말한다 → 특정 검사 열에 확정하지 않고 표 아래
-		// 공통 안내 한 줄로. 10~40만원은 비급여 표의 원문 항목명("성조숙증", docx L444) 그대로 — 검사별 금액·시간 분리는 병원 확인 대상.
-		'compare'   => array(
-			'caption' => '병원 자료 원문 기준',
-			'head'    => array( '항목', '골연령(성장판) 검사', '호르몬 자극검사' ),
-			'rows'    => array(
-				array( '무엇을 보나', '손목 수골로 본 골연령', '성호르몬(LH, FSH), GnRH 자극검사' ),
-				array( '방법', '보통 왼쪽 손과 손목 X-ray를 촬영', '' ),
-				array( '비용(비급여)', '성장검사 + 판독료 70,000원', '' ),
-			),
-			'notes'   => array(
-				'골연령판독·호르몬 검사 공통 안내(원문): 검사시간은 2시간 정도 소요됩니다. 검사 전 8시간 금식하고 오셔야 합니다.',
-				'비급여 항목 "성조숙증"(원문 표기): 진료후 검사항목에 따라 차이가 생김(10~40만원)',
+		'kang-insik' => array(
+			'name'      => '강인식',
+			'jobTitle'  => '대표원장',
+			'specialty' => '통합치의학과 전문의',
+			'education' => '연세대학교 치과대학 영상치의학 박사 과정수료',
+			'alumniOf'  => array( '연세대학교 치과대학' ),
+			'photo'     => 'kang-insik.webp',
+			'history'   => array(
+				array( '학회', array( '대한구강악안면임플란트학회 정회원', '미국 임플란트학회 정회원', '대한영상치의학회 정회원', '대한치과보철학회 정회원' ) ),
+				array( '자문', array( '오스템 임플란트 자문위원', '메가젠 임플란트 자문위원' ) ),
+				array( '경력', array( '전) 강남고운미소치과 대표원장' ) ),
 			),
 		),
-		'audience'  => array(
-			'intro'  => '소아청소년과 전문의의 진료가 필요한 경우',
-			'groups' => array(
-				'여아' => array( '유방발육', '살이 쪘다', '키가 너무 크다', '성장속도가 너무 빠르다', '여드름', '음모', '액모' ),
-				'남아' => array( '성장속도가 너무 빠르다', '여드름', '변성기', '음모', '액모' ),
+		'son-jihyun' => array(
+			'name'      => '손지현',
+			'jobTitle'  => '원장',
+			'specialty' => '치과보존과 전문의',
+			'education' => '서울대학교 치과대학 치과보존학 박사과정 수료',
+			'alumniOf'  => array( '서울대학교 치과대학' ),
+			'photo'     => 'son-jihyun.webp',
+			'history'   => array(
+				array( '경력', array( '서울대학교 치과병원 인턴', '서울대학교 치과병원 치과보존과 레지던트' ) ),
+				array( '수상', array( '서울특별시 치과의사회 회장상 수상', '대한치과근관치료학회 Excellence award' ) ),
 			),
 		),
-		'info'      => array(
-			array( '소요시간', '2시간 정도' ),
-			array( '금식', '검사 전 8시간' ),
-			array( '비용 방식', '비급여 항목 "성조숙증"(원문 표기): 진료후 검사항목에 따라 차이가 생김(10~40만원)' ),
-		),
-		'faq'       => array(
-			array( '딸아이가 7~8세에 가슴 멍울이 잡히는데 괜찮은가요?', '8세 이전에 유방 발달이 시작되면 성조숙증을 의심할 수 있습니다. 반드시 전문의 상담이 필요합니다.' ),
-			array( '아들이 9세인데 고환이 커지고 음모가 보여요. 정상인가요?', '9세 이전의 성적 2차성징(고환 확대, 음모 발현)은 성조숙증의 징후입니다.' ),
-			array( '아이의 유방이 커졌다고 생각했는데 며칠 후 작아졌어요. 정상인가요?', '가슴발달과정을 보면 초기에는 딱딱하고 작게 몽우리가 잡히다 소실되어지는 듯이 보이다 봉긋하게 본격적으로 올라오게 됩니다. 이는 가슴발달의 한 과정이기에 이른 연령하에 이러한 소견을 보인다면 성장판검사를 통해 골연령체크를 권해드립니다.' ),
-			array( '성조숙증이 있으면 성인이 되었을 때 키가 작아지나요?', '네, 조기 성장 후 다른 또래들의 급성장기에 성장판이 일찍 닫혀 최종 키가 작아질 수 있습니다.' ),
+		'kim-hyerin' => array(
+			'name'      => '김혜린',
+			'jobTitle'  => '원장',
+			'specialty' => '치과교정과 전문의',
+			'education' => '경희대학교 치의학대학원 석사과정 졸업',
+			'alumniOf'  => array( '경희대학교 치의학대학원' ),
+			'photo'     => 'kim-hyerin.webp',
+			'history'   => array(
+				array( '경력', array( '강동경희대학교 치과병원 인턴', '강동경희대학교 치과병원 치과교정과 전공의 수료', '경희대학교 치과병원 바이오급속교정클리닉 명예 인스트럭터/자문의', '전) 서울바른치과교정과치과 부원장', '전) 서울숙면치과 교정원장' ) ),
+				array( '학회', array( '대한치과교정학회 정회원', '미국치과교정학회(AAO) 국제회원, WFO 회원', '턱관절장애 교육 연구회 수료' ) ),
+				array( '수상·인증', array( '2022 대한치과교정학회 포스터 최우수상', '대한치과교정학회 인증의', '인비절라인(invisalign) 인증의' ) ),
+			),
 		),
 	);
 }
 
-/** 공지 1건 — 병원 공지 #37 원문(2025-12-12). 이미 있으면 건너뜀. */
+/** 장비 8종 — 이름·용도만(기존 홈페이지 장비소개의 사실 부분. 효능·비교 문구는 옮기지 않는다 — 설계서 §6A). */
+function kplant_dev_seed_equipment(): array {
+	return array(
+		array( '저선량 3D CT', '턱뼈와 치아를 3차원 영상으로 촬영하는 진단 장비', 'ct-3d.png' ),
+		array( '구강스캐너', '입안을 3차원으로 스캔해 본을 뜨는 장비', 'intraoral-scanner.png' ),
+		array( 'UV 임플란트 액티베이터', '식립 전 임플란트 표면에 자외선을 쬐는 장비', 'uv-implant-activator.png' ),
+		array( '3D 프린터', 'CT·구강스캔 자료로 임플란트 가이드와 기공물을 원내에서 만드는 장비', '3d-printer.png' ),
+		array( '전동 마취 주입기', '마취액을 넣는 속도와 압력을 기계가 조절하는 장비', 'anesthesia-injector.png' ),
+		array( '핸드피스 전용 소독기', '핸드피스 안팎을 134℃ 고온 스팀으로 소독하는 장비', 'handpiece-sterilizer.png' ),
+		array( 'novacare 소독수 장치', '진료용 물을 전기분해해 차아염소산수(HOCl) 소독수로 공급하는 장치', 'novacare-water.png' ),
+		array( '고온고압·플라즈마 멸균기', '진료 도구와 기구를 멸균하는 장비', 'autoclave-plasma-sterilizer.png' ),
+	);
+}
+
+/** 비급여 진료비 — 기존 홈페이지 "비급여 수가표" 41항목(병원 확인: 지금 적용가 — 대표 답 2026-12-02). [분류, 항목, 금액, 부가세]. */
+function kplant_dev_seed_fees(): array {
+	$f = array();
+	foreach ( array(
+		'임플란트' => array( array( '메가젠 임플란트', 1000000 ), array( '오스템 BA 임플란트', 1100000 ), array( '오스템 SOI 임플란트', 1500000 ), array( '뼈이식 (치당)', 300000 ), array( '상악동 Crestal (단순)', 500000 ), array( '상악동 Crestal (복잡)', 700000 ), array( '상악동 Lateral', 1500000 ), array( '커스텀 어벗먼트', 100000 ), array( '지르코니아 어벗먼트', 200000 ) ),
+		'보철' => array( array( 'PFM 크라운', 450000 ), array( '지르코니아 크라운 (구치부)', 500000 ), array( '지르코니아 크라운 (전치부)', 600000 ), array( 'Pontic-Zir', 400000 ), array( '타원 어벗+Zir', 700000 ), array( '타원 Zir', 500000 ) ),
+		'심미·보존' => array( array( '라미네이트 (싱글)', 600000 ), array( '라미네이트 (4전치 이상)', 450000, '별도' ), array( '인레이', 300000 ), array( 'Diastema', 300000 ), array( '레진코어', 50000 ), array( '포스트', 100000 ), array( '레진충전 (치당)', 60000 ) ),
+		'소아·예방' => array( array( '소아레진', 80000 ), array( '치아 홈메우기 (실란트)', 30000 ), array( '불소도포', 50000 ), array( '치면세마', 10000 ), array( '스케일링', 9000 ) ),
+		'기타' => array( array( '교근 보톡스', 200000 ), array( '측두근 보톡스', 300000 ), array( '턱관절 스플린트', 800000 ), array( '이갈이 장치 (Hard)', 500000 ), array( '비보험 스케일링', 9000 ), array( '미백 1 cycle', 150000, '별도' ), array( '미백 3 cycle', 390000, '별도' ) ),
+		'교정' => array( array( '교정진단', 100000 ), array( '클리피씨', 3500000 ), array( '인비절라인', 7000000 ), array( 'S-line 브라켓', 3800000 ), array( '리테이너 풀세트', 600000 ), array( 'Window opening', 300000 ), array( '교정발치 (치당)', 50000 ) ),
+	) as $group => $rows ) {
+		foreach ( $rows as $r ) {
+			$f[] = array( $group, $r[0], number_format( $r[1] ), $r[2] ?? '' );
+		}
+	}
+	return $f;
+}
+
+/** 페이지 글 — 사실 쪽은 실제 값, 나머지는 자리 표시. */
+function kplant_dev_seed_content( string $path, string $kind ): string {
+	if ( ! function_exists( 'kplant_t3_markup' ) || ! class_exists( 'Kplant_Theme_Blocks' ) ) {
+		return '';
+	}
+	$c   = Kplant_Theme_Blocks::clinic();
+	$img = static fn( string $file ): string => get_theme_file_uri( 'assets/img/' . $file );
+	$fig = static fn( string $file, string $alt ): string => "<!-- wp:image {\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"" . esc_url( $img( $file ) ) . '" alt="' . esc_attr( $alt ) . "\"/></figure>\n<!-- /wp:image -->\n\n";
+	$doctors = kplant_dev_seed_doctors();
+	if ( str_starts_with( $path, 'about/doctors/' ) && isset( $doctors[ basename( $path ) ] ) ) {
+		$d = $doctors[ basename( $path ) ];
+		return kplant_t5_doctor_markup(
+			array(
+				'title'      => $d['name'] . ' ' . $d['jobTitle'],
+				'photo'      => array(
+					'src' => $img( 'doctors/' . $d['photo'] ),
+					'alt' => $d['name'] . ' ' . $d['jobTitle'],
+				),
+				'career'     => array(
+					array( '직함', $d['jobTitle'] ),
+					array( '전문의', $d['specialty'] ),
+					array( '학력', $d['education'] ),
+				),
+				'history'    => $d['history'],
+				'philosophy' => array(),
+			)
+		) . "\n\n" . kplant_dev_seed_paragraphs( array( '이력 출처: 서울케이플란트치과 기존 홈페이지 의료진 소개(2026-12-02 기준).' ) );
+	}
+	switch ( $path ) {
+		case 'about':
+			return kplant_t5_clinic_markup(
+				array(
+					'title' => $c['name'],
+					'facts' => array(
+						array( '상호', (string) ( $c['legalName'] ?? $c['name'] ) ),
+						array( '대표원장', (string) ( $c['representative'] ?? '' ) ),
+						array( '진료과목', Kplant_Theme_Blocks::SPECIALTY ),
+						array( '전화', $c['telephone'] ),
+						array( '주소', $c['addressText'] ),
+						array( '층별 안내', '2층 임플란트센터·통합진료센터 / 3층 치아교정센터' ),
+						array( '주차', Kplant_Theme_Blocks::PARKING ),
+					),
+					// 기존 홈페이지 진료 철학(https://seoulkplant.kr/sub/introduce.php)에서 사실·다짐 문장만(비교·보장 표현은 옮기지 않음).
+					'intro' => array(
+						'내 가족의 치료를 믿고 맡길 수 있는 치과가 되겠습니다.',
+						'서울케이플란트치과는 통합치의학과·치과보존과·치과교정과 전문의가 함께 진료합니다.',
+						'소아·청소년부터 어르신까지, 작전동·효성동·계산동 주민의 온 가족 치아 건강을 살피는 가족치과를 목표로 합니다.',
+						'과잉 없는 정직한 진료, 책임감 있고 꼼꼼한 진료를 중요하게 생각합니다.',
+					),
+				)
+			);
+		case 'about/doctors':
+			return kplant_t5_team_markup(
+				array(
+					'title' => '의료진 소개',
+					'intro' => array(
+						'서울케이플란트치과는 강인식 대표원장(통합치의학과 전문의), 손지현 원장(치과보존과 전문의), 김혜린 원장(치과교정과 전문의)이 진료합니다.',
+						'진단 단계부터 과목이 다른 전문의가 함께 치료 방향을 의논합니다.',
+					),
+				)
+			);
+		case 'about/equipment':
+			$rows = array();
+			foreach ( kplant_dev_seed_equipment() as $e ) {
+				$rows[] = array( $e[0], $e[1] );
+			}
+			$pics = '';
+			foreach ( kplant_dev_seed_equipment() as $e ) {
+				$pics .= $fig( 'equipment/' . $e[2], $e[0] );
+			}
+			return kplant_t4_markup(
+				array(
+					'table'   => array(
+						'caption' => '서울케이플란트치과가 쓰는 진단·감염관리 장비',
+						'head'    => array( '장비', '쓰는 곳' ),
+						'rows'    => $rows,
+					),
+					'notes'   => array( '진료 기구는 환자마다 따로 쓰고, 쓴 기구는 소독·멸균 과정을 거칩니다.' ),
+					'contact' => '문의 ' . $c['telephone'],
+				)
+			) . "\n\n" . $pics;
+		case 'about/tour':
+			$out = '';
+			foreach ( kplant_dev_seed_tour() as $t ) {
+				$out .= $fig( 'interior/' . $t[0], $t[1] );
+			}
+			return $out;
+		case 'guide/hours':
+			$transit = '';
+			foreach ( (array) ( $c['transit'] ?? array() ) as $label => $text ) {
+				$transit .= "<!-- wp:paragraph -->\n<p><strong>" . esc_html( $label ) . '</strong> ' . esc_html( $text ) . "</p>\n<!-- /wp:paragraph -->\n\n";
+			}
+			return "<!-- wp:kplant/today-bar /-->\n\n<!-- wp:kplant/hours-table /-->\n\n"
+				. kplant_dev_seed_paragraphs( array( '화요일·목요일은 20:30까지 야간진료를 하며, 야간에도 모든 진료를 받으실 수 있습니다.' ) ) . "\n\n"
+				. "<!-- wp:heading {\"anchor\":\"map\"} -->\n<h2 class=\"wp-block-heading\" id=\"map\">오시는 길</h2>\n<!-- /wp:heading -->\n\n<!-- wp:kplant/location /-->\n\n"
+				. $transit
+				. "<!-- wp:paragraph -->\n<p><strong>주차</strong> " . esc_html( Kplant_Theme_Blocks::PARKING ) . "</p>\n<!-- /wp:paragraph -->";
+		case 'guide/fees':
+			return kplant_t4_markup(
+				array(
+					'table'   => array(
+						'caption' => '비급여 진료비(원) — 부가세 칸이 "별도"인 항목은 부가세 10%가 더해집니다',
+						'head'    => array( '분류', '항목', '금액(원)', '부가세' ),
+						'rows'    => kplant_dev_seed_fees(),
+					),
+					'notes'   => array( '치료 범위와 재료에 따라 비용이 달라질 수 있습니다. 진찰 뒤에 안내해 드립니다.' ),
+					'contact' => '문의 ' . $c['telephone'],
+				)
+			);
+		case 'general/wisdom-tooth':
+			return function_exists( 'kplant_t2_markup' ) ? kplant_t2_markup( kplant_dev_seed_t2() ) : '';
+		case 'kids/dental-trauma':
+			return kplant_t3_markup( kplant_dev_seed_t3() );
+	}
+	if ( 'hub' === $kind ) {
+		$line = Kplant_Theme_Blocks::CLINIC_LINES[ $path ] ?? '';
+		return '' !== $line ? kplant_dev_seed_paragraphs( array( $line ) ) : '';
+	}
+	return kplant_dev_seed_paragraphs( array( '[원고 준비 중 — 로컬 시안용 자리 표시입니다. 진료 원고는 공신력 있는 출처 확인과 원장 검토를 거쳐 채웁니다.]' ) );
+}
+
+/** 둘러보기 17장 — [파일, 대체 글자(층 · 장소)]. 원천 = 기존 홈페이지 둘러보기(materials/web/site/interior/slides.json). */
+function kplant_dev_seed_tour(): array {
+	$places = array( '2층 임플란트센터 데스크', '2층 통합진료센터 상담실', '3층 치아교정센터 복도', '2층 임플란트센터 상담실', '2층 임플란트센터 대기실', '2층 통합진료센터 진료실', '3층 치아교정센터 진료실', '2층 임플란트센터 복도', '2층 통합진료센터 대기실', '3층 치아교정센터 상담실', '2층 임플란트센터 파우더룸', '2층 통합진료센터 파우더룸', '3층 치아교정센터 대기실', '2층 임플란트센터 수술실', '3층 치아교정센터 진료실', '2층 임플란트센터 진료실', '2층 임플란트센터 턱관절치료실' );
+	$out    = array();
+	foreach ( $places as $i => $place ) {
+		$out[] = array( sprintf( 'interior-%02d.webp', $i + 1 ), '서울케이플란트치과 ' . $place );
+	}
+	return $out;
+}
+
+/** T2 예시 — 사랑니 발치(병원 원고 5-5 의 과정·질문과 답. 원고에 없는 칸은 비운다). */
+function kplant_dev_seed_t2(): array {
+	return array(
+		'title'     => '사랑니 발치는 어떤 순서로 하나요?',
+		'answer'    => array(
+			'3D CT로 사랑니 위치와 신경까지의 거리를 확인한 뒤 국소마취를 하고 뽑습니다.',
+			'잇몸에 묻힌 매복 사랑니는 잇몸을 먼저 절개합니다.',
+			'부기와 통증은 약 3일째 가장 심하고, 약 1주일이면 대부분 가라앉습니다.',
+		),
+		'headings'  => array(
+			'principle' => '사랑니 발치란',
+			'process'   => '발치 과정',
+			'compare'   => '일반 사랑니와 매복 사랑니',
+			'info'      => '진료 정보',
+		),
+		'principle' => array(
+			'사랑니 발치는 턱뼈 두께, 하치조신경까지의 거리, 옆 치아 상태를 함께 살펴서 하는 구강외과 수술입니다.',
+		),
+		'process'   => array(
+			'진단 및 검사 — 구강 상태를 확인하고 3D CT로 발치 계획을 세웁니다.',
+			'발치 — 국소마취 후 발치합니다. 매복치는 절개를 먼저 합니다.',
+			'사후관리 — 지혈제·항생제를 처방하고 출혈·통증·감염을 살핍니다.',
+		),
+		'compare'   => array(
+			'caption' => '병원 원고 기준',
+			'head'    => array( '항목', '일반 사랑니', '매복 사랑니' ),
+			'rows'    => array(
+				array( '발치 방법', '국소마취 후 발치', '국소마취 후 잇몸 절개를 먼저 하고 발치' ),
+			),
+			'notes'   => array( '부기·통증·출혈의 정도와 회복 기간은 사람마다 다릅니다. 3일이 지나도 통증이 더 심해지면 병원에 오셔야 합니다.' ),
+		),
+		'audience'  => array(
+			'intro'  => '',
+			'groups' => array(),
+		),
+		'info'      => array(
+			array( '마취', '국소마취' ),
+			array( '검사', '3D CT' ),
+			array( '비용', '진찰 뒤 안내 (비급여 진료비 표 참고)' ),
+		),
+		'faq'       => array(
+			array( '발치한 날 식사는 어떻게 하나요?', '당일에는 부드러운 음식을 반대쪽으로 씹어 드세요. 약 3일 뒤부터 평소처럼 드실 수 있고, 매운 음식은 피하는 것이 좋습니다.' ),
+			array( '붓고 아픈 것은 언제까지 가나요?', '약 3일째 가장 심하고 약 1주일이면 대부분 가라앉습니다. 3일이 지났는데 통증이 더 심해지면 병원에 오세요.' ),
+			array( '양치는 언제부터 할 수 있나요?', '당일에는 반대쪽만 닦고, 다음 날부터 수술 부위를 부드럽게 닦습니다.' ),
+		),
+	);
+}
+
+/** T3 예시 — 아이 치아가 다쳤을 때(병원 원고 5-6 치아 외상 응급처치 3단계). */
+function kplant_dev_seed_t3(): array {
+	return array(
+		'title'     => '아이 치아가 다쳤을 때 어떻게 해야 하나요?',
+		'answer'    => '피를 멈추고, 빠진 치아나 조각을 챙겨 1~2시간 안에 치과로 오세요.',
+		'basis'     => array(
+			'caption' => '병원 원고(소아진료 — 치아 외상 응급처치) 기준',
+			'head'    => array( '순서', '할 일' ),
+			'rows'    => array(
+				array( '1단계', '출혈 멈추기' ),
+				array( '2단계', '빠진 치아나 파편 보관' ),
+				array( '3단계', '1~2시간 이내 치과 방문' ),
+			),
+		),
+		'questions' => array(),
+		'urgent'    => array(
+			'intro' => '',
+			'items' => array( '치아가 통째로 빠졌거나 피가 멎지 않으면 바로 치과에 연락하세요.' ),
+		),
+	);
+}
+
+/** 공지 1건 — 진료시간 안내(진료시간 설정과 같은 값). 이미 있으면 건너뜀. */
 function kplant_dev_seed_notice( array &$result ): void {
-	$title = '2026년 1월 19일부터 진료시간이 변경됩니다.';
+	$title = '진료시간 안내 — 화·목 야간진료(20:30까지)';
 	$cat   = get_term_by( 'slug', 'notices', 'category' );
 	if ( ! $cat ) {
 		throw new RuntimeException( 'kplant_dev_seed: 공지 카테고리(notices) 없음' );
@@ -400,7 +416,7 @@ function kplant_dev_seed_notice( array &$result ): void {
 		)
 	);
 	if ( array() !== $existing ) {
-		$result['skipped'][] = 'notice#37';
+		$result['skipped'][] = 'notice#hours';
 		return;
 	}
 	$id = wp_insert_post(
@@ -408,17 +424,14 @@ function kplant_dev_seed_notice( array &$result ): void {
 			'post_type'     => 'post',
 			'post_status'   => 'publish',
 			'post_title'    => $title,
-			'post_name'     => 'hours-change-2026-01-19',
-			'post_date'     => '2025-12-12 09:00:00',
+			'post_name'     => 'hours-night',
+			'post_date'     => '2026-12-02 09:00:00',
 			'post_category' => array( (int) $cat->term_id ),
 			'post_content'  => kplant_dev_seed_paragraphs(
 				array(
-					'삼성아이웰 소아 청소년과 – 진료시간 변경 안내',
-					'26년 1월 19일 부터 변경 됩니다',
-					'변경 전: 화~금 09:00~19:00 / 토/일/공휴일 09:00~15:00',
-					'변경 후: 화~금 09:00~18:00 / 토/일/공휴일 09:00~13:00',
-					'휴진 매주 월요일, 매달 마지막주 일요일',
-					'점심시간 평일 1-2시 / 토/일/공휴일 점심시간 없이 진료',
+					'월·수·금 09:30~18:30 / 화·목 09:30~20:30(야간진료) / 토 09:30~14:00(점심시간 없이 진료)',
+					'평일 점심시간 12:30~14:00',
+					'일요일·공휴일은 휴진합니다.',
 				)
 			),
 		),
@@ -427,180 +440,27 @@ function kplant_dev_seed_notice( array &$result ): void {
 	if ( is_wp_error( $id ) ) {
 		throw new RuntimeException( 'kplant_dev_seed: 공지 — ' . $id->get_error_message() );
 	}
-	$result['created'][] = 'notice#37';
-}
-
-// ── Task 8 시험 페이지(T3·T4·T5) — 병원 자료 docx 원문만(docx L### = t7-prep/tools/out/kplant_docx.txt 줄). 질문형 제목(H1·하위 질문 H2)은 원문 문장을
-// 묻는 말로 바꾼 구조 글자이고, 답·표·목록 글자는 원문 그대로(띄어쓰기만 정리). 근거 확인 대상·병원 확인 대상 표시는 넣지 않는다(tests/unit/templates-copy.test.ts).
-
-/** 병원 자료 수집 일시(docx L5 "수집 일시 : 2026년 10월 22일") — 원문을 옮긴 T3·T4 시험 페이지의 기준일. */
-const KPLANT_DEV_SEED_SOURCE_DATE = '2026-10-22';
-
-/** 경로 → 본문(Task 8 시험 페이지가 아니면 ''). */
-function kplant_dev_seed_task8_content( string $path ): string {
-	if ( ! function_exists( 'kplant_t3_markup' ) || ! class_exists( 'Kplant_Theme_Blocks' ) ) {
-		return '';
-	}
-	switch ( $path ) {
-		case 'checkup/vaccination-precautions':
-			return kplant_t3_markup( kplant_dev_seed_t3() );
-		case 'guide/tests':
-			return kplant_t4_markup( kplant_dev_seed_t4() );
-		case 'about':
-			$c = Kplant_Theme_Blocks::clinic();
-			return kplant_t5_clinic_markup(
-				array(
-					'title' => $c['name'],
-					'facts' => array(
-						array( '상호', $c['name'] ),
-						array( '대표원장', (string) ( $c['representative'] ?? '' ) ),
-						array( '진료과목', Kplant_Theme_Blocks::SPECIALTY ),
-						array( '전화', $c['telephone'] ),
-						array( '주소', $c['addressText'] ),
-						array( '주차', Kplant_Theme_Blocks::PARKING ),
-					),
-					// 병원 슬로건(docx L24 · 공지 #31 docx L1074 "개원 때 우리 구성원들 가슴에 새기었던 위 캐치프레이즈").
-					'intro' => array( '부모의 마음으로 미래의 건강과 꿈을 키웁니다', '아이 마음까지 살피는 소아과' ),
-				)
-			);
-		case 'about/doctors':
-			return kplant_t5_team_markup(
-				array(
-					'title' => '의료진 소개',
-					'intro' => array(
-						// content/pages/about__doctors.md 와 같은 글(대표 지시 2026-11-26 — 정헌종 원장 매주 일요일 진료·마지막주 일요일 휴진).
-						'삼성아이웰소아청소년과는 고시환 대표원장(소아청소년과 전문의)과 정헌종 원장이 아이와 온 가족을 진료합니다. 매주 일요일은 정헌종 원장이 진료하고, 매월 마지막주 일요일은 휴진합니다.',
-						'"부모의 마음으로 미래의 건강과 꿈을 키웁니다"를 마음에 두고, 아이의 몸과 마음을 함께 살핍니다.',
-					),
-				)
-			);
-		case 'about/doctors/go-sihwan':
-			return kplant_t5_doctor_markup(
-				array(
-					'title'      => '고시환 대표원장', // docx L199
-					'photo'      => array(
-						'src' => get_theme_file_uri( 'assets/img/doctor-01-director.webp' ),
-						'alt' => '고시환 대표원장',
-					),
-					// 확인된 자격 2줄만(docx L15·L203·L216). 나머지 경력·저서(C23)·민간 자격(C24)은 근거 확인 뒤.
-					'career'     => array(
-						array( '전문의', '소아청소년과 전문의' ),
-						array( '학력', '순천향대학교 의학과 박사' ),
-					),
-					// 병원 슬로건(docx L24) — 원장 개인 문장은 병원에 받는다.
-					'philosophy' => array( '부모의 마음으로 미래의 건강과 꿈을 키웁니다', '아이 마음까지 살피는 소아과' ),
-				)
-			);
-		case 'about/doctors/jeong-heonjong':
-			// 대표 지시(2026-11-26) 문구 그대로 — content/pages/about__doctors__jeong-heonjong.md 와 같은 이력 표. 사진·진료 철학은 자료가 없어 넣지 않는다.
-			return kplant_t5_doctor_markup(
-				array(
-					'title'      => '정헌종 원장',
-					'career'     => array(
-						array( '직함', '원장' ),
-						array( '진료', '매주 일요일 진료(매월 마지막주 일요일 휴진)' ),
-						array( '경력', '중앙대학교, 서울대학교 소아과 전공의 수료' ),
-					),
-					'philosophy' => array(),
-				)
-			);
-	}
-	return '';
+	$result['created'][] = 'notice#hours';
 }
 
 /** 경로 → 페이지 메타(만들 때 한 번). */
-function kplant_dev_seed_task8_meta( string $path ): array {
-	switch ( $path ) {
-		case 'checkup/vaccination-precautions':
-		case 'guide/tests':
-			return array( 'kplant_data_asof' => KPLANT_DEV_SEED_SOURCE_DATE );
-		case 'about/doctors/go-sihwan':
-			return array(
-				'kplant_physician' => array(
-					'name'             => '고시환',
-					'jobTitle'         => '대표원장',
-					'medicalSpecialty' => 'Pediatric',
-					'alumniOf'         => array( '순천향대학교' ),
-					// sameAs 없음 — 확인된 외부 프로필이 없다(코디네이터 결정 2026-11-15: 옛 병원 사이트 주소는 Task 10 에서 이 페이지로 301 되므로 자기 자신을
-					// 가리킨다). 원장 외부 프로필(학회·대학·저서 등 공식 주소)은 병원 확인 대상 — 받으면 편집기 "의학 정보"의 의료진 정보에 넣는다.
-				),
-			);
-		case 'about/doctors/jeong-heonjong':
-			return array(
-				// 화면 이력 표와 같은 값만(대표 지시 2026-11-26): 이름·직함. 진료과(medicalSpecialty)는 전문의 자격이 확인되지 않아 넣지 않는다
-				// (Physician medicalSpecialty 가 전문의로 읽힐 수 있음 — agy Neon P2 2026-11-26. 병원은 worksFor 의 MedicalClinic 이 이미 소아과).
-				// 학력(alumniOf)은 전공의 수료가 졸업 학교가 아니라 넣지 않고, 외부 프로필(sameAs)도 없다.
-				'kplant_physician' => array(
-					'name'     => '정헌종',
-					'jobTitle' => '원장',
-				),
-			);
+function kplant_dev_seed_meta( string $path ): array {
+	$doctors = kplant_dev_seed_doctors();
+	if ( str_starts_with( $path, 'about/doctors/' ) && isset( $doctors[ basename( $path ) ] ) ) {
+		$d = $doctors[ basename( $path ) ];
+		return array(
+			'kplant_physician' => array(
+				'name'             => $d['name'],
+				'jobTitle'         => $d['jobTitle'],
+				'medicalSpecialty' => 'Dentistry',
+				'alumniOf'         => $d['alumniOf'],
+			),
+		);
+	}
+	if ( in_array( $path, array( 'about/equipment', 'guide/fees', 'guide/hours', 'general/wisdom-tooth', 'kids/dental-trauma' ), true ) ) {
+		return array( 'kplant_data_asof' => KPLANT_DEV_SEED_SOURCE_DATE );
 	}
 	return array();
-}
-
-/** T3 — 예방접종 후 주의사항(docx L414~423) + 발열 Q&A(docx L1235~1237·L1821~1824). */
-function kplant_dev_seed_t3(): array {
-	return array(
-		'title'     => '예방접종 후에는 무엇을 주의해야 하나요?',
-		'answer'    => '접종 후 20~30분간 병원에 머물며 아이의 상태를 관찰합니다.', // docx L417
-		'basis'     => array(
-			'caption' => '병원 자료(예방접종 전후 주의사항 · 발열 Q&A) 원문 기준',
-			'head'    => array( '기준', '수치', '근거' ),
-			'rows'    => array(
-				array( '접종 후 병원에서 관찰', '20~30분', '예방접종 후 주의사항' ), // docx L417
-				array( '흔한 반응(미열·보챔·접종 부위 통증)', '접종 후 24~48시간 이내', '발열 Q&A' ), // docx L1822~1823
-				array( '진료를 받는 것이 좋은 열', '39℃ 이상, 또는 48시간 이상 지속', '발열 Q&A' ), // docx L1824
-			),
-		),
-		'questions' => array(
-			array( '접종 당일에는 무엇을 피해야 하나요?', array( '접종 당일에는 외출, 목욕, 무리한 운동을 피하는 것이 좋습니다.', '접종부위는 청결하게 해야 합니다.' ) ), // docx L415~416
-			array(
-				'접종 부위가 부으면 어떻게 하나요?',
-				array(
-					'접종부위에 심하지 않은 부종은 있을 수 있습니다. 걱정하지 않으셔도 됩니다.', // docx L419~420
-					'접종부위가 많이 붓거나 아프다고 할 때 냉찜질을 하시고 그래도 심하게 붓고 힘들어할 때 의사와 상의하십시오.', // docx L421~422
-					'접종 부위에 발적, 통증, 부종이 생기면 찬 물수건을 대 줍니다.', // docx L423
-				),
-			),
-			array(
-				'예방접종 후에 열이 나는데 괜찮은가요?',
-				array(
-					'예방접종 후 24~48시간 이내에 미열이나 보챔, 접종 부위 통증 등이 나타나는 것은 흔한 반응입니다. 대부분 자연스럽게 호전됩니다.', // docx L1822~1823
-					'열이 39℃ 이상으로 높거나, 48시간 이상 지속되거나, 아이가 심하게 처지면 다른 원인이 있을 수 있으니 진료를 받는 것이 좋습니다.', // docx L1824
-				),
-			),
-		),
-		'urgent'    => array(
-			'intro' => '',
-			'items' => array(
-				'접종 후 열이 나거나 경련이 있으면 바로 의사에게 보여야 합니다.', // docx L418
-				'39℃ 이상의 고열, 심한 보챔과 처짐, 경련, 호흡 곤란 등 심각한 반응이 나타나면 즉시 응급 진료를 받아야 합니다.', // docx L1236~1237
-			),
-		),
-	);
-}
-
-/** T4 — 검사항목 중 자체 당일 검사(docx L305~346·L353). 수탁 검사(C13·C14 근거 확인 대상 포함)와 영상 판독 문구(C12)는 넣지 않는다. */
-function kplant_dev_seed_t4(): array {
-	$same_day = '자체 당일 검사';
-	$rows     = array();
-	foreach ( array( '혈구 검사 (CBC)', '빈혈검사 (Hemoglobin)', '동맥혈/정맥혈 가스 분석 검사', '비타민D 수치 검사', '전해질 (Na, K, Cl)검사', '염증 수치 (CRP) 검사', '젖산 수치 (Lactate)', '당화혈색소 당뇨 검사 (HbA1c)', '혈당 검사 (Glucose)', '칼슘 수치 (Ca2+)' ) as $item ) {
-		$rows[] = array( '혈액 검사', $item, $same_day );
-	}
-	foreach ( array( '독감 인플루엔자 (Influenza A, B)', '코로나-19 (COVID-19)', '아데노바이러스 (Adenovirus)', '마이코플라즈마 (Mycoplasma)', '호흡기세포융합바이러스 (RSV)' ) as $item ) {
-		$rows[] = array( '호흡기 검체 검사', $item, $same_day );
-	}
-	$rows[] = array( '기타 검사', '기본 소변 검사', $same_day );
-	return array(
-		'table'   => array(
-			'caption' => '병원 자료(검사항목) 원문 기준 — 원내에서 당일 하는 검사',
-			'head'    => array( '구분', '검사 항목', '검사 방식' ),
-			'rows'    => $rows,
-		),
-		'notes'   => array(),
-		'contact' => '진료문의 ' . Kplant_Theme_Blocks::clinic()['telephone'], // docx L193
-	);
 }
 
 /**

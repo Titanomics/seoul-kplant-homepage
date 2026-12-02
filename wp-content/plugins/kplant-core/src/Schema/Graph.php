@@ -7,7 +7,7 @@
  *   - 진료시간: Store::config() + Rules 만(화면의 오늘 진료 바·진료시간 표와 같은 계산, 오늘 = Rules::today() — 필터 kplant_now).
  *   - 페이지: PageMeta::get()(정리된 메타). 검토자 이름 = PageMeta::reviewerName()(검토 배지와 같은 값).
  *
- * MedicalClinic(clinic()):
+ * Dentist(clinic()):
  *   - openingHoursSpecification: 정기 일정. 요일의 하루 일정(세션 목록)이 같은 요일끼리 묶고 세션마다 한 항목(화면 표의 묶음과 같다).
  *     정기 휴진 요일(closedWeekdays)·세션 없는 요일은 넣지 않는다(= 휴진).
  *   - specialOpeningHoursSpecification: 오늘부터 60일(오늘 ~ 오늘+59일). 그날의 Rules 결과가 정기 일정과 다르거나(마지막주 일요일 휴진·
@@ -16,13 +16,13 @@
  *     정기 휴진 월요일처럼 정기 일정과 같은 날은 넣지 않는다(공휴일이면 넣는다).
  *
  * Rank Math 와 합치기(한 @graph — Rank Math 1.0.282 includes/modules/schema/class-jsonld.php):
- *   - 우선순위 9 seedPublisher(): $data['publisher'] = 우리 MedicalClinic. Rank Math 의 기본 publisher(Publisher 스니펫, 우선순위 10
+ *   - 우선순위 9 seedPublisher(): $data['publisher'] = 우리 Dentist. Rank Math 의 기본 publisher(Publisher 스니펫, 우선순위 10
  *     add_context_data)는 `! isset( $data['publisher'] )` 일 때만 만들어지므로 생기지 않고, WebSite·Article·저자 worksFor 가 publisher 를
  *     가리킬 때 우리 @id 를 쓴다(add_prop_publisher). Rank Math Local SEO 모듈(켜면 같은 우선순위 9 로 Organization/LocalBusiness 를
  *     publisher 에 넣음 — 기본 영업시간 매일 09:00-17:00)도 같은 자리를 쓴다.
  *   - 우선순위 100 filterJsonLd() → compose(): Rank Math 의 마지막 정리(connect_schema_entities 99 — FAQ 합침 포함) 뒤.
  *     publisher 가 우리 것이 아니면(Local SEO 가 나중에 덮은 경우) 우리 것으로 바꾸고 옛 @id 참조를 모두 우리 @id 로, Local SEO 의 Place 노드 삭제.
- *     → 병원(조직) 노드는 MedicalClinic 하나만 남는다.
+ *     → 병원(조직) 노드는 Dentist 하나만 남는다.
  *     의료진 노드(physicians())를 더하고, 의학 페이지면 Rank Math 의 WebPage 노드(@id = 주소#webpage, 이름 = SEO 제목)를 MedicalWebPage 로 바꿔
  *     reviewedBy·lastReviewed·citation 을 붙인다(FAQ 블록이 있으면 ['MedicalWebPage','FAQPage']). 용어 사전이면 DefinedTermSet 노드.
  *   - 브레드크럼(BreadcrumbList)은 Rank Math 가 만든다 — 테마 지원 rank-math-breadcrumbs 를 켠다(Helper::is_breadcrumbs_enabled =
@@ -97,8 +97,8 @@ final class Graph {
 	/** Rank Math Open Graph 설정(사이트 단위 — manage_options) 옵션 이름(includes/class-settings.php:43). */
 	private const RANK_MATH_TITLES = 'rank-math-options-titles';
 
-	/** 정의 문장의 진료과 이름 — config/clinic.php medicalSpecialty(schema.org 값) → 화면 표기(병원 자료 진료과목 "소아청소년과", docx L14). */
-	private const SPECIALTY_NAMES = array( 'Pediatric' => '소아청소년과' );
+	/** 정의 문장의 진료과 이름 — config/clinic.php medicalSpecialty(schema.org 값) → 화면 표기(치과 = Dentistry). */
+	private const SPECIALTY_NAMES = array( 'Dentistry' => '치과' );
 
 	/** 홈 meta description 최대 길이(글자 — 수정 2 Ruling A). */
 	public const DESCRIPTION_MAX = 160;
@@ -431,25 +431,31 @@ final class Graph {
 		return $data;
 	}
 
-	/** MedicalClinic 노드. */
+	/** Dentist 노드. */
 	public static function clinic(): array {
 		$info   = self::clinicInfo();
 		$config = Store::config();
 		return array(
-			'@type'                            => 'MedicalClinic',
+			'@type'                            => 'Dentist',
 			'@id'                              => self::clinicId(),
 			'name'                             => $info['name'],
 			'url'                              => home_url( '/' ),
 			'telephone'                        => $info['telephone'],
-			'faxNumber'                        => $info['fax'],
 			'address'                          => array(
 				'@type'           => 'PostalAddress',
 				'streetAddress'   => $info['address']['street'],
 				'addressLocality' => $info['address']['locality'],
 				'addressRegion'   => $info['address']['region'],
 				'addressCountry'  => $info['address']['country'],
+				'postalCode'      => (string) ( $info['address']['postalCode'] ?? '' ),
 			),
-			'medicalSpecialty'                 => $info['medicalSpecialty'],
+			'geo'                              => array(
+				'@type'     => 'GeoCoordinates',
+				'latitude'  => $info['geo']['latitude'] ?? null,
+				'longitude' => $info['geo']['longitude'] ?? null,
+			),
+			'sameAs'                           => array_values( (array) ( $info['sameAs'] ?? array() ) ),
+			'medicalSpecialty'                 => 'https://schema.org/' . $info['medicalSpecialty'],
 			'openingHoursSpecification'        => self::weekly( $config ),
 			'specialOpeningHoursSpecification' => self::special( $config, Rules::today() ),
 		);
@@ -546,7 +552,7 @@ final class Graph {
 			}
 			$link = get_permalink( $post );
 			$node = array(
-				'@type' => array( 'Person', 'Physician' ),
+				'@type' => 'Person',
 				'@id'   => $link . '#physician',
 				'name'  => $physician['name'],
 				'url'   => $link,
@@ -656,7 +662,7 @@ final class Graph {
 
 	/** Rank Math 데이터 + 우리 노드 → 한 그래프(병원 노드 하나). */
 	public static function compose( array $data, ?WP_Post $post ): array {
-		$clinic = isset( $data['publisher']['@type'] ) && 'MedicalClinic' === $data['publisher']['@type'] && self::clinicId() === ( $data['publisher']['@id'] ?? null )
+		$clinic = isset( $data['publisher']['@type'] ) && 'Dentist' === $data['publisher']['@type'] && self::clinicId() === ( $data['publisher']['@id'] ?? null )
 			? $data['publisher']
 			: self::clinic();
 		$old    = $data['publisher']['@id'] ?? null;

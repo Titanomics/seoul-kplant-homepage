@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: 홈 — 보호자 고민 6칸
+ * Title: 홈 — 고민 6칸
  * Slug: kplant/home-concerns
  * Categories: kplant
  * Inserter: no
