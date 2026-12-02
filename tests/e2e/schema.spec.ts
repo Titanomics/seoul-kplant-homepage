@@ -1288,7 +1288,8 @@ test('수정 6 ① — staff1·seedbot 이 자기 프로필(이름·소개·웹�
     const k = await ldView(baseURL!, column.body.link as string);
     expect(k.html.includes('UNREVIEWED'), '칼럼 · 공개 HTML 에 바뀐 프로필 값 없음').toBe(false);
     expect(k.html, '칼럼 · 작성 계정 Open Graph 작성자 태그 없음').not.toMatch(/name="twitter:creator"|property="article:author"/);
-    expect(k.html, '칼럼 · Written by = 원장 이름').toMatch(/name="twitter:label1" content="Written by" \/>\s*<meta name="twitter:data1" content="강인식"/);
+    // 이 병원의 칼럼은 병원 블로그 글 — 작성자 = 병원 이름(공지와 같다).
+    expect(k.html, '칼럼 · Written by = 병원 이름').toMatch(new RegExp(`name="twitter:label1" content="Written by" />\\s*<meta name="twitter:data1" content="${one(k.graph, 'Dentist').name}"`));
 
     for (const x of pages) {
       const v1 = await ldView(baseURL!, x.link);

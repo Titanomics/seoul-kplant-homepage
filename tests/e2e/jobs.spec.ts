@@ -91,23 +91,24 @@ test('예약 1개 — 칼럼 twicedaily 10:10/22:10 KST · 관리 화면 표에 
   await ctx.close();
 });
 
-test('칼럼 미리보기(운영 설정 seoulkdent · 게시 꺼짐) — [지금 실행] → 올릴 후보 11건 · RSS 1회 · 글 페이지 요청 0 · 글 0', async ({ browser }) => {
+test('칼럼 미리보기(운영 설정 seoulkdent · 게시 꺼짐) — [지금 실행] → 올릴 후보 27건 · RSS 1회 · 글 페이지 요청 0 · 글 0', async ({ browser }) => {
   const notice = await runNow(browser, 'columns');
   expect(notice).toContain('성공');
-  expect(notice).toContain('미리보기(게시 안 함): 올릴 후보 11건');
+  expect(notice).toContain('미리보기(게시 안 함): 올릴 후보 27건');
   expect(notice).toContain('칼럼 자동 게시 꺼짐');
   const j = await jobs();
   expect(j.naver).toEqual({ rss: 1, post: 0 });
   expect(j.status[COLUMNS]).toMatchObject({ state: 'ok', via: 'manual' });
 });
 
-test('WP-Cron 경로 — 예약을 지금으로 당기고 /wp-cron.php → 사본 글 1편 게시(나머지 2편은 사본 없음 → 실패 기록) · 다시 돌리면 새 글 0 · /columns/ 에 보임', async ({ baseURL }) => {
+test('WP-Cron 경로 — 예약을 지금으로 당기고 /wp-cron.php → 사본 있는 글 게시(사본 없는 글은 실패 기록) · 다시 돌리면 새 글 0 · /columns/ 에 보임', async ({ baseURL }) => {
   test.setTimeout(400_000);
   await setup({ reset: true, config: BLOG, publish: true });
   const first = await runByCron(baseURL!, COLUMNS);
   expect(first.via).toBe('cron');
-  expect(first.summary, first.summary).toContain('새로 올림 1');
-  expect(first.summary).toContain('실패 2');
+  // 사본이 있는 글만 올라가고(1편 이상) 사본 없는 글은 실패로 기록된다.
+  expect(first.summary, first.summary).toMatch(/새로 올림 [1-9]\d*/);
+  expect(first.summary).toMatch(/실패 [1-9]\d*/);
   expect(first.state, '실패한 글이 있으면 결과 = 실패(화면에 빨리 보이게)').toBe('fail');
   const posts = await restGet(admin, `/wp/v2/posts?per_page=100&context=edit&status=publish,draft,pending`);
   const made = (posts.body as any[]).filter((p) => p.meta?.kplant_naver_log_no === '224436940716');

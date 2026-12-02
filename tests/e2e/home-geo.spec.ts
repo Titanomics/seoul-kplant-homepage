@@ -227,7 +227,11 @@ test('B 홈 FAQ 답 링크 — 모두 200 공개 페이지(홈 대체 아님), �
   }
 
   // 목적지 하나를 초안으로 → 그 답의 링크만 사라진다(답 글자는 그대로). 끝나면 되돌린다.
-  const target = new URL(links[0]).pathname.replace(/^\/|\/$/g, '');
+  // 답 하나만 가리키는 목적지를 고른다(여러 답이 같은 쪽을 가리키면 함께 빠진다).
+  const paths = links.map((h) => new URL(h).pathname);
+  const only = paths.find((x) => paths.filter((y) => y === x).length === 1);
+  expect(only, `답 하나만 가리키는 목적지 ${JSON.stringify(paths)}`).toBeTruthy();
+  const target = only!.replace(/^\/|\/$/g, '');
   const hidden = await ensurePage(admin, target, 'draft');
   try {
     const after = await read();
