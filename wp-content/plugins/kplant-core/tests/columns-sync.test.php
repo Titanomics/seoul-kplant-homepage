@@ -246,7 +246,12 @@ test( 'Sync — 게시: 허용 분류 1편만 본문 요청 → 글 등록 1(dat
 	$p = $x['fake']->calls['importColumn'][0];
 	assert_same( array( '1', '칼럼 제목', $p['date'] ), array( $p['logNo'], $p['title'], $p['date'] ) );
 	$parsed = Source::parsePost( $long );
-	assert_same( Source::renderBlocks( '칼럼 제목', $parsed['blocks'], array() ), $p['contentHtml'], '본문 = 원문 그대로(도구와 같은 마크업)' );
+	// 사본 글에는 사진이 있다 — 사진 블록(올린 첨부로 바뀜)을 뺀 글자 부분이 원문 그대로인지 본다.
+	$no_images = static fn( string $html ): string => trim( (string) preg_replace( '/\s*<!-- wp:image .*?<!-- \/wp:image -->\s*/s', "
+
+", $html ) );
+	assert_same( $no_images( Source::renderBlocks( '칼럼 제목', $parsed['blocks'], array() ) ), $no_images( $p['contentHtml'] ), '본문 = 원문 그대로(도구와 같은 마크업)' );
+	assert_same( true, substr_count( $p['contentHtml'], '<!-- wp:image ' ) >= 1, '사진은 올린 첨부 블록으로' );
 } );
 
 test( 'Sync — 본문 299자 → 건너뜀 + 실패 기록(empty-body), 300자 → 등록 · 제외 글(excludeLogNos)은 요청 0·기록 0', function () {
