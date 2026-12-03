@@ -162,7 +162,11 @@ export function normalizeUrl(href: string, base: string): string | null {
   }
 }
 
-/** 문서의 모든 <a href> 중 같은 호스트(스킴 무관)의 주소. tel:·mailto:·#조각만·바깥 주소는 뺀다. */
+/**
+ * 문서의 모든 <a href> 와 머리의 <link>(RSS·Atom alternate, canonical, next·prev) 중 같은 호스트(스킴 무관)의 주소.
+ * tel:·mailto:·#조각만·바깥 주소는 뺀다. <link> 는 2026-12-03 에 넣었다 — 공지 목록 머리의 RSS 링크 /notices/feed/ 가 404 였는데
+ * <a> 만 따라가서 못 잡았다. 스타일·API(wp-json)·RSD 같은 다른 <link> 는 화면 링크가 아니라 뺀다.
+ */
 export function internalLinks(html: string, pageUrl: string, origin: string): string[] {
   const host = new URL(origin).host;
   const out = new Set<string>();
@@ -170,6 +174,14 @@ export function internalLinks(html: string, pageUrl: string, origin: string): st
     const href = attrs(tag).href;
     if (href === undefined || href.trim() === '' || href.trim().startsWith('#')) continue;
     const u = normalizeUrl(href.trim(), pageUrl);
+    if (u && new URL(u).host === host) out.add(u);
+  }
+  for (const tag of tags(html, 'link')) {
+    const a = attrs(tag);
+    const rel = (a.rel ?? '').toLowerCase().split(/\s+/);
+    const feed = rel.includes('alternate') && /rss|atom/i.test(a.type ?? '');
+    if (!feed && !rel.some((r) => r === 'canonical' || r === 'next' || r === 'prev')) continue;
+    const u = a.href ? normalizeUrl(a.href.trim(), pageUrl) : null;
     if (u && new URL(u).host === host) out.add(u);
   }
   return [...out];

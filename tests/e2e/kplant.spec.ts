@@ -77,15 +77,27 @@ test('비급여 진료비 — 표 41줄·기준일, 직원은 관리 화면이 �
   expect((await bot.ctx.get('/wp-admin/admin.php?page=kplant-fees')).status(), '칼럼 봇').toBe(403);
 });
 
-test('옛 주소 /sub/….php → 301 새 주소(같은 사이트) → 200', async ({ request, baseURL }) => {
+test('옛 주소 /sub/….php 30개 → 301 새 주소(같은 사이트) → 200', async ({ request, baseURL }) => {
+  test.setTimeout(600_000);
   const rows = readFileSync('wp-content/plugins/kplant-core/config/redirects.csv', 'utf8').trim().split('\n').slice(1).map((l) => l.split(','));
   expect(rows.length).toBe(30);
-  for (const [from, , to] of [rows[0], rows[1], rows[2], rows[rows.length - 1]]) {
+  // 30줄 모두: 301 이고, 같은 사이트의 Location 을 따라가면 200.
+  // Location 은 대상이 공개면 대상 그대로, 아니면 그 허브나 홈(칼럼 글이 0건이면 /columns/ 는 닫혀 있다 — 공개 목적지 규칙).
+  const bad: string[] = [];
+  for (const [from, , to] of rows) {
     const res = await request.get(from, { maxRedirects: 0 });
-    expect(res.status(), from).toBe(301);
-    expect(new URL(res.headers()['location'], baseURL).pathname, from).toBe(to.trim());
-    expect((await request.get(to.trim())).status(), to).toBe(200);
+    if (res.status() !== 301) {
+      bad.push(`${from} → ${res.status()}(301 아님)`);
+      continue;
+    }
+    const loc = new URL(res.headers()['location'], baseURL);
+    if (loc.origin !== new URL(baseURL!).origin) bad.push(`${from} → 다른 사이트 ${loc.href}`);
+    const follow = await request.get(loc.href, { maxRedirects: 0 });
+    if (follow.status() !== 200) bad.push(`${from} → ${loc.pathname} → ${follow.status()}(200 아님)`);
+    const target = await request.get(to.trim(), { maxRedirects: 0 });
+    if (target.status() === 200 && loc.pathname !== to.trim()) bad.push(`${from} → ${loc.pathname}(대상 ${to.trim()} 이 공개인데 다른 곳)`);
   }
+  expect(bad).toEqual([]);
 });
 
 test('게시 검사 — 금지 표현·부작용 구역 없는 진료 상세·예약 게시는 403, 초안은 저장된다', async ({ baseURL }) => {
@@ -115,3 +127,60 @@ test('게시 검사 — 금지 표현·부작용 구역 없는 진료 상세·�
   expect(publish.status, '그 초안을 게시하려 하면').toBe(403);
   expect((await restDelete(admin, `/wp/v2/pages/${draft.body.id}?force=true`)).status).toBe(200);
 });
+
+// 2026-12-03 "404 떴어" — 공지 목록 머리의 RSS 링크(/notices/feed/)가 404 였다. 화면 크기별로 실제로 보이는 메뉴 링크와
+// 머리의 <link>(RSS·canonical) 주소가 모두 200 인지 본다(크롤러 눈 검증 pnpm verify 는 HTML 의 모든 <a>·<link> 를 본다 — 여기는 브라우저 눈).
+test('PC(1440) 메가메뉴·바닥글, 모바일(390) 드로어·하단 바 — 보이는 내부 링크 전부 200, 머리 RSS 링크 200', async ({ browser, request, baseURL }) => {
+  test.setTimeout(600_000);
+  const origin = new URL(baseURL!).origin;
+  const inner = (hrefs: (string | null)[]) => [...new Set(hrefs.filter((h): h is string => !!h && h.startsWith(origin)).map((h) => h.split('#')[0]))];
+  const found = new Map<string, string>();
+
+  const pc = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  try {
+    await pc.goto('/');
+    await pc.locator('.kplant-gnb__hub').first().hover();
+    await expect(pc.locator('.kplant-mega')).toBeVisible();
+    const menu = await pc.locator('.kplant-gnb a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+    expect(menu.length, 'PC 메뉴 링크 수').toBeGreaterThan(20);
+    for (const h of inner(menu)) found.set(h, 'PC 메뉴');
+    for (const h of inner(await pc.locator('footer a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href)))) found.set(h, '바닥글');
+    for (const h of inner(await pc.locator('.kplant-quick-bar a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href)))) found.set(h, 'PC 퀵바');
+  } finally {
+    await pc.close();
+  }
+
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await mobile.goto('/');
+    await mobile.locator('.kplant-drawer summary').click();
+    const chips = mobile.locator('.kplant-drawer a');
+    await expect(chips.first()).toBeVisible();
+    const drawer = await chips.evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+    expect(drawer.length, '모바일 드로어 링크 수').toBeGreaterThan(20);
+    for (const h of inner(drawer)) if (!found.has(h)) found.set(h, '모바일 드로어');
+    for (const h of inner(await mobile.locator('.kplant-bottom-bar a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href)))) if (!found.has(h)) found.set(h, '모바일 하단 바');
+  } finally {
+    await mobile.close();
+  }
+
+  // 머리의 <link>: 홈·공지 목록의 RSS·canonical.
+  for (const path of ['/', '/notices/']) {
+    const html = await (await request.get(path)).text();
+    for (const tag of html.match(/<link\b[^>]*>/g) ?? []) {
+      const rel = /\brel=["']([^"']*)["']/.exec(tag)?.[1] ?? '';
+      const href = /\bhref=["']([^"']*)["']/.exec(tag)?.[1] ?? '';
+      const feed = /alternate/.test(rel) && /rss|atom/i.test(tag);
+      if ((feed || /canonical/.test(rel)) && href.startsWith(origin)) found.set(href, `${path} 머리 <link>`);
+    }
+  }
+  expect([...found.keys()], '공지 목록 RSS 링크를 찾았다').toContain(`${origin}/notices/feed/`);
+
+  const bad: string[] = [];
+  for (const [href, where] of found) {
+    const res = await request.get(href, { maxRedirects: 0 });
+    if (res.status() !== 200) bad.push(`${res.status()} ${href} (${where})`);
+  }
+  expect(bad, `200 이 아닌 링크 — 전체 ${found.size}개`).toEqual([]);
+});
+

@@ -39,7 +39,7 @@ final class Routes {
 	public const HUB_WAITING = '_kplant_hub_waiting';
 
 	/** 재작성 규칙이 바뀌면 올린다 → 다음 요청에서 규칙 다시 만들기(활성화 없이 파일만 바꾼 업데이트 대비). */
-	public const VERSION        = '1';
+	public const VERSION        = '2';
 	public const VERSION_OPTION = 'kplant_routes_version';
 
 	/** kplant/nav/route_available 우선순위 — 시험·다른 코드(10)가 이 값 위에서 덮을 수 있게 앞에. */
@@ -86,6 +86,9 @@ final class Routes {
 		$boards = implode( '|', self::BOARDS );
 		add_rewrite_rule( "^($boards)/?$", 'index.php?category_name=$matches[1]', 'top' );
 		add_rewrite_rule( "^($boards)/page/(\\d+)/?$", 'index.php?category_name=$matches[1]&paged=$matches[2]', 'top' );
+		// 목록 쪽 머리의 RSS 링크(워드프레스가 카테고리 주소 + feed/ 로 낸다 — 2026-12-03 /notices/feed/ 404).
+		add_rewrite_rule( "^($boards)/feed/?$", 'index.php?category_name=$matches[1]&feed=rss2', 'top' );
+		add_rewrite_rule( "^($boards)/feed/(feed|rdf|rss|rss2|atom)/?$", 'index.php?category_name=$matches[1]&feed=$matches[2]', 'top' );
 		add_rewrite_rule( '^llms\.txt$', 'index.php?' . Crawl::QUERY_VAR . '=1', 'top' );
 	}
 

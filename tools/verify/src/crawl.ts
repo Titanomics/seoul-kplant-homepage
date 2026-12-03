@@ -85,7 +85,7 @@ const statusText = (f: Fetched) => (f.status === 0 ? `연결 오류(${f.error ??
 
 export async function runVerify(
   baseUrl: string,
-  deps: { fetchImpl?: typeof fetch; concurrency?: number; maxPages?: number; log?: (s: string) => void; now?: () => Date } = {},
+  deps: { fetchImpl?: typeof fetch; concurrency?: number; maxPages?: number; log?: (s: string) => void; now?: () => Date; redirects?: string[] } = {},
 ): Promise<VerifyResult> {
   const fetchImpl = deps.fetchImpl ?? fetch;
   const concurrency = deps.concurrency ?? 4;
@@ -183,6 +183,22 @@ export async function runVerify(
     log(`쪽 ${pages.length} · 주소 ${fetched.size}`);
   }
   if (pageCount >= maxPages) issues.push({ level: 'warn', check: 'max-pages', url: base, detail: `쪽 ${maxPages}개에서 멈춤` });
+
+  // 옛 주소(config/redirects.csv 의 from_path — 2026-12-03): 301 이고, 같은 사이트의 Location 을 따라가면 200.
+  await pool(deps.redirects ?? [], concurrency, async (from) => {
+    const r = await get(abs(from), fetchImpl);
+    if (r.status !== 301) return void issues.push({ level: 'fail', check: 'old-url', url: r.url, detail: `옛 주소 HTTP ${statusText(r)}(301 이어야 함)` });
+    let to: URL;
+    try {
+      to = new URL(r.location, r.url);
+    } catch {
+      return void issues.push({ level: 'fail', check: 'old-url', url: r.url, detail: `옛 주소 Location 형식 오류: ${r.location}` });
+    }
+    if (to.host !== host) return void issues.push({ level: 'fail', check: 'old-url', url: r.url, detail: `옛 주소가 다른 사이트로: ${r.location}` });
+    const f = fetched.get(to.href) ?? (await get(to.href, fetchImpl));
+    if (f.status !== 200) issues.push({ level: 'fail', check: 'old-url', url: r.url, detail: `옛 주소 → ${to.pathname} HTTP ${statusText(f)}(200 이어야 함)` });
+  });
+  log(`옛 주소 ${(deps.redirects ?? []).length}개`);
 
   // 링크 상태(사이트맵 주소는 sitemap-url, 그 밖은 link)
   const links: LinkRow[] = [];

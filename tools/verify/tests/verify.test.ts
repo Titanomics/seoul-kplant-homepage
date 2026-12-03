@@ -254,8 +254,13 @@ describe('홈 제목·홈 쪽 나눔', () => {
 
   it('홈에 rel=next → 실패 home-paged, 다른 목록의 rel=next 는 통과', async () => {
     const r = await run({ pages: { '/': { body: `<link rel="next" href="${BASE}/page/2/" /><p>홈 본문 <a href="/implant/height/">키 성장 안내</a></p>` } } });
-    expect(checksOf(fails(r))).toEqual(['home-paged']);
-    const ok = await run({ pages: { '/notices/': { body: `<link rel="next" href="${BASE}/notices/page/2/" /><p>목록</p>` } } });
+    // 2026-12-03: 머리의 rel=next 주소도 따라간다 — 홈 /page/2/ 는 홈으로 301 이라 link 실패도 함께 난다.
+    expect(checksOf(fails(r))).toEqual(['home-paged', 'link']);
+    const ok = await run({
+      pages: { '/notices/': { body: `<link rel="next" href="${BASE}/notices/page/2/" /><p>목록</p>` } },
+      // 다음 쪽 주소도 따라가므로(2026-12-03) 200 으로 답하게 둔다(본문 검사는 하지 않는 형식).
+      override: { '/notices/page/2/': { status: 200, type: 'text/plain; charset=UTF-8', body: '목록 2쪽' } },
+    });
     expect(fails(ok)).toEqual([]);
   });
 
@@ -276,3 +281,29 @@ describe('홈 제목·홈 쪽 나눔', () => {
     }
   });
 });
+
+describe('2026-12-03 — 머리의 <link>(RSS·canonical·이전/다음)도 내부 링크', () => {
+  it('RSS alternate·canonical·next 는 따라가고, 스타일·API·RSD·바깥 주소는 뺀다', async () => {
+    const { internalLinks } = await import('../src/checks');
+    const html = `<html><head>
+      <link rel="alternate" type="application/rss+xml" title="공지사항 Category Feed" href="https://x.test/notices/feed/" />
+      <link rel="canonical" href="https://x.test/notices/" />
+      <link rel="next" href="https://x.test/notices/page/2/" />
+      <link rel="stylesheet" href="https://x.test/wp-content/themes/kplant/assets/css/site.css" />
+      <link rel="alternate" title="JSON" type="application/json" href="https://x.test/wp-json/wp/v2/categories/2" />
+      <link rel="EditURI" type="application/rsd+xml" href="https://x.test/xmlrpc.php?rsd" />
+      <link rel="alternate" type="application/rss+xml" href="https://other.test/feed/" />
+      </head><body><a href="/about/">병원소개</a></body></html>`;
+    expect(internalLinks(html, 'https://x.test/notices/', 'https://x.test').sort()).toEqual(
+      ['https://x.test/about/', 'https://x.test/notices/', 'https://x.test/notices/feed/', 'https://x.test/notices/page/2/'].sort(),
+    );
+  });
+
+  it('옛 주소 목록 = redirects.csv 의 30줄, 모두 /sub/….php', async () => {
+    const { oldUrls } = await import('../src/cli');
+    const urls = oldUrls();
+    expect(urls).toHaveLength(30);
+    expect(urls.every((u) => /^\/sub\/[\w/]+\.php$/.test(u))).toBe(true);
+  });
+});
+
