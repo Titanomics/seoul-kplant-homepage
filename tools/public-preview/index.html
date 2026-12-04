@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>서울케이플란트치과 홈페이지 미리보기</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,"Malgun Gothic",sans-serif;color:#12334a;background:#fff}
+    body{display:flex;flex-direction:column}header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;background:#edf5f8;border-bottom:1px solid #d8e5eb;font-size:14px;line-height:1.5}
+    nav{display:flex;gap:14px;white-space:nowrap}a{color:#12465e;text-underline-offset:4px}main{position:relative;flex:1;min-height:0}iframe{display:block;width:100%;height:100%;border:0}
+    #loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#fff;padding:24px}#loading[hidden]{display:none}h1{font-size:26px;margin:0 0 12px}p{font-size:16px;line-height:1.8;margin:8px 0}#status{color:#486471}progress{width:260px;max-width:100%;height:8px;margin:20px auto;accent-color:#0c7790}#fallback{margin-top:20px;font-size:14px}
+    @media(max-width:640px){header{padding:8px 12px;gap:4px;align-items:flex-start;flex-direction:column;font-size:12px}nav{gap:18px;font-size:14px}h1{font-size:22px}}
+  </style>
+</head>
+<body>
+  <header><span>검토용 미리보기 · 원장 검토 전</span><nav aria-label="미리보기 이동"><a href="#/">홈</a><a href="#/implant/guided/">진료</a><a href="#/about/doctors/">의료진</a><a href="#/guide/fees/">비급여</a></nav></header>
+  <main>
+    <iframe id="site" title="서울케이플란트치과 홈페이지" allow="clipboard-read; clipboard-write"></iframe>
+    <div id="loading" role="status" aria-live="polite"><h1>서울케이플란트치과</h1><p>홈페이지 미리보기를 준비하고 있습니다.</p><progress></progress><p id="status">처음 열 때 약 20~60초가 걸릴 수 있습니다.</p><p id="fallback"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Titanomics/seoul-kplant-homepage-preview/main/blueprint.json" target="_blank" rel="noopener noreferrer">새 창에서 미리보기 열기</a></p></div>
+  </main>
+  <script type="module">
+    const startedAt = performance.now();
+    const destination = () => location.hash.startsWith('#/') ? location.hash.slice(1) : '/';
+    try {
+      const [{ startPlaygroundWeb }, blueprint] = await Promise.all([
+        import('https://playground.wordpress.net/client/index.js'),
+        fetch('./blueprint.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('blueprint unavailable'); return r.json(); })
+      ]);
+      blueprint.landingPage = destination();
+      const client = await startPlaygroundWeb({ iframe: document.getElementById('site'), remoteUrl: 'https://playground.wordpress.net/remote.html', blueprint });
+      window.previewClient = client;
+      window.previewReady = { firstLoadMs: Math.round(performance.now() - startedAt), measuredAt: new Date().toISOString() };
+      document.getElementById('loading').hidden = true;
+      window.addEventListener('hashchange', () => client.goTo(destination()));
+    } catch (error) {
+      console.error(error);
+      document.querySelector('#loading progress').hidden = true;
+      document.getElementById('status').textContent = '미리보기를 불러오지 못했습니다. 새로고침하거나 아래 링크를 이용해 주세요.';
+      window.previewError = String(error);
+    }
+  </script>
+</body>
+</html>
